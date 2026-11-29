@@ -195,6 +195,7 @@ Every export opens the same content with a segmented toggle "Ringkasan | Data le
 ## Shared "Tambah aset" component (Ticon, 11 Nov 2026)
 Catat and Kelola aset use the same two sheets, pixel for pixel.
 - Picker: title, search field with icon ("Nama atau kode aset"), category chips, sections of rows (name, sub, category badge), and a pinned footer "Tidak ada di daftar? …" + "+ Tambah aset baru". Only the content differs by context: Catat is titled "Cari aset lain" and adds the section "Dipakai anggota lain" (choosing an asset for this transaction); Kelola aset is titled "Tambah aset" and lists only "Katalog harga otomatis" (assets not yet in the family list). Picking a catalog row in Catat selects it for the transaction; in Kelola aset it adds it and offers "Catat saldo awal".
+- Search field focus (Kelola picker, Catat search sheet, Riwayat search; classes `.hf-search`, `.ct-search`, `.rw-search`): the focus ring is a 2px `--focus-ring` inset border on the whole field (icon and text inside), not an outline around the text. The input itself has no outline. Added 30 Nov 2026.
 - Manual form ("Aset manual"): Nama, Jenis chips (8) with the zakat hint, Satuan segmented by Jenis, Harga per satuan; sticky footer "Tambah aset" + "Kembali ke daftar". After saving, Catat returns to the transaction with the asset selected; Kelola aset shows the saldo awal offer.
 
 ## Aset tersembunyi (Ticon, 11 Nov 2026)
