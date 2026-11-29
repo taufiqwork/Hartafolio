@@ -2,7 +2,7 @@
  * DATA CONTOH (demo) untuk Kelola aset, disalin dari board 14-Aset. Dipakai dengan `?demo=<keadaan>#/kelola`.
  * Bisa dihapus bersama src/demo/ (lihat catatan di demo.js). Keadaan = prop `mulai` board: default, ubah-otomatis, ubah-manual, isi-harga,
  * harga-tersimpan, tambah, tambah-manual, tambah-digital, tanya-saldo, isi-harga-beranda, hapus-ditolak, hapus-sembunyikan, hapus-konfirmasi,
- * tersembunyi, ditampilkan, saldo-tersimpan, tambah-teratas, cari-crypto, cari-saham, cari-gagal, ubah-jenis (board 14-Aset-2q sampai 2u); `dari` = alat atau beranda mengganti tautan kembali.
+ * tersembunyi, ditampilkan, saldo-tersimpan, tambah-teratas, cari-crypto, cari-saham, cari-gagal, ubah-jenis, cari-mencari (board 14-Aset-2q sampai 2v); `dari` = alat atau beranda mengganti tautan kembali.
  */
 (function (root) {
   'use strict';
@@ -37,6 +37,7 @@
       it('GPT', 'Gold Park · peringkat 555', 'Crypto'), it('AGLD', 'Adventure Gold · peringkat 984', 'Crypto')] }] },
     'cari-saham': { ph: PH, q: 'telkom', chips: CH, cat: 'Saham', link: LINK, note: 'Saham Bursa Efek Indonesia dan bursa Amerika. Tidak ada yang cocok? Tambahkan dengan harga sendiri.', sections: [{ t: 'Hasil pencarian · harga otomatis', items: [
       it('TLKM', 'Telkom Indonesia (Persero) Tbk · BEI · per lot', 'Saham'), it('TLK', 'Telkom Indonesia ADR · NYSE · per lembar · US$', 'Saham')] }] },
+    'cari-mencari': { ph: PH, q: 'xrp', chips: CH, cat: 'Semua', link: LINK, note: 'Tidak ada yang cocok? Tambahkan dengan harga sendiri.', sections: [], notice: { t: 'Mencari di sumber harga...' } },
     'cari-gagal': { ph: PH, q: 'pepe', chips: CH, cat: 'Crypto', link: LINK, note: 'Tidak ada yang cocok? Tambahkan dengan harga sendiri.', sections: [], notice: { t: 'Pencarian belum tersambung ke sumber harga. Periksa internet, lalu coba lagi.', act: 'Coba lagi' } }
   };
 
@@ -53,7 +54,7 @@
     var idx = function (n) { for (var i = 0; i < A.length; i++) if (A[i].a === n) return i; return 0; };
     var ui = { sheet: null, sel: 0, toast: '', pk: 'Semua', q: '', hid: 0, added: null, opt: null };
     var S = { 'ubah-otomatis': ['ubah', 'Emas fisik'], 'ubah-manual': ['ubah', 'Emas fisik'], 'isi-harga': ['ubah', 'GFI'], 'isi-harga-beranda': ['ubah', 'GFI'], 'hapus-ditolak': ['hapus', 'PAXG'], 'hapus-sembunyikan': ['hapus', 'ETH'], 'hapus-konfirmasi': ['hapus', 'SOL'],
-      'tambah': ['tambah'], 'tambah-teratas': ['tambah'], 'cari-crypto': ['tambah'], 'cari-saham': ['tambah'], 'cari-gagal': ['tambah'], 'ubah-jenis': ['ubah', 'DGLD'], 'tambah-manual': ['manual'], 'tambah-digital': ['manual'], 'tanya-saldo': ['saldo'], 'tersembunyi': ['tersembunyi'] }[mulai];
+      'tambah': ['tambah'], 'tambah-teratas': ['tambah'], 'cari-crypto': ['tambah'], 'cari-saham': ['tambah'], 'cari-gagal': ['tambah'], 'cari-mencari': ['tambah'], 'ubah-jenis': ['ubah', 'DGLD'], 'tambah-manual': ['manual'], 'tambah-digital': ['manual'], 'tanya-saldo': ['saldo'], 'tersembunyi': ['tersembunyi'] }[mulai];
     if (S) { ui.sheet = S[0]; if (S[1]) ui.sel = idx(S[1]); }
     if (mulai === 'ubah-otomatis' || mulai === 'ubah-manual') ui.sel = idx('BTC'); // board: T[mulai] = 2
     if (mulai === 'ubah-manual') ui.opt = 1;

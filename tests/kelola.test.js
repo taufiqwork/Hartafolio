@@ -130,6 +130,8 @@ test('picker Tambah aset (data nyata): populer per jenis tanpa yang sudah ada; p
   assert.deepEqual(K.picker(d, { q: 'gold', pk: 'Crypto', hasil: hasil }).sections[0].items.map((i) => i.n), ['GGBR']);
   const g = K.picker(d, { q: 'pepe', pk: 'Crypto', cariGagal: true }); assert.equal(g.sections.length, 0); assert.match(g.notice.t, /belum tersambung/); assert.equal(g.notice.act, 'Coba lagi');
   assert.equal(K.picker(d, { q: 'pepe', pk: 'Crypto', cariGagal: true, hasil: [{ key: 'coingecko:pepe', n: 'PEPE', f: 'Pepe', c: 'Crypto' }] }).notice, null);
+  const m = K.picker(d, { q: 'xrp', pk: 'Semua', mencari: true }); assert.equal(m.notice.t, 'Mencari di sumber harga...'); assert.equal(m.notice.act, undefined); // sumber belum menjawab
+  assert.equal(K.picker(d, { q: 'xrp', pk: 'Semua', mencari: true, hasil: [{ key: 'coingecko:ripple', n: 'XRP', f: 'XRP', c: 'Crypto' }] }).notice, null); // hasil pertama tampil tanpa menunggu sumber lain
   assert.ok(P.TANGGAL);
 });
 
@@ -139,7 +141,7 @@ test('Ubah token crypto: Jenis aset (Crypto, Emas, Perak), setara gram hanya unt
   assert.deepEqual(S.fields.map((f) => f.l), ['Nama', 'Jenis aset', 'Satuan']); assert.deepEqual(S.fields[1].seg, ['Crypto', 'Emas', 'Perak']); assert.equal(S.fields[1].v, 'Crypto');
   assert.match(S.fields[1].hint, /Zakat yang sudah dibayar tidak berubah/);
   S = K.sheet(d, { sheet: 'ubah', sel: i, kelas: 'Emas' });
-  assert.deepEqual(S.fields.map((f) => f.l), ['Nama', 'Jenis aset', 'Setara gram per token', 'Satuan']); assert.equal(S.fields[2].v, '');
+  assert.deepEqual(S.fields.map((f) => f.l), ['Nama', 'Jenis aset', 'Berat per 1 token (gram)', 'Satuan']); assert.equal(S.fields[2].v, '');
   const r = d.A[i];
   assert.match(K.cekUbah(r, { nama: 'BTC', otomatis: true, kelas: 'Emas', gram: '' }), /setara gram/); assert.equal(K.cekUbah(r, { nama: 'BTC', otomatis: true, kelas: 'Emas', gram: '1' }), '');
   assert.equal(K.cekUbah(r, { nama: 'BTC', otomatis: true, kelas: 'Crypto' }), '');
