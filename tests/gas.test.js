@@ -583,3 +583,16 @@ test('Ubah jenis token: Crypto ke Emas menyimpan kategori lama dan jenis_berlaku
   const b = ST(g).aset.find((x) => x.aset_id === t.aset_id);
   assert.deepEqual([b.kelas, b.kategori_zakat, b.kategori_zakat_lama], ['Crypto', '', 'emas']);
 });
+
+test('Harga terkini: apiHargaSeri memberi riwayat per aset (tanpa baris gagal); Segarkan paksa dibatasi 2 menit, bukan 30', () => {
+  const { g } = bootHarga((u) => /llama/.test(u) ? null : /coingecko/.test(u) ? COIN : LAIN(u));
+  g.run('hargaSekarang()');
+  const r = JSON.parse(JSON.stringify(g.run('apiHargaSeri()')));
+  assert.equal(r.seri['AS-BTC'].length, 1); assert.equal(r.seri['AS-BTC'][0][1], 60000);
+  assert.match(r.seri['AS-BTC'][0][0], /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/);
+  const jkt = (menit) => new Date(Date.now() + 7 * 3600e3 - menit * 60e3).toISOString().slice(0, 16).replace('T', ' ');
+  const set = (m) => g.run(`Cadangan_set_('harga_terakhir', '${jkt(m)}', 'x')`);
+  set(0); assert.equal(g.run('apiHargaSegarkan()').alasan, 'baru'); assert.equal(g.run('apiHargaSegarkan(true)').alasan, 'baru');
+  set(10); assert.equal(g.run('apiHargaSegarkan()').alasan, 'baru'); // dibuka biasa: batas 30 menit
+  assert.notEqual(g.run('apiHargaSegarkan(true)').alasan, 'baru'); // tombol Segarkan: batas 2 menit, 10 menit lalu boleh
+});

@@ -129,6 +129,16 @@ export const kelolaFrames = [
   KEF('ke-hapus', KLIK('Hapus aset'), [0, 120, 300], 'ubah-otomatis', '14-Aset-2a-Ubah-Otomatis'),
   KEF('pilih-manual', KLIKI('Anda isi sendiri'), [0, 150, 400], 'ubah-otomatis', '14-Aset-2a-Ubah-Otomatis'),
   KEF('nanti-saja', KLIK('Nanti saja'), [0, 100, 300, 600], 'tanya-saldo', '14-Aset-2g-Tanya-Saldo-Awal')];
+// Harga terkini dan Alat (boards 11-Harga*, 09-Lainnya). Boards 2a sampai 2c menggambar menu bawah, bertentangan dengan 11-Harga, 2d, 2e dan design-system (layar tumpuk tanpa menu): menunggu keputusan Ticon, areanya dikecualikan.
+const NAV = [{ box: [0, 740, 390, 104], alasan: 'Menu bawah digambar board 2a sampai 2c; 11-Harga, 2d, 2e dan design-system menyembunyikannya (menunggu keputusan Ticon)' }];
+const HG = (id, mulai, extra) => Object.assign({ id: '11-Harga' + id, board: '11-Harga' + id, query: 'demo=' + mulai, hash: '#/harga' }, extra || {});
+export const harga = [HG('', 'default'), HG('-2a-Crypto', 'crypto', { deviasi: NAV }), HG('-2b-Dimiliki', 'dimiliki', { deviasi: NAV }), HG('-2c-Offline', 'offline', { deviasi: NAV }),
+  HG('-2d-Dari-Beranda', 'default', { query: 'demo=default&dari=beranda' }), HG('-2e-Dari-Zakat', 'default', { query: 'demo=default&dari=zakat' })];
+const HGA = (id, mulai, act, board, deviasi) => ({ deviasi, id: '11-Harga@' + id, board: board || '11-Harga', query: 'demo=' + mulai, hash: '#/harga', js: act + `await new Promise(r=>setTimeout(r,80));`, boardJs: act + `await new Promise(r=>setTimeout(r,80));` });
+export const hargaAksi = [HGA('x-chip-crypto', 'default', KLIK('Crypto')), HGA('x-chip-saham', 'default', KLIK('Saham')), HGA('x-saklar-dimiliki', 'default', `document.querySelector('[role=switch]').click();`),
+  HGA('x-coba-lagi', 'offline', KLIK('Coba lagi'), '11-Harga-2c-Offline', NAV), HGA('x-dimiliki-saham-kosong', 'default', KLIK('Saham') + `document.querySelector('[role=switch]').click();`)];
+export const alat = [{ id: '09-Lainnya', board: '09-Lainnya', query: 'demo=default', hash: '#/alat' }];
+
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
@@ -191,5 +201,5 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat
 ];
