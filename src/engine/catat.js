@@ -176,7 +176,7 @@
       feeUnits: ['Rp', unit], feeUnit: st.fu || 'Rp', feeNote: feeNoPrice ? 'Harga ' + (fA || 'aset') + ' belum ada, jadi biaya Rupiah belum bisa dihitung. Pilih satuan ' + unit + ' atau isi harga di Kelola aset.' : ((st.fu || 'Rp') === 'Rp' ? 'Dalam Rupiah. Boleh nol.' : 'Dipotong dari aset yang dipindah.'),
       asalLabel: isOut ? 'Alasan' : 'Asal', asalList: isOut ? ['Hadiah', 'Sedekah', 'Ke dompet luar', 'Hilang', 'Lainnya'] : ['Hadiah', 'Warisan', 'Dari dompet luar', 'Lainnya'],
       showJenis: !awal && !isUbah, showAsal: (isIn || isOut) && !awal, showSaldoLink: !awal && !isUbah && (fJ === 'Beli' || isIn), showCari: canNew, showPlusLok: canNew,
-      title: awal ? 'Saldo awal' : (isUbah ? 'Ubah transaksi' : 'Catat transaksi'), saveLabel: awal ? 'Simpan & selesai' : (isUbah ? 'Simpan perubahan' : 'Simpan transaksi'), hintMt: !awal && !isUbah ? '-6px' : '0px',
+      title: awal ? 'Saldo awal' : (isUbah ? 'Ubah transaksi' : 'Catat transaksi'), saveLabel: awal ? 'Simpan & selesai' : (isUbah ? 'Simpan perubahan' : 'Simpan transaksi'), hintMt: !awal && !isUbah ? '-14px' : '-8px',
       feeTxt: (st.fu || 'Rp') === 'Rp' ? 'Rp ' + fee : fee + ' ' + unit, isUbah: isUbah, jenisRo: fJ, ubahNote: 'Dicatat ' + ((ctx.ubah && ctx.ubah.dicatat) || ((I.d || dd) + ' ' + BULAN[dm - 1] + ' ' + dy)) + '. Saldo sejak tanggal itu dihitung ulang.', saveErr: st.saveErr || null,
       showTotal: !isMoveMem, showTgl: !awal, qLabel: fA ? 'Jumlah (' + unit + ')' : 'Jumlah', pLabel: fA ? 'Harga per ' + unit : 'Harga per unit',
       anggotaLabel: 'Anggota', ownerLabel: isMoveMem ? 'Anggota' : 'Pemilik', fromTitle: isMoveMem ? 'Pengirim' : 'Dari', toTitle: isMoveMem ? 'Penerima' : 'Ke', keLokLabel: isMoveMem ? 'Lokasi penerima' : 'Lokasi tujuan',
