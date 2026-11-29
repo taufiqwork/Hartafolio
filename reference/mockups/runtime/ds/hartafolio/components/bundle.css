@@ -320,3 +320,7 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .hf-total-with-link .hf-spark>span:first-child{height:100%;min-height:48px}
 .hf-total-with-link .hf-spark svg{height:100%}
 .hf-total-with-link .hf-spark-axis{min-height:24px;align-items:center}
+
+/* Kolom pencarian (Kelola aset, Catat, Riwayat): cincin fokus di tepi luar kolom, bukan garis di sekeliling teks. */
+.hf-search:focus-within, .ct-search:focus-within, .rw-search:focus-within { box-shadow: inset 0 0 0 2px var(--focus-ring); }
+.hf-search input:focus-visible, .ct-search input:focus-visible, .rw-search input:focus-visible { outline: none; }

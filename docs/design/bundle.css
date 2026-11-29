@@ -633,3 +633,7 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 .rw-toast { --toast-bottom: calc(var(--safe-bottom) + 83px); }
 .rw-slot { display: contents; }
 .rw-chips .hf-select-menu { min-width: 190px; max-height: none; overflow-y: visible; } /* menu Jenis (9 pilihan) tampil penuh seperti board */
+
+/* Kolom pencarian (Kelola aset, Catat, Riwayat): cincin fokus di tepi luar kolom, bukan garis di sekeliling teks. */
+.hf-search:focus-within, .ct-search:focus-within, .rw-search:focus-within { box-shadow: inset 0 0 0 2px var(--focus-ring); }
+.hf-search input:focus-visible, .ct-search input:focus-visible, .rw-search input:focus-visible { outline: none; }

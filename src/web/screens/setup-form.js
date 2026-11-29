@@ -72,7 +72,7 @@
         return field(label, '<input class="hf-input" type="text" inputmode="decimal" data-in="' + key + '" value="' + esc(v[key]) + '" placeholder="' + ph + '" aria-label="' + label + '"' + (ge ? ' aria-invalid="true"' : '') + '>' +
           (ge ? '<div class="ct-ne" role="alert"><span class="caption ct-err">' + esc(ge.pesan) + '</span>' + (ge.perbaiki ? '<button type="button" class="ct-fix" data-act="fix-fm" data-f="' + key + '">Ubah jadi ' + esc(ge.perbaiki) + '</button>' : '') + '</div>' : ''), hint);
       }
-      if (zak && sat !== 'gram') fields.push(angka('gram', 'Setara gram per satuan', 'Contoh: 31,1035', 'Untuk nishob zakat. Contoh: 1 oz atau 1 token PAXG = 31,1035 g.'));
+      if (zak && sat !== 'gram') fields.push(angka('gram', 'Berat per 1 satuan (gram)', 'Contoh: 31,1035', 'Untuk nishob zakat. Contoh: 1 oz atau 1 token PAXG = 31,1035 g.'));
       fields.push(angka('harga', 'Harga per satuan (Rp)', '0', 'Harga per ' + (sat || 'satuan') + ' hari ini. Bisa diubah kapan saja.'));
       ok = !!nama && !!j && !Object.keys(galat).length;
     } else {

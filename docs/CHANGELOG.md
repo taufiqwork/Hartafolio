@@ -344,3 +344,8 @@
 - **Tambah aset membeku setelah SGD (laporan Ticon): TIDAK BISA DIREPRODUKSI.** Di Google sungguhan, SGD sudah tersimpan benar di Sheet (Rp 14.197) dan menambah ulang SGD dari awal berjalan normal; di dev, tambah, Catat saldo awal, tutup, tambah lagi juga normal. Satu kekurangan nyata ditemukan: tambah aset menunggu 10 sampai 16 detik di Google. Perbaikan kecil yang dipasang: hasil pencarian yang datang terlambat tidak lagi menimpa lembar sesudah aset ditambahkan (`seqCari`). Penyebab pembekuan di tab Ticon belum diketahui.
 - Uji: 148 lulus (tambahan: picker "Mencari", daftar Kelola memuat mata uang baru).
 
+## 30 Nov 2026 · Copy berat manual dan cincin fokus pencarian (permintaan Ticon)
+- **Form aset manual:** "Setara gram per satuan" menjadi "Berat per 1 satuan (gram)", sama dengan copy token di Ubah. Diubah di `setup-form.js` dan 102 board (semua tempat form itu tampil); prototype klien tidak disentuh.
+- **Kolom pencarian:** cincin fokus kini 2px `--focus-ring` di tepi luar seluruh kolom (ikon dan teks di dalamnya), bukan garis hijau di sekeliling teks. Berlaku untuk Kelola aset, Catat (cari aset) dan Riwayat lewat `.hf-search`, `.ct-search`, `.rw-search` di `docs/design/bundle.css` (dan salinan bundle di artifact). Dicatat di design-system.md. Tidak ada board fokus terpisah: board interaktif menunjukkannya saat kolom diketuk. Ikon X biru bawaan browser masih ada (belum diminta).
+- **Zakat:** keputusan Ticon, jenis token yang diubah berlaku **dari tanggal perubahan** (seperti yang sudah dibangun); tidak dihitung ulang dari awal periode.
+
