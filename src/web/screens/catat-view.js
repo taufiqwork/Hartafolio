@@ -63,7 +63,7 @@
     var payRow = '<div class="ct-f"><span class="label ct-m">' + vm.payLabel + '</span>' + wrap(vm.payPills.map(function (p) { return chip(p.l, p.pressed, 'pay', p.key); }).join('') +
       '<button class="hf-chip hf-chip-add" type="button" data-act="open-bayar">' + vm.payMoreL + '</button>') + '<span class="caption" style="color: ' + vm.payColor + ';">' + esc(vm.payNote) + '</span></div>';
     var curs = vm.curTabs.map(function (c) { return { l: c, key: c, pressed: String(vm.curSel === c) }; });
-    var price = '<div class="ct-f"><div class="ct-lr"><label for="hrg" class="label ct-m">' + vm.pLabel + '</label>' +
+    var price = '<div class="ct-f"><div class="ct-lr ct-lt"><label for="hrg" class="label ct-m">' + vm.pLabel + '</label>' +
       (vm.curFree ? mini(curs, 'cur') : '<span class="hf-badge">dalam <span>' + vm.cur + '</span> · ikut alat bayar</span>') + '</div><input class="hf-input hf-input-num" id="hrg" type="text" inputmode="decimal" value="' + esc(vm.pv) + '" data-in="pv" style="border-color: ' + (vm.pMiss || vm.nErr.pv ? 'var(--loss)' : 'var(--line-strong)') + ';"></div>';
     var kurs = vm.showKurs ? '<div class="ct-f"><label for="kurs" class="label ct-m">Rp per 1 ' + vm.cur + '</label><div class="ct-kv"><input class="hf-input hf-input-num" id="kurs" type="text" inputmode="decimal" value="' + esc(vm.kv) + '" data-in="kv" style="flex: 1; padding: 0 ' + vm.kvPad + ' 0 12px;' + (vm.kMiss || vm.nErr.kv ? ' border-color: var(--loss);' : '') + '">' +
       (vm.kvManual ? '<button type="button" class="ct-kv-reset" data-act="reset-kv" aria-label="Kembali ke kurs otomatis" title="Kembali ke kurs otomatis">' + svg(['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8', 'M3 3v5h5'], 18) + '</button>' : '') +
@@ -74,11 +74,11 @@
 
   function moveFee(vm) {
     var u = vm.feeUnits.map(function (c) { return { l: c, key: c, pressed: String(vm.feeUnit === c) }; });
-    return '<div class="ct-f"><div class="ct-lr"><label for="biayaP" class="label ct-m">Biaya (opsional)</label>' + mini(u, 'fu') + '</div><input class="hf-input hf-input-num" id="biayaP" type="text" inputmode="decimal" value="' + esc(vm.fee) + '" data-in="fee"><span class="caption ct-m">' + vm.feeNote + '</span></div>';
+    return '<div class="ct-f"><div class="ct-lr ct-lt"><label for="biayaP" class="label ct-m">Biaya (opsional)</label>' + mini(u, 'fu') + '</div><input class="hf-input hf-input-num" id="biayaP" type="text" inputmode="decimal" value="' + esc(vm.fee) + '" data-in="fee"><span class="caption ct-m">' + vm.feeNote + '</span></div>';
   }
   function awalBlock(vm) {
     var curs = vm.curTabs.map(function (c) { return { l: c, key: c, pressed: String(vm.curSel === c) }; });
-    return '<div class="ct-f"><div class="ct-lr"><label for="avg" class="label ct-m">Harga beli rata-rata (opsional)</label>' + mini(curs, 'cur') + '</div><input class="hf-input hf-input-num" id="avg" type="text" inputmode="decimal" value="' + esc(vm.avg) + '" placeholder="Kosongkan bila tidak tahu" data-in="avg"><span class="caption ct-m">Per ' + esc(vm.unit) + ', dari catatan lama atau pernyataan pialang. Bila dikosongkan, untung-rugi aset ini tidak dihitung. Nilai aset tetap memakai harga hari ini.</span></div>' +
+    return '<div class="ct-f"><div class="ct-lr ct-lt"><label for="avg" class="label ct-m">Harga beli rata-rata (opsional)</label>' + mini(curs, 'cur') + '</div><input class="hf-input hf-input-num" id="avg" type="text" inputmode="decimal" value="' + esc(vm.avg) + '" placeholder="Kosongkan bila tidak tahu" data-in="avg"><span class="caption ct-m">Per ' + esc(vm.unit) + ', dari catatan lama atau pernyataan pialang. Bila dikosongkan, untung-rugi aset ini tidak dihitung. Nilai aset tetap memakai harga hari ini.</span></div>' +
       dateBtn('tglA', 'Tanggal saldo', vm.tglAwal, 'Ubah bila sudah dimiliki sejak lama.');
   }
 

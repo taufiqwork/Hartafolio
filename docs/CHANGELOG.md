@@ -349,3 +349,7 @@
 - **Kolom pencarian:** cincin fokus kini 2px `--focus-ring` di tepi luar seluruh kolom (ikon dan teks di dalamnya), bukan garis hijau di sekeliling teks. Berlaku untuk Kelola aset, Catat (cari aset) dan Riwayat lewat `.hf-search`, `.ct-search`, `.rw-search` di `docs/design/bundle.css` (dan salinan bundle di artifact). Dicatat di design-system.md. Tidak ada board fokus terpisah: board interaktif menunjukkannya saat kolom diketuk. Ikon X biru bawaan browser masih ada (belum diminta).
 - **Zakat:** keputusan Ticon, jenis token yang diubah berlaku **dari tanggal perubahan** (seperti yang sudah dibangun); tidak dihitung ulang dari awal periode.
 
+## 30 Nov 2026 (2) · Jarak label harga dan tombol hapus pencarian (permintaan Ticon)
+- **Jarak label ke kolom** pada baris label + pilihan mata uang di Catat (Harga, Biaya, Harga beli rata-rata): sebelumnya 16px karena baris setinggi pilihan mata uang (36px) dan label di tengahnya; kini label sejajar dasar baris sehingga jaraknya 8px seperti kolom lain. Kelas `.ct-lt` di `bundle.css`, dipakai 3 baris di `catat-view.js`; 32 board Catat diubah (96 baris).
+- **Tombol hapus kolom pencarian** (X biru bawaan browser) diberi gaya Hartafolio: X garis 16px berwarna teks redup (terang dan gelap), lewat CSS `::-webkit-search-cancel-button` di `bundle.css`. Penyimpangan dari aturan "ikon harus svg nyata": ini kontrol bawaan browser yang hanya tampil saat kolom berisi dan terfokus, jadi tidak muncul di board diam dan tidak bisa diukur; Firefox tidak menampilkannya.
+
