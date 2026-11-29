@@ -51,6 +51,11 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 | Aset: posisi dari Sheet, pengelompokan, filter | `src/engine/aset.js` | `HF.aset.fromState`, `view(d, ui)`; data contoh `src/demo/aset-demo.js` (`?demo=default\|satu\|lokasi\|kosong\|tersimpan`) |
 | Kelola aset: tampilan (daftar, lembar Ubah/Hapus/Tambah/Tersembunyi/Saldo, form manual) | `src/web/screens/kelola.js` | `HF.kelolaScreen.mount`; memakai `HF.setupForm.render` untuk form Aset manual |
 | Kelola aset: model dan aturan (satu sumber untuk layar, tiruan dev, server) | `src/engine/kelola.js` | `HF.kelola.fromState`, `list`, `sheet`, `patch`, `cekStatus`, `cekUbah`, `stats`; data contoh `src/demo/kelola-demo.js` (`?demo=<mulai board>#/kelola`) |
+| Alat (tab): tampilan | `src/web/screens/alat.js` | `HF.alatScreen.mount`; baris yang layarnya belum ada `aria-disabled` |
+| Alat: kelompok dan lencana dari data | `src/engine/alat.js` | `HF.alat.fromState`, `groups`; data contoh `src/demo/alat-demo.js` (`?demo=default#/alat`) |
+| Harga terkini: tampilan | `src/web/screens/harga.js` | `HF.hargaScreen.mount`; pembaruan lewat `HF.morph`; tanpa menu bawah |
+| Harga terkini: model (perubahan 24 jam, garis tren 7 hari, Live, kelompok) | `src/engine/harga-terkini.js` | `HF.hargaTerkini.fromState(state, seri)`, `view`, `tren`; data contoh `src/demo/harga-demo.js` (`?demo=default\|crypto\|dimiliki\|offline&dari=alat\|beranda\|zakat#/harga`) |
+| Harga terkini: riwayat harga dan Segarkan (server) | `src/gas/Harga.js` | `apiHargaSeri()` (hanya baca, 8 hari, 60 titik per aset), `apiHargaSegarkan(paksa)` (paksa: jeda 2 menit; dibuka biasa: 30 menit) |
 | Kelola aset: penulisan ke Sheet | `src/gas/AsetKelola.js` | `apiAsetUbah`, `apiAsetStatus`, `apiAsetKatalogTambah`, `apiAsetCari` (Yahoo), `apiAsetCariTambah`, jenis token di `apiAsetUbah` (area sensitif: penulisan Repo) |
 | Pencarian aset: daftar populer, pencarian, pengurai, kunci pilihan, baris Aset dari pilihan (murni) | `src/engine/populer.js` | `HF.populer.daftar/cariTetap/parse/jadiAset/kunci` |
 | Pencarian aset lewat jaringan di browser (CoinGecko) dan server (Yahoo) | `src/web/js/cari-net.js` | `HF.cariNet.crypto/markets/saham` |

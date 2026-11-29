@@ -151,3 +151,10 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Saldo awal: keterangan harga beli rata-rata menyebut akibat mengosongkan; kosong = tidak ada untung-rugi untuk bagian itu, nilai tetap dari harga hari ini.
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: pencarian CoinGecko dari halaman Apps Script (CORS), pencarian Yahoo di server, migrasi kolom Aset di Sheet nyata (jalankan Hartafolio > Siapkan sheet, atau cukup buka aplikasi: kolom kanan dilengkapi otomatis saat dibaca).
 
+## Alat dan Harga terkini
+- [ ] `npm test`: `tests/harga-terkini.test.js` (perubahan 24 jam, garis tren, kelompok, saklar, Live kurang dari 4 jam, Alat), `tests/gas.test.js` (`apiHargaSeri`, jeda Segarkan 2 menit dan 30 menit).
+- [ ] Pixel: `09-Lainnya`, `11-Harga`, `2a` sampai `2e`, dan aksi `11-Harga@x-*` lulus; 2a sampai 2c mengecualikan area menu bawah (lihat CHANGELOG).
+- [ ] Alat: hanya Harga terkini dan Kelola aset yang bisa diketuk; baris lain tampil sama tetapi tidak berfungsi sampai layarnya ada. Kelola aset dari Alat punya tautan kembali "Alat".
+- [ ] Harga terkini: aset manual, terkunci manual, tersembunyi, dihapus dan Rupiah tidak tampil; aset baru tanpa harga kemarin menampilkan "-".
+- [ ] BELUM TERVERIFIKASI di Google sungguhan: `apiHargaSeri` pada Sheet nyata, garis tren dan persen 24 jam dari data nyata, tombol Segarkan (jeda 2 menit, CoinGecko), lencana Live/Tertunda, jumlah di Alat.
+

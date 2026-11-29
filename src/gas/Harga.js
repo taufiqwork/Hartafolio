@@ -8,6 +8,7 @@ var HARGA_FUNGSI = 'hargaOtomatis';
 var HARGA_PADAT = 'hargaPadatkan';
 var HARGA_JAM = 3;
 var HARGA_SEGAR_MENIT = 30; // dibuka lagi sebelum ini: pakai harga yang ada, tidak mengambil lagi
+var HARGA_PAKSA_MENIT = 2; // tombol Segarkan di Harga terkini: jeda minimum supaya CoinGecko tidak memblokir
 var HARGA_PADAT_HARI = 7; // baris lebih tua dari ini dipadatkan jadi satu per aset per hari
 
 /** Mengembalikan [{ teks, kode }] searah reqs; teks null bila kode bukan 200 (kode 0 = tidak terjangkau). */
@@ -59,16 +60,31 @@ function Harga_perbarui_() {
  * Dipanggil aplikasi saat dibuka. Mengambil harga hanya bila pembaruan terakhir lebih dari HARGA_SEGAR_MENIT menit lalu.
  * Tidak pernah melempar galat ke layar: gagal = harga yang ada tetap dipakai.
  */
-function apiHargaSegarkan() {
+function apiHargaSegarkan(paksa) {
   try {
     var t = String(Repo_settings_().harga_terakhir || '').match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/);
-    if (t && Date.now() - new Date(t[1] + 'T' + t[2] + ':00+07:00').getTime() < HARGA_SEGAR_MENIT * 60000) return { diperbarui: false, alasan: 'baru' };
+    if (t && Date.now() - new Date(t[1] + 'T' + t[2] + ':00+07:00').getTime() < (paksa ? HARGA_PAKSA_MENIT : HARGA_SEGAR_MENIT) * 60000) return { diperbarui: false, alasan: 'baru' };
     var r = Harga_perbarui_();
     return { diperbarui: r.baris > 0, waktu: r.waktu, gagal: r.gagal };
   } catch (e) {
     try { Cadangan_set_('harga_terakhir', Master_now_() + ' GAGAL: ' + (e && e.message), 'Pembaruan harga otomatis terakhir'); } catch (e2) { /* tidak ada yang bisa dicatat */ }
     return { diperbarui: false, alasan: 'galat' };
   }
+}
+
+/**
+ * Riwayat harga 8 hari terakhir per aset untuk garis tren dan perubahan 24 jam di Harga terkini. Hanya membaca: { seri: { aset_id: [[waktu, harga], ...] } }
+ * urut naik, paling banyak 60 titik per aset. Baris gagal tidak ikut.
+ */
+function apiHargaSeri() {
+  var last = Repo_sheet_('Harga').getLastRow(), awal = Math.max(2, last - HARGA_BACA + 1), seri = {};
+  var batas = Utilities.formatDate(new Date(Date.now() - 8 * 86400000), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm');
+  if (last >= 2) Repo_readRange_('Harga', awal, last).forEach(function (r) {
+    if (r.status === 'gagal' || !(r.harga >= 0) || String(r.waktu) < batas) return;
+    (seri[r.aset_id] = seri[r.aset_id] || []).push([String(r.waktu), Number(r.harga)]);
+  });
+  Object.keys(seri).forEach(function (k) { seri[k].sort(function (a, b) { return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0); }); if (seri[k].length > 60) seri[k] = seri[k].slice(-60); });
+  return { seri: seri };
 }
 
 /** Padatkan tab Harga: baris lama jadi satu per aset per hari (aturan di HF.hargaFetch.padatkan). Menulis baris yang disimpan dulu, baru mengosongkan sisanya. */

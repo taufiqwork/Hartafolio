@@ -63,6 +63,8 @@
     apiTransaksiUbah: function (id, isi) { return dev.koreksi(id, 'ubah', isi); },
     apiTransaksiHapus: function (id) { return dev.koreksi(id, 'hapus', null); },
     apiTransaksiPulihkan: function (id) { return dev.koreksi(id, 'pulihkan', null); },
+    apiHargaSeri: function () { return Promise.resolve({ seri: {} }); }, // dev tidak punya sumber harga: tanpa riwayat, garis datar
+    apiHargaSegarkan: function () { return Promise.resolve({ diperbarui: false, alasan: 'baru' }); },
     apiBootState: function () { return dev.apiState(); },
     apiAnggotaTambah: function (d) {
       var s = load(), nama = clean(d.nama);
