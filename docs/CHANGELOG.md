@@ -353,3 +353,7 @@
 - **Jarak label ke kolom** pada baris label + pilihan mata uang di Catat (Harga, Biaya, Harga beli rata-rata): sebelumnya 16px karena baris setinggi pilihan mata uang (36px) dan label di tengahnya; kini label sejajar dasar baris sehingga jaraknya 8px seperti kolom lain. Kelas `.ct-lt` di `bundle.css`, dipakai 3 baris di `catat-view.js`; 32 board Catat diubah (96 baris).
 - **Tombol hapus kolom pencarian** (X biru bawaan browser) diberi gaya Hartafolio: X garis 16px berwarna teks redup (terang dan gelap), lewat CSS `::-webkit-search-cancel-button` di `bundle.css`. Penyimpangan dari aturan "ikon harus svg nyata": ini kontrol bawaan browser yang hanya tampil saat kolom berisi dan terfokus, jadi tidak muncul di board diam dan tidak bisa diukur; Firefox tidak menampilkannya.
 
+## 30 Nov 2026 (3) · Jarak antar kelompok kolom Catat dan ikon info (keputusan Ticon)
+- **Jarak antar kelompok kolom di Catat 16 menjadi 24px** (`.ct-main`), jarak di dalam kelompok (label, kolom, keterangan) tetap 8px. Penyesuaian supaya jarak ke elemen terkait tetap: `hintMt` (-6 menjadi -14px, 0 menjadi -8px) dan `.ct-arrow` (-4 menjadi -12px). Berlaku untuk semua layar Catat; 32 board diubah.
+- **Ikon info (lingkaran i, 16px) hanya untuk keterangan yang berdampak**, kini satu: keterangan harga beli rata-rata di Saldo awal. Keterangan lain tidak diberi ikon. Kelas `.ct-note-i` di `bundle.css`.
+

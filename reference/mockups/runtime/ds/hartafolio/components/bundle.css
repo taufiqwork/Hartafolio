@@ -330,3 +330,7 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 /* Tombol hapus bawaan kolom pencarian diberi gaya Hartafolio (X garis, warna teks redup). */
 .hf-search input::-webkit-search-cancel-button, .ct-search input::-webkit-search-cancel-button, .rw-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; height: 20px; width: 20px; margin: 0; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6e67' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
 [data-theme="dark"] .hf-search input::-webkit-search-cancel-button, [data-theme="dark"] .ct-search input::-webkit-search-cancel-button, [data-theme="dark"] .rw-search input::-webkit-search-cancel-button { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2390a198' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E"); }
+
+/* Keterangan dengan akibat (mis. harga beli rata-rata kosong): ikon info 16px di kiri teks. Dipakai hanya untuk catatan yang berdampak, bukan semua keterangan. */
+.ct-note-i{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
+.ct-note-i svg{display:block}
