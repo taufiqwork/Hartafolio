@@ -147,5 +147,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Daftar populer: Semua, Crypto, Saham, Emas, Perak, Mata uang; yang sudah ada di daftar tidak tampil; crypto berurut nilai pasar bila CoinGecko terjangkau.
 - [ ] Tambah dari hasil pencarian menunggu server (cek harga); harga tidak bisa diambil = ditolak dengan pesan, tidak ada baris baru. Aset yang dihapus dihidupkan lagi, bukan ganda.
 - [ ] Ubah token: Jenis aset (Crypto, Emas, Perak), setara gram wajib untuk Emas dan Perak; zakat yang sudah dibayar tidak berubah.
+- [ ] Pencarian: hasil crypto tampil tanpa menunggu pencarian saham dari server; selama belum ada hasil tampil "Mencari di sumber harga..." (board 04.w).
+- [ ] Saldo awal: keterangan harga beli rata-rata menyebut akibat mengosongkan; kosong = tidak ada untung-rugi untuk bagian itu, nilai tetap dari harga hari ini.
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: pencarian CoinGecko dari halaman Apps Script (CORS), pencarian Yahoo di server, migrasi kolom Aset di Sheet nyata (jalankan Hartafolio > Siapkan sheet, atau cukup buka aplikasi: kolom kanan dilengkapi otomatis saat dibaca).
 

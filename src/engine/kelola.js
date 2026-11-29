@@ -146,7 +146,8 @@
         var p = i.key.split(':'); return (kelas === 'Semua' || i.c === kelas) && !(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); });
       items = uniq(items);
       if (items.length) secs.push({ t: 'Hasil pencarian · harga otomatis', items: items });
-      if (ui.cariGagal && !items.length) notice = { t: 'Pencarian belum tersambung ke sumber harga. Periksa internet, lalu coba lagi.', act: 'Coba lagi' };
+      if (ui.mencari && !items.length) notice = { t: 'Mencari di sumber harga...' };
+      else if (ui.cariGagal && !items.length) notice = { t: 'Pencarian belum tersambung ke sumber harga. Periksa internet, lalu coba lagi.', act: 'Coba lagi' };
       var sa = sudahAda(d, q, kelas);
       note = (sa.length ? sa.join(' dan ') + ' sudah ada di daftar. ' : (kelas === 'Saham' && items.length ? 'Saham Bursa Efek Indonesia dan bursa Amerika. ' : '')) + 'Tidak ada yang cocok? Tambahkan dengan harga sendiri.';
     } else {
@@ -203,7 +204,7 @@
     if (r.jenisBisa) { // token crypto: jenis bisa diubah (Crypto, Emas, Perak); berlaku untuk hitungan zakat berikutnya
       var kl = ui.kelas || r.kelasAset || r.kelas;
       fields = [fields[0], { l: 'Jenis aset', v: kl, seg: ['Crypto', 'Emas', 'Perak'], key: 'kelas', hint: 'Zakat yang sudah dibayar tidak berubah. Jenis baru dipakai mulai hitungan zakat berikutnya.' }];
-      if (kl !== 'Crypto') fields.push({ l: 'Setara gram per token', v: ui.gram === undefined || ui.gram === null ? (r.gramTeks || '') : ui.gram, input: true, key: 'gram', hint: 'Lihat keterangan penerbit token. Dipakai untuk nisab dan haul.' });
+      if (kl !== 'Crypto') fields.push({ l: 'Berat per 1 token (gram)', v: ui.gram === undefined || ui.gram === null ? (r.gramTeks || '') : ui.gram, input: true, key: 'gram', hint: 'Isi berat emas atau perak dalam 1 token, mis. 1 PAXG = 31,1035 gram. Dipakai untuk hitung zakat.' });
       fields.push({ l: 'Satuan', v: unit, hint: 'Satuan tidak bisa diubah setelah aset dipakai.' });
     }
     return { title: 'Ubah ' + r.a, fields: fields,

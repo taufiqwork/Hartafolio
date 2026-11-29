@@ -547,6 +547,13 @@ test('Tambah mata uang: kurs Rupiah per unit dihitung dari kurs USD dan kurs mat
   const t = ST(g).harga.terakhir; assert.equal(t['AS-USD'].harga, 16250); assert.ok(Math.abs(t[sgd.aset_id].harga - 13000) < 1e-6);
 });
 
+test('Setelah tambah mata uang, daftar Kelola memuatnya dengan harga Rupiah (data yang dibaca layar sesudah tambah)', () => {
+  const { g } = bootCari(SEMUA);
+  g.run(`apiAsetCariTambah({ key: 'kurs:SGD', n: 'SGD', f: 'Dolar Singapura' })`);
+  const r = g.run('HF.kelola.fromState(apiState())').A.find((x) => x.a === 'SGD');
+  assert.ok(r && r.auto && r.punyaHarga && r.b === 'Rp 13.000' && r.own === false);
+});
+
 test('Cari saham di server: hanya BEI dan bursa Amerika, yang sudah ada disembunyikan, gagal jadi pesan', () => {
   const Y = JSON.stringify({ quotes: [{ symbol: 'TLKM.JK', longname: 'Telkom Indonesia (Persero) Tbk.', exchange: 'JKT', quoteType: 'EQUITY' }, { symbol: 'TKG.JO', shortname: 'Telkom SA', exchange: 'JNB', quoteType: 'EQUITY' },
     { symbol: 'TLK', shortname: 'Telkom ADR', exchange: 'NYQ', quoteType: 'EQUITY' }, { symbol: 'BBCA.JK', shortname: 'BCA', exchange: 'JKT', quoteType: 'EQUITY' }, { symbol: 'XX=F', exchange: 'CME', quoteType: 'FUTURE' }] });

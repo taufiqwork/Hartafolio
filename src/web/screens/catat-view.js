@@ -78,7 +78,7 @@
   }
   function awalBlock(vm) {
     var curs = vm.curTabs.map(function (c) { return { l: c, key: c, pressed: String(vm.curSel === c) }; });
-    return '<div class="ct-f"><div class="ct-lr"><label for="avg" class="label ct-m">Harga beli rata-rata (opsional)</label>' + mini(curs, 'cur') + '</div><input class="hf-input hf-input-num" id="avg" type="text" inputmode="decimal" value="' + esc(vm.avg) + '" placeholder="Kosongkan bila tidak tahu" data-in="avg"><span class="caption ct-m">Per ' + esc(vm.unit) + ', dari catatan lama atau pernyataan pialang. Dipakai untuk menghitung untung-rugi.</span></div>' +
+    return '<div class="ct-f"><div class="ct-lr"><label for="avg" class="label ct-m">Harga beli rata-rata (opsional)</label>' + mini(curs, 'cur') + '</div><input class="hf-input hf-input-num" id="avg" type="text" inputmode="decimal" value="' + esc(vm.avg) + '" placeholder="Kosongkan bila tidak tahu" data-in="avg"><span class="caption ct-m">Per ' + esc(vm.unit) + ', dari catatan lama atau pernyataan pialang. Bila dikosongkan, untung-rugi aset ini tidak dihitung. Nilai aset tetap memakai harga hari ini.</span></div>' +
       dateBtn('tglA', 'Tanggal saldo', vm.tglAwal, 'Ubah bila sudah dimiliki sejak lama.');
   }
 

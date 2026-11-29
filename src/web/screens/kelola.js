@@ -64,7 +64,7 @@
       '<input type="search" value="' + esc(P.q) + '" placeholder="' + esc(P.ph) + '" aria-label="' + esc(P.ph) + '" data-in="q" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); line-height: 24px;"></label>' +
       '<div style="display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: none; margin: 0 -16px; padding: 0 16px;">' +
       P.chips.map(function (l) { return '<button class="hf-chip" type="button" aria-pressed="' + (P.cat === l) + '" data-act="cat" data-v="' + esc(l) + '" style="flex: none;">' + esc(l) + '</button>'; }).join('') + '</div>' +
-      (P.notice ? '<div role="status" style="font-size: 14px; line-height: 20px; padding: 12px 16px; border-radius: 12px; background: var(--gold-soft); color: var(--ink); display: flex; flex-direction: column; gap: 8px; align-items: flex-start;"><span>' + esc(P.notice.t) + '</span><button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" data-act="cari-ulang" style="color: var(--brand); padding-left: 0;">' + esc(P.notice.act) + '</button></div>' : '') +
+      (P.notice ? '<div role="status" style="font-size: 14px; line-height: 20px; padding: 12px 16px; border-radius: 12px; background: var(--gold-soft); color: var(--ink); display: flex; flex-direction: column; gap: 8px; align-items: flex-start;"><span>' + esc(P.notice.t) + '</span>' + (P.notice.act ? '<button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" data-act="cari-ulang" style="color: var(--brand); padding-left: 0;">' + esc(P.notice.act) + '</button>' : '') + '</div>' : '') +
       '<div style="display: flex; flex-direction: column;">' + P.sections.map(function (sc) { return sc.items.length ? '<span class="label" style="color: var(--ink-muted); padding: 8px 0 4px;">' + esc(sc.t) + '</span>' + sc.items.map(function (k) {
         return '<button type="button" data-act="pick-kat" data-v="' + esc(k.key || k.id) + '" style="font: inherit; color: var(--ink); text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer;">' +
           '<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">' + esc(k.n) + '</span><span class="caption" style="' + LBL + '">' + esc(k.f) + '</span></span><span class="hf-badge">' + esc(k.c) + '</span></button>';
@@ -107,17 +107,23 @@
 
   function say(t, ms) { ui.toast = t; clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = ''; if (elRef && elRef.querySelector('.hf-scroll')) paint(); }, ms || 4000); }
   function today() { var n = new Date(), p = function (x) { return ('0' + x).slice(-2); }; return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()); }
-  function close() { ui = Object.assign({}, ui, { sheet: null, opt: null, nama: undefined, harga: undefined, kelas: undefined, gram: undefined, q: '', pk: 'Semua', hasil: [], cariGagal: false, busy: '' }); fm = null; seqCari++; clearTimeout(tCari); }
+  function close() { ui = Object.assign({}, ui, { sheet: null, opt: null, nama: undefined, harga: undefined, kelas: undefined, gram: undefined, q: '', pk: 'Semua', hasil: [], cariGagal: false, mencari: false, busy: '' }); fm = null; seqCari++; clearTimeout(tCari); }
 
   /* Pencarian jaringan (crypto dari CoinGecko di browser, saham lewat server): tertunda 350 ms, hasil lama dibuang bila ketikan berganti. */
   var seqCari = 0, tCari = null;
   function cariJalan() {
     var q = String(ui.q || '').trim(); clearTimeout(tCari); var my = ++seqCari;
-    ui.hasil = []; ui.cariGagal = false;
+    ui.hasil = []; ui.cariGagal = false; ui.mencari = false;
     if (!M.net || q.length < 2) return;
+    ui.mencari = true; // "Mencari..." tampil seketika; hasil tiap sumber langsung ditampilkan begitu datang (crypto tidak menunggu saham dari server)
     tCari = setTimeout(function () {
-      var gagal = 0, sisa = 2, hasil = [];
-      function selesai(items) { if (my !== seqCari) return; if (items) hasil = hasil.concat(items); else gagal++; if (--sisa === 0) { ui.hasil = hasil; ui.cariGagal = gagal > 0 && !hasil.length; if (elRef) paint(); } }
+      var gagal = 0, sisa = 2;
+      function selesai(items) {
+        if (my !== seqCari) return;
+        if (items) ui.hasil = ui.hasil.concat(items); else gagal++;
+        sisa--; ui.mencari = sisa > 0; ui.cariGagal = sisa === 0 && gagal > 0 && !ui.hasil.length;
+        if (elRef) paint();
+      }
       M.net.crypto(q).then(selesai, function () { selesai(null); });
       M.net.saham(q).then(selesai, function () { selesai(null); });
     }, 350);
@@ -167,7 +173,7 @@
         Promise.resolve(M.on.cari(item)).then(function (baris) {
           return Promise.resolve(M.refresh ? M.refresh() : null).then(function (d) { return [baris, d]; });
         }).then(function (x) {
-          if (!elRef) return; var d = x[1], r = d && d.A.filter(function (y) { return y.id === (x[0] && x[0].aset_id); })[0];
+          seqCari++; if (!elRef) return; var d = x[1], r = d && d.A.filter(function (y) { return y.id === (x[0] && x[0].aset_id); })[0];
           if (d) M.data = d;
           ui = Object.assign({}, ui, { sheet: 'saldo', q: '', pk: 'Semua', hasil: [], cariGagal: false, busy: '', toast: '', added: { n: pilih.n, harga: 'Otomatis · ' + (r && r.b ? r.b + ' ' + r.per : 'harga menyusul'), c: pilih.c } });
           paint();

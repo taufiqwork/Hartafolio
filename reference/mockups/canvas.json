@@ -1819,6 +1819,15 @@
    "x": 2820,
    "y": 20284
   },
+  "14-Aset-2v-Mencari.dc.html": {
+   "h": 844,
+   "is_interactive": true,
+   "radius": 36,
+   "title": "04.w · Kelola aset · Mencari di sumber harga",
+   "w": 390,
+   "x": 2820,
+   "y": 21188
+  },
   "14-Aset.dc.html": {
    "h": 844,
    "is_interactive": true,
@@ -3241,7 +3250,8 @@
   "14-Aset-2r-Cari-Crypto.dc.html",
   "14-Aset-2s-Cari-Saham.dc.html",
   "14-Aset-2t-Cari-Gagal.dc.html",
-  "14-Aset-2u-Ubah-Jenis-Token.dc.html"
+  "14-Aset-2u-Ubah-Jenis-Token.dc.html",
+  "14-Aset-2v-Mencari.dc.html"
  ],
  "pages": [
   {
