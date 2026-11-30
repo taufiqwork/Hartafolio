@@ -11,7 +11,7 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
@@ -50,7 +50,7 @@
     });
   }
   /* Toast setelah Catat menyimpan: tampil di tab yang akan dibuka (Beranda atau Riwayat). */
-  function flash(t) { (lastTab === 'riwayat' ? HF.riwayatScreen : lastTab === 'aset' ? HF.asetScreen : HF.berandaScreen).flash(t); }
+  function flash(t) { (lastTab === 'riwayat' ? HF.riwayatScreen : lastTab === 'aset' ? HF.asetScreen : lastTab === 'alat' ? HF.alatScreen : HF.berandaScreen).flash(t); }
   /* Koreksi data nyata (Ubah, Hapus, Pulihkan): aturan yang sama dengan server dicek di perangkat dulu (jawaban cepat, tanpa menunggu Google),
      lalu layar langsung diperbarui dan server dikirimi; bila server menolak atau gagal, data dimuat ulang dari Sheet. */
   function koreksiLokal(id, aksi, isi) {
@@ -69,7 +69,7 @@
     hapus: function (id) { return kirimKoreksi('apiTransaksiHapus', id, 'hapus', null); },
     pulihkan: function (id) { return kirimKoreksi('apiTransaksiPulihkan', id, 'pulihkan', null); }
   };
-  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
+  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
   var tokoHapus = null; // id transaksi yang baru dihapus dari layar Ubah: Riwayat menampilkan toast Pulihkan
   function openCatat(ubah) {
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
@@ -183,11 +183,27 @@
   function renderAlat() {
     var el = document.getElementById('app'), seq = ++loadSeq;
     document.title = 'Alat · Hartafolio';
-    if (demoParam !== null) return HF.alatScreen.mount(el, { data: HF.alatDemo.get() }, nav('alat'));
+    var simpan = function (k, v) { appState = null; return HF.api.call('apiPengaturanUbah', k, v); };
+    if (demoParam !== null) return HF.alatScreen.mount(el, { data: HF.alatDemo.get(), pengaturan: {}, ui: demoParam === 'sheet-mata-uang' ? { sheet: 'mata-uang' } : (demoParam === 'sheet-pwa' ? { sheet: 'pwa' } : (demoParam === 'tersimpan' ? { saved: { text: 'Beli PAXG 0,0225 tersimpan', act: 'Lihat' } } : null)) }, nav('alat'));
     var ready = function (s) {
       appState = s;
       if (route() !== 'alat' || seq !== loadSeq) return;
-      HF.alatScreen.mount(el, { data: HF.alat.fromState(s) }, nav('alat'));
+      HF.alatScreen.mount(el, { data: HF.alat.fromState(s), pengaturan: s.pengaturan || {}, rebuild: function (p) { return HF.alat.fromState(Object.assign({}, s, { pengaturan: p })); }, on: { simpan: simpan } }, nav('alat'));
+    };
+    if (appState) return ready(appState);
+    el.innerHTML = HF.setup.splash();
+    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+  }
+
+  /* Nishob (layar tumpuk dari Alat atau Zakat): data contoh (?demo=keadaan) atau data nyata dari apiState. Tulis lewat apiPengaturanUbah. */
+  function renderNishob() {
+    var el = document.getElementById('app'), seq = ++loadSeq, dari = nishobDari;
+    document.title = 'Nishob · Hartafolio';
+    if (demoParam !== null) { var g = HF.nishobDemo.get(demoParam, param('dari')); return HF.nishobScreen.mount(el, { pengaturan: g.pengaturan, ui: g.ui, dari: g.dari }); }
+    var ready = function (s) {
+      appState = s;
+      if (route() !== 'nishob' || seq !== loadSeq) return;
+      HF.nishobScreen.mount(el, { pengaturan: s.pengaturan || {}, dari: dari, on: { simpan: function (k, v) { appState = null; return HF.api.call('apiPengaturanUbah', k, v); } } });
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
@@ -258,6 +274,7 @@
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
+    if (r === 'nishob') { nishobDari = asal(['alat', 'zakat'], 'alat'); lastTab = r; return renderNishob(); }
     if (r === 'anggota' || r === 'lokasi') { lastTab = r; return renderMaster(r); }
     if (r === 'kelola') { kelolaDari = asal(['aset', 'alat', 'beranda'], 'aset'); lastTab = r; return renderKelola(); }
     lastTab = r;

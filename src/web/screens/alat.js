@@ -15,7 +15,7 @@
   function row(r, i) {
     var inner = '<span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink);">' + esc(r.a) + '</span></span><span class="' + r.bcls + '">' + esc(r.b) + '</span>' + CHEV;
     var st = 'align-items: center; grid-template-columns: minmax(0, 1fr) auto 16px; text-decoration: none; color: var(--ink); min-height: 56px; box-sizing: border-box; border: 0;';
-    return '<div style="border-top: ' + (i ? '1px solid var(--line)' : 'none') + ';">' + (r.href ? '<a href="' + r.href + '" class="hf-detail" style="' + st + '">' + inner + '</a>' : '<a aria-disabled="true" class="hf-detail" style="' + st + '">' + inner + '</a>') + '</div>';
+    return '<div style="border-top: ' + (i ? '1px solid var(--line)' : 'none') + ';">' + (r.href ? '<a href="' + r.href + '" class="hf-detail" style="' + st + '">' + inner + '</a>' : (r.sheet ? '<button type="button" class="hf-detail" data-act="sheet" data-s="' + r.sheet + '" style="font: inherit; color: var(--ink); background: transparent; text-align: left; cursor: pointer; width: 100%; ' + st + '">' + inner + '</button>' : '<a aria-disabled="true" class="hf-detail" style="' + st + '">' + inner + '</a>')) + '</div>';
   }
 
   function html(d) {
@@ -27,9 +27,51 @@
       '<p class="caption" style="margin: 0; color: var(--ink-muted); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;">' + LOGO + '<span>Hartafolio · data tersimpan di Google Sheet milik Anda</span></p></main>';
   }
 
-  /** nav = HTML menu bawah dari shell. */
-  function mount(el, m, nav) { el.innerHTML = html(m.data) + nav; }
+  /** Lembar Mata uang dan Pasang di layar HP (board 09-Lainnya-2a, 2c) dibuka di atas Alat. */
+  var M, ui, elRef = null, navHtml = '', toastT = null, saved = null;
+  function sheetDef() {
+    var P = root.HF.pengaturan;
+    return ui.sheet === 'mata-uang' ? P.muSheet(P.MU[ui.opt][0]) : (ui.sheet === 'pwa' ? P.pwaSheet() : null);
+  }
+  function page() {
+    var d = sheetDef();
+    return html(M.data) + navHtml + (d ? root.HF.lembar.html(d, { opt: ui.opt }) : '') +
+      (ui.toast ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);">' + esc(ui.toast) + '</div>'
+        : (saved ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>' + esc(saved.text) + '</span>' + (saved.act ? '<a class="hf-btn hf-btn-sm hf-btn-on-ink" href="#/riwayat" style="flex: none;">' + esc(saved.act) + '</a>' : '') + '</div>' : ''));
+  }
+  function paint() { root.HF.morph(elRef, page()); }
+  function say(t) { ui.toast = t; clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = ''; if (elRef) paint(); }, 4000); }
+  var A = {
+    sheet: function (t) { var P = root.HF.pengaturan; ui.sheet = t.getAttribute('data-s'); ui.opt = Math.max(0, P.MU.map(function (m) { return m[0]; }).indexOf(P.muKedua(M.pengaturan))); },
+    'l-close': function () { ui.sheet = null; },
+    'l-opt': function (t) { ui.opt = +t.getAttribute('data-i'); },
+    'l-primary': function () {
+      var P = root.HF.pengaturan, was = ui.sheet; ui.sheet = null;
+      if (was !== 'mata-uang') return;
+      var v = P.MU[ui.opt][0], lama = P.muKedua(M.pengaturan), on = M.on || {};
+      M.pengaturan = Object.assign({}, M.pengaturan, { mata_uang_kedua: v }); M.data = M.rebuild ? M.rebuild(M.pengaturan) : M.data; say('Mata uang kedua disimpan');
+      Promise.resolve(on.simpan ? on.simpan('mata_uang_kedua', v) : null).catch(function (e) {
+        M.pengaturan = Object.assign({}, M.pengaturan, { mata_uang_kedua: lama }); M.data = M.rebuild ? M.rebuild(M.pengaturan) : M.data; say('Belum tersimpan. ' + ((e && e.message) || 'Coba lagi.')); paint();
+      });
+    }
+  };
+  /** Toast sementara setelah Catat menyimpan dari tab Alat (board 09-Lainnya-2d). Boleh dipanggil sebelum layar terpasang. */
+  function flash(t) {
+    saved = t; clearTimeout(flash.t);
+    flash.t = setTimeout(function () { saved = null; if (elRef && M && elRef.querySelector('.hf-scroll')) paint(); }, t && t.on ? 12000 : 4000);
+  }
+  /** nav = HTML menu bawah dari shell. m = { data, ui?, pengaturan?, rebuild?(pengaturan), on?: { simpan(kunci, nilai) } }. */
+  function mount(el, m, nav) {
+    M = m; elRef = el; navHtml = nav; ui = Object.assign({ sheet: null, opt: 0, toast: '' }, m.ui || {});
+    if (ui.saved) { saved = ui.saved; }
+    el.innerHTML = page();
+    root.HF.listen.reset(el);
+    root.HF.listen.on(el, 'click', function (e) {
+      var t = e.target.closest('[data-act]'); if (!t || !el.contains(t) || t.disabled) return;
+      var a = A[t.getAttribute('data-act')]; if (!a) return; a(t); paint();
+    });
+  }
 
   root.HF = root.HF || {};
-  root.HF.alatScreen = { mount: mount, html: html };
+  root.HF.alatScreen = { mount: mount, html: html, flash: flash };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

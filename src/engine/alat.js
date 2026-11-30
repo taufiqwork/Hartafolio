@@ -16,13 +16,13 @@
         { a: 'Kelola aset', b: o.perluHarga ? o.perluHarga + ' perlu harga' : '', bcls: o.perluHarga ? BAD.loss : BAD.share, href: '#/kelola' },
         { a: 'Anggota', b: String(o.anggota), bcls: BAD.share, href: '#/anggota' }, { a: 'Lokasi', b: String(o.lokasi), bcls: BAD.share, href: '#/lokasi' }] },
       { t: 'Perhitungan', rows: [
-        { a: 'Mata uang utama / kedua', b: 'IDR / USD', bcls: BAD.share, href: null },
-        { a: 'Nishob emas / perak', b: o.nishob, bcls: BAD.share, href: null },
+        { a: 'Mata uang utama / kedua', b: o.mataUang || 'IDR / USD', bcls: BAD.share, href: null, sheet: 'mata-uang' },
+        { a: 'Nishob emas / perak', b: o.nishob, bcls: BAD.share, href: '#/nishob' },
         { a: 'Pengingat zakat', b: o.pengingat ? 'Aktif' : 'Mati', bcls: o.pengingat ? BAD.brand : BAD.share, href: null }] },
       { t: 'Data & akun', rows: [
         { a: 'Import / Export', b: '', bcls: BAD.share, href: null },
         { a: 'Google Sheet', b: 'Terhubung', bcls: BAD.brand, href: null },
-        { a: 'Pasang di layar HP', b: '', bcls: BAD.share, href: null }] }
+        { a: 'Pasang di layar HP', b: '', bcls: BAD.share, href: null, sheet: 'pwa' }] }
     ];
   }
 
@@ -33,7 +33,7 @@
     var live = H.fromState(s, {}).live;
     return { groups: groups({ hargaLive: live, piutang: (s.piutang || []).filter(function (p) { return (p.status || 'aktif') === 'aktif'; }).length, perluHarga: perlu,
       anggota: (s.anggota || []).filter(aktif).length, lokasi: (s.lokasi || []).filter(aktif).length,
-      nishob: (P.nisab_emas_gram || 85) + ' / ' + (P.nisab_perak_gram || 595) + ' g', pengingat: P.pengingat_zakat !== 'tidak' }) };
+      nishob: root.HF.pengaturan.nilai(P, 'emas') + ' / ' + root.HF.pengaturan.nilai(P, 'perak') + ' g', mataUang: root.HF.pengaturan.muLabel(P), pengingat: P.pengingat_zakat !== 'tidak' }) };
   }
 
   var api = { fromState: fromState, groups: groups };
