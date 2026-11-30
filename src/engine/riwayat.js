@@ -80,13 +80,15 @@
       }
       if ((t.jenis === 'Beli' || t.jenis === 'Jual') && +t.harga_per_unit > 0) { per = idr(t, +t.harga_per_unit); last[t.aset_id] = per; hs = per; }
       else if (t.jenis === 'Saldo awal' && +t.harga_beli_rata2 > 0) per = +t.harga_beli_rata2;
+      else if (t.jenis === 'Zakat' && +t.harga_per_unit > 0) per = +t.harga_per_unit; // harga pasar saat bayar (Zakat dari aset)
       else if (last[t.aset_id]) per = last[t.aset_id];
       var urls = String(t.bukti || '').split(/\s+/).filter(Boolean);
       var v = per > 0 ? ringkas(per * Math.abs(+t.jumlah || 0)) : null;
       var imp = t.sumber === 'import';
       rows.push(Object.assign({ id: t.trx_id, j: j, a: label(a), q: qtext(t.jenis === 'Pindah' ? 'Pindah' : t.jenis, +t.jumlah || 0, a && a.satuan),
         o: mem + ' · ' + loc, fee: t.jenis === 'Pindah' && +t.biaya > 0 ? numStr(+t.biaya) + (UNIT[a && a.satuan] || '') : null, v: v ? v + (t.jenis === 'Saldo awal' ? ' · saldo awal' : '') : null, imp: imp, mem: mem, loc: loc,
-        tgl: t.tanggal, del: t.status === 'dihapus', delText: 'dihapus', edit: ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah'].indexOf(t.jenis) >= 0 && !t.link_id, hs: hs ? F().rupiahShort(hs) : null, nilai: v, bukti: urls, cat: t.catatan || '' }, style(j)));
+        tgl: t.tanggal, del: t.status === 'dihapus', delText: 'dihapus', edit: ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah'].indexOf(t.jenis) >= 0 && !t.link_id, hs: hs ? F().rupiahShort(hs) : null, nilai: v, bukti: urls, cat: t.catatan || '' },
+        t.jenis === 'Zakat' ? { haul: (/perak/.test(t.catatan || '') ? 'Perak' : 'Emas') + ' · ' + (ang[t.anggota_id] || '?'), haulHref: '#/zakat' } : {}, style(j)));
     });
     return build(rows, hariIni);
   }

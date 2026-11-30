@@ -151,6 +151,20 @@ export const pengaturan = [['', 'default'], ['-2a-Ubah-Emas', 'ubah-emas'], ['-2
 export const pengaturanFrames = [MF('16-Nishob', 'nishob', 'buka-emas', KLIKI('Nishob emas'), [0, 100, 250, 450]), MF('09-Lainnya', 'alat', 'buka-mata-uang', KLIKI('Mata uang utama'), [0, 100, 250, 450]), MF('09-Lainnya', 'alat', 'buka-pwa', KLIKI('Pasang di layar HP'), [0, 100, 250, 450])];
 export const master = [['12-Anggota', 'anggota'], ['13-Lokasi', 'lokasi']].flatMap(([b, h]) => MS.map(([id, m]) => ({ id: b + id, board: b + id, query: 'demo=' + m, hash: '#/' + h })));
 
+
+// Zakat mal (08-Zakat*): satu board per keadaan `mulai`; 2s = dibuka dari Beranda.
+export const zakat = [['', 'default'], ['-2a-Belum-Nisab', 'belum-nisab'], ['-2b-Jatuh-Tempo', 'jatuh-tempo'], ['-2c-Dibayar', 'dibayar'], ['-2d-Riwayat', 'riwayat'], ['-2e-Info', 'info'],
+  ['-2f-Kosong', 'kosong'], ['-2g-Mendekati', 'mendekati'], ['-2h-Terlambat', 'terlambat'], ['-2i-Pengingat', 'pengingat'], ['-2j-Catat-Pembayaran', 'bayar'], ['-2k-Dibayar-Toast', 'dibayar-toast'],
+  ['-2l-Bayar-Dari-Aset', 'bayar-aset'], ['-2m-Pilih-Aset', 'pilih-aset'], ['-2n-Dibayar-Dari-Aset', 'dibayar-aset-toast'], ['-2o-Pilih-Aset-Bawah-Nishob', 'pilih-aset-bawah'],
+  ['-2p-Bayar-Aset-Bawah-Nishob', 'bayar-aset-bawah'], ['-2q-Dibayar-Haul-Menunggu', 'dibayar-aset-bawah'], ['-2r-Nishob-Tercapai-Lagi', 'nishob-tercapai'], ['-2s-Dari-Beranda', 'default&dari=beranda']]
+  .map(([id, m]) => ({ id: '08-Zakat' + id, board: '08-Zakat' + id, query: 'demo=' + m, hash: '#/zakat' }));
+// Board 08-Zakat menggambar tautan "Ubah nishob" di lembar Info tanpa target sentuh 44px; board 2e (keadaan Info sendiri) memakai hf-tap 44px.
+// Aplikasi mengikuti 2e. Pada animasi dari board utama, tautan board disamakan dengan 2e (hanya di board; aplikasi tidak punya tautan 16-Nishob).
+const PATCH_NISHOB = `document.querySelectorAll('a[href="16-Nishob-2d-Dari-Zakat.dc.html"]').forEach(a=>{a.className='hf-tap';a.setAttribute('style','display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: underline; align-self: flex-start; line-height: 20px;');});`;
+export const zakatFrames = [MF('08-Zakat', 'zakat', 'buka-info', KLIKI('Apa itu nishob') + PATCH_NISHOB, [0, 100, 250, 450]), MF('08-Zakat', 'zakat', 'buka-pengingat', KLIKI('Atur'), [0, 100, 250, 450]),
+  MF('08-Zakat-2b-Jatuh-Tempo', 'zakat', 'buka-bayar', KLIKI('Catat pembayaran'), [0, 100, 250, 450], 'jatuh-tempo'), MF('08-Zakat-2l-Bayar-Dari-Aset', 'zakat', 'buka-pilih', KLIKI('Aset yang dikurangi'), [0, 100, 250, 450], 'bayar-aset'),
+  MF('08-Zakat-2j-Catat-Pembayaran', 'zakat', 'simpan', KLIKI('Simpan pembayaran'), [0, 100, 250, 450], 'bayar')];
+
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
@@ -213,5 +227,5 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames
 ];
