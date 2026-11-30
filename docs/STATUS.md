@@ -49,6 +49,9 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 ## Sudah dibangun 30 Nov 2026 (web app @50)
 Semua layar HP sudah ada: Rupiah sebagai kas, Zakat mal, Piutang, Laporan + nilai bulanan otomatis, Import / Export + file export, Google Sheet. Rincian dan beda dari board: `docs/CHANGELOG.md` 30 Nov. Belum diuji di Google sungguhan.
 
+## Diuji di Google 30 Nov 2026 (@52–@60)
+Saldo awal (semua tautan), Rupiah sebagai kas, Zakat (emas dari aset, perak dari luar, Urungkan, pengingat), Piutang (pinjam Rupiah, cicilan, ubah rencana, lunas). Buka aplikasi ±5 dtk (dulu 15–25). Import/Export di Google: diuji Ticon (template dan export berjalan, 9–23 dtk); unduhan dan pilih file belum dicek oleh Claude.
+
 ## Belum ada di kode
 Pengiriman pengingat (zakat dan piutang), alur Gabungkan / Tambah anggota saat import (board 10-Import-4j sampai 4t), Ganti sheet dan Keluar dari akun Google (bentrok dengan arsitektur, menunggu keputusan Ticon), tablet/desktop, uji salin ke 2–3 akun, panduan setup dan video.
 
