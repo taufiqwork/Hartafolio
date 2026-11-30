@@ -376,6 +376,8 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .su-splash-load { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom, 0px) + 24px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .su-splash-load .hf-track { width: 96px; }
 .su-splash-load small { font-size: 12px; line-height: 18px; color: var(--ink-muted); }
+.su-splash-putus { position: absolute; left: 16px; right: 16px; bottom: calc(var(--safe-bottom, 0px) + 24px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.su-splash-putus p { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); text-align: center; }
 /* hfForm: form bersama tambah/ubah anggota, lokasi, aset manual (bottom sheet) */
 .su-fm-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 16px; }
 .su-fm-head { display: flex; flex-direction: column; gap: 4px; }

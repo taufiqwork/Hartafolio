@@ -17,6 +17,13 @@
       '<div class="su-splash-load"><div class="hf-track" aria-hidden="true"><span style="width: 100%; background: var(--brand);"></span></div><small>Menyiapkan data Anda</small></div></div>';
   }
 
+  /** Board 00-Splash-2a-Terputus: data tidak bisa dimuat (internet, Google). Tombol data-act="coba-lagi" ditangani app.js. */
+  function splashPutus() {
+    return '<div class="su-splash"><div class="su-splash-in">' + logo(96) +
+      '<div class="su-splash-name"><h1 class="title">Hartafolio</h1><p>Harta keluarga, tercatat rapi.</p></div></div>' +
+      '<div class="su-splash-putus"><p role="alert">Tidak tersambung ke Google. Periksa internet, lalu coba lagi.</p><button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="coba-lagi">Coba lagi</button></div></div>';
+  }
+
   function head(step, label, back, stage) {
     var bar = [1, 2, 3, 4].map(function (i) {
       if (i === 4 && stage) return '<span class="ticks">' + [1, 2, 3].map(function (t) { return '<span' + (t <= stage ? ' class="on"' : '') + '></span>'; }).join('') + '</span>';
@@ -239,5 +246,5 @@
   }
 
   root.HF = root.HF || {};
-  root.HF.setup = { mount: mount, splash: splash };
+  root.HF.setup = { mount: mount, splash: splash, splashPutus: splashPutus };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

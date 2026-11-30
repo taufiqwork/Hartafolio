@@ -479,3 +479,8 @@
 - `npm run push` sekarang mengirim HEAD library + salinan uji (mode pengembangan). `npm run rilis -- "catatan"` merilis versi bernomor. Rilis 1 (uji kelayakan), 2 (export cepat, garis proses, Pembaruan aplikasi), 3 (uji alur) sudah ada.
 - Uji kelayakan sementara (`?uji=api`, `?uji=pustaka`, izin script.projects/script.deployments, menu "Izinkan pembaruan aplikasi") sudah dihapus lagi.
 - **Belum**: Ticon membagikan library (Pelihat, siapa saja dengan link), template induk, panduan Bagian 4 belum dicoba keluarga.
+
+## 1 Des 2026 · Pengingat, Google Sheet, Terputus (rekomendasi Claude, disetujui Ticon; mockup ikut diubah)
+- **Pengingat**: teks lembar Pengingat zakat "Notifikasi untuk semua anggota." → "Muncul di Beranda untuk Pengelola."; "Contoh notifikasi" → "Contoh di Beranda". 20 board 08-Zakat diperbarui di mockup (versi 255). Pixel 25/25.
+- **Google Sheet**: baris "Ganti atau buat sheet baru" dan "Keluar dari akun Google" dihapus dari board dan aplikasi (juga untuk data contoh); baris Sheet aktif membuka Sheet. Board 17.b, 17.c, 17.d, 17.e, 17.g dipindah ke halaman Arsip dengan board alasan "Arsip-Alasan-Google-Sheet" (tidak dihapus). Terputus (17.f): "Tidak tersambung ke Google Sheet. Periksa internet, lalu coba lagi." + tombol **Coba lagi** (dulu "Hubungkan ulang"); di aplikasi tampil bila `apiSheetInfo` gagal. Pixel 4/4.
+- **Terputus saat memuat**: board baru 00-Splash-2a-Terputus; 15 tempat yang dulu menulis pesan galat mentah di splash kini menampilkan "Tidak tersambung ke Google. Periksa internet, lalu coba lagi." + Coba lagi (memuat ulang layar yang sama, atau mengulang buka aplikasi). Pixel 2/2.

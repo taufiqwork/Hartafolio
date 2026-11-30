@@ -198,15 +198,16 @@ export const impor = [['', 'belum'], ['-2k-Template', 'template'], ['-2a-File-Di
 
 
 // Alat › Google Sheet (17-Google-Sheet*): satu board per keadaan `mulai`.
-export const gsheet = [['', 'default'], ['-2a-Ganti-Sheet', 'ganti'], ['-2b-Buat-Sheet-Baru', 'ganti-baru'], ['-2c-Sheet-Baru-Dibuat', 'dibuat'], ['-2d-Keluar', 'putus'], ['-2f-Terputus', 'terputus'], ['-2g-Hubungkan-Ulang', 'hubung'], ['-2h-Unduh-Data-Lengkap', 'data-lengkap']]
+export const gsheet = [['', 'default'], ['-2f-Terputus', 'terputus'], ['-2h-Unduh-Data-Lengkap', 'data-lengkap']] // 2a, 2b, 2c, 2d, 2g diarsipkan (Ticon 1 Des 2026)
   .map(([id, m]) => ({ id: '17-Google-Sheet' + id, board: '17-Google-Sheet' + id, query: 'demo=' + m, hash: '#/gsheet' }));
 
 export const pembaruan = [['', 'terbaru'], ['-2a-Ada', 'ada'], ['-2b-Memeriksa', 'memeriksa'], ['-2c-Gagal', 'gagal']]
   .map(([id, m]) => ({ id: '20-Pembaruan' + id, board: '20-Pembaruan' + id, query: 'demo=' + m, hash: '#/pembaruan' }));
-export const gsheetFrames = [MF('17-Google-Sheet', 'gsheet', 'buka-ganti', KLIKI('Ganti atau buat sheet baru'), AT, 'default'), MF('17-Google-Sheet', 'gsheet', 'buka-export', KLIKI('Export'), AT, 'default')];
+export const gsheetFrames = [MF('17-Google-Sheet', 'gsheet', 'buka-export', KLIKI('Export'), AT, 'default')];
 
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
+  { id: '00-Splash-2a-Terputus', board: '00-Splash-2a-Terputus', query: 'putus' },
   { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
   { id: '01-Setup-2a-Kosong', board: '01-Setup-2a-Kosong', seed: seed(), step: 2 },
   { id: '01-Setup', board: '01-Setup', seed: seed(TIGA), step: 2 },

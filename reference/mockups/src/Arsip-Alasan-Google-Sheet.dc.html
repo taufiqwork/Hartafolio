@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Arsip · alasan Google Sheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hartafolio/tokens.css">
+<link rel="stylesheet" href="ds/hartafolio/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{ theme }}" style="width: 390px; height: 760px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: var(--surface-raised); color: var(--ink); font-family: var(--font-sans); overflow: hidden; border: 1px solid var(--line);"><span class="hf-badge hf-badge-loss" style="align-self:flex-start;">Tidak dibangun</span><h2 class="heading" style="margin:0;">Google Sheet: ganti sheet, keluar akun, hubungkan ulang (17.b, 17.c, 17.d, 17.e, 17.g)</h2><span style="font-size:12px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted);">Alasan</span><ul style="margin:0;padding-left:20px;font-size:14px;line-height:21px;"><li style="margin:0 0 8px;">Kode aplikasi tinggal di dalam Google Sheet keluarga, jadi aplikasi selalu memakai Sheet itu. Sheet lain berarti salinan lain dengan alamat lain.</li><li style="margin:0 0 8px;">Daftar "Ditemukan di Google Drive Anda" butuh izin membaca seluruh Drive. Hartafolio hanya memakai izin untuk file yang dibuatnya sendiri.</li><li style="margin:0 0 8px;">Masuk ke Google terjadi sebelum aplikasi terbuka. "Keluar" dari aplikasi berarti keluar juga dari Gmail dan Drive di browser itu.</li><li style="margin:0 0 8px;">"Hubungkan ulang" tidak bisa terjadi: bila izin dicabut, Google menampilkan halamannya sendiri sebelum aplikasi terbuka.</li></ul><span style="font-size:12px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted);">Diganti dengan</span><span style="font-size:14px;line-height:21px;">Baris Ganti sheet dan Keluar dihapus. Terputus = aplikasi tidak bisa menghubungi Google, dengan tombol Coba lagi (17.f). Mulai dari awal = salinan baru dari template. Kembali ke cadangan = file cadangan mingguan di Drive. Keputusan Ticon, 1 Des 2026.</span></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>
