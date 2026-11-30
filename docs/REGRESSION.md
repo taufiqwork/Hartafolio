@@ -167,3 +167,8 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] `npm run pixel` untuk `08-Zakat*` (20 board) dan `zakatFrames` (5 animasi lembar) = lulus. Deviasi: tidak ada; lihat PATCH_NISHOB (beda antar-board, bukan beda aplikasi).
 - [ ] `npm test`: `tests/zakat-view.test.js` (Rp 712.980, bayar dari luar, dari aset, kosong, pengingat) dan uji gas "zakat: bayar dari aset" (tidak dobel saat dikirim ulang, urungkan menandai dihapus).
 - [ ] Dev: Alat › Zakat mal › Catat pembayaran › Simpan: kartu atas jadi "Rp 0 · Terakhir dibayar"; Urungkan mengembalikan "Jatuh tempo hari ini". Alat › Pengingat zakat membuka lembar Pengingat.
+
+## Piutang
+- [ ] `npm run pixel` untuk `18-Piutang*` (14 board) dan `piutangFrames` (6 animasi) = lulus.
+- [ ] `npm test`: `tests/piutang-view.test.js` (catat, terima sampai lunas, ubah rencana, kalender) dan uji gas "piutang" (tidak dobel saat dikirim ulang).
+- [ ] Dev: Alat › Piutang › Catat › simpan; detail › Catat cicilan diterima; Ubah rencana › Sekali bayar: jadwal menyimpan baris "Diterima" lama.

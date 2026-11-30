@@ -165,6 +165,19 @@ export const zakatFrames = [MF('08-Zakat', 'zakat', 'buka-info', KLIKI('Apa itu 
   MF('08-Zakat-2b-Jatuh-Tempo', 'zakat', 'buka-bayar', KLIKI('Catat pembayaran'), [0, 100, 250, 450], 'jatuh-tempo'), MF('08-Zakat-2l-Bayar-Dari-Aset', 'zakat', 'buka-pilih', KLIKI('Aset yang dikurangi'), [0, 100, 250, 450], 'bayar-aset'),
   MF('08-Zakat-2j-Catat-Pembayaran', 'zakat', 'simpan', KLIKI('Simpan pembayaran'), [0, 100, 250, 450], 'bayar')];
 
+
+// Piutang (18-Piutang*): satu board per keadaan `mulai`. 2l: board menggulir lembar ke bawah saat dibuka (componentDidMount); aplikasi digulir sama.
+const PT_GULIR = `await new Promise(r=>setTimeout(r,120));const e=document.querySelector('.hf-sheet > div');if(e)e.scrollTop=e.scrollHeight;await new Promise(r=>setTimeout(r,80));`;
+export const piutang = [['', 'daftar'], ['-2a-Kosong', 'kosong'], ['-2b-Lunas', 'lunas'], ['-2c-Catat-Sekali-Bayar', 'tambah'], ['-2d-Catat-Cicilan', 'tambah-cicil'], ['-2e-Detail', 'detail'],
+  ['-2f-Terima-Cicilan', 'cicilan'], ['-2g-Cicilan-Tersimpan', 'cicilan-tersimpan'], ['-2k-Terlambat', 'terlambat'], ['-2l-Catat-Mulai-Melunasi', 'tambah-mulai'], ['-2m-Ubah-Rencana', 'ubah-rencana'],
+  ['-2n-Ubah-Rencana-Terlambat', 'ubah-rencana-terlambat'], ['-2o-Pilih-Tanggal-Mulai', 'tambah-tanggal'], ['-2p-Catat-Pilih-Pemberi', 'tambah-pemilik']]
+  .map(([id, m]) => Object.assign({ id: '18-Piutang' + id, board: '18-Piutang' + id, query: 'demo=' + m, hash: '#/piutang' }, m === 'tambah-mulai' ? { js: PT_GULIR, boardJs: `await new Promise(r=>setTimeout(r,300));` } : {}));
+
+const AT = [0, 100, 250, 450];
+export const piutangFrames = [MF('18-Piutang', 'piutang', 'buka-catat', KLIKI('Catat'), AT, 'daftar'), MF('18-Piutang-2e-Detail', 'piutang', 'buka-terima', KLIKI('Catat cicilan diterima'), AT, 'detail'),
+  MF('18-Piutang-2e-Detail', 'piutang', 'buka-rencana', KLIKI('Ubah rencana'), AT, 'detail'), MF('18-Piutang-2c-Catat-Sekali-Bayar', 'piutang', 'buka-pemberi', KLIKI('Azlan'), AT, 'tambah'),
+  MF('18-Piutang-2f-Terima-Cicilan', 'piutang', 'simpan', KLIKI('Catat cicilan'), AT, 'cicilan'), MF('18-Piutang', 'piutang', 'buka-detail', KLIKI('Pak Rahman'), AT, 'daftar')];
+
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
@@ -227,5 +240,5 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames
 ];

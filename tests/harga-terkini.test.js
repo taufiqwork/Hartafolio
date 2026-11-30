@@ -41,7 +41,7 @@ test('view: kelompok dan saklar "Hanya yang saya miliki"; Alat: baris yang layar
   assert.equal(H.view(d, { grp: 'Saham', own: true }).noRows, true);
   const al = globalThis.HF.alat.fromState(state());
   const rows = al.groups.reduce((s, g) => s.concat(g.rows), []);
-  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Kelola aset', 'Anggota', 'Lokasi', 'Nishob emas / perak', 'Pengingat zakat']);
+  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Piutang', 'Kelola aset', 'Anggota', 'Lokasi', 'Nishob emas / perak', 'Pengingat zakat']);
   assert.equal(rows.find((r) => r.a === 'Anggota').b, '1'); assert.equal(rows.find((r) => r.a === 'Harga terkini').b, 'Live');
 });
 

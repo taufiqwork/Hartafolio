@@ -49,9 +49,9 @@ function boot() {
   });
   ctx.globalThis = ctx;
   const root = path.join(__dirname, '..', 'src');
-  ['beranda', 'catalog', 'dates', 'format', 'harga-fetch', 'kelola', 'kurs', 'ledger', 'piutang', 'populer', 'queue', 'schema', 'valuation', 'zakat', 'zakat-bayar'].forEach(m =>
+  ['beranda', 'catalog', 'dates', 'format', 'harga-fetch', 'kelola', 'kurs', 'ledger', 'piutang', 'populer', 'queue', 'schema', 'valuation', 'zakat', 'zakat-bayar', 'piutang-catat'].forEach(m =>
     vm.runInContext(fs.readFileSync(path.join(root, 'engine', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
-  ['Repo', 'Setup', 'Master', 'Bukti', 'Cadangan', 'Harga', 'AsetKelola', 'Zakat'].forEach(m => vm.runInContext(fs.readFileSync(path.join(root, 'gas', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
+  ['Repo', 'Setup', 'Master', 'Bukti', 'Cadangan', 'Harga', 'AsetKelola', 'Zakat', 'Piutang'].forEach(m => vm.runInContext(fs.readFileSync(path.join(root, 'gas', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
   return { ctx, sheets, run: code => vm.runInContext(code, ctx) };
 }
 
@@ -632,4 +632,24 @@ test('zakat: bayar dari aset menulis Zakat_Bayar dan transaksi Zakat; urungkan m
   assert.equal(g.run('Repo_read_("Transaksi").filter(x => x.jenis === "Zakat")[0].status'), 'dihapus');
   assert.equal(g.run('apiPengaturanUbah("pengingat_zakat", "10111")'), '10111');
   assert.throws(() => g.run('apiPengaturanUbah("pengingat_zakat", "ya")'), /tidak dikenal/);
+});
+
+test('piutang: catat menulis Piutang + Pinjamkan (tidak dobel), terima sampai lunas, ubah rencana tersimpan', () => {
+  const g = boot();
+  g.run('setupHartafolio()');
+  g.run('apiAnggotaTambah({ nama: "Azlan" })'); g.run('apiLokasiTambah({ nama: "Brankas", jenis: "Simpanan fisik" })');
+  g.run(`apiTransaksiTambah([{ trx_id: 'TX-1', tanggal: '2026-11-01', jenis: 'Saldo awal', anggota_id: 'PM-001', aset_id: 'AS-EMAS', lokasi_id: 'LK-001', jumlah: 8, sumber: 'manual' }])`);
+  const d = `{ pemberi_anggota_id: 'PM-001', peminjam_nama: 'Pak Rahman', aset_id: 'AS-EMAS', lokasi_id: 'LK-001', jumlah_pokok: 2, cara: 'cicilan', jumlah_cicilan: 2, mulai_atau_jatuh_tempo: '2026-12-19' }`;
+  const r = g.run(`apiPiutangTambah(${d}, 'TX-P1')`);
+  assert.equal(r.piutang.piutang_id, 'PT-001');
+  assert.equal(g.run(`apiPiutangTambah(${d}, 'TX-P1')`).duplikat, true);
+  assert.equal(g.run('Repo_read_("Piutang").length'), 1);
+  assert.equal(g.run('Repo_read_("Transaksi").filter(t => t.jenis === "Pinjamkan").length'), 1);
+  g.run(`apiPiutangRencana('PT-001', { cara: 'sekali', mulai_atau_jatuh_tempo: '2027-01-05', catatan: 'Tetangga' })`);
+  assert.equal(g.run('Repo_read_("Piutang")[0].cara'), 'sekali');
+  g.run(`apiPiutangTerima('PT-001', 1, 'LK-001', 'TX-C1')`);
+  assert.throws(() => g.run(`apiPiutangTerima('PT-001', 5, 'LK-001', 'TX-C2')`), /melebihi|Lebih besar/);
+  const t = g.run(`apiPiutangTerima('PT-001', 1, 'LK-001', 'TX-C3')`);
+  assert.equal(t.trx.jenis, 'Pelunasan diterima');
+  assert.equal(g.run('Repo_read_("Piutang")[0].status'), 'lunas');
 });
