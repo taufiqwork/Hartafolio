@@ -52,8 +52,12 @@ Semua layar HP sudah ada: Rupiah sebagai kas, Zakat mal, Piutang, Laporan + nila
 ## Diuji di Google 30 Nov 2026 (@52–@60)
 Saldo awal (semua tautan), Rupiah sebagai kas, Zakat (emas dari aset, perak dari luar, Urungkan, pengingat), Piutang (pinjam Rupiah, cicilan, ubah rencana, lunas). Buka aplikasi ±5 dtk (dulu 15–25). Import/Export di Google: diuji Ticon (template dan export berjalan, 9–23 dtk); unduhan dan pilih file belum dicek oleh Claude.
 
+## Keputusan Ticon 1 Des 2026
+- Pengingat zakat dan piutang hanya untuk Pengelola (banner, lonceng, pengaturan di aplikasi). Pengelola meneruskan sendiri ke keluarga; tidak ada pengiriman otomatis. Teks board "Notifikasi untuk semua anggota" (lembar Pengingat zakat) belum diubah; usul: "Pengingat untuk Pengelola", menunggu ya dari Ticon.
+- Unduhan Import/Export (template dan export) sampai ke perangkat Ticon dari web app di Google: terverifikasi.
+
 ## Belum ada di kode
-Pengiriman pengingat (zakat dan piutang), alur Gabungkan / Tambah anggota saat import (board 10-Import-4j sampai 4t), Ganti sheet dan Keluar dari akun Google (bentrok dengan arsitektur, menunggu keputusan Ticon), tablet/desktop, uji salin ke 2–3 akun, panduan setup dan video.
+alur Gabungkan / Tambah anggota saat import (board 10-Import-4j sampai 4t), Ganti sheet dan Keluar dari akun Google (bentrok dengan arsitektur, menunggu keputusan Ticon), tablet/desktop, uji salin ke 2–3 akun, panduan setup dan video.
 
 ## Urusan sesi desain (bukan tugas build; laporkan ke Ticon bila ketemu)
 - DATA_MODEL.md masih menulis 5 kelas aset dan kolom v1 di beberapa tempat.
