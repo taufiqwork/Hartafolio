@@ -44,3 +44,12 @@ test('view: kelompok dan saklar "Hanya yang saya miliki"; Alat: baris yang layar
   assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Kelola aset']);
   assert.equal(rows.find((r) => r.a === 'Anggota').b, '1'); assert.equal(rows.find((r) => r.a === 'Harga terkini').b, 'Live');
 });
+
+test('kartu Beranda: sampai 4 aset dimiliki bergantian per kelompok; tanpa aset dimiliki kartu tidak ada; ikon, nada, harga ringkas, arah', () => {
+  const trx = ['AS-BTC', 'AS-ETH', 'AS-USDT', 'AS-USD'].map((id, i) => ({ trx_id: 't' + i, jenis: 'Saldo awal', tanggal: '2026-10-01', anggota_id: 'PM-001', aset_id: id, lokasi_id: 'LK-001', jumlah: 1, status: 'aktif' }));
+  assert.deepEqual(H.kartu(state(), {}), {});
+  const k = H.kartu(state({ transaksi: trx }), { 'AS-BTC': [['2026-11-29 14:00', 59000], ['2026-11-30 14:32', 60000]] });
+  assert.deepEqual(k.harga.map((r) => r[0]), ['Bitcoin', 'USD', 'Ethereum']); // satu per kelompok dulu. Tether dimiliki tapi belum punya harga di data uji: tidak tampil
+  const btc = k.harga[0]; assert.equal(btc[2], '₿'); assert.equal(btc[3], 'brand'); assert.equal(btc[4], 'Rp 975.000.000'); assert.equal(btc[6], 'up'); assert.match(btc[5], /^↑ \+1,7%$/); assert.equal(btc[7].length, 7);
+  assert.equal(k.live, '14.32'); assert.equal(k.hargaStale, false);
+});

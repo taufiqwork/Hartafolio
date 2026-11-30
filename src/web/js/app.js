@@ -38,7 +38,7 @@
 
   var lastTab = 'beranda', appState = null, loadSeq = 0; // loadSeq: data yang telat tiba tidak boleh menimpa layar yang sudah berganti (mis. Setup yang dibuka lagi)
   /* Beranda dari data nyata: hanya yang benar-benar ada di Sheet (tanpa grafik, persen "dari bulan lalu", dan kartu Harga terkini; ketiganya menunggu sumber harga, Tahap 6). */
-  function berandaNyata(s) { return HF.beranda.fromState(s, {}); }
+  function berandaNyata(s) { var d = HF.beranda.fromState(s, {}); return d ? Object.assign(d, HF.hargaTerkini.kartu(s, hargaSeri || {})) : d; } // d kosong (belum ada aset) tetap kosong
   /* Catat transaksi: layar penuh di atas shell. Data contoh (?demo) atau data nyata dari apiState. */
   /* Unggah foto bukti di belakang layar. Gagal = toast dengan Coba lagi (foto ditahan di memori selama aplikasi terbuka). */
   function unggah(id, photo) {
@@ -241,7 +241,14 @@
         HF.berandaScreen.bind(el, d);
       };
       if (demoParam !== null) return draw(berandaData);
-      var ready = function (s) { appState = s; draw(berandaNyata(s)); };
+      var ready = function (s) {
+        appState = s; draw(berandaNyata(s));
+        if (hargaSeri || demoParam !== null) return; // garis tren: riwayat harga dimuat sekali, kartu diperbarui di tempat
+        HF.api.call('apiHargaSeri').then(function (x) {
+          hargaSeri = (x || {}).seri || {};
+          if (route() === 'beranda' && seq === loadSeq && appState) HF.berandaScreen.updateHarga(el, berandaNyata(appState));
+        }).catch(function () { /* garis tetap datar */ });
+      };
       if (appState) return ready(appState);
       el.innerHTML = HF.setup.splash();
       HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });

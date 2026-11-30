@@ -439,6 +439,7 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .br-live { color: var(--ink-muted); display: inline-flex; align-items: center; gap: 8px; }
 .br-live .hf-spark-end { position: relative; margin: 0; width: 8px; height: 8px; animation: none; }
 .br-live .hf-spark-core { box-shadow: none; }
+.br-live-off { width: 8px; height: 8px; border-radius: 999px; background: var(--loss); flex: none; }
 .br-empty { padding: 24px 16px; gap: 12px; justify-items: center; text-align: center; }
 
 /* Beranda: gaya yang di mockup ditulis di helmet board Main*.dc.html (hero, hitung naik, grafik kecil, donut, baris naik, sorotan). Disalin persis. */

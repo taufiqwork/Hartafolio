@@ -85,8 +85,8 @@
         '<svg class="br-hspark" viewBox="0 0 48 18" width="44" height="17" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + B.miniSpark(h[7]) + '" fill="none" stroke="' + (h[6] === 'down' ? 'var(--loss)' : 'var(--brand)') + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>' +
         '<span class="br-hfig"><span class="br-hprice' + (i === 0 ? ' hf-tick' : '') + '">' + h[4] + '</span><span class="hf-delta hf-delta-' + h[6] + '">' + h[5] + '</span></span></div>';
     }).join('');
-    return '<section class="hf-card br-harga" aria-label="Harga terkini"><div class="br-harga-head"><span class="heading">Harga terkini</span><a class="hf-tap br-tap">Lihat semua' + CHEV16 + '</a></div><div class="br-harga-list">' + rows + '</div>' +
-      '<span class="caption br-live"><span class="hf-spark-end" aria-hidden="true"><span class="hf-spark-pulse"></span><span class="hf-spark-core"></span></span>Live · diperbarui ' + d.live + '</span></section>';
+    return '<section class="hf-card br-harga" aria-label="Harga terkini"><div class="br-harga-head"><span class="heading">Harga terkini</span><a class="hf-tap br-tap" href="#/harga">Lihat semua' + CHEV16 + '</a></div><div class="br-harga-list">' + rows + '</div>' +
+      '<span class="caption br-live">' + (d.hargaStale ? '<span class="br-live-off" aria-hidden="true"></span>Terakhir diperbarui ' + d.live : '<span class="hf-spark-end" aria-hidden="true"><span class="hf-spark-pulse"></span><span class="hf-spark-core"></span></span>Live · diperbarui ' + d.live) + '</span></section>';
   }
 
   function empty() {
@@ -158,5 +158,11 @@
     flashTimer = setTimeout(function () { ui.toast = null; if (ui.repaint) ui.repaint(); }, t && t.on ? 12000 : 4000); // toast dengan tombol aksi bertahan lebih lama
   }
   root.HF = root.HF || {};
-  root.HF.berandaScreen = { html: html, bind: bind, overlays: overlays, flash: flash };
+  /** Garis tren datang belakangan: hanya kartu Harga terkini diperbarui di tempat (donut dan lainnya tidak diputar ulang). */
+  function updateHarga(el, d) {
+    var sec = el.querySelector('.br-harga'); if (!sec || !d || !d.harga) return;
+    var t = document.createElement('div'); t.innerHTML = harga(d); root.HF.morph(sec, t.firstChild.innerHTML);
+  }
+
+  root.HF.berandaScreen = { html: html, bind: bind, overlays: overlays, flash: flash, updateHarga: updateHarga };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
