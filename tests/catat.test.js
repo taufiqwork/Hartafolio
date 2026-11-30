@@ -233,3 +233,25 @@ test('Ubah: kurs diganti mengubah kurs_waktu ke jam perubahan; kurs tidak disent
   assert.equal(beda.kurs_waktu, '14:07');
   assert.equal(beda.kurs_sumber, 'manual');
 });
+
+test('Rupiah sebagai kas: Saldo awal dan Masuk bisa, Beli/Jual tidak menawarkan IDR, Beli bisa dibayar dari saldo IDR', () => {
+  const mk = (trx) => { const c = E(); const s = JSON.parse(JSON.stringify(STATE)); s.aset = c.HF.catalog.all(); s.transaksi = trx; s.harga = { terakhir: { 'AS-EMAS': { harga: 2380000, mata_uang: 'IDR' } }, kursSeries: [] }; return { c, ctx: c.HF.catatCtx.fromState(s, { y: 2026, m: 11, d: 25, hh: 9, mm: 5 }) }; };
+  const a = mk([]);
+  assert.equal(a.ctx.kas, 'IDR');
+  assert.ok(a.c.HF.catat.view({}, a.ctx, { mulai: 'awal' }).aset.includes('IDR'));
+  const masuk = a.c.HF.catat.view({ fJ: 'Masuk', fA: 'IDR', fL: 'Brankas', qv: '5.000.000', ext: [['IDR', 'Rupiah', 'Mata uang', 'nominal']] }, a.ctx, { mulai: 'masuk' });
+  assert.equal(masuk.totValue, 'Rp 5 jt');
+  const r = a.c.HF.catatCtx.toRows(masuk, a.ctx, {}).rows[0];
+  assert.equal(r.aset_id, 'AS-IDR'); assert.equal(r.jumlah, 5000000);
+  assert.ok(!a.c.HF.catat.view({ sheet: 'aset' }, a.ctx, { mulai: 'beli' }).kat.some((k) => k[0] === 'IDR'));
+  const trx = [{ trx_id: 'TX-1', tanggal: '2026-11-20', jenis: 'Saldo awal', anggota_id: 'PM-001', aset_id: 'AS-IDR', lokasi_id: 'LK-002', jumlah: 10000000, status: 'aktif' }];
+  const b = mk(trx);
+  assert.ok(!b.c.HF.catat.view({ fJ: 'Jual' }, b.ctx, { mulai: 'jual' }).aset.includes('IDR'));
+  const beli = b.c.HF.catat.view({ fJ: 'Beli', fA: 'Emas fisik', fL: 'Brankas', qv: '2', pv: '2.380.000', fee: '0', pay: 'IDR@Brankas', ext: [['Emas fisik', 'Emas', 'Emas', 'gram']] }, b.ctx, { mulai: 'beli' });
+  assert.ok(beli.payOpts.includes('IDR@Brankas'));
+  const rows = b.c.HF.catatCtx.toRows(beli, b.ctx, {}).rows.map((x, i) => Object.assign(x, { trx_id: 'TX-5' + i, status: 'aktif' }));
+  assert.equal(rows[0].alat_bayar_aset_id, 'AS-IDR'); assert.equal(rows[0].harga_mata_uang, 'IDR');
+  const bal = b.c.HF.ledger.balances(trx.concat(rows));
+  assert.equal(bal[b.c.HF.ledger.key('PM-001', 'AS-IDR', 'LK-002')], 10000000 - 4760000);
+  assert.equal(bal[b.c.HF.ledger.key('PM-001', 'AS-EMAS', 'LK-002')], 2);
+});

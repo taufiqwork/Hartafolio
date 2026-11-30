@@ -30,13 +30,15 @@
     var assets = {}, H = state.harga || {}, last = H.terakhir || {}, ks = H.kursSeries || [], usdidr = ks.length ? ks[ks.length - 1].harga : null;
     aset.forEach(function (a) {
       var h = last[a.aset_id], price = null; // harga IDR per satuan dari tab Harga (aset manual atau harga otomatis kelak); kosong = belum ada
-      if (h && h.mata_uang === 'IDR') price = h.harga; else if (h && h.mata_uang === 'USD' && usdidr) price = h.harga * usdidr;
+      if (a.sumber_harga === 'tetap') price = 1; // Rupiah (kas): nilainya selalu 1
+      else if (h && h.mata_uang === 'IDR') price = h.harga; else if (h && h.mata_uang === 'USD' && usdidr) price = h.harga * usdidr;
       assets[label(a)] = { unit: a.satuan, cat: a.kelas, quote: a.mata_uang_harga && a.mata_uang_harga !== 'IDR' ? a.mata_uang_harga : undefined, price: price };
     });
-    var cat = aset.filter(function (a) { return a.aset_id !== 'AS-IDR'; }).map(function (a) { return [label(a), a.nama, a.kelas, a.satuan]; });
+    var kas = aset.filter(function (a) { return a.aset_id === 'AS-IDR'; })[0]; // Rupiah sebagai kas: Saldo awal, Masuk, Keluar, Pindah, dan alat bayar; bukan aset yang dibeli atau dijual
+    var cat = aset.map(function (a) { return [label(a), a.nama, a.kelas, a.satuan]; });
     return { demo: false, members: members.map(function (m) { return m.nama; }), lokasi: lokasi.map(function (l) { return l.nama; }), held: held, bal: bal, assets: assets, rates: {},
-      payCur: aset.filter(function (a) { return a.kelas === 'Mata uang' && a.aset_id !== 'AS-IDR' || a.simbol === 'USDT'; }).map(label), catalog: cat, now: now, ids: ids,
-      awalBase: function (all) { return aset.filter(function (a) { return a.aset_id !== 'AS-IDR'; }).map(function (a) { return [label(a), all]; }); } };
+      payCur: aset.filter(function (a) { return a.kelas === 'Mata uang' || a.simbol === 'USDT'; }).map(label), catalog: cat, now: now, ids: ids, kas: kas ? label(kas) : null,
+      awalBase: function (all) { return aset.map(function (a) { return [label(a), all]; }); } };
   }
 
 
