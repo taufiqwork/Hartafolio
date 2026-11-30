@@ -1,0 +1,73 @@
+/**
+ * DATA CONTOH (demo) untuk Laporan, disalin dari logika board 07-Laporan* dan 07-Laporan-3*. Dipakai dengan `?demo=<keadaan>#/laporan`
+ * (`&dari=beranda` untuk board 2g) dan `?demo=default|import#/bulan`. Bisa dihapus bersama src/demo/.
+ * Bentuk keluaran sama dengan HF.laporan.fromState / HF.laporan.bulan (lihat src/web/screens/laporan.js).
+ */
+(function (root) {
+  'use strict';
+  function vals(mulai, st, dari) {
+    st = st || {};
+    var per = st.per || (mulai === 'triwulan' ? 'triwulan' : 'bulan');
+    var MEM = ['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'];
+    var aM = st.aM === undefined ? (mulai === 'satu-anggota' ? 'Azlan' : null) : st.aM;
+    var memOpen = st.memOpen === undefined ? mulai === 'menu-anggota' : !!st.memOpen;
+    var usd = st.usd === undefined ? mulai === 'usd' : !!st.usd;
+    var exportOpen = st.sheet === undefined ? (mulai === 'export' || mulai === 'export-lengkap') : st.sheet === 'export';
+    var em = st.em || (mulai === 'export-lengkap' ? 'cad' : 'lap');
+    var kosong = mulai === 'kosong';
+    var VAL = { 'Azlan': { 'Emas': 69.4, 'Crypto': 42.5, 'Perak': 15.6, 'Saham': 9.9, 'Mata uang': 4.3 }, 'Al Ghafiqi': { 'Emas': 10.2, 'Crypto': 2.5, 'Saham': 2.0, 'Mata uang': 2.3 }, 'M. Yahya': { 'Emas': 9.9, 'Crypto': 1.8, 'Perak': 0.1, 'Saham': 2.0 }, 'Yumna': { 'Emas': 1.1, 'Crypto': 0.2, 'Mata uang': 0.4 } };
+    var CH = { 'Emas': ['+6,1%', 'up'], 'Crypto': ['+4,2%', 'up'], 'Perak': ['+8,0%', 'up'], 'Saham': ['−1,3%', 'down'], 'Mata uang': ['0%', 'flat'] };
+    var cats = ['Emas', 'Crypto', 'Perak', 'Saham', 'Mata uang'];
+    var sum = function (o) { return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); };
+    var val = function (c) { return aM ? (VAL[aM][c] || 0) : MEM.reduce(function (a, m) { return a + (VAL[m][c] || 0); }, 0); };
+    var share = aM ? sum(VAL[aM]) / 174.2 : 1;
+    var PER_JT = 1e6 / 16420;
+    var dot = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    var money = function (jt) { return usd ? '$ ' + dot(jt * PER_JT) : 'Rp ' + jt.toFixed(1).replace('.', ',') + ' jt'; };
+    var delta = function (jt) { return (jt >= 0 ? '+' : '−') + (usd ? '$ ' + dot(Math.abs(jt) * PER_JT) : 'Rp ' + Math.abs(jt).toFixed(1).replace('.', ',') + ' jt'); };
+    var fmt = function (jt) { var v = usd ? jt * PER_JT : jt; var a = usd ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1).replace('.', ','); return (v > 0 ? '+' : v < 0 ? '−' : '') + (usd ? dot(Math.abs(v)) : a); };
+    var ALL = [['Jan', 1.8], ['Feb', -0.9], ['Mar', 2.2], ['Apr', 2.7], ['Mei', -0.3], ['Jun', -1.3], ['Jul', 3.2], ['Agu', -0.5], ['Sep', 3.1], ['Okt', 3.5], ['Nov', 4.1]];
+    var monthly = ALL.slice(-6), winLabel = monthly[0][0] + ' – ' + monthly[5][0] + ' 2026', quarterly = [['Q3', 5.8], ['Q4', 7.6]];
+    var data = (per === 'bulan' ? monthly : quarterly).map(function (d) { return [d[0], d[1] * share]; });
+    var max = Math.max.apply(null, data.map(function (d) { return Math.abs(d[1]); })), anyNeg = data.some(function (d) { return d[1] < 0; });
+    var bsel = st.bsel === undefined || st.bsel >= data.length ? data.length - 1 : st.bsel;
+    var bars = data.map(function (d, bi) { var v = d[1]; return { i: bi, on: bi === bsel, aria: d[0] + ' ' + fmt(v), l: d[0], t: fmt(v), pos: v >= 0, neg: v < 0, up: (v > 0 ? Math.round(v / max * 64) : 0) + 'px', down: (v < 0 ? Math.round(-v / max * 64 * 0.4) + 4 : 0) + 'px' }; });
+    var cls = { up: 'hf-delta hf-delta-up', down: 'hf-delta hf-delta-down', flat: 'hf-delta hf-delta-flat' };
+    var rows = cats.filter(function (c) { return val(c) > 0; }).sort(function (a, b) { return val(b) - val(a); }).map(function (c, i) { return { k: c, v: money(val(c)), ch: CH[c][0], cls: cls[CH[c][1]], c: 'var(--chart-' + (i + 1) + ')' }; });
+    var lastV = per === 'bulan' ? monthly[5][1] : quarterly[1][1], pctV = lastV / (174.2 - lastV) * 100, head = lastV * share;
+    var periodTxt = per === 'bulan' ? 'November 2026 (sampai 9 Nov)' : 'Q4 2026 (sampai 9 Nov)';
+    var NAMA = { Jun: 'Juni', Jul: 'Juli', Agu: 'Agustus', Sep: 'September', Okt: 'Oktober', Nov: 'November' };
+    var last = bsel === data.length - 1;
+    var MONTHS = [['Okt 2026', 170.1, 2.1, 'Tercatat 1 Nov'], ['Sep 2026', 166.6, 1.9, 'Tercatat 1 Okt'], ['Agu 2026', 163.5, -0.3, 'Tercatat 1 Sep'], ['Jul 2026', 164.0, 2.0, 'Tercatat 1 Agu'], ['Jun 2026', 160.8, -0.8, 'Tercatat 1 Jul'], ['Mei 2026', 162.1, null, 'Dari file import']]
+      .map(function (x) { return { m: x[0], rec: x[3], v: 'Rp ' + x[1].toFixed(1).replace('.', ',') + ' jt', c: x[2] === null ? 'import' : (x[2] > 0 ? '+' : '−') + Math.abs(x[2]).toFixed(1).replace('.', ',') + '%', cls: x[2] === null ? 'hf-delta hf-delta-flat' : (x[2] >= 0 ? 'hf-delta hf-delta-up' : 'hf-delta hf-delta-down'), href: '#/bulan/' + (x[2] === null ? 'import' : 'default') }; });
+    return {
+      dari: dari || 'alat', hasData: !kosong, kosong: kosong, per: per, aM: aM, memOpen: memOpen, usd: usd, bsel: bsel, sheet: exportOpen ? 'export' : null,
+      periods: [['bulan', 'Bulanan'], ['triwulan', 'Triwulan']].map(function (x) { return { k: x[0], l: x[1], pressed: per === x[0] }; }),
+      memLabel: aM || 'Semua anggota', memOpts: [null].concat(MEM).map(function (m) { return { l: m || 'Semua anggota', m: m || '', sel: aM === m }; }),
+      headLabel: (last ? periodTxt : (NAMA[data[bsel][0]] || data[bsel][0]) + ' 2026') + (aM ? ' · ' + aM : ''),
+      headValue: last ? delta(head) : delta(data[bsel][1]),
+      headPctCls: 'hf-delta ' + ((last ? pctV : data[bsel][1]) >= 0 ? 'hf-delta-up' : 'hf-delta-down'),
+      headPct: last ? ((pctV >= 0 ? '↑ +' : '↓ −') + Math.abs(pctV).toFixed(1).replace('.', ',') + '%') : ((data[bsel][1] >= 0 ? '↑ +' : '↓ −') + Math.abs(data[bsel][1] / 1.7).toFixed(1).replace('.', ',') + '%'),
+      chartLabel: per === 'bulan' ? 'Perubahan nilai per bulan, 6 bulan terakhir, ' + winLabel : 'Perubahan nilai per triwulan, Q3 dan Q4',
+      chartCaption: '*Angka di atas diagram batang: perubahan nilai (' + (usd ? 'USD' : 'juta Rp') + '), bukan persen.',
+      negH: anyNeg ? '40px' : '0px', bars: bars, rows: rows,
+      now: { m: 'Nov 2026', rec: 'berjalan · dicatat 1 Des', v: 'Rp 174,2 jt' }, months: MONTHS,
+      exX: { ctx: 'Periode dan anggota mengikuti tampilan Laporan. Bisa diganti di sini.', ctxLengkap: 'Data lengkap tidak ikut filter Laporan.', jenis: em === 'cad' ? 'lengkap' : 'ringkasan', periode: per === 'bulan' ? 'November 2026' : 'Triwulan 4 2026', anggota: aM || 'Semua anggota' }
+    };
+  }
+
+  /** Rincian satu bulan (board 07-Laporan-3, 3a). */
+  function bulan(mulai, st) {
+    st = st || {};
+    var pick = st.pick || (mulai === 'import' ? 'Mei 2026' : 'Okt 2026'), rinci = st.rinci === undefined ? true : !!st.rinci;
+    var CLOSED = [['Okt 2026', 170.1, 2.1, 'Tercatat 1 Nov', 'Sep'], ['Sep 2026', 166.6, 1.9, 'Tercatat 1 Okt', 'Agu'], ['Agu 2026', 163.5, -0.3, 'Tercatat 1 Sep', 'Jul'], ['Jul 2026', 164.0, 2.0, 'Tercatat 1 Agu', 'Jun'], ['Jun 2026', 160.8, -0.8, 'Tercatat 1 Jul', 'Mei'], ['Mei 2026', 162.1, null, 'Import', null]];
+    var fmt = function (v) { return 'Rp ' + v.toFixed(1).replace('.', ',') + ' jt'; };
+    var pc = function (c) { return (c > 0 ? '+' : '−') + Math.abs(c).toFixed(1).replace('.', ',') + '%'; };
+    var c = CLOSED.filter(function (x) { return x[0] === pick; })[0], k = c[1] / 170.1;
+    var split = function (rows) { var vals = rows.map(function (r) { return Math.round(r[1] * k * 10) / 10; }), tot = Math.round(c[1] * 10) / 10; vals[vals.length - 1] = Math.round((tot - vals.slice(0, -1).reduce(function (a, b) { return a + b; }, 0)) * 10) / 10; return rows.map(function (r, i) { return { n: r[0], v: fmt(vals[i]), p: Math.round(vals[i] / tot * 100) + '%' }; }); };
+    return { kosong: false, title: { 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0], m: c[0], rec: c[3], v: fmt(c[1]), delta: c[2] === null ? '' : (c[2] >= 0 ? '↑ ' : '↓ ') + pc(c[2]) + ' dari ' + c[4], imp: c[2] === null,
+      owners: split([['Azlan', 138.5], ['Al Ghafiqi', 16.2], ['M. Yahya', 13.7], ['Yumna', 1.7]]), assets: split([['Emas', 82.5], ['Crypto', 47.8], ['Perak', 15.7], ['Saham', 12.1], ['Mata uang', 12.0]]), rinci: rinci };
+  }
+  root.HF = root.HF || {};
+  root.HF.laporanDemo = { vals: vals, bulan: bulan };
+})(typeof globalThis !== 'undefined' ? globalThis : this);

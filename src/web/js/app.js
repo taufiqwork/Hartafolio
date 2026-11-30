@@ -11,13 +11,14 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
-  var ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
+  var bulanP = null, ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
     var h = (location.hash || '#/beranda').replace(/^#\//, '');
     if (/^ubah\//.test(h)) { ubahId = decodeURIComponent(h.slice(5)); return 'ubah'; }
-    if (h === 'pengingat') return 'zakat'; // Alat › Pengingat zakat: Zakat mal dengan lembar Pengingat terbuka (board 08-Zakat-2i)
+    if (h === 'pengingat') return 'zakat';
+    if (/^bulan\//.test(h)) { bulanP = decodeURIComponent(h.slice(6)); return 'bulan'; } // #/bulan/2026-10: rincian satu bulan (Laporan) // Alat › Pengingat zakat: Zakat mal dengan lembar Pengingat terbuka (board 08-Zakat-2i)
     return TITLES[h] ? h : 'beranda';
   }
 
@@ -70,7 +71,7 @@
     hapus: function (id) { return kirimKoreksi('apiTransaksiHapus', id, 'hapus', null); },
     pulihkan: function (id) { return kirimKoreksi('apiTransaksiPulihkan', id, 'pulihkan', null); }
   };
-  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat', zakatDari = 'alat', piutangDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
+  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat', zakatDari = 'alat', piutangDari = 'alat', laporanDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
   var tokoHapus = null; // id transaksi yang baru dihapus dari layar Ubah: Riwayat menampilkan toast Pulihkan
   function openCatat(ubah) {
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
@@ -211,6 +212,23 @@
     HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
+  /* Laporan dan Rincian bulan (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan) atau data nyata (apiState: Snapshot,
+     Riwayat_Nilai, nilai hari ini). Export lewat apiEkspor. */
+  function renderLaporan(isBulan) {
+    var el = document.getElementById('app'), seq = ++loadSeq, dari = laporanDari, p = bulanP;
+    document.title = (isBulan ? 'Rincian bulan' : 'Laporan') + ' · Hartafolio';
+    if (demoParam !== null) { var dp = param('dari'); return HF.laporanScreen.mount(el, { bulan: isBulan, vals: function (ui) { return isBulan ? HF.laporanDemo.bulan(p === 'import' ? 'import' : 'default', ui) : HF.laporanDemo.vals(demoParam, ui, dp); } }); }
+    var ready = function (s) {
+      appState = s;
+      if (route() !== (isBulan ? 'bulan' : 'laporan') || seq !== loadSeq) return;
+      HF.laporanScreen.mount(el, { bulan: isBulan, vals: function (ui) { return isBulan ? HF.laporan.bulan(s, p, ui) : HF.laporan.fromState(s, ui, { dari: dari }); },
+        on: { ekspor: function (e) { return HF.api.call('apiEkspor', e); } } });
+    };
+    if (appState) return ready(appState);
+    el.innerHTML = HF.setup.splash();
+    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+  }
+
   /* Piutang (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan) atau data nyata (apiState). Tulis lewat apiPiutangTambah, apiPiutangTerima, apiPiutangRencana. */
   function renderPiutang() {
     var el = document.getElementById('app'), seq = ++loadSeq, dari = piutangDari;
@@ -307,6 +325,8 @@
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
+    if (r === 'laporan') { laporanDari = asal(['alat', 'beranda'], laporanDari); lastTab = r; return renderLaporan(false); }
+    if (r === 'bulan') { lastTab = r; return renderLaporan(true); }
     if (r === 'piutang') { piutangDari = asal(['alat', 'beranda'], 'alat'); lastTab = r; return renderPiutang(); }
     if (r === 'zakat') { zakatDari = asal(['alat', 'beranda'], 'alat'); lastTab = r; return renderZakat(); }
     if (r === 'nishob') { nishobDari = asal(['alat', 'zakat'], 'alat'); lastTab = r; return renderNishob(); }

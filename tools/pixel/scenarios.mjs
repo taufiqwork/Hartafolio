@@ -178,6 +178,16 @@ export const piutangFrames = [MF('18-Piutang', 'piutang', 'buka-catat', KLIKI('C
   MF('18-Piutang-2e-Detail', 'piutang', 'buka-rencana', KLIKI('Ubah rencana'), AT, 'detail'), MF('18-Piutang-2c-Catat-Sekali-Bayar', 'piutang', 'buka-pemberi', KLIKI('Azlan'), AT, 'tambah'),
   MF('18-Piutang-2f-Terima-Cicilan', 'piutang', 'simpan', KLIKI('Catat cicilan'), AT, 'cicilan'), MF('18-Piutang', 'piutang', 'buka-detail', KLIKI('Pak Rahman'), AT, 'daftar')];
 
+
+// Laporan (07-Laporan*): satu board per keadaan `mulai`; 2g dari Beranda; 2h = export dengan Data lengkap; 3 dan 3a = rincian bulan.
+export const laporan = [['', 'default'], ['-2a-Triwulan', 'triwulan'], ['-2b-Menu-Anggota', 'menu-anggota'], ['-2c-Satu-Anggota', 'satu-anggota'], ['-2d-USD', 'usd'], ['-2e-Export', 'export'],
+  ['-2f-Kosong', 'kosong'], ['-2g-Dari-Beranda', 'default&dari=beranda'], ['-2h-Export-Data-Lengkap', 'export-lengkap']]
+  .map(([id, m]) => ({ id: '07-Laporan' + id, board: '07-Laporan' + id, query: 'demo=' + m, hash: '#/laporan' }))
+  .concat([{ id: '07-Laporan-3-Bulan', board: '07-Laporan-3-Bulan', query: 'demo=default', hash: '#/bulan/default' }, { id: '07-Laporan-3a-Bulan-Import', board: '07-Laporan-3a-Bulan-Import', query: 'demo=default', hash: '#/bulan/import' }]);
+
+export const laporanFrames = [MF('07-Laporan', 'laporan', 'buka-export', KLIKI('Export'), AT, 'default'), MF('07-Laporan', 'laporan', 'menu-anggota', KLIKI('Semua anggota'), AT, 'default'),
+  MF('07-Laporan', 'laporan', 'triwulan', KLIKI('Triwulan'), [0, 100, 300, 800], 'default'), MF('07-Laporan', 'laporan', 'pilih-okt', `document.querySelectorAll('.hf-barcol')[4].click();await new Promise(r=>setTimeout(r,80));`, AT, 'default')];
+
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
@@ -240,5 +250,5 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames
 ];

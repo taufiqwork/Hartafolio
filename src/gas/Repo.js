@@ -141,6 +141,8 @@ function apiState() {
     transaksi: Repo_read_('Transaksi'),
     piutang: Repo_read_('Piutang'),
     zakatBayar: Repo_read_('Zakat_Bayar'),
+    snapshot: Repo_read_('Snapshot'),
+    riwayatNilai: Repo_read_('Riwayat_Nilai'),
     harga: Repo_prices_(),
     serverWaktu: Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm')
   };
