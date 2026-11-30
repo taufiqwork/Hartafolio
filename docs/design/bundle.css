@@ -650,3 +650,10 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 /* Keterangan dengan akibat (mis. harga beli rata-rata kosong): ikon info 16px di kiri teks. Dipakai hanya untuk catatan yang berdampak, bukan semua keterangan. */
 .ct-note-i{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
 .ct-note-i svg{display:block}
+
+/* Laporan: diagram batang perubahan nilai (board 07-Laporan; animasi tumbuh dari sumbu, bertahap per batang). */
+.hf-barcol{font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:opacity .2s ease}
+.hf-bar{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 70%,#fff) 0%,var(--brand) 100%);transform-origin:bottom;animation:hfBar .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+.hf-bar-neg{background:linear-gradient(0deg,color-mix(in srgb,var(--loss) 70%,#fff) 0%,var(--loss) 100%);transform-origin:top}
+@keyframes hfBar{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion: reduce){.hf-bar{animation:none}}

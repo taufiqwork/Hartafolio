@@ -1,0 +1,56 @@
+// Nilai bulanan (engine/snapshot.js) dan Laporan dari data nyata (engine/laporan.js).
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const J = (x) => JSON.parse(JSON.stringify(x));
+const src = (p) => fs.readFileSync(path.join(__dirname, '..', 'src', p), 'utf8');
+function E() {
+  const ctx = vm.createContext({ console, Math, Date, Object, Array, String, Number, JSON, Intl, RegExp });
+  ctx.globalThis = ctx;
+  ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js',
+    'engine/beranda.js', 'engine/snapshot.js', 'engine/laporan.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
+  return ctx.HF;
+}
+const T = (id, tgl, aset, q, ag) => ({ trx_id: id, tanggal: tgl, jenis: 'Saldo awal', anggota_id: ag || 'PM-001', aset_id: aset, lokasi_id: 'LK-001', jumlah: q, status: 'aktif' });
+function state(H, extra) {
+  return Object.assign({ serverWaktu: '2026-12-09 10:00', pengaturan: {}, aset: H.catalog.all(), piutang: [],
+    anggota: [{ anggota_id: 'PM-001', nama: 'Azlan', aktif: true }, { anggota_id: 'PM-002', nama: 'Yumna', aktif: true }], lokasi: [{ lokasi_id: 'LK-001', nama: 'Brankas', aktif: true }],
+    transaksi: [T('TX-1', '2026-10-05', 'AS-EMAS', 10), T('TX-2', '2026-11-20', 'AS-EMAS', 5, 'PM-002'), T('TX-3', '2026-12-02', 'AS-EMAS', 5)],
+    harga: { terakhir: { 'AS-EMAS': { harga: 2000000, mata_uang: 'IDR', sumber: 'logam', waktu: '2026-12-01 01:00' } }, kursSeries: [] }, snapshot: [], riwayatNilai: [] }, extra || {});
+}
+
+test('Snapshot: bulan lalu dicatat sekali, saldo sampai akhir bulan saja (transaksi Desember tidak ikut)', () => {
+  const H = E(), s = state(H);
+  assert.equal(H.snapshot.perlu(s, [], '2026-12-01'), '2026-11');
+  const rows = H.snapshot.buat(s, '2026-11', '2026-12-01 01:00');
+  assert.equal(rows.reduce((a, r) => a + r.nilai_idr, 0), 15 * 2000000);
+  assert.equal(H.snapshot.perlu(s, rows, '2026-12-15'), null);
+  assert.equal(H.snapshot.perlu(state(H, { transaksi: [T('TX-1', '2026-12-05', 'AS-EMAS', 1)] }), [], '2026-12-06'), null); // belum ada transaksi sampai akhir November
+});
+
+test('Laporan nyata: kosong tanpa bulan tertutup; dengan Okt dan Nov tertutup batang Nov dan Des, judul "Desember 2026 (sampai 9 Des)"', () => {
+  const H = E(), s0 = state(H);
+  assert.equal(H.laporan.fromState(s0, {}).kosong, true);
+  const okt = H.snapshot.buat(s0, '2026-10', '2026-11-01 01:00'), nov = H.snapshot.buat(s0, '2026-11', '2026-12-01 01:00');
+  const s = state(H, { snapshot: okt.concat(nov) }), v = H.laporan.fromState(s, {});
+  assert.equal(v.hasData, true);
+  assert.deepEqual(J(v.bars.map((b) => b.l)), ['Nov', 'Des']);
+  assert.deepEqual(J(v.bars.map((b) => b.t)), ['+10,0', '+10,0']);
+  assert.equal(v.headLabel, 'Desember 2026 (sampai 9 Des)'); assert.equal(v.headValue, '+Rp 10,0 jt'); assert.equal(v.headPct, '↑ +33,3%');
+  assert.deepEqual(J(v.months.map((m) => [m.m, m.v, m.c])), [['Nov 2026', 'Rp 30,0 jt', '+50,0%'], ['Okt 2026', 'Rp 20,0 jt', '—']]);
+  assert.equal(v.now.rec, 'berjalan · dicatat 1 Jan');
+  const az = H.laporan.fromState(s, { aM: 'Azlan' });
+  assert.deepEqual(J(az.bars.map((b) => b.t)), ['0,0', '+10,0']);
+  const b = H.laporan.bulan(s, '2026-11', {});
+  assert.equal(b.title, 'November 2026'); assert.equal(b.delta, '↑ +50,0% dari Okt');
+  assert.deepEqual(J(b.owners.map((o) => [o.n, o.p])), [['Azlan', '67%'], ['Yumna', '33%']]);
+});
+
+test('Laporan: bulan dari import tampil "import" dan rinciannya tanpa per anggota', () => {
+  const H = E(), s = state(H, { riwayatNilai: [{ tanggal: '2026-09-01', anggota_id: '', total_idr: 18000000, total_usd: '' }], snapshot: H.snapshot.buat(state(H), '2026-10', '2026-11-01 01:00') });
+  const v = H.laporan.fromState(s, {});
+  assert.deepEqual(J(v.months.map((m) => [m.m, m.c, m.rec])), [['Okt 2026', '+11,1%', 'Tercatat 1 Nov'], ['Sep 2026', 'import', 'Dari file import']]);
+  assert.equal(H.laporan.bulan(s, '2026-09', {}).imp, true);
+});

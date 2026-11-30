@@ -172,3 +172,8 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] `npm run pixel` untuk `18-Piutang*` (14 board) dan `piutangFrames` (6 animasi) = lulus.
 - [ ] `npm test`: `tests/piutang-view.test.js` (catat, terima sampai lunas, ubah rencana, kalender) dan uji gas "piutang" (tidak dobel saat dikirim ulang).
 - [ ] Dev: Alat › Piutang › Catat › simpan; detail › Catat cicilan diterima; Ubah rencana › Sekali bayar: jadwal menyimpan baris "Diterima" lama.
+
+## Laporan
+- [ ] `npm run pixel` untuk `07-Laporan*` (11 board) dan `laporanFrames` (4 animasi) = lulus.
+- [ ] `npm test`: `tests/laporan.test.js` (nilai bulanan sekali, transaksi bulan berikutnya tidak ikut, batang dan judul, bulan import).
+- [ ] Nilai bulanan tidak pernah ditulis dua kali untuk bulan yang sama (`Snapshot_catat_` membaca ulang di dalam kunci).

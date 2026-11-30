@@ -65,6 +65,7 @@ function apiHargaSegarkan(paksa) {
     var t = String(Repo_settings_().harga_terakhir || '').match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/);
     if (t && Date.now() - new Date(t[1] + 'T' + t[2] + ':00+07:00').getTime() < (paksa ? HARGA_PAKSA_MENIT : HARGA_SEGAR_MENIT) * 60000) return { diperbarui: false, alasan: 'baru' };
     var r = Harga_perbarui_();
+    try { Snapshot_catat_(); } catch (e3) { /* dicoba lagi saat pembaruan berikutnya */ }
     return { diperbarui: r.baris > 0, waktu: r.waktu, gagal: r.gagal };
   } catch (e) {
     try { Cadangan_set_('harga_terakhir', Master_now_() + ' GAGAL: ' + (e && e.message), 'Pembaruan harga otomatis terakhir'); } catch (e2) { /* tidak ada yang bisa dicatat */ }
@@ -115,7 +116,7 @@ function hargaPadatkanSekarang() {
 
 /** Dipanggil jadwal. Galat dicatat di Pengaturan supaya terlihat tanpa membuka log. */
 function hargaOtomatis() {
-  try { return Harga_perbarui_(); }
+  try { var r = Harga_perbarui_(); try { Snapshot_catat_(); } catch (e3) { /* nilai bulanan dicoba lagi di putaran berikutnya */ } return r; }
   catch (e) { try { Cadangan_set_('harga_terakhir', Master_now_() + ' GAGAL: ' + (e && e.message), 'Pembaruan harga otomatis terakhir'); } catch (e2) { /* tidak ada yang bisa dicatat */ } throw e; }
 }
 

@@ -37,7 +37,7 @@
   var dev = {
     apiState: function () {
       var s = JSON.parse(JSON.stringify(load()));
-      s.aset = s.aset || (root.HF.catalog ? root.HF.catalog.all() : []); s.transaksi = s.transaksi || []; s.piutang = s.piutang || []; s.harga = s.harga || { terakhir: {}, kursSeries: [] }; s.zakatBayar = s.zakatBayar || []; return Promise.resolve(s);
+      s.aset = s.aset || (root.HF.catalog ? root.HF.catalog.all() : []); s.transaksi = s.transaksi || []; s.piutang = s.piutang || []; s.harga = s.harga || { terakhir: {}, kursSeries: [] }; s.zakatBayar = s.zakatBayar || []; s.snapshot = s.snapshot || []; s.riwayatNilai = s.riwayatNilai || []; return Promise.resolve(s);
     },
     apiTransaksiTambah: function (list) {
       var s = load(); s.transaksi = s.transaksi || []; var ok = [], dup = [], bad = [];
