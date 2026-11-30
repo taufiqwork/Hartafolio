@@ -73,5 +73,8 @@
   }
 
   root.HF = root.HF || {};
-  root.HF.hargaScreen = { mount: mount };
+  /** Data baru (mis. garis tren yang datang belakangan) digambar di tempat; pilihan chip dan saklar tetap. */
+  function update(d) { if (!M || !elRef) return; M.data = d; paint(); }
+
+  root.HF.hargaScreen = { mount: mount, update: update };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

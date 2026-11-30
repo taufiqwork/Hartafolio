@@ -69,7 +69,7 @@
     hapus: function (id) { return kirimKoreksi('apiTransaksiHapus', id, 'hapus', null); },
     pulihkan: function (id) { return kirimKoreksi('apiTransaksiPulihkan', id, 'pulihkan', null); }
   };
-  var catatMulai = null, hargaDari = 'alat', kelolaDari = 'aset'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
+  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
   var tokoHapus = null; // id transaksi yang baru dihapus dari layar Ubah: Riwayat menampilkan toast Pulihkan
   function openCatat(ubah) {
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
@@ -199,7 +199,7 @@
     var el = document.getElementById('app'), seq = ++loadSeq, dari = hargaDari;
     document.title = 'Harga terkini · Hartafolio';
     if (demoParam !== null) { var g = HF.hargaDemo.get(demoParam, param('dari') || 'alat'); return HF.hargaScreen.mount(el, { data: g.data, ui: g.ui, dari: g.dari, real: false }); }
-    var muat = function () { return Promise.all([HF.api.call('apiState'), HF.api.call('apiHargaSeri')]).then(function (x) { appState = x[0]; return HF.hargaTerkini.fromState(x[0], (x[1] || {}).seri); }); };
+    var muat = function () { return Promise.all([HF.api.call('apiState'), HF.api.call('apiHargaSeri')]).then(function (x) { appState = x[0]; hargaSeri = (x[1] || {}).seri || {}; return HF.hargaTerkini.fromState(x[0], hargaSeri); }); };
     var segar = function () {
       return HF.api.call('apiHargaSegarkan', true).then(function (r) {
         return muat().then(function (d) {
@@ -207,11 +207,19 @@
         });
       });
     };
-    el.innerHTML = HF.setup.splash();
-    muat().then(function (d) {
-      if (route() !== 'harga' || seq !== loadSeq) return;
-      HF.hargaScreen.mount(el, { data: d, dari: dari, real: true, on: { segar: segar } });
-    }).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    var buka = function (d) { HF.hargaScreen.mount(el, { data: d, dari: dari, real: true, on: { segar: segar } }); };
+    var tunggu = function (p) { return p.then(function (x) { return route() === 'harga' && seq === loadSeq ? x : null; }); };
+    if (appState) { // data sudah ada (dari tab lain): layar langsung terbuka, garis tren menyusul di tempat tanpa splash
+      buka(HF.hargaTerkini.fromState(appState, hargaSeri || {}));
+      tunggu(HF.api.call('apiHargaSeri')).then(function (x) {
+        if (!x) return;
+        hargaSeri = (x || {}).seri || {};
+        HF.hargaScreen.update(HF.hargaTerkini.fromState(appState, hargaSeri));
+      }).catch(function () { /* garis tren tetap datar; harga tetap tampil */ });
+      return;
+    }
+    el.innerHTML = HF.setup.splash(); // hanya saat dibuka langsung tanpa data apa pun
+    tunggu(muat()).then(function (d) { if (d) buka(d); }).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
   function render() {
