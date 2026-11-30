@@ -14,7 +14,7 @@
       { t: 'Catatan', rows: [{ a: 'Piutang', b: o.piutang + ' aktif', bcls: BAD.share, href: null }] },
       { t: 'Data', rows: [
         { a: 'Kelola aset', b: o.perluHarga ? o.perluHarga + ' perlu harga' : '', bcls: o.perluHarga ? BAD.loss : BAD.share, href: '#/kelola' },
-        { a: 'Anggota', b: String(o.anggota), bcls: BAD.share, href: null }, { a: 'Lokasi', b: String(o.lokasi), bcls: BAD.share, href: null }] },
+        { a: 'Anggota', b: String(o.anggota), bcls: BAD.share, href: '#/anggota' }, { a: 'Lokasi', b: String(o.lokasi), bcls: BAD.share, href: '#/lokasi' }] },
       { t: 'Perhitungan', rows: [
         { a: 'Mata uang utama / kedua', b: 'IDR / USD', bcls: BAD.share, href: null },
         { a: 'Nishob emas / perak', b: o.nishob, bcls: BAD.share, href: null },
