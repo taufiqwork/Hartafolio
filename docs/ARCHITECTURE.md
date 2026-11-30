@@ -7,11 +7,16 @@ Baca ini sekali, lalu kamu tahu berkas mana yang dibuka untuk satu bug atau fitu
 1. `src/engine/*.js`: JS murni, tanpa Google. Diuji di Node. Tiap berkas memasang dirinya di `HF.<nama>` dan tidak memakai `SpreadsheetApp`.
 2. `src/gas/*.js`: lapisan Apps Script. Membaca/menulis Sheet dan memanggil engine lewat `HF`.
 3. `src/web/`: HTML/CSS/JS tampilan. `tools/build.mjs` menggabungkannya jadi `dist/Index.html` (CSS, JS, font ditanam di dalam satu berkas, karena HtmlService tidak melayani berkas statis).
-4. `npm run push` = build lalu `clasp push` dari `dist/`.
+4. `tools/build.mjs` juga membuat `dist-inti/` (library **HartafolioInti**: semua kode server dan tampilan, plus `Versi.js`) dan `dist-salinan/` (proyek di tiap Sheet keluarga: manifest yang memakai library versi bernomor + `Salinan.js`, satu fungsi penerus per fungsi publik `src/gas`; fungsi berakhiran `_` tidak terlihat oleh pemakai library).
+5. `npm run push` (`tools/push.mjs`) = build, kirim HEAD library, kirim salinan ke proyek uji dengan `developmentMode: true`. `npm run rilis` (`tools/rilis.mjs`) = versi library bernomor baru + web app publik **Hartafolio Rilis** (`rilis/info/`, hanya JSON versi) diperbarui. ID di `rilis/pustaka.json`.
+6. Di dalam library, `ScriptApp`, `SpreadsheetApp.getActiveSpreadsheet()`, `LockService` dan pemicu tetap milik proyek salinan keluarga (diuji di Google 1 Des 2026: scriptId, Sheet, kunci, dan 3 pemicu adalah milik salinan). `HtmlService` membaca berkas HTML dari library. Kecepatan buka sama atau lebih cepat (apiBootState 1,5 sampai 2,0 dtk).
 
 Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`, `engine_dates`, …). Berkas yang butuh engine lain saat dimuat (`piutang`, `zakat`, `valuation`) hanya boleh bergantung pada berkas yang abjadnya lebih awal. Saat ini terpenuhi.
 
 ## 2. Fitur → berkas pemilik
+
+- **Pembaruan aplikasi** (Alat › Pembaruan aplikasi, board 20-Pembaruan*): `src/engine/pembaruan.js` (keadaan dan nilai tampilan, demo dan nyata), `src/web/screens/pembaruan.js`, `src/gas/Pembaruan.js` (`apiPembaruanCek`: versi terpasang dari `HF_VERSI`, versi terbaru dari web app Hartafolio Rilis), rute `#/pembaruan` di `app.js`, baris Alat di `src/engine/alat.js`.
+- **File export dan template di perangkat**: `src/web/js/xlsx-tulis.js` (zip + SpreadsheetML), `src/web/js/berkas-klien.js`; PDF lewat `apiPdf` (`src/gas/Berkas.js`).
 
 | Fitur / area bug | Berkas | Yang diekspor / titik masuk |
 |---|---|---|

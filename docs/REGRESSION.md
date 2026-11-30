@@ -196,3 +196,9 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Layar baru yang memakai timer atau jawaban server untuk menggambar ulang wajib memakai `HF.listen.own(el)` saat dipasang dan `HF.listen.mine(el, tok)` sebelum menggambar.
 - [ ] Zakat: sesudah Catat pembayaran, layar tetap di anggota yang membayar. Zakat dari aset mencatat gram bulat (2,5 g, bukan 2,49999993 g).
 - [ ] Piutang Rupiah: jumlah bertitik ribuan; tidak ada teks "× Rp 1" atau "dinilai Rp 1".
+
+## Pembaruan salinan keluarga (1 Des 2026)
+- [ ] `npm run build` menulis `dist-inti/Versi.js` dan `dist-salinan/Salinan.js` (jumlah penerus = jumlah fungsi publik di `src/gas`; fungsi baru di `src/gas` ikut otomatis).
+- [ ] Jangan `clasp push` dari `dist/` ke proyek uji. Pakai `npm run push`.
+- [ ] `npm run pixel` untuk `20-Pembaruan*` (4 board) dan `09-Lainnya*` = 0 px.
+- [ ] Google: Alat › Pembaruan aplikasi menulis versi terpasang; bila web app Hartafolio Rilis menjawab versi lebih tinggi, muncul "Versi N tersedia" dan langkahnya.

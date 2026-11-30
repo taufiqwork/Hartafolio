@@ -93,7 +93,7 @@ function CFG(m) {
       { t: 'Catatan', rows: [R('Piutang', '4 aktif', '18-Piutang.dc.html')] },
       { t: 'Data', rows: [R('Kelola aset', '1 perlu harga', '14-Aset-2h-Dari-Lainnya.dc.html', 'hf-badge hf-badge-loss'), R('Anggota', '4', '12-Anggota.dc.html'), R('Lokasi', '4', '13-Lokasi.dc.html')] },
       { t: 'Perhitungan', rows: [R('Mata uang utama / kedua', 'IDR / USD', null, null, 'mata-uang'), R('Nishob emas / perak', '85 / 595 g', '16-Nishob.dc.html'), R('Pengingat zakat', 'Aktif', '08-Zakat-2i-Pengingat.dc.html', 'hf-badge hf-badge-brand')] },
-      { t: 'Data & akun', rows: [R('Import / Export', '', '10-Import.dc.html'), R('Google Sheet', 'Terhubung', '17-Google-Sheet.dc.html', 'hf-badge hf-badge-brand'), R('Pasang di layar HP', '', null, null, 'pwa')] }
+      { t: 'Data & akun', rows: [R('Import / Export', '', '10-Import.dc.html'), R('Google Sheet', 'Terhubung', '17-Google-Sheet.dc.html', 'hf-badge hf-badge-brand'), R('Pasang di layar HP', '', null, null, 'pwa'), R('Pembaruan aplikasi', 'Versi 4', '20-Pembaruan.dc.html')] }
     ],
     sheets: {
       'mata-uang': () => ({ title: 'Mata uang', desc: 'Mata uang utama dipakai untuk semua total. Mata uang kedua muncul pada tombol "Tampilkan dalam USD".', fields: [{ l: 'Mata uang utama', v: 'IDR · Rupiah', kind: 'readonly', hint: 'Mengganti mata uang utama menghitung ulang semua nilai bulanan.' }], optLabel: 'Mata uang kedua', opts: [{ l: 'USD · Dolar AS' }, { l: 'SGD · Dolar Singapura' }, { l: 'EUR · Euro' }, { l: 'GBP · Poundsterling' }, { l: 'JPY · Yen Jepang' }, { l: 'Tanpa mata uang kedua' }], optDef: 0, primary: { l: 'Simpan', toast: 'Mata uang kedua disimpan' } }),

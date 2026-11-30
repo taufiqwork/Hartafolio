@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pembaruan aplikasi</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hartafolio/tokens.css">
+<link rel="stylesheet" href="ds/hartafolio/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--brand)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div data-theme="{{ theme }}" style="position: relative; width: 390px; height: 844px; --safe-top: 47px; --safe-bottom: 34px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
+<div class="hf-head"><a href="09-Lainnya.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 22px;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Alat</a><h1 class="title" style="margin: 0;">Pembaruan aplikasi</h1></div>
+<main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px {{ mainPb }}; display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">Perbaikan dan fitur baru dirilis dari satu tempat. Data di Google Sheet Anda tidak ikut berubah.</p>
+<sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 14px; line-height: 20px; padding: 12px 16px; border-radius: 12px; background: {{ noticeBg }}; color: var(--ink);">{{ noticeTxt }}</div></sc-if>
+<sc-if value="{{ busy }}" hint-placeholder-val="{{ false }}"><section class="hf-card" style="gap: 12px;" aria-label="Memeriksa versi"><span class="heading">Memeriksa versi terbaru…</span><div class="hf-progress" style="height: 4px; border-radius: 999px; background: var(--surface-sunken); overflow: hidden;" role="progressbar" aria-label="Memeriksa versi" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span style="display: block; width: 60%; height: 100%; background: var(--brand);"></span></div></section></sc-if>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 8px;" aria-label="{{ g.t }}">
+<span class="label" style="color: var(--ink-muted);">{{ g.t }}</span>
+<div class="hf-card" style="padding: 0 16px; gap: 0;">
+<sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="2"><div style="border-top: {{ r.bt }};"><div class="hf-detail" style="align-items: center; grid-template-columns: minmax(0, 1fr) auto; min-height: 56px; box-sizing: border-box; border: 0;"><span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 500;">{{ r.a }}</span><sc-if value="{{ r.hasSub }}" hint-placeholder-val="{{ true }}"><span class="caption" style="color: var(--ink-muted);">{{ r.sub }}</span></sc-if></span><sc-if value="{{ r.hasB }}" hint-placeholder-val="{{ true }}"><span class="{{ r.bcls }}">{{ r.b }}</span></sc-if></div></div></sc-for>
+</div>
+</section>
+</sc-for>
+<sc-if value="{{ hasSteps }}" hint-placeholder-val="{{ false }}"><section class="hf-card" style="gap: 12px;" aria-label="Cara memperbarui"><div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Cara memperbarui</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Sekitar 1 menit. Paling mudah dari komputer.</span></div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px;"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="4"><li style="display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 20px;"><span style="width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 700;">{{ s.n }}</span><span>{{ s.t }}</span></li></sc-for></ol></section></sc-if>
+<sc-if value="{{ hasCap }}" hint-placeholder-val="{{ false }}"><span class="caption" style="color: var(--ink-muted);">{{ cap }}</span></sc-if>
+</main>
+<sc-if value="{{ hasFooter }}" hint-placeholder-val="{{ false }}"><footer style="flex: none; padding: 12px 16px calc(var(--safe-bottom) + 12px); display: flex; flex-direction: column; gap: 8px; background: var(--surface-raised); border-top: 1px solid var(--line);"><sc-if value="{{ ctaLink }}" hint-placeholder-val="{{ true }}"><a class="hf-btn hf-btn-primary hf-btn-block" href="#" target="_blank" rel="noopener">{{ ctaLabel }}</a></sc-if><sc-if value="{{ ctaBtn }}" hint-placeholder-val="{{ false }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" onClick="{{ retry }}">{{ ctaLabel }}</button></sc-if></footer></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["terbaru","ada","memeriksa","gagal"],"default":"ada"},"$preview":{"width":390,"height":844}}'>
+/* Pembaruan aplikasi (Ticon 1 Des 2026): versi dari pustaka pusat HartafolioInti. Langkah memperbarui dilakukan di editor Apps Script. */
+function CFG(m) {
+  const BR = 'hf-badge hf-badge-brand', NE = 'hf-badge';
+  const terpasang = { a: 'Versi 4 terpasang', sub: 'Dirilis 1 Des 2026' };
+  if (m === 'memeriksa') return { busy: true, groups: [] };
+  if (m === 'gagal') return { notice: { t: 'Belum bisa memeriksa versi baru. Periksa internet, lalu coba lagi.', tone: 'loss' }, groups: [{ t: 'Versi', rows: [terpasang] }], cta: { l: 'Coba lagi' } };
+  if (m === 'ada') return {
+    notice: { t: 'Versi 5 tersedia. Perbarui supaya mendapat perbaikan terbaru.', tone: 'gold' },
+    groups: [{ t: 'Versi', rows: [Object.assign({ b: 'Lama', bcls: NE }, terpasang), { a: 'Versi 5', sub: 'Dirilis 8 Des 2026', b: 'Baru', bcls: BR }] },
+      { t: 'Yang baru di versi 5', rows: [{ a: 'Export dan template jadi dalam sekejap' }, { a: 'Garis proses bergerak selama menunggu' }] }],
+    steps: ['Ketuk Buka editor skrip di bawah. Apps Script terbuka di tab baru.', 'Di menu kiri, buka Library (Libraries) › HartafolioInti. Pilih versi 5, lalu Simpan.', 'Klik Deploy › Kelola deployment (Manage deployments) › ikon pensil. Pada Versi pilih Versi baru (New version), lalu Deploy.', 'Kembali ke sini, lalu muat ulang halaman.'],
+    cta: { l: 'Buka editor skrip', href: true }
+  };
+  return { groups: [{ t: 'Versi', rows: [Object.assign({ b: 'Terbaru', bcls: BR }, terpasang)] }], cap: 'Hartafolio memeriksa versi baru setiap kali halaman ini dibuka.' };
+}
+class Component extends DCLogic {
+  renderVals() {
+    const C = CFG(this.props.mulai ?? 'terbaru');
+    const tones = { brand: 'var(--brand-soft)', gold: 'var(--gold-soft)', loss: 'var(--loss-soft)' };
+    const hasFooter = !!C.cta;
+    return {
+      theme: this.props.theme ?? 'light',
+      hasNotice: !!C.notice, noticeTxt: C.notice ? C.notice.t : '', noticeBg: C.notice ? tones[C.notice.tone] : '',
+      busy: !!C.busy,
+      groups: C.groups.map(g => ({ t: g.t, rows: g.rows.map((r, i) => ({ a: r.a, sub: r.sub || '', hasSub: !!r.sub, b: r.b || '', hasB: !!r.b, bcls: r.bcls || 'hf-badge', bt: i ? '1px solid var(--line)' : 'none' })) })),
+      hasSteps: !!C.steps, steps: (C.steps || []).map((t, i) => ({ n: String(i + 1), t })),
+      hasCap: !!C.cap, cap: C.cap || '',
+      hasFooter, ctaLabel: C.cta ? C.cta.l : '', ctaLink: !!(C.cta && C.cta.href), ctaBtn: !!(C.cta && !C.cta.href), retry: () => this.setState({}),
+      mainPb: hasFooter ? '24px' : 'calc(var(--safe-bottom) + 24px)'
+    };
+  }
+}
+</script>
+</body>
+</html>

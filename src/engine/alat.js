@@ -22,18 +22,21 @@
       { t: 'Data & akun', rows: [
         { a: 'Import / Export', b: '', bcls: BAD.share, href: '#/impor' },
         { a: 'Google Sheet', b: 'Terhubung', bcls: BAD.brand, href: '#/gsheet' },
-        { a: 'Pasang di layar HP', b: '', bcls: BAD.share, href: null, sheet: 'pwa' }] }
+        { a: 'Pasang di layar HP', b: '', bcls: BAD.share, href: null, sheet: 'pwa' },
+        { a: 'Pembaruan aplikasi', b: o.baru ? 'Versi ' + o.baru + ' tersedia' : (o.versi ? 'Versi ' + o.versi : ''), bcls: o.baru ? BAD.brand : BAD.share, href: '#/pembaruan' }] }
     ];
   }
 
-  function fromState(s) {
+  /** v = { versi: versi pustaka terpasang, baru: versi lebih baru yang sudah diketahui (0 = belum ada) }. */
+  function fromState(s, v) {
+    v = v || {};
     var K = root.HF.kelola, H = root.HF.hargaTerkini, P = s.pengaturan || {};
     var aktif = function (x) { return x.aktif !== false; };
     var perlu = K.fromState(s).A.filter(function (r) { return r.perlu; }).length;
     var live = H.fromState(s, {}).live;
     return { groups: groups({ hargaLive: live, piutang: (s.piutang || []).filter(function (p) { return (p.status || 'aktif') === 'aktif'; }).length, perluHarga: perlu,
       anggota: (s.anggota || []).filter(aktif).length, lokasi: (s.lokasi || []).filter(aktif).length,
-      nishob: root.HF.pengaturan.nilai(P, 'emas') + ' / ' + root.HF.pengaturan.nilai(P, 'perak') + ' g', mataUang: root.HF.pengaturan.muLabel(P), pengingat: P.pengingat_zakat !== 'tidak' && P.pengingat_zakat !== '00000' }) };
+      nishob: root.HF.pengaturan.nilai(P, 'emas') + ' / ' + root.HF.pengaturan.nilai(P, 'perak') + ' g', mataUang: root.HF.pengaturan.muLabel(P), pengingat: P.pengingat_zakat !== 'tidak' && P.pengingat_zakat !== '00000', versi: v.versi || 0, baru: v.baru || 0 }) };
   }
 
   var api = { fromState: fromState, groups: groups };

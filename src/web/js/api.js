@@ -115,6 +115,7 @@
       var m = (st.riwayatNilai || []).filter(function (r) { return r.anggota_id === 'IMPOR-' + batch; }).length; st.riwayatNilai = (st.riwayatNilai || []).filter(function (r) { return r.anggota_id !== 'IMPOR-' + batch; });
       save(); return Promise.resolve({ batch: batch, baris: n + m });
     },
+    apiPembaruanCek: function () { return Promise.resolve({ sekarang: { versi: 1, tanggal: '2026-12-01' }, terbaru: { versi: 1, tanggal: '2026-12-01', catatan: [] }, editor: '#' }); },
     apiPdf: function (html, nama) { return Promise.resolve({ file: nama + '.html', mime: 'text/html', data: root.btoa(unescape(encodeURIComponent(html))), ukuran: '1 KB' }); }, // dev: HTML apa adanya (PDF dibuat Google)
     apiSheetInfo: function () { return Promise.resolve({ nama: 'Hartafolio · Keluarga (dev)', url: '#' }); },
     apiZakatBatal: function (id) {

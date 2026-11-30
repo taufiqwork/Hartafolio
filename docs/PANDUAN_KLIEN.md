@@ -95,3 +95,15 @@ Pertanyaan lain: `[kontak Ticon]`.
 3. **Pembaruan aplikasi belum ada jalurnya.** CLAUDE.md menyebut library pusat, tetapi kode sekarang satu proyek. Setiap salinan harus di-deploy ulang dengan kode baru (clasp ke tiap salinan, atau tempel manual). Putuskan sebelum serah terima.
 4. **Cadangan belum diuji di Google:** menyalin Sheet, memindah ke folder, dan membuang yang lama memakai izin sempit; bila Google menolak, salinan tetap tersimpan di Drive utama dan ada catatan di Pengaturan.
 5. Aplikasi belum punya layar Alat, jadi pengaturan cadangan hanya lewat menu Sheet.
+
+---
+
+## Bagian 4. Memperbarui aplikasi (sekitar 1 menit, paling mudah dari komputer)
+
+Perbaikan dan fitur baru dirilis dari satu tempat. Data di Google Sheet Anda tidak ikut berubah.
+
+1. Di aplikasi, buka **Alat › Pembaruan aplikasi**. Bila ada versi baru, layar itu menyebut nomornya dan isinya.
+2. Ketuk **Buka editor skrip**. Apps Script terbuka di tab baru.
+3. Di menu kiri, buka **Library** (Libraries) › **HartafolioInti**. Pilih nomor versi yang disebut aplikasi, lalu **Simpan**.
+4. Klik **Deploy › Kelola deployment** (Manage deployments) › ikon pensil. Pada **Versi** pilih **Versi baru** (New version), lalu **Deploy**.
+5. Kembali ke aplikasi dan muat ulang halaman. Layar Pembaruan aplikasi sekarang menulis "Terbaru".
