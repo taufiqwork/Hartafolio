@@ -1,4 +1,4 @@
-# Status build (diperbarui 24 Nov 2026)
+# Status build (diperbarui 30 Nov 2026)
 
 Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/REGRESSION.md`, lalu `docs/BUILD_PLAN.md`.
 
@@ -46,8 +46,11 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 3. Beranda: kartu total (3 tingkat), sparkline, donut per kelas, daftar, banner zakat/piutang dan lonceng, kartu "Harga terkini". Data dari `apiState()`; hitungan dari `HF.ledger`, `HF.valuation`, `HF.zakat`, `HF.piutang`.
 4. Tiap layar: bandingkan dengan board mockup (state kosong, error, sheet, toast ikut), jalankan `npm test`, catat di CHANGELOG, commit.
 
-## Belum ada di kode (jadwal tahap berikutnya)
-Harga terkini (11-Harga, layar tampilan harga; pengambilan harganya sudah ada sejak 28 Nov), trigger snapshot bulanan, Riwayat_Nilai, laporan, import/export template, tablet/desktop, uji salin ke 2–3 akun, panduan setup dan video.
+## Sudah dibangun 30 Nov 2026 (web app @50)
+Semua layar HP sudah ada: Rupiah sebagai kas, Zakat mal, Piutang, Laporan + nilai bulanan otomatis, Import / Export + file export, Google Sheet. Rincian dan beda dari board: `docs/CHANGELOG.md` 30 Nov. Belum diuji di Google sungguhan.
+
+## Belum ada di kode
+Pengiriman pengingat (zakat dan piutang), alur Gabungkan / Tambah anggota saat import (board 10-Import-4j sampai 4t), Ganti sheet dan Keluar dari akun Google (bentrok dengan arsitektur, menunggu keputusan Ticon), tablet/desktop, uji salin ke 2–3 akun, panduan setup dan video.
 
 ## Urusan sesi desain (bukan tugas build; laporkan ke Ticon bila ketemu)
 - DATA_MODEL.md masih menulis 5 kelas aset dan kolom v1 di beberapa tempat.
