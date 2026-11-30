@@ -84,6 +84,21 @@
       s.zakatBayar = st.zakatBayar.concat([r.bayar]); if (r.trx) { s.transaksi = st.transaksi.concat([r.trx]); }
       save(); return Promise.resolve(r);
     },
+    /* Piutang: aturan sama dengan src/gas/Piutang.js lewat HF.piutangCatat. */
+    piutangO: function (trxId) { var n = new Date(), p2 = function (x) { return ('0' + x).slice(-2); }, now = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate()) + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes()); return { hariIni: now.slice(0, 10), jam: now.slice(11), now: now, trxId: trxId }; },
+    piutangS: function () { var s = load(); s.transaksi = s.transaksi || []; s.piutang = s.piutang || []; return { s: s, st: { transaksi: s.transaksi, aset: s.aset || root.HF.catalog.all(), anggota: s.anggota, lokasi: s.lokasi, piutang: s.piutang } }; },
+    apiPiutangTambah: function (d, trxId) {
+      var x = dev.piutangS(), r = root.HF.piutangCatat.tambah(x.st, d, dev.piutangO(trxId)); if (r.error) return fail(r.error);
+      x.s.piutang.push(r.piutang); x.s.transaksi.push(r.trx); save(); return Promise.resolve(r);
+    },
+    apiPiutangTerima: function (id, jumlah, lokasiId, trxId) {
+      var x = dev.piutangS(), r = root.HF.piutangCatat.terima(x.st, id, jumlah, lokasiId, dev.piutangO(trxId)); if (r.error) return fail(r.error);
+      x.s.transaksi.push(r.trx); if (r.patch) x.s.piutang.forEach(function (p) { if (p.piutang_id === id) Object.assign(p, r.patch); }); save(); return Promise.resolve(r);
+    },
+    apiPiutangRencana: function (id, d) {
+      var x = dev.piutangS(), r = root.HF.piutangCatat.rencana(x.st, id, d, dev.piutangO('')); if (r.error) return fail(r.error);
+      x.s.piutang.forEach(function (p) { if (p.piutang_id === id) Object.assign(p, r.patch); }); save(); return Promise.resolve(r);
+    },
     apiZakatBatal: function (id) {
       var s = load(), r = root.HF.zakatBayar.batal({ zakatBayar: s.zakatBayar || [] }, id);
       if (r.error) return fail(r.error);

@@ -23,7 +23,7 @@
   function banner(d) {
     var b = att(d).banner; if (!b) return '';
     return '<section role="status" aria-label="' + b.label + '" class="br-banner" style="background: ' + b.bg + '; border: 1.5px solid ' + b.bd + ';"><span class="br-bn-tile" style="background: ' + b.tile + ';">' + svg(b.icon, 22) + '</span>' +
-      '<span class="br-bn-title">' + esc(b.title) + '</span><span class="caption br-bn-desc">' + esc(b.desc) + '</span><a class="' + b.btnCls + ' br-bn-btn" ' + (b.label === 'Pengingat zakat' ? 'href="#/zakat"' : 'aria-disabled="true"') + '>' + esc(b.cta) + '</a></section>';
+      '<span class="br-bn-title">' + esc(b.title) + '</span><span class="caption br-bn-desc">' + esc(b.desc) + '</span><a class="' + b.btnCls + ' br-bn-btn" ' + (b.label === 'Pengingat zakat' ? 'href="#/zakat"' : 'href="#/piutang"') + '>' + esc(b.cta) + '</a></section>';
   }
   /** Lembar lonceng, scrim, dan toast: elemen di atas layar, ditambahkan setelah menu bawah. */
   function overlays(d) {
@@ -33,7 +33,7 @@
       h += '<div class="hf-scrim" data-act="close-bell"></div><div class="hf-sheet br-sheet" role="dialog" aria-label="Perlu perhatian"><span class="hf-sheet-handle" aria-hidden="true"></span>' +
         '<div class="hf-sheet-headrow"><span class="heading">Perlu perhatian</span>' + (a.badge ? '<span class="hf-attn-count">' + a.badge + '</span>' : '') + '</div><div class="br-notes">' +
         a.notes.map(function (n) {
-          return '<a class="hf-notif" ' + (/^Zakat/.test(n.t) ? 'href="#/zakat"' : 'aria-disabled="true"') + '><span class="hf-notif-tile ' + n.tcls + '">' + svg(n.icon, 20) + '</span><span class="br-notif-tx"><span class="hf-notif-title">' + esc(n.t) + '</span><span class="hf-notif-desc">' + esc(n.d) + '</span></span>' + svg(['m9 18 6-6-6-6'], 20).replace('aria-hidden="true"', 'aria-hidden="true" class="br-notif-go"') + '</a>';
+          return '<a class="hf-notif" ' + (/^Zakat/.test(n.t) ? 'href="#/zakat"' : /iutang|Cicilan/.test(n.t) ? 'href="#/piutang"' : 'aria-disabled="true"') + '><span class="hf-notif-tile ' + n.tcls + '">' + svg(n.icon, 20) + '</span><span class="br-notif-tx"><span class="hf-notif-title">' + esc(n.t) + '</span><span class="hf-notif-desc">' + esc(n.d) + '</span></span>' + svg(['m9 18 6-6-6-6'], 20).replace('aria-hidden="true"', 'aria-hidden="true" class="br-notif-go"') + '</a>';
         }).join('') +
         (a.notes.length ? '' : '<div class="br-allok"><span class="su-empty-ico">' + svg(['M20 6 9 17l-5-5'], 24) + '</span><span class="heading">Semua beres</span><span class="su-empty-note">Tidak ada yang perlu diperhatikan sekarang.</span></div>') + '</div></div>';
     }

@@ -11,7 +11,7 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
@@ -70,7 +70,7 @@
     hapus: function (id) { return kirimKoreksi('apiTransaksiHapus', id, 'hapus', null); },
     pulihkan: function (id) { return kirimKoreksi('apiTransaksiPulihkan', id, 'pulihkan', null); }
   };
-  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat', zakatDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
+  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat', zakatDari = 'alat', piutangDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
   var tokoHapus = null; // id transaksi yang baru dihapus dari layar Ubah: Riwayat menampilkan toast Pulihkan
   function openCatat(ubah) {
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
@@ -211,6 +211,21 @@
     HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
+  /* Piutang (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan) atau data nyata (apiState). Tulis lewat apiPiutangTambah, apiPiutangTerima, apiPiutangRencana. */
+  function renderPiutang() {
+    var el = document.getElementById('app'), seq = ++loadSeq, dari = piutangDari;
+    document.title = 'Piutang · Hartafolio';
+    if (demoParam !== null) return HF.piutangScreen.mount(el, { vals: function (ui) { return HF.piutangDemo.vals(demoParam, ui); } });
+    var ready = function (s) {
+      appState = s;
+      if (route() !== 'piutang' || seq !== loadSeq) return;
+      HF.piutangScreen.mount(el, HF.piutangLayar.real(s, dari, { ubah: function (s2) { appState = s2; } }));
+    };
+    if (appState) return ready(appState);
+    el.innerHTML = HF.setup.splash();
+    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+  }
+
   /* Zakat mal (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan&dari=beranda) atau data nyata (apiState). Tulis lewat apiZakatBayar, apiZakatBatal, apiPengaturanUbah. */
   function renderZakat() {
     var el = document.getElementById('app'), seq = ++loadSeq, dari = zakatDari;
@@ -292,6 +307,7 @@
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
+    if (r === 'piutang') { piutangDari = asal(['alat', 'beranda'], 'alat'); lastTab = r; return renderPiutang(); }
     if (r === 'zakat') { zakatDari = asal(['alat', 'beranda'], 'alat'); lastTab = r; return renderZakat(); }
     if (r === 'nishob') { nishobDari = asal(['alat', 'zakat'], 'alat'); lastTab = r; return renderNishob(); }
     if (r === 'anggota' || r === 'lokasi') { lastTab = r; return renderMaster(r); }

@@ -11,7 +11,7 @@
   function groups(o) {
     return [
       { t: 'Pasar', rows: [{ a: 'Harga terkini', b: o.hargaLive ? 'Live' : 'Tertunda', bcls: o.hargaLive ? BAD.brand : BAD.loss, href: '#/harga' }] },
-      { t: 'Catatan', rows: [{ a: 'Piutang', b: o.piutang + ' aktif', bcls: BAD.share, href: null }] },
+      { t: 'Catatan', rows: [{ a: 'Piutang', b: o.piutang + ' aktif', bcls: BAD.share, href: '#/piutang' }] },
       { t: 'Data', rows: [
         { a: 'Kelola aset', b: o.perluHarga ? o.perluHarga + ' perlu harga' : '', bcls: o.perluHarga ? BAD.loss : BAD.share, href: '#/kelola' },
         { a: 'Anggota', b: String(o.anggota), bcls: BAD.share, href: '#/anggota' }, { a: 'Lokasi', b: String(o.lokasi), bcls: BAD.share, href: '#/lokasi' }] },
