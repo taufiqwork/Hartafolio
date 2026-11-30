@@ -60,7 +60,7 @@
       ok = !!nama && (fm.owner || !!v.rel);
     } else if (fm.k === 'aset') {
       var j = v.jenis || null, units = j ? MU[j] : [], sat = units.indexOf(v.sat) >= 0 ? v.sat : (units[0] || null), zak = j === 'Emas' || j === 'Perak';
-      title = 'Aset manual'; desc = 'Untuk aset tanpa harga pasar, misalnya emas perhiasan. Harganya Anda isi sendiri.'; primary = 'Tambah aset';
+      title = 'Aset manual'; desc = fm.desc || 'Untuk aset tanpa harga pasar, misalnya emas perhiasan. Harganya Anda isi sendiri.'; primary = 'Tambah aset';
       opts = JA.map(function (o) { return { l: o[1], sub: o[2], ik: o[0] }; });
       fields.push(input('nama', 'Nama', 'Misalnya Emas perhiasan', '', v.nama));
       fields.push(select('jenis', 'Jenis', 'Pilih jenis aset', !j ? 'Menentukan cara aset ini dihitung untuk zakat mal.' : (zak ? j + ' dihitung untuk zakat mal dengan nishob ' + (j === 'Emas' ? '85' : '595') + ' g, fisik maupun digital.' : 'Tidak dihitung untuk zakat mal. Zakat hanya dari emas dan perak.'), v.jenis, fm.pk === 'jenis'));

@@ -11,7 +11,7 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var bulanP = null, ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
@@ -212,6 +212,21 @@
     HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
+  /* Alat › Import / Export: data contoh (?demo=keadaan) atau data nyata (HF.imporLayar: baca file, periksa, simpan, urungkan, export). */
+  function renderImpor() {
+    var el = document.getElementById('app'), seq = ++loadSeq;
+    document.title = 'Import / Export · Hartafolio';
+    if (demoParam !== null) return HF.imporScreen.mount(el, { vals: function (ui) { return HF.imporDemo.vals(demoParam, ui); } });
+    var ready = function (s) {
+      appState = s;
+      if (route() !== 'impor' || seq !== loadSeq) return;
+      HF.imporScreen.mount(el, HF.imporLayar.real(s, { ubah: function (s2) { appState = s2; } }));
+    };
+    if (appState) return ready(appState);
+    el.innerHTML = HF.setup.splash();
+    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+  }
+
   /* Laporan dan Rincian bulan (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan) atau data nyata (apiState: Snapshot,
      Riwayat_Nilai, nilai hari ini). Export lewat apiEkspor. */
   function renderLaporan(isBulan) {
@@ -222,7 +237,7 @@
       appState = s;
       if (route() !== (isBulan ? 'bulan' : 'laporan') || seq !== loadSeq) return;
       HF.laporanScreen.mount(el, { bulan: isBulan, vals: function (ui) { return isBulan ? HF.laporan.bulan(s, p, ui) : HF.laporan.fromState(s, ui, { dari: dari }); },
-        on: { ekspor: function (e) { return HF.api.call('apiEkspor', e); } } });
+        on: { ekspor: function (e) { return HF.api.call('apiEkspor', e).then(HF.unduh.simpan); } } });
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
@@ -325,6 +340,7 @@
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
+    if (r === 'impor') { lastTab = r; return renderImpor(); }
     if (r === 'laporan') { laporanDari = asal(['alat', 'beranda'], laporanDari); lastTab = r; return renderLaporan(false); }
     if (r === 'bulan') { lastTab = r; return renderLaporan(true); }
     if (r === 'piutang') { piutangDari = asal(['alat', 'beranda'], 'alat'); lastTab = r; return renderPiutang(); }

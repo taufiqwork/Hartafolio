@@ -20,7 +20,7 @@
         { a: 'Nishob emas / perak', b: o.nishob, bcls: BAD.share, href: '#/nishob' },
         { a: 'Pengingat zakat', b: o.pengingat ? 'Aktif' : 'Mati', bcls: o.pengingat ? BAD.brand : BAD.share, href: '#/pengingat' }] },
       { t: 'Data & akun', rows: [
-        { a: 'Import / Export', b: '', bcls: BAD.share, href: null },
+        { a: 'Import / Export', b: '', bcls: BAD.share, href: '#/impor' },
         { a: 'Google Sheet', b: 'Terhubung', bcls: BAD.brand, href: null },
         { a: 'Pasang di layar HP', b: '', bcls: BAD.share, href: null, sheet: 'pwa' }] }
     ];

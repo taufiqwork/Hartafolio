@@ -188,6 +188,14 @@ export const laporan = [['', 'default'], ['-2a-Triwulan', 'triwulan'], ['-2b-Men
 export const laporanFrames = [MF('07-Laporan', 'laporan', 'buka-export', KLIKI('Export'), AT, 'default'), MF('07-Laporan', 'laporan', 'menu-anggota', KLIKI('Semua anggota'), AT, 'default'),
   MF('07-Laporan', 'laporan', 'triwulan', KLIKI('Triwulan'), [0, 100, 300, 800], 'default'), MF('07-Laporan', 'laporan', 'pilih-okt', `document.querySelectorAll('.hf-barcol')[4].click();await new Promise(r=>setTimeout(r,80));`, AT, 'default')];
 
+
+// Alat › Import / Export (10-Import*, board utama ALAT): satu board per keadaan `mulai`.
+export const impor = [['', 'belum'], ['-2k-Template', 'template'], ['-2a-File-Dipilih', 'file'], ['-2b-Membaca-File', 'membaca'], ['-2e-Periksa', 'periksa'], ['-2f-Lengkapi-Aset', 'lengkapi'], ['-2g-Periksa-Lengkap', 'siap'],
+  ['-2h-Menyimpan', 'menyimpan'], ['-2i-Selesai', 'selesai'], ['-2j-Diurungkan', 'diurungkan'], ['-3a-Export', 'export'], ['-3c-Export-Ringkasan', 'export-ringkasan'], ['-3e-Export-Membuat', 'export-membuat'],
+  ['-3b-Export-Selesai', 'export-berhasil'], ['-3d-Export-Berhasil', 'export-berhasil-ringkasan'], ['-3f-Export-Gagal', 'export-gagal'],
+  ['-4g-File-Kosong', 'file-kosong'], ['-4h-Bukan-Template', 'bukan-template'], ['-4i-Tidak-Terbaca', 'tidak-terbaca']]
+  .map(([id, m]) => ({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }));
+
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
@@ -250,5 +258,5 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames, ...impor
 ];

@@ -99,6 +99,24 @@
       var x = dev.piutangS(), r = root.HF.piutangCatat.rencana(x.st, id, d, dev.piutangO('')); if (r.error) return fail(r.error);
       x.s.piutang.forEach(function (p) { if (p.piutang_id === id) Object.assign(p, r.patch); }); save(); return Promise.resolve(r);
     },
+    /* Import / Export di dev: aturan sama (HF.impor); file export dev berupa CSV karena .xlsx dibuat Google di server. */
+    apiImpor: function (book, opt) {
+      var st = load(), n = new Date(), p2 = function (x) { return ('0' + x).slice(-2); }, now = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate()) + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes());
+      st.aset = st.aset || root.HF.catalog.all(); st.transaksi = st.transaksi || []; st.riwayatNilai = st.riwayatNilai || [];
+      var h = root.HF.impor.analisis(st, book, opt || {}); if (h.masalah) return fail('Ini bukan template Hartafolio.');
+      var r = root.HF.impor.baris(st, h, { now: now, batch: (opt && opt.batch) || 'DEV' });
+      st.aset = st.aset.concat(r.aset); st.transaksi = st.transaksi.concat(r.trx); st.riwayatNilai = st.riwayatNilai.concat(r.nilai);
+      st.harga = st.harga || { terakhir: {}, kursSeries: [] }; r.harga.forEach(function (x) { st.harga.terakhir[x.aset_id] = x; });
+      st.pengaturan.impor_terakhir = (opt && opt.batch) + '|' + now; save();
+      return Promise.resolve({ batch: opt && opt.batch, trx: r.trx.length, nilai: r.nilai.length, aset: r.aset.length, saldoAwal: r.trx.filter(function (t) { return t.jenis === 'Saldo awal'; }).length, gagal: r.gagal });
+    },
+    apiImporUrungkan: function (batch) {
+      var st = load(), n = 0; (st.transaksi || []).forEach(function (t) { if (String(t.trx_id).indexOf('-IM' + batch) >= 0 && t.status !== 'dihapus') { t.status = 'dihapus'; n++; } });
+      var m = (st.riwayatNilai || []).filter(function (r) { return r.anggota_id === 'IMPOR-' + batch; }).length; st.riwayatNilai = (st.riwayatNilai || []).filter(function (r) { return r.anggota_id !== 'IMPOR-' + batch; });
+      save(); return Promise.resolve({ batch: batch, baris: n + m });
+    },
+    apiEkspor: function (E) { return dev.apiState().then(function (s) { var sh = root.HF.berkas.dataLengkap(s)[0]; return { file: 'Hartafolio-dev-' + (E.jenis || 'export') + '.csv', mime: 'text/csv', data: root.btoa(unescape(encodeURIComponent(root.HF.berkas.csv(sh)))), ukuran: '1 KB' }; }); },
+    apiTemplate: function () { return Promise.resolve({ file: 'Hartafolio-Template-dev.csv', mime: 'text/csv', data: root.btoa(root.HF.berkas.TRX.join(',')), ukuran: '1 KB' }); },
     apiZakatBatal: function (id) {
       var s = load(), r = root.HF.zakatBayar.batal({ zakatBayar: s.zakatBayar || [] }, id);
       if (r.error) return fail(r.error);
