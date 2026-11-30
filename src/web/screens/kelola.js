@@ -3,6 +3,7 @@
    gagal = kembali ke keadaan sebelumnya dan pesan. Pembaruan di tempat lewat HF.morph (lembar masuk memutar animasinya sekali). */
 (function (root) {
   'use strict';
+  var tok = 0; // tanda pemilik #app (HF.listen.own): timer dan jawaban server tidak menggambar bila layar sudah berganti
   var F = root.HF.setupForm, esc = F.esc, K = root.HF.kelola;
   var SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var BACK = '<svg ' + SV + ' width="20" height="20"><path d="m15 18-6-6 6-6"></path></svg>';
@@ -103,7 +104,7 @@
   }
 
   function html() { return head() + main(K.list(M.data)) + foot() + overlays(); }
-  function paint() { root.HF.morph(elRef, html()); }
+  function paint() { if (!root.HF.listen.mine(elRef, tok)) return; root.HF.morph(elRef, html()); }
 
   function say(t, ms) { ui.toast = t; clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = ''; if (elRef && elRef.querySelector('.hf-scroll')) paint(); }, ms || 4000); }
   function today() { var n = new Date(), p = function (x) { return ('0' + x).slice(-2); }; return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()); }
@@ -211,7 +212,7 @@
     if (m.toast) ui.toast = m.toast;
     if (ui.sheet === 'manual') A['add-manual']();
     el.innerHTML = html();
-    root.HF.listen.reset(el);
+    root.HF.listen.reset(el); tok = root.HF.listen.own(el);
     root.HF.listen.on(el, 'click', function (e) {
       var t = e.target.closest('[data-act]'); if (!t || !el.contains(t) || t.disabled) return;
       var a = t.getAttribute('data-act'), v = t.getAttribute('data-v'); if (v === null) v = t.getAttribute('data-val');

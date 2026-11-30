@@ -10,7 +10,7 @@
   var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>';
 
   var ui = { aM: null, aL: null, lokOpen: false };
-  var model = null, nav = '', saved = null, elRef = null;
+  var model = null, nav = '', saved = null, elRef = null, tok = 0; // tok: tanda pemilik #app (HF.listen.own)
 
   function head(v) {
     var kelola = v.hasRows ? '<a class="hf-btn hf-btn-sm" href="#/kelola" aria-label="Kelola aset' + (v.perluHarga ? ', ' + v.perluHarga + ' aset perlu harga' : '') + '" style="position: relative; flex: none;">' + GEAR + 'Kelola' +
@@ -39,10 +39,10 @@
       (v.lokOpen ? '<ul class="hf-select-menu" role="listbox" aria-label="Lokasi" style="left: auto; right: 0; min-width: 230px; box-sizing: content-box;">' + v.lokOpts.map(function (o) {
         return '<li><button class="hf-select-opt" type="button" role="option" aria-selected="' + o.sel + '" data-act="opt" data-v="' + esc(o.val || '') + '"><span><span class="sc-interp">' + esc(o.l) + '</span></span><span class="hf-sub"><span class="sc-interp">' + esc(o.v) + '</span></span></button></li>'; }).join('') + '</ul>' : '') + '</div></div>';
     h += v.groups.map(group).join('');
-    if (v.hasRows) h += '<p style="margin: 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--ink-muted);">Ada aset lama yang belum tercatat? <a href="#/catat" style="font-weight: 600;">Catat saldo awal</a>.</p>';
+    if (v.hasRows) h += '<p style="margin: 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--ink-muted);">Ada aset lama yang belum tercatat? <a href="#/saldo-awal" style="font-weight: 600;">Catat saldo awal</a>.</p>';
     if (v.empty) h += '<section class="hf-card" style="padding: 24px 16px; gap: 12px; justify-items: center; text-align: center;" aria-label="Belum ada aset"><span style="width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);">' + STACK + '</span>' +
       '<span class="heading">Belum ada aset</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Catat saldo awal tiap aset, satu per satu.</span>' +
-      '<a class="hf-btn hf-btn-primary hf-btn-block" href="#/catat">' + PLUS + 'Catat aset pertama</a></section>';
+      '<a class="hf-btn hf-btn-primary hf-btn-block" href="#/saldo-awal">' + PLUS + 'Catat aset pertama</a></section>';
     return h + '</main>';
   }
 
@@ -59,8 +59,8 @@
   function mount(el, m, navHtml) {
     nav = navHtml; model = m; elRef = el; if (m.saved) saved = m.saved;
     ui = Object.assign({ aM: null, aL: null, lokOpen: false }, m.ui || {});
-    function paint() { root.HF.morph(el, html(model)); }
-    el.innerHTML = html(m);
+    function paint() { if (root.HF.listen.mine(el, tok)) root.HF.morph(el, html(model)); }
+    el.innerHTML = html(m); tok = root.HF.listen.own(el);
     el.onclick = function (e) {
       var t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
       var a = t.getAttribute('data-act'), v = t.getAttribute('data-v');
@@ -76,7 +76,7 @@
   /** Toast sementara (mis. setelah Catat menyimpan). Boleh dipanggil sebelum layar terpasang: tampil saat dipasang. */
   function flash(t) {
     saved = t; clearTimeout(flash.t);
-    flash.t = setTimeout(function () { saved = null; if (elRef && model && elRef.querySelector('.hf-scroll')) root.HF.morph(elRef, html(model)); }, t && t.on ? 12000 : 4000);
+    flash.t = setTimeout(function () { saved = null; if (model && root.HF.listen.mine(elRef, tok)) root.HF.morph(elRef, html(model)); }, t && t.on ? 12000 : 4000);
   }
 
   root.HF = root.HF || {};

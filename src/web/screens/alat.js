@@ -2,6 +2,7 @@
    Baris yang layarnya belum dibangun tampil sama tetapi tidak bisa diketuk (aria-disabled) sampai layarnya ada. */
 (function (root) {
   'use strict';
+  var tok = 0; // tanda pemilik #app (HF.listen.own): timer dan jawaban server tidak menggambar bila layar sudah berganti
   var esc = root.HF.setupForm.esc;
   var SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var CHEV = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--ink-muted);"><path d="m9 18 6-6-6-6"></path></svg>';
@@ -39,7 +40,7 @@
       (ui.toast ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);">' + esc(ui.toast) + '</div>'
         : (saved ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>' + esc(saved.text) + '</span>' + (saved.act ? '<a class="hf-btn hf-btn-sm hf-btn-on-ink" href="#/riwayat" style="flex: none;">' + esc(saved.act) + '</a>' : '') + '</div>' : ''));
   }
-  function paint() { root.HF.morph(elRef, page()); }
+  function paint() { if (!root.HF.listen.mine(elRef, tok)) return; root.HF.morph(elRef, page()); }
   function say(t) { ui.toast = t; clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = ''; if (elRef) paint(); }, 4000); }
   var A = {
     sheet: function (t) { var P = root.HF.pengaturan; ui.sheet = t.getAttribute('data-s'); ui.opt = Math.max(0, P.MU.map(function (m) { return m[0]; }).indexOf(P.muKedua(M.pengaturan))); },
@@ -65,7 +66,7 @@
     M = m; elRef = el; navHtml = nav; ui = Object.assign({ sheet: null, opt: 0, toast: '' }, m.ui || {});
     if (ui.saved) { saved = ui.saved; }
     el.innerHTML = page();
-    root.HF.listen.reset(el);
+    root.HF.listen.reset(el); tok = root.HF.listen.own(el);
     root.HF.listen.on(el, 'click', function (e) {
       var t = e.target.closest('[data-act]'); if (!t || !el.contains(t) || t.disabled) return;
       var a = A[t.getAttribute('data-act')]; if (!a) return; a(t); paint();
