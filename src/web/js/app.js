@@ -413,7 +413,7 @@
     /* Harga segar saat dibuka (server membatasi: paling sering tiap 30 menit). Layar yang memakai harga digambar ulang bila ada yang baru. */
     if (demoParam === null && !HF.api.isDev) HF.api.call('apiHargaSegarkan').then(function (r) {
       if (!r || !r.diperbarui) return;
-      appState = null;
+      if (appState && r.harga) appState = Object.assign({}, appState, { harga: r.harga }); else appState = null; // hanya harga yang berganti
       if (['beranda', 'aset'].indexOf(route()) >= 0) render();
     }).catch(function () { /* harga yang ada tetap dipakai */ });
   }
@@ -430,7 +430,7 @@
   }
   if (demoParam !== null) startShell(); // data contoh: langsung ke aplikasi
   else if (!hold) HF.api.call('apiBootState').then(function (s) {
-    if (s.pengaturan && s.pengaturan.setup_selesai === 'ya') startShell();
+    if (s.pengaturan && s.pengaturan.setup_selesai === 'ya') { if (s.state) appState = s.state; startShell(); } // keadaan penuh ikut dikirim: tanpa apiState kedua
     else openSetup(s);
   }).catch(function (e) {
     app.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message);

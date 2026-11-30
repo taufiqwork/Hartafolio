@@ -11,6 +11,7 @@
   /* v dalam juta Rupiah. Sampai 999,9 jt: "Rp 174,2 jt". Mulai 1.000 jt ditulis miliar "Rp 7,56 M" (triliun "T"), sama dengan
      HF.format.rupiahShort. Dulu 7,56 miliar tampil "Rp 7560,0 jt": tanpa titik ribuan dan bukan satuan miliar. */
   function jt(v) {
+    if (v !== 0 && Math.abs(v) < 0.05) { var r = Math.round(Math.abs(v) * 1e6); return (v < 0 ? '−' : '') + 'Rp ' + String(r).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); } // di bawah Rp 50.000 "Rp 0,0 jt" menyesatkan (15 JPY = Rp 1.724)
     if (Math.round(Math.abs(v) * 10) / 10 < 1000) return 'Rp ' + v.toFixed(1).replace('.', ',') + ' jt';
     var x = Math.abs(v) / 1000, u = 'M';
     if (x >= 1000) { x /= 1000; u = 'T'; }

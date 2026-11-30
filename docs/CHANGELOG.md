@@ -451,3 +451,9 @@
 - Piutang (uji Google, pinjaman Rupiah): kolom jumlah kini memakai titik ribuan ("2.000.000"), seperti Catat. Untuk Rupiah: contoh "1.000.000" (bukan "5"), dan teks "× Rp 1", "dinilai Rp 1", "dengan harga hari ini" tidak tampil lagi ("Dalam Rupiah, nilainya tetap.").
 - Piutang lunas sesudah rencana diubah: "Rencana pelunasan" memakai rencana tersimpan (mis. "Sekali bayar · 28 Feb 2027"), bukan tanggal-tanggal pembayaran.
 - Pemeriksaan piksel penuh sesudah perbaikan ini: 319/319 lulus. 175 uji lulus.
+
+## 30 Nov 2026 · Hal kecil dari uji Google + kecepatan buka
+- **Buka aplikasi lebih cepat.** Diukur di log Executions: buka = doGet 0,9 dtk + apiBootState 3,8 dtk + apiState 7,1 dtk berurutan; bila harga ikut diperbarui, apiState kedua 5–7 dtk (total sampai 25 dtk). Perubahan: (1) `apiBootState` mengirim seluruh keadaan bila setup selesai, jadi tidak ada apiState kedua saat buka; (2) `Repo_read_` membaca header + isi dalam satu panggilan `getDataRange` (dulu empat panggilan per tab), tab dicari sekali per eksekusi; (3) `apiHargaSegarkan` mengirim harga baru, klien hanya mengganti harga (tanpa memuat ulang semua tab); (4) `Repo_prices_` tidak lagi membaca seluruh tab Harga karena Rupiah/Dolar AS yang memang tidak punya baris harga sendiri. Waktu baru: lihat laporan uji.
+- Nilai di bawah Rp 50.000 tidak lagi tampil "Rp 0,0 jt": 15 JPY = "Rp 1.724" (Aset, Beranda).
+- Tombol tanggal Catat menulis tahun bila bukan tahun ini: "Pakai 3 Nov 2025 · 17.57".
+- Piutang, pembayaran terakhir: langkah 4 "Piutang ini lunas. Pengingat berhenti." (bukan "Pengingat berikutnya diatur otomatis"). Disetujui Ticon.

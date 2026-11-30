@@ -66,7 +66,7 @@ function apiHargaSegarkan(paksa) {
     if (t && Date.now() - new Date(t[1] + 'T' + t[2] + ':00+07:00').getTime() < (paksa ? HARGA_PAKSA_MENIT : HARGA_SEGAR_MENIT) * 60000) return { diperbarui: false, alasan: 'baru' };
     var r = Harga_perbarui_();
     try { Snapshot_catat_(); } catch (e3) { /* dicoba lagi saat pembaruan berikutnya */ }
-    return { diperbarui: r.baris > 0, waktu: r.waktu, gagal: r.gagal };
+    return { diperbarui: r.baris > 0, waktu: r.waktu, gagal: r.gagal, harga: r.baris > 0 ? Repo_prices_() : null }; // harga baru ikut dikirim: klien tidak perlu memuat ulang semua tab
   } catch (e) {
     try { Cadangan_set_('harga_terakhir', Master_now_() + ' GAGAL: ' + (e && e.message), 'Pembaruan harga otomatis terakhir'); } catch (e2) { /* tidak ada yang bisa dicatat */ }
     return { diperbarui: false, alasan: 'galat' };

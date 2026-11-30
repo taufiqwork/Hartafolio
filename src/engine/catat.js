@@ -165,7 +165,7 @@
       q: q, pv: pv, fee: fee, hasFee: hasFee, cur: cur, pay: pay, payOpts: payOpts, pc: pc, pl: pl, kv: kvS || (rateAuto != null ? fmt(rateAuto, 0) : ''), kvManual: !!kvS && hasAuto, kvLive: !kvS && isToday && rateAuto != null && cur !== 'IDR',
       kvPad: kvS && hasAuto ? '48px' : '12px', kursNote: kvS ? 'Diisi manual' : (!hasAuto ? 'Isi sendiri, kurs otomatis belum tersedia' : (isToday ? 'Real-time · ' + p2(now.hh) + '.' + p2(now.mm) : 'Rata-rata ' + kTgl)),
       showKurs: cur !== 'IDR', rate: rate, kursManualFlag: !!kvS || !hasAuto,
-      dd: dd, dm: dm, dy: dy, hh: hh, mm: mm, isToday: isToday, tglTxt: tglTxt, tglAwal: tglTxt.replace(/ · .*/, ''), tglBtn: 'Pakai ' + (isToday ? 'hari ini' : dd + ' ' + BULAN[dm - 1]) + ' · ' + p2(hh) + '.' + p2(mm),
+      dd: dd, dm: dm, dy: dy, hh: hh, mm: mm, isToday: isToday, tglTxt: tglTxt, tglAwal: tglTxt.replace(/ · .*/, ''), tglBtn: 'Pakai ' + (isToday ? 'hari ini' : dd + ' ' + BULAN[dm - 1] + (dy !== now.y ? ' ' + dy : '')) + ' · ' + p2(hh) + '.' + p2(mm),
       cal: cal, kTgl: kTgl,
       sheet: sheet, sq: sq, cat: cat, kat: kat, fam: fam,
       qErr: qErr, payErr: payErr, invalid: !!invalid, incomplete: !!incomplete, nErr: nErr, tried: !!st.tried, missing: miss, missOn: !!(st.tried && miss.length), missTxt: 'Lengkapi dulu: ' + miss.join(', ') + '.',

@@ -136,7 +136,10 @@ function apiPengaturanUbah(kunci, nilai) {
 
 /** Data ringan untuk membuka aplikasi (3 tab, bukan 9): penanda Setup, anggota, lokasi. apiState lengkap dipakai layar yang butuh semuanya. */
 function apiBootState() {
-  return { pengaturan: Repo_settings_(), anggota: Repo_read_('Anggota'), lokasi: Repo_read_('Lokasi') };
+  // Setup sudah selesai: kirim seluruh keadaan sekaligus, supaya aplikasi tidak menunggu apiState lagi (hemat satu panggilan ±3-7 detik).
+  var P = Repo_settings_();
+  if (P.setup_selesai === 'ya') { var s = apiState(); return { pengaturan: s.pengaturan, anggota: s.anggota, lokasi: s.lokasi, state: s }; }
+  return { pengaturan: P, anggota: Repo_read_('Anggota'), lokasi: Repo_read_('Lokasi') };
 }
 
 /**
