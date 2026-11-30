@@ -450,3 +450,4 @@
 - Zakat dari aset: jumlah gram dibulatkan 6 desimal. Sebelumnya Rp yang dibulatkan ke rupiah membuat transaksi tercatat 2,49999993 g, bukan 2,5 g. Uji baru.
 - Piutang (uji Google, pinjaman Rupiah): kolom jumlah kini memakai titik ribuan ("2.000.000"), seperti Catat. Untuk Rupiah: contoh "1.000.000" (bukan "5"), dan teks "× Rp 1", "dinilai Rp 1", "dengan harga hari ini" tidak tampil lagi ("Dalam Rupiah, nilainya tetap.").
 - Piutang lunas sesudah rencana diubah: "Rencana pelunasan" memakai rencana tersimpan (mis. "Sekali bayar · 28 Feb 2027"), bukan tanggal-tanggal pembayaran.
+- Pemeriksaan piksel penuh sesudah perbaikan ini: 319/319 lulus. 175 uji lulus.

@@ -186,3 +186,13 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 ## Google Sheet
 - [ ] `npm run pixel` untuk `17-Google-Sheet*` (8 board) dan `gsheetFrames` (2 animasi) = 0 px.
 - [ ] Data nyata: nama Sheet dan "Buka di Google Sheet" dari `apiSheetInfo`; baris Ganti sheet dan Keluar tidak tampil (lihat CHANGELOG).
+
+## Saldo awal dan layar bersama #app (uji Google 30 Nov 2026)
+- [ ] Aset › "Catat saldo awal" dan "Catat aset pertama" membuka Catat dalam mode **Saldo awal** (rute `#/saldo-awal`), bukan Beli.
+- [ ] Catat Beli/Masuk › tautan "Punya aset lama… Catat saldo awal." mengganti form ke Saldo awal.
+- [ ] Kelola aset › tambah aset › "Catat saldo awal": Saldo awal terbuka dengan aset itu terpilih, dan **tetap terbuka lewat 6 detik** (timer toast layar lama tidak boleh menggambar ulang; `HF.listen.own/mine`).
+- [ ] Saldo awal › "Simpan & tambah aset lain": tersimpan, daftar "Sudah dicatat · N aset" bertambah, form kosong; "Simpan & selesai" dengan form kosong = tutup.
+- [ ] Toast sesudah Saldo awal: "Saldo awal <aset> tersimpan".
+- [ ] Layar baru yang memakai timer atau jawaban server untuk menggambar ulang wajib memakai `HF.listen.own(el)` saat dipasang dan `HF.listen.mine(el, tok)` sebelum menggambar.
+- [ ] Zakat: sesudah Catat pembayaran, layar tetap di anggota yang membayar. Zakat dari aset mencatat gram bulat (2,5 g, bukan 2,49999993 g).
+- [ ] Piutang Rupiah: jumlah bertitik ribuan; tidak ada teks "× Rp 1" atau "dinilai Rp 1".
