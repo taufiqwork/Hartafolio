@@ -74,8 +74,8 @@
     rinci: function () { ui.rinci = !M.last.rinci; },
     'ex-close': function () { ui.sheet = null; ui.ex = null; },
     'ex-go': function (v, t) { ex('ex-go', v); kirim(); }, 'ex-retry': function (v) { ex('ex-retry', v); kirim(); },
-    'ex-open': function () { var r = (ui.ex || {}).hasil; if (r && r.url) root.open(r.url, '_blank'); },
-    'ex-share': function () { var r = (ui.ex || {}).hasil; if (r && r.url && root.navigator && root.navigator.share) root.navigator.share({ title: r.file, url: r.url }).catch(function () {}); }
+    'ex-open': function () { root.HF.unduh.buka((ui.ex || {}).hasil); },
+    'ex-share': function () { root.HF.unduh.bagikan((ui.ex || {}).hasil); }
   };
   function E() { return root.HF.ekspor.vals(M.last.exX, ui.ex).E; }
   function ex(act, v) { var n = root.HF.ekspor.aksi(E(), act, v); if (n === null) { ui.sheet = null; ui.ex = null; } else ui.ex = n; }

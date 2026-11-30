@@ -142,7 +142,7 @@ function apiState() {
     piutang: Repo_read_('Piutang'),
     zakatBayar: Repo_read_('Zakat_Bayar'),
     snapshot: Repo_read_('Snapshot'),
-    riwayatNilai: Repo_read_('Riwayat_Nilai'),
+    riwayatNilai: HF.impor.saring({ pengaturan: Repo_settings_(), riwayatNilai: Repo_read_('Riwayat_Nilai') }).riwayatNilai, // import yang diurungkan tidak dipakai
     harga: Repo_prices_(),
     serverWaktu: Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm')
   };

@@ -13,12 +13,12 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M20 6 9 17l-5-5"></path></svg>';
   var CAUSE = function (t, d) { return '<div style="display: grid; font-size: 14px; line-height: 20px;"><span style="font-weight: 600;">' + t + '</span><span style="color: var(--ink-muted);">' + d + '</span></div>'; };
 
-  function html(x) {
-    var h = '<div class="hf-scrim" data-act="ex-close"></div><section class="hf-sheet hf-sheet-flush" role="dialog" aria-label="Export"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span>' +
-      '<div style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 16px;">';
+  /** Isi (tanpa bingkai). head = judul "Export" dan konteks (lembar di Laporan); halaman Import / Export tanpa judul. */
+  function body(x, head) {
+    var h = '';
     if (x.form) {
-      h += '<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Export</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(x.ctx) + '</span></div>' +
-        '<div class="hf-toggle" role="group" aria-label="Jenis export" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box; flex: none;">' + x.jenis.map(function (c) { return '<button type="button" aria-pressed="' + c.pressed + '" data-act="ex-jenis" data-v="' + c.k + '" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">' + esc(c.l) + '</button>'; }).join('') + '</div>' +
+      if (head) h += '<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Export</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(x.ctx) + '</span></div>';
+      h += '<div class="hf-toggle" role="group" aria-label="Jenis export" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box; flex: none;">' + x.jenis.map(function (c) { return '<button type="button" aria-pressed="' + c.pressed + '" data-act="ex-jenis" data-v="' + c.k + '" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">' + esc(c.l) + '</button>'; }).join('') + '</div>' +
         '<span style="font-size: 13px; line-height: 20px; color: var(--ink-muted); margin-top: -4px;">' + esc(x.jenisDesc) + '</span>' +
         x.sels.map(function (f) { return '<div style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var(--ink-muted);">' + esc(f.l) + '</span><button class="hf-select-btn" type="button" aria-haspopup="dialog" aria-expanded="' + f.open + '" data-act="ex-sel" data-v="' + f.k + '" style="min-height: 48px; font-size: 16px;"><span>' + esc(f.v) + '</span>' + DOWN + '</button></div>'; }).join('') +
         '<div role="radiogroup" aria-label="Format" style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var(--ink-muted);">Format</span>' + x.fmts.map(function (o) {
@@ -33,17 +33,28 @@
       (x.hasHidden ? '<span class="caption" style="color: var(--ink-muted); padding-top: 4px; border-top: 1px solid var(--line);">' + esc(x.hidden) + '</span>' : '') + '</section>';
     if (x.fail) h += '<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding-top: 4px;"><span style="width: 56px; height: 56px; border-radius: 999px; display: grid; place-items: center; background: var(--loss-soft); color: var(--loss);">' + WARN + '</span><span class="title" style="margin: 0;">File belum tersimpan</span><span style="font-size: 15px; line-height: 24px; color: var(--ink-muted);">Data Anda aman dan tidak berubah. Yang gagal hanya menyimpan file ke perangkat.</span></div>' +
       '<section class="hf-card" style="gap: 12px;" aria-label="Penyebab"><span class="heading">Penyebab yang umum</span>' + CAUSE('Penyimpanan perangkat penuh', 'Kosongkan sedikit ruang, lalu coba lagi.') + CAUSE('Unduhan diblokir browser', 'Izinkan unduhan untuk Hartafolio di pengaturan browser.') + CAUSE('Koneksi terputus', 'Data diambil dari Google Sheet Anda. Sambungkan internet, lalu coba lagi.') + '</section>';
-    h += '</div><div style="flex: none; padding: 10px 16px calc(var(--safe-bottom) + 12px); display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); background: var(--surface-raised);">';
+    return h;
+  }
+  function foot(x) {
+    var h = '';
     if (x.form) h += (x.idle ? '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="ex-go">' + DL + '<span>' + esc(x.cta) + '</span></button>' : '') +
       (x.busy ? '<div style="height: 4px; border-radius: 999px; background: var(--surface-sunken); overflow: hidden;" role="progressbar" aria-label="Membuat file" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span style="display: block; width: 60%; height: 100%; background: var(--brand);"></span></div><button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">Membuat file…</button>' : '') +
       '<span style="font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: center;">' + esc(x.footNote) + '</span>';
     if (x.done) h += '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="ex-open">' + OPEN + '<span>Buka file</span></button><button class="hf-btn hf-btn-block" type="button" data-act="ex-share">' + SHARE + '<span>Bagikan</span></button><button class="hf-btn hf-btn-ghost hf-btn-block" type="button" data-act="ex-finish">Selesai</button>';
     if (x.fail) h += '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="ex-retry">Coba lagi</button><button class="hf-btn hf-btn-ghost hf-btn-block" type="button" data-act="ex-finish">Batal</button>';
-    h += '</div></section>';
-    if (x.pkOn) h += '<div class="hf-scrim" data-act="ex-pkclose" style="z-index: 22;"></div><div class="hf-sheet" role="dialog" aria-label="' + esc(x.pkTitle) + '" style="z-index: 23; gap: 4px; padding-left: 8px; padding-right: 8px;"><span class="hf-sheet-handle" style="margin-bottom: 8px;" aria-hidden="true"></span><span class="heading" style="padding: 0 8px 6px;">' + esc(x.pkTitle) + '</span>' +
-      x.pkOpts.map(function (o) { return '<button type="button" role="option" aria-selected="' + o.sel + '" data-act="ex-opt" data-v="' + esc(o.l) + '" style="font: inherit; display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 12px; align-items: center; min-height: 48px; padding: 4px 12px; border: 0; border-radius: 12px; background: ' + (o.sel ? 'var(--brand-soft)' : 'transparent') + '; color: var(--ink); text-align: left; cursor: pointer;"><span style="display: flex; flex-direction: column;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">' + esc(o.l) + '</span>' + (o.sub ? '<span class="caption" style="color: var(--ink-muted);">' + esc(o.sub) + '</span>' : '') + '</span><span style="color: var(--brand); display: grid; visibility: ' + (o.sel ? 'visible' : 'hidden') + ';">' + CHECK + '</span></button>'; }).join('') + '</div>';
     return h;
   }
+  function picker(x) {
+    if (!x.pkOn) return '';
+    return '<div class="hf-scrim" data-act="ex-pkclose" style="z-index: 22;"></div><div class="hf-sheet" role="dialog" aria-label="' + esc(x.pkTitle) + '" style="z-index: 23; gap: 4px; padding-left: 8px; padding-right: 8px;"><span class="hf-sheet-handle" style="margin-bottom: 8px;" aria-hidden="true"></span><span class="heading" style="padding: 0 8px 6px;">' + esc(x.pkTitle) + '</span>' +
+      x.pkOpts.map(function (o) { return '<button type="button" role="option" aria-selected="' + o.sel + '" data-act="ex-opt" data-v="' + esc(o.l) + '" style="font: inherit; display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 12px; align-items: center; min-height: 48px; padding: 4px 12px; border: 0; border-radius: 12px; background: ' + (o.sel ? 'var(--brand-soft)' : 'transparent') + '; color: var(--ink); text-align: left; cursor: pointer;"><span style="display: flex; flex-direction: column;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">' + esc(o.l) + '</span>' + (o.sub ? '<span class="caption" style="color: var(--ink-muted);">' + esc(o.sub) + '</span>' : '') + '</span><span style="color: var(--brand); display: grid; visibility: ' + (o.sel ? 'visible' : 'hidden') + ';">' + CHECK + '</span></button>'; }).join('') + '</div>';
+  }
+  /** Lembar lengkap (Laporan, Google Sheet): scrim, bingkai lembar, isi, footer, lalu pemilih periode/anggota. */
+  function html(x) {
+    return '<div class="hf-scrim" data-act="ex-close"></div><section class="hf-sheet hf-sheet-flush" role="dialog" aria-label="Export"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span>' +
+      '<div style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 16px;">' + body(x, true) +
+      '</div><div style="flex: none; padding: 10px 16px calc(var(--safe-bottom) + 12px); display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); background: var(--surface-raised);">' + foot(x) + '</div></section>' + picker(x);
+  }
   root.HF = root.HF || {};
-  root.HF.eksporLembar = { html: html };
+  root.HF.eksporLembar = { html: html, body: body, foot: foot, picker: picker };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

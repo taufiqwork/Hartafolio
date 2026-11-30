@@ -177,3 +177,8 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] `npm run pixel` untuk `07-Laporan*` (11 board) dan `laporanFrames` (4 animasi) = lulus.
 - [ ] `npm test`: `tests/laporan.test.js` (nilai bulanan sekali, transaksi bulan berikutnya tidak ikut, batang dan judul, bulan import).
 - [ ] Nilai bulanan tidak pernah ditulis dua kali untuk bulan yang sama (`Snapshot_catat_` membaca ulang di dalam kunci).
+
+## Import / Export
+- [ ] `npm run pixel` untuk `10-Import*` (19 board: tahap 1 sampai 3, export, galat file 4g/4h/4i) = lulus.
+- [ ] `npm test`: `tests/impor.test.js` (aturan Periksa, angka seri Excel, Simpan bertanda batch, Urungkan, export Data lengkap bisa di-import lagi).
+- [ ] Dev: Import file .xlsx (mis. dibuat openpyxl) › Periksa › Lengkapi aset › Simpan › Urungkan: transaksi berstatus dihapus, nilai bulanan hilang.
