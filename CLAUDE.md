@@ -8,7 +8,7 @@ Kamu membangun **Hartafolio**: pelacak portofolio multi-aset untuk keluarga, UI 
 ## Arsitektur (sudah diputuskan, jangan tanya ulang)
 - **Web app Google Apps Script + Google Sheet.** Dibuka di browser HP dan laptop. Tidak ada server pusat, biaya server Rp 0.
 - **Model "template salinan":** satu master template (Sheet + Apps Script + tampilan web). Tiap keluarga menyalinnya lewat link "Buat salinan" ke akun Google sendiri; data terpisah per akun.
-- **Logika inti di library Apps Script pusat**; tiap salinan hanya pembungkus tipis yang memanggil library. Perbaikan dirilis sekali, pengguna menekan "perbarui".
+- **Logika inti di library Apps Script pusat "HartafolioInti"** (milik Ticon, dibangun 1 Des 2026); tiap salinan keluarga hanya `Salinan.js` yang meneruskan semua fungsi ke library (dibuat otomatis). Perbaikan dirilis sekali (`npm run rilis`); keluarga memperbarui lewat **Alat › Pembaruan aplikasi**: layar itu menunjukkan versi baru dan langkahnya di editor Apps Script (Library › versi baru › Simpan, lalu Deploy ulang). Sekali ketuk tidak mungkin: Apps Script API mati di proyek Cloud bawaan tiap skrip dan pemiliknya tidak bisa menyalakannya (diuji 1 Des 2026). Lihat `rilis/README.md`.
 - Hanya **Pengelola** yang login (akun Google). Anggota keluarga tidak login; mereka hanya menerima laporan.
 - Database: Google Sheet di Drive pengguna, satu tab per tabel, tab penting dikunci. **Transaksi adalah satu-satunya sumber kebenaran**; saldo, nilai, snapshot, zakat dihitung engine.
 - Harga: trigger terjadwal beberapa kali sehari, disimpan dengan sumber dan waktu; bisa ditimpa manual. Snapshot: trigger bulanan (draf otomatis, dikunci setelah diperiksa).
@@ -53,7 +53,7 @@ Deploy dengan `clasp` (Ticon login sendiri: `clasp login`; kamu tidak bisa login
 
 ## Perintah proyek
 - `npm test` uji engine (Node 20+). `npm run build` membangun `dist/`. `npm run dev` melayani `dist/` di localhost:8080.
-- Deploy ke Apps Script: salin `.clasp.json.example` menjadi `.clasp.json` (isi scriptId), `npx clasp login`, nyalakan Apps Script API di script.google.com/home/usersettings (sekali), lalu `npm run push`. Bila `push` berkata "Skipping push" (manifest berubah, tidak ada yang menjawab konfirmasi), jalankan `npx clasp push --force`.
+- Deploy ke Apps Script: salin `.clasp.json.example` menjadi `.clasp.json` (isi scriptId proyek uji Ticon), `npx clasp login`, nyalakan Apps Script API di script.google.com/home/usersettings (sekali), lalu `npm run push`: mengirim HEAD library HartafolioInti dan salinan tipis ke proyek uji (library mode pengembangan, jadi langsung memakai HEAD). Rilis untuk keluarga: `npm run rilis -- "catatan 1" "catatan 2"` (versi library bernomor + web app Hartafolio Rilis). Jangan menjalankan `clasp push` dari `dist/` ke proyek uji lagi: itu menimpa salinan tipis dengan kode penuh. Bila `push` berkata "Skipping push" (manifest berubah, tidak ada yang menjawab konfirmasi), jalankan `npx clasp push --force`.
 
 ## Anti-regresi (wajib; tujuannya berhenti "tambal kiri, bocor kanan")
 1. **Jalankan `docs/REGRESSION.md` sebelum bilang selesai.** Ada yang gagal = belum selesai. Tunjukkan hasilnya.

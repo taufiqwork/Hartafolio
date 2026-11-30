@@ -9,7 +9,8 @@ function doGet(e) {
   var html = HtmlService.createHtmlOutputFromFile(page).getContent();
   /* Alamat asli tidak terlihat dari dalam halaman Apps Script: suntikkan parameter yang dipakai (hanya huruf kecil). */
   var demo = e && e.parameter && e.parameter.demo !== undefined ? String(e.parameter.demo).replace(/[^a-z]/g, '') : null;
-  html = html.replace('<head>', '<head><script>window.HF_PARAMS=' + JSON.stringify({ demo: demo }) + ';</script>');
+  var versi = typeof HF_VERSI !== 'undefined' ? HF_VERSI.versi : 0; // versi pustaka yang terpasang (Alat › Pembaruan aplikasi)
+  html = html.replace('<head>', '<head><script>window.HF_PARAMS=' + JSON.stringify({ demo: demo, versi: versi }) + ';</script>');
   return HtmlService.createHtmlOutput(html)
     .setTitle('Hartafolio')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');

@@ -11,7 +11,7 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { gsheet: 'Google Sheet', impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', 'saldo-awal': 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { pembaruan: 'Pembaruan aplikasi', gsheet: 'Google Sheet', impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', 'saldo-awal': 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var bulanP = null, ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
@@ -186,6 +186,22 @@
     HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
+  /* Alat › Pembaruan aplikasi: versi pustaka terpasang (HF_PARAMS.versi dari doGet) dan versi terbaru dari web app Hartafolio Rilis (apiPembaruanCek). */
+  var pembaruanBaru = 0; // versi lebih baru yang sudah diketahui: lencana di baris Alat
+  function renderPembaruan() {
+    var el = document.getElementById('app'), seq = ++loadSeq;
+    document.title = 'Pembaruan aplikasi · Hartafolio';
+    if (demoParam !== null) return HF.pembaruanScreen.mount(el, { cfg: function () { return HF.pembaruan.demo(demoParam); } });
+    var o = { memeriksa: true, sekarang: { versi: +(param('versi') || 0), tanggal: '' } };
+    function cek() {
+      o = Object.assign({}, o, { memeriksa: true, gagal: false }); HF.pembaruanScreen.refresh();
+      HF.api.call('apiPembaruanCek').then(function (r) { o = { sekarang: r.sekarang, terbaru: r.terbaru, editor: r.editor }; if (r.terbaru && r.terbaru.versi > r.sekarang.versi) pembaruanBaru = r.terbaru.versi; if (route() === 'pembaruan' && seq === loadSeq) HF.pembaruanScreen.refresh(); })
+        .catch(function () { o = Object.assign({}, o, { memeriksa: false, gagal: true }); if (route() === 'pembaruan' && seq === loadSeq) HF.pembaruanScreen.refresh(); });
+    }
+    HF.pembaruanScreen.mount(el, { cfg: function () { return HF.pembaruan.cfg(o); }, cek: cek });
+    cek();
+  }
+
   /* Alat (tab): data contoh (?demo) atau data nyata dari apiState. Baris yang layarnya belum ada tidak bisa diketuk. */
   function renderAlat() {
     var el = document.getElementById('app'), seq = ++loadSeq;
@@ -195,7 +211,8 @@
     var ready = function (s) {
       appState = s;
       if (route() !== 'alat' || seq !== loadSeq) return;
-      HF.alatScreen.mount(el, { data: HF.alat.fromState(s), pengaturan: s.pengaturan || {}, rebuild: function (p) { return HF.alat.fromState(Object.assign({}, s, { pengaturan: p })); }, on: { simpan: simpan } }, nav('alat'));
+      var ver = { versi: +(param('versi') || 0), baru: pembaruanBaru };
+      HF.alatScreen.mount(el, { data: HF.alat.fromState(s, ver), pengaturan: s.pengaturan || {}, rebuild: function (p) { return HF.alat.fromState(Object.assign({}, s, { pengaturan: p }), ver); }, on: { simpan: simpan } }, nav('alat'));
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
@@ -365,6 +382,7 @@
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
     if (r === 'gsheet') { lastTab = r; return renderGsheet(); }
+    if (r === 'pembaruan') { lastTab = r; return renderPembaruan(); }
     if (r === 'impor') { lastTab = r; return renderImpor(); }
     if (r === 'laporan') { laporanDari = asal(['alat', 'beranda'], laporanDari); lastTab = r; return renderLaporan(false); }
     if (r === 'bulan') { lastTab = r; return renderLaporan(true); }

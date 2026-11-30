@@ -41,7 +41,7 @@ test('view: kelompok dan saklar "Hanya yang saya miliki"; Alat: baris yang layar
   assert.equal(H.view(d, { grp: 'Saham', own: true }).noRows, true);
   const al = globalThis.HF.alat.fromState(state());
   const rows = al.groups.reduce((s, g) => s.concat(g.rows), []);
-  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Piutang', 'Kelola aset', 'Anggota', 'Lokasi', 'Nishob emas / perak', 'Pengingat zakat', 'Import / Export', 'Google Sheet']);
+  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Piutang', 'Kelola aset', 'Anggota', 'Lokasi', 'Nishob emas / perak', 'Pengingat zakat', 'Import / Export', 'Google Sheet', 'Pembaruan aplikasi']);
   assert.equal(rows.find((r) => r.a === 'Anggota').b, '1'); assert.equal(rows.find((r) => r.a === 'Harga terkini').b, 'Live');
 });
 
@@ -52,4 +52,15 @@ test('kartu Beranda: sampai 4 aset dimiliki bergantian per kelompok; tanpa aset 
   assert.deepEqual(k.harga.map((r) => r[0]), ['Bitcoin', 'USD', 'Ethereum']); // satu per kelompok dulu. Tether dimiliki tapi belum punya harga di data uji: tidak tampil
   const btc = k.harga[0]; assert.equal(btc[2], '₿'); assert.equal(btc[3], 'brand'); assert.equal(btc[4], 'Rp 975.000.000'); assert.equal(btc[6], 'up'); assert.match(btc[5], /^↑ \+1,7%$/); assert.equal(btc[7].length, 7);
   assert.equal(k.live, '14.32'); assert.equal(k.hargaStale, false);
+});
+
+test('Pembaruan aplikasi: versi terbaru, ada versi baru (langkah dan tautan editor), gagal; lencana Alat', () => {
+  const P = require('../src/engine/pembaruan.js'), S = { versi: 3, tanggal: '2026-12-01' };
+  const sama = P.vals(P.cfg({ sekarang: S, terbaru: S }));
+  assert.equal(sama.groups[0].rows[0].b, 'Terbaru'); assert.equal(sama.cta, null);
+  const baru = P.vals(P.cfg({ sekarang: S, terbaru: { versi: 4, tanggal: '2026-12-08', catatan: ['A'] }, editor: 'https://script.google.com/home/projects/X/edit' }));
+  assert.equal(baru.notice.t, 'Versi 4 tersedia. Perbarui supaya mendapat perbaikan terbaru.');
+  assert.equal(baru.steps[1], 'Di menu kiri, buka Library (Libraries) › HartafolioInti. Pilih versi 4, lalu Simpan.');
+  assert.equal(baru.cta.href, 'https://script.google.com/home/projects/X/edit'); assert.equal(baru.groups[1].t, 'Yang baru di versi 4');
+  assert.equal(P.vals(P.cfg({ sekarang: S, gagal: true })).cta.l, 'Coba lagi');
 });

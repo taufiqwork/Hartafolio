@@ -469,3 +469,13 @@
 - PDF ringkasan tetap di server (`apiPdf`: HTML dari perangkat → PDF), tanpa membaca Sheet lagi. `apiEkspor` dan `apiTemplate` dihapus.
 - Lembar Export menampilkan "Membuat file" paling sedikit 0,45 dtk supaya tidak berkedip.
 - **Garis proses hidup**: `.hf-progress` (bundle.css, design-system.md "Motion"): bagian terisi meluncur ke kanan lalu masuk lagi dari kiri, 1,6 dtk, berulang selama menunggu (Membaca file, Menyimpan, Membuat file). Bingkai pertama = board, jadi pixel tetap 0 beda (39/39 board Import, Laporan, Google Sheet, Setup 4). Board mockup belum diberi kelas ini (menyusul bersama perubahan mockup lain).
+
+## 1 Des 2026 · Jalur pembaruan salinan keluarga (keputusan Ticon: library + langkah terpandu)
+- **Sekali ketuk diuji dan tidak mungkin**: aplikasi mencapai Apps Script API, tetapi Google menjawab "Apps Script API has not been used in project 968871515676 or it is disabled", dan proyek Cloud bawaan skrip itu tersembunyi ("You need additional access"). Ticon memilih library + langkah terpandu.
+- **Library HartafolioInti** (proyek baru di akun Ticon) berisi semua kode; salinan keluarga = manifest + `Salinan.js` (50 penerus, dibuat `tools/build.mjs`). Diuji di Google: di dalam library, scriptId, Sheet, kunci dan 3 pemicu tetap milik salinan; HTML dibaca dari library; menu Sheet tetap muncul. Kecepatan: apiBootState 1,5 sampai 2,0 dtk (sebelumnya 2,4 sampai 3,2 dtk).
+- **Hartafolio Rilis**: web app publik kecil (hanya JSON versi, tanpa izin, tanpa data).
+- **Alat › Pembaruan aplikasi** (board baru 20-Pembaruan, 4 keadaan; baris baru di board Alat 09-Lainnya*): versi terpasang, versi baru dan catatannya, langkah di editor (label Indonesia dan Inggris, karena editor mengikuti bahasa akun), tombol Buka editor skrip. Pixel 8/8 = 0 px.
+- **Alur penuh diuji di Google**: salinan uji dikunci ke versi 2, rilis versi 3, aplikasi menulis "Versi 3 tersedia"; langkah di layar diikuti di editor; aplikasi lalu menulis "Versi 3 terpasang · Terbaru".
+- `npm run push` sekarang mengirim HEAD library + salinan uji (mode pengembangan). `npm run rilis -- "catatan"` merilis versi bernomor. Rilis 1 (uji kelayakan), 2 (export cepat, garis proses, Pembaruan aplikasi), 3 (uji alur) sudah ada.
+- Uji kelayakan sementara (`?uji=api`, `?uji=pustaka`, izin script.projects/script.deployments, menu "Izinkan pembaruan aplikasi") sudah dihapus lagi.
+- **Belum**: Ticon membagikan library (Pelihat, siapa saja dengan link), template induk, panduan Bagian 4 belum dicoba keluarga.

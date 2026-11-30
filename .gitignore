@@ -3,3 +3,7 @@ node_modules/
 .DS_Store
 dist/
 .pixel/
+dist-inti/
+dist-salinan/
+dist-uji/
+dist-info/

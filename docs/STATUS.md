@@ -56,8 +56,11 @@ Saldo awal (semua tautan), Rupiah sebagai kas, Zakat (emas dari aset, perak dari
 - Pengingat zakat dan piutang hanya untuk Pengelola (banner, lonceng, pengaturan di aplikasi). Pengelola meneruskan sendiri ke keluarga; tidak ada pengiriman otomatis. Teks board "Notifikasi untuk semua anggota" (lembar Pengingat zakat) belum diubah; usul: "Pengingat untuk Pengelola", menunggu ya dari Ticon.
 - Unduhan Import/Export (template dan export) sampai ke perangkat Ticon dari web app di Google: terverifikasi.
 
+## Pembaruan salinan keluarga (1 Des 2026)
+Library pusat **HartafolioInti** + salinan tipis + web app publik **Hartafolio Rilis**. Keluarga memperbarui lewat Alat › Pembaruan aplikasi (langkah di editor Apps Script). Diuji di Google dari versi 2 ke 3. Sebelum keluarga pertama: Ticon membagikan library (Pelihat, siapa saja dengan link) dan membuat template induk. Rincian: `rilis/README.md`.
+
 ## Belum ada di kode
-alur Gabungkan / Tambah anggota saat import (board 10-Import-4j sampai 4t), Ganti sheet dan Keluar dari akun Google (bentrok dengan arsitektur, menunggu keputusan Ticon), tablet/desktop, uji salin ke 2–3 akun, panduan setup dan video.
+alur Gabungkan / Tambah anggota saat import (board 10-Import-4j sampai 4t), Ganti sheet dan Keluar dari akun Google (bentrok dengan arsitektur, menunggu keputusan Ticon), tablet/desktop, uji salin ke 2–3 akun, template induk (Sheet + salinan tipis versi terbaru), video. Panduan setup: `docs/PANDUAN_KLIEN.md` (draf, termasuk Bagian 4 Memperbarui).
 
 ## Urusan sesi desain (bukan tugas build; laporkan ke Ticon bila ketemu)
 - DATA_MODEL.md masih menulis 5 kelas aset dan kolom v1 di beberapa tempat.

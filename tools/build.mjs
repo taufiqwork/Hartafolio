@@ -43,3 +43,30 @@ for (const f of readdirSync(join(root, 'src/engine'))) copyFileSync(join(root, '
 copyFileSync(join(out, 'Index.html'), join(out, 'index.html'));
 copyFileSync(join(out, 'Components.html'), join(out, 'components.html'));
 console.log('dist/ siap:', readdirSync(out).join(', '));
+
+// ---- Pustaka pusat dan salinan keluarga (pembaruan, keputusan Ticon 1 Des 2026) ----
+// dist-inti/   : pustaka "HartafolioInti" (semua kode server dan tampilan). Dirilis Ticon: tools/rilis.mjs.
+// dist-salinan/: proyek di tiap Sheet keluarga, hanya manifest + Salinan.js yang meneruskan tiap fungsi ke pustaka.
+// Fungsi berakhiran _ tidak terlihat oleh pemakai pustaka (aturan Apps Script), jadi hanya fungsi publik yang diteruskan.
+{
+  const inti = join(root, 'dist-inti'), salinan = join(root, 'dist-salinan');
+  for (const d of [inti, salinan]) { rmSync(d, { recursive: true, force: true }); mkdirSync(d, { recursive: true }); }
+  for (const f of readdirSync(out)) if (f !== 'index.html' && f !== 'components.html') copyFileSync(join(out, f), join(inti, f));
+  const pustaka = JSON.parse(read('rilis/pustaka.json'));
+  // Versi pustaka yang dibangun (Alat › Pembaruan aplikasi membandingkannya dengan web app Hartafolio Rilis).
+  const versiJs = `var HF_VERSI = ${JSON.stringify({ versi: pustaka.version, tanggal: pustaka.tanggal, infoUrl: pustaka.infoUrl || '' })};\n`;
+  writeFileSync(join(inti, 'Versi.js'), versiJs); writeFileSync(join(out, 'Versi.js'), versiJs);
+  const nama = [];
+  for (const f of readdirSync(join(root, 'src/gas'))) if (f.endsWith('.js')) for (const m of read('src/gas/' + f).matchAll(/^function ([A-Za-z][A-Za-z0-9]*)\s*\(/gm)) if (!m[1].endsWith('_') && !nama.includes(m[1])) nama.push(m[1]);
+  const S = pustaka.simbol;
+  const kode = `/* Hartafolio · salinan keluarga. Seluruh kode ada di pustaka ${S} (menu kiri Pustaka, versi yang dipilih).
+   Berkas ini dibuat otomatis oleh tools/build.mjs; jangan diubah. Pemicu, menu, dan google.script.run memanggil nama-nama di sini. */
+function doGet(e) { return ${S}.doGet(e); }
+function onOpen(e) { return ${S}.onOpen(e); }
+` + nama.filter((n) => n !== 'doGet' && n !== 'onOpen').map((n) => `function ${n}() { return ${S}.${n}.apply(null, arguments); }`).join('\n') + '\n';
+  writeFileSync(join(salinan, 'Salinan.js'), kode);
+  const man = JSON.parse(read('src/gas/appsscript.json'));
+  man.dependencies = Object.assign({}, man.dependencies, { libraries: [{ userSymbol: S, libraryId: pustaka.libraryId, version: String(pustaka.version), developmentMode: false }] });
+  writeFileSync(join(salinan, 'appsscript.json'), JSON.stringify(man, null, 2) + '\n');
+  console.log('dist-inti/ dan dist-salinan/ siap:', nama.length, 'fungsi diteruskan ke', S, 'versi', pustaka.version);
+}
