@@ -38,7 +38,7 @@ function boot() {
   const ss = {
     getSheetByName: n => sheets[n] || null,
     insertSheet: n => (sheets[n] = fakeSheet(n)),
-    getSheets: () => Object.values(sheets), deleteSheet: () => {}, copies: [], copy(n) { this.copies.push(n); }
+    getId: () => 'SS1', getSheets: () => Object.values(sheets), deleteSheet: () => {}, copies: [], copy(n) { this.copies.push(n); }
   };
   const ctx = vm.createContext({
     console, Math, Date, Object, Array, String, Number, JSON, Error,
@@ -145,6 +145,35 @@ test('apiState menyatukan data; harga terakhir mengabaikan status gagal', () => 
   assert.equal(s.harga.kursSeries.length, 1);
   assert.equal(s.versi, 3);
   assert.ok(s.aset.length >= 10);
+});
+
+/* Tiruan layanan Sheets.batchGet: seperti API asli, sel kosong di ujung baris dan baris kosong di ujung tidak dikirim. */
+function fakeSheetsApi(sheets) {
+  const trim = rows => { const out = rows.map(r => { const x = (r || []).slice(); while (x.length && (x[x.length - 1] === '' || x[x.length - 1] === undefined)) x.pop(); return x; }); while (out.length && !out[out.length - 1].length) out.pop(); return out; };
+  const colN = s => s.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+  return { Spreadsheets: { Values: { batchGet: (id, o) => ({ valueRanges: o.ranges.map(r => {
+    const m = /^'([^']+)'(?:!(.+))?$/.exec(r), sh = sheets[m[1]];
+    const all = Array.from({ length: sh.getLastRow() }, (_, i) => Array.from({ length: sh.getLastColumn() }, (_, j) => (sh.cells[i] && sh.cells[i][j] !== undefined ? sh.cells[i][j] : '')));
+    if (!m[2]) return { values: trim(all) };
+    if (m[2] === '1:1') return { values: trim(all.slice(0, 1)) };
+    const a = /^A(\d+):([A-Z]+)(\d+)$/.exec(m[2]);
+    return { values: trim(all.slice(+a[1] - 1, +a[3]).map(row => row.slice(0, colN(a[2])))) };
+  }) }) } } };
+}
+
+test('apiState lewat Sheets.batchGet (satu permintaan) sama persis dengan baca per tab', () => {
+  const g = boot();
+  g.run('setupHartafolio()');
+  g.run(`Repo_append_('Harga', [{waktu:'2026-11-18 08:00', aset_id:'AS-BTC', harga:100, mata_uang:'USD', sumber:'coingecko', status:'ok'}, {waktu:'2026-11-19 08:00', aset_id:'USDIDR', harga:16400, mata_uang:'IDR', sumber:'kurs', status:'ok'}])`);
+  g.run(`Repo_append_('Transaksi', [{trx_id:'TX-1', tanggal:'2026-11-01', jam:'10:00', jenis:'Saldo awal', anggota_id:'PM-001', aset_id:'AS-EMAS', lokasi_id:'LK-001', jumlah:12.5, status:'aktif', dibuat_pada:'2026-11-01 10:00'}])`);
+  const lama = JSON.stringify(g.run('apiState()'));
+  g.ctx.Sheets = fakeSheetsApi(g.sheets);
+  let panggil = 0; const asli = g.ctx.Sheets.Spreadsheets.Values.batchGet;
+  g.ctx.Sheets.Spreadsheets.Values.batchGet = (a, b) => { panggil++; return asli(a, b); };
+  assert.equal(JSON.stringify(g.run('apiState()')), lama);
+  assert.equal(panggil, 1);
+  g.ctx.Sheets.Spreadsheets.Values.batchGet = () => { throw new Error('API mati'); }; // layanan gagal: jalur lama tetap jalan
+  assert.equal(JSON.stringify(g.run('apiState()')), lama);
 });
 
 test('anggota dan lokasi: tambah, ubah, tolak nama ganda, pengelola tetap "Diri sendiri"', () => {
