@@ -75,6 +75,13 @@
       var a = { anggota_id: id('PM', s.anggota, 'anggota_id'), nama: nama, hubungan: hub, is_pengelola: pertama, aktif: true };
       s.anggota.push(a); save(); return Promise.resolve(a);
     },
+    apiPengaturanUbah: function (kunci, nilai) {
+      var s = load(), v = String(nilai == null ? '' : nilai).trim();
+      if (kunci === 'nisab_emas_gram' || kunci === 'nisab_perak_gram') { var n = /^\d+([.,]\d{1,3})?$/.test(v) ? parseFloat(v.replace(',', '.')) : NaN; if (!(n >= 1 && n <= 100000)) return fail('Isi nishob dengan angka gram, mis. 85 atau 595.'); v = String(n); }
+      else if (kunci === 'mata_uang_kedua') { if (['', 'USD', 'SGD', 'EUR', 'GBP', 'JPY'].indexOf(v) < 0) return fail('Mata uang kedua tidak dikenal.'); }
+      else return fail('Pengaturan tidak dikenal.');
+      s.pengaturan = s.pengaturan || {}; s.pengaturan[kunci] = v; save(); return Promise.resolve(v);
+    },
     apiAnggotaUbah: function (aid, p) {
       var s = load(), a = s.anggota.filter(function (x) { return x.anggota_id === aid; })[0];
       if (!a) return fail('Anggota tidak ditemukan.');

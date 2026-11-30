@@ -159,4 +159,5 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: `apiHargaSeri` pada Sheet nyata, garis tren dan persen 24 jam dari data nyata, tombol Segarkan (jeda 2 menit, CoinGecko), lencana Live/Tertunda, jumlah di Alat.
 - [ ] Pixel Anggota dan Lokasi: `12-Anggota`, `2a` sampai `2e`, `13-Lokasi`, `2a` sampai `2e` dan animasi `12-Anggota@*`, `13-Lokasi@*` lulus. Tambah, ubah, dan hapus (ditolak dan konfirmasi) diuji di dev; di Google Sheet BELUM TERVERIFIKASI sampai Ticon mencoba.
 - [ ] Tombol kembali layar tumpuk menuju layar asal: Beranda › Harga terkini kembali ke Beranda, Alat › Harga terkini kembali ke Alat, dan mundur tidak menambah riwayat peramban.
+- [ ] Pixel Nishob dan lembar Alat: `16-Nishob`, `2a` sampai `2d`, `09-Lainnya`, `2a`, `2c`, `2d` dan animasi `16-Nishob@*`, `09-Lainnya@*` lulus. Nishob disimpan lalu Alat menampilkan angka baru (diuji di dev); di Google Sheet BELUM TERVERIFIKASI sampai Ticon mencoba.
 

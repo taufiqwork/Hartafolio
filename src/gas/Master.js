@@ -112,6 +112,26 @@ function apiLokasiHapus(id) {
   });
 }
 
+/**
+ * Ubah satu pengaturan perhitungan (Alat › Nishob, Mata uang). Hanya kunci yang diizinkan; nishob harus angka 1 sampai 100000 gram;
+ * mata uang kedua salah satu dari daftar atau kosong (tanpa mata uang kedua). Mengembalikan nilai yang tersimpan.
+ */
+function apiPengaturanUbah(kunci, nilai) {
+  return Master_dalamKunci_(function () {
+    var v = String(nilai == null ? '' : nilai).trim();
+    if (kunci === 'nisab_emas_gram' || kunci === 'nisab_perak_gram') {
+      var n = /^\d+([.,]\d{1,3})?$/.test(v) ? parseFloat(v.replace(',', '.')) : NaN;
+      if (!(n >= 1 && n <= 100000)) throw new Error('Isi nishob dengan angka gram, mis. 85 atau 595.');
+      v = String(n);
+    } else if (kunci === 'mata_uang_kedua') {
+      if (['', 'USD', 'SGD', 'EUR', 'GBP', 'JPY'].indexOf(v) < 0) throw new Error('Mata uang kedua tidak dikenal.');
+    } else throw new Error('Pengaturan tidak dikenal.');
+    if (!Repo_update_('Pengaturan', kunci, { nilai: v }))
+      Repo_append_('Pengaturan', [{ kunci: kunci, nilai: v, keterangan: kunci === 'mata_uang_kedua' ? 'Mata uang kedua (nilai pendamping)' : (kunci === 'nisab_emas_gram' ? 'Nisab emas (gram)' : 'Nisab perak (gram)') }]);
+    return v;
+  });
+}
+
 /** Data ringan untuk membuka aplikasi (3 tab, bukan 9): penanda Setup, anggota, lokasi. apiState lengkap dipakai layar yang butuh semuanya. */
 function apiBootState() {
   return { pengaturan: Repo_settings_(), anggota: Repo_read_('Anggota'), lokasi: Repo_read_('Lokasi') };

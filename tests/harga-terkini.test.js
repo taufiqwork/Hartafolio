@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'populer', 'ledger', 'dates', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola', 'harga-terkini', 'alat'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'populer', 'ledger', 'dates', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola', 'harga-terkini', 'pengaturan', 'alat'].forEach((f) => require('../src/engine/' + f + '.js'));
 const H = globalThis.HF.hargaTerkini, C = globalThis.HF.catalog;
 const NOW = '2026-11-30 15:00';
 const aset = () => C.all().map((a) => Object.assign({}, a));
@@ -41,7 +41,7 @@ test('view: kelompok dan saklar "Hanya yang saya miliki"; Alat: baris yang layar
   assert.equal(H.view(d, { grp: 'Saham', own: true }).noRows, true);
   const al = globalThis.HF.alat.fromState(state());
   const rows = al.groups.reduce((s, g) => s.concat(g.rows), []);
-  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Kelola aset', 'Anggota', 'Lokasi']);
+  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Kelola aset', 'Anggota', 'Lokasi', 'Nishob emas / perak']);
   assert.equal(rows.find((r) => r.a === 'Anggota').b, '1'); assert.equal(rows.find((r) => r.a === 'Harga terkini').b, 'Live');
 });
 

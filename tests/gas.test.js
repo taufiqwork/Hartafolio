@@ -596,3 +596,19 @@ test('Harga terkini: apiHargaSeri memberi riwayat per aset (tanpa baris gagal); 
   set(10); assert.equal(g.run('apiHargaSegarkan()').alasan, 'baru'); // dibuka biasa: batas 30 menit
   assert.notEqual(g.run('apiHargaSegarkan(true)').alasan, 'baru'); // tombol Segarkan: batas 2 menit, 10 menit lalu boleh
 });
+
+test('pengaturan ubah: nishob dan mata uang kedua tersimpan, isian salah dan kunci lain ditolak', () => {
+  const g = boot();
+  g.run('setupHartafolio()');
+  assert.equal(g.run('apiPengaturanUbah("nisab_perak_gram", "600")'), '600');
+  assert.equal(g.run('apiPengaturanUbah("nisab_emas_gram", "85,5")'), '85.5');
+  assert.equal(g.run('apiPengaturanUbah("mata_uang_kedua", "SGD")'), 'SGD');
+  assert.equal(g.run('apiPengaturanUbah("mata_uang_kedua", "")'), '');
+  const p = g.run('apiState().pengaturan');
+  assert.equal(p.nisab_perak_gram, '600'); assert.equal(p.nisab_emas_gram, '85.5');
+  assert.equal(g.run('Repo_read_("Pengaturan").filter(r => r.kunci === "nisab_perak_gram").length'), 1);
+  assert.throws(() => g.run('apiPengaturanUbah("nisab_emas_gram", "abc")'), /angka gram/);
+  assert.throws(() => g.run('apiPengaturanUbah("nisab_emas_gram", "0")'), /angka gram/);
+  assert.throws(() => g.run('apiPengaturanUbah("mata_uang_kedua", "XYZ")'), /tidak dikenal/);
+  assert.throws(() => g.run('apiPengaturanUbah("setup_selesai", "tidak")'), /tidak dikenal/);
+});
