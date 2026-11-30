@@ -130,7 +130,15 @@
       var a = A[t.getAttribute('data-act')]; if (!a) return;
       e.preventDefault(); a(t.getAttribute('data-v'), t.getAttribute('data-k')); paint();
     });
-    root.HF.listen.on(el, 'input', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-in'); if (k) { var o = {}; o[k] = e.target.value; putF(o); paint(); } });
+    root.HF.listen.on(el, 'input', function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute('data-in'); if (!k) return;
+      var v = e.target.value;
+      if ((k === 'qty' || k === 'got') && root.HF.angka) { // titik ribuan otomatis seperti di Catat ("2.000.000")
+        var tp = e.inputType || '', ulang = (tp === 'insertText' && e.data !== '.') || /^delete/.test(tp), an = root.HF.angka.analisis(ulang && !/,/.test(v) ? v.replace(/\./g, '') : v);
+        if (!an.galat && an.teks !== v) { var ps = root.HF.angka.kursor(v, e.target.selectionStart == null ? v.length : e.target.selectionStart, an.teks); e.target.value = an.teks; if (e.target.setSelectionRange) e.target.setSelectionRange(ps, ps); v = an.teks; }
+      }
+      var o = {}; o[k] = v; putF(o); paint();
+    });
   }
   root.HF = root.HF || {};
   root.HF.piutangScreen = { mount: mount, refresh: paint };
