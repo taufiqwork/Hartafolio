@@ -182,3 +182,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] `npm run pixel` untuk `10-Import*` (19 board: tahap 1 sampai 3, export, galat file 4g/4h/4i) = lulus.
 - [ ] `npm test`: `tests/impor.test.js` (aturan Periksa, angka seri Excel, Simpan bertanda batch, Urungkan, export Data lengkap bisa di-import lagi).
 - [ ] Dev: Import file .xlsx (mis. dibuat openpyxl) › Periksa › Lengkapi aset › Simpan › Urungkan: transaksi berstatus dihapus, nilai bulanan hilang.
+
+## Google Sheet
+- [ ] `npm run pixel` untuk `17-Google-Sheet*` (8 board) dan `gsheetFrames` (2 animasi) = 0 px.
+- [ ] Data nyata: nama Sheet dan "Buka di Google Sheet" dari `apiSheetInfo`; baris Ganti sheet dan Keluar tidak tampil (lihat CHANGELOG).

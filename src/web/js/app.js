@@ -11,7 +11,7 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { gsheet: 'Google Sheet', impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var bulanP = null, ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
@@ -212,6 +212,24 @@
     HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
+  /* Alat › Google Sheet: data contoh (?demo=keadaan) atau data nyata (nama sheet, jumlah transaksi, tautan, Export). Ganti sheet dan
+     Keluar dari akun tidak tampil di data nyata: satu salinan aplikasi terikat ke satu Sheet (lihat CHANGELOG). */
+  function renderGsheet() {
+    var el = document.getElementById('app'), seq = ++loadSeq;
+    document.title = 'Google Sheet · Hartafolio';
+    if (demoParam !== null) return HF.gsheetScreen.mount(el, { vals: function (ui) { return HF.gsheetDemo.vals(demoParam, ui); } });
+    var ready = function (s, info) {
+      appState = s;
+      if (route() !== 'gsheet' || seq !== loadSeq) return;
+      var n = (s.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; }).length, jam = String(s.serverWaktu || '').slice(11, 16).replace(':', '.');
+      HF.gsheetScreen.mount(el, { vals: function (ui) { var v = HF.gsheetDemo.vals('default', ui, { real: true, nama: info.nama, url: info.url, sub: 'Disinkron ' + jam + ' · ' + n + ' transaksi' }); v.ex = v.ex && Object.assign({}, v.ex, { X: Object.assign({}, HF.laporan.fromState(s, {}).exX, { ctx: 'Salinan dari Google Sheet yang tersambung.', jenis: 'lengkap' }) }); return v; },
+        on: { ekspor: function (e) { return HF.api.call('apiEkspor', e).then(HF.unduh.simpan); } } });
+    };
+    var info = HF.api.call('apiSheetInfo').catch(function () { return {}; });
+    el.innerHTML = HF.setup.splash();
+    Promise.all([appState ? Promise.resolve(appState) : HF.api.call('apiState'), info]).then(function (x) { ready(x[0], x[1] || {}); }).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+  }
+
   /* Alat › Import / Export: data contoh (?demo=keadaan) atau data nyata (HF.imporLayar: baca file, periksa, simpan, urungkan, export). */
   function renderImpor() {
     var el = document.getElementById('app'), seq = ++loadSeq;
@@ -340,6 +358,7 @@
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
+    if (r === 'gsheet') { lastTab = r; return renderGsheet(); }
     if (r === 'impor') { lastTab = r; return renderImpor(); }
     if (r === 'laporan') { laporanDari = asal(['alat', 'beranda'], laporanDari); lastTab = r; return renderLaporan(false); }
     if (r === 'bulan') { lastTab = r; return renderLaporan(true); }
