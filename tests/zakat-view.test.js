@@ -67,3 +67,9 @@ test('Kosong tanpa emas/perak; pengingat 5 pilihan disimpan sebagai 11111 / tida
   assert.deepEqual(Array.from(H.zakatView.remParse('')), [true, true, true, true, true]);
   assert.equal(v.remSum, 'Aktif · 5 pengingat');
 });
+
+test('Bayar dari aset: jumlah gram dibulatkan 6 desimal (Rp bulat tidak menghasilkan 2,49999993 g)', () => {
+  const H = E(), s = state(H), v = H.zakatView.fromState(s, { src: 'aset', sheet: 'bayar' });
+  const req = Object.assign({}, v.req, { jumlah: 15.29999993 });
+  assert.equal(H.zakatBayar.buat(s, req, { hariIni: HARI, now: HARI + ' 10:01', trxId: 'TX-9' }).trx.jumlah, 15.3);
+});

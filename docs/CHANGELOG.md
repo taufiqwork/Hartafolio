@@ -446,3 +446,5 @@
 - "Simpan & tambah aset lain" di Saldo awal tidak punya penangan klik. Sekarang menyimpan, tetap di Saldo awal, dan menampilkan daftar "Sudah dicatat · N aset" (board 04-Catat-2g) dari data nyata. "Simpan & selesai" dengan form kosong sesudahnya = tutup.
 - Toast sesudah Saldo awal: "Saldo awal <aset> tersimpan" (board 14-Aset), bukan "Masuk ...". Bila dibuka dari Kelola aset, toast tampil di Kelola aset.
 - Saldo awal Rupiah: kolom "Harga beli rata-rata" disembunyikan (harga Rupiah selalu 1).
+- Zakat (uji Google): sesudah Catat pembayaran, layar pindah ke anggota lain (pilihan awal "paling mendesak" dihitung ulang). Sekarang tetap di anggota yang baru membayar.
+- Zakat dari aset: jumlah gram dibulatkan 6 desimal. Sebelumnya Rp yang dibulatkan ke rupiah membuat transaksi tercatat 2,49999993 g, bukan 2,5 g. Uji baru.

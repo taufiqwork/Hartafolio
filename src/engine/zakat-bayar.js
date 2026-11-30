@@ -25,7 +25,7 @@
     var bayarId = S.nextId('ZB', bayarAll.map(function (b) { return b.bayar_id; }));
     var trx = null;
     if (d.sumber === 'aset') {
-      var q = Number(d.jumlah);
+      var q = Math.round(Number(d.jumlah) * 1e6) / 1e6; // Rp dibulatkan ke rupiah membuat 2,5 g jadi 2,49999993 g; 6 desimal cukup (0,000001 token PAXG ≈ Rp 70)
       if (!d.aset_id || !d.lokasi_id || !(q > 0)) return { error: 'Pilih aset yang dikurangi.' };
       trx = { trx_id: o.trxId, tanggal: o.hariIni, jam: o.jam || '', jenis: 'Zakat', anggota_id: d.anggota_id, aset_id: d.aset_id, lokasi_id: d.lokasi_id,
         jumlah: q, harga_per_unit: Number(d.harga_per_unit) || '', harga_mata_uang: 'IDR', link_id: bayarId, catatan: 'Zakat ' + d.logam, sumber: 'manual', status: 'aktif', dibuat_pada: o.now };
