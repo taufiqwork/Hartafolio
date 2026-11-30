@@ -245,9 +245,9 @@
     else if (hist[hist.length - 1] !== r) { hist.push(r); if (hist.length > 30) hist.shift(); }
   }
   function asal(boleh, bawaan) { var o = hist[hist.length - 2]; return boleh.indexOf(o) >= 0 ? o : bawaan; }
-  document.addEventListener('click', function (e) { // tombol kembali: bila tujuannya layar sebelumnya, mundur di riwayat peramban (bukan menambah entri)
+  document.addEventListener('click', function (e) { // tombol kembali: bila tujuannya layar sebelumnya, ganti entri peramban (bukan menambah). Bukan history.back(): di Google (iframe) tidak andal
     var a = e.target.closest && e.target.closest('a[data-back]');
-    if (a && hist.length > 1 && a.getAttribute('href') === '#/' + hist[hist.length - 2]) { e.preventDefault(); history.back(); }
+    if (a && hist.length > 1 && a.getAttribute('href') === '#/' + hist[hist.length - 2]) { e.preventDefault(); location.replace(a.getAttribute('href')); }
   });
 
   /* Anggota dan Lokasi (layar tumpuk dari Alat): data contoh (?demo=keadaan) atau data nyata dari apiState. Tulis lewat apiAnggota* / apiLokasi*. */

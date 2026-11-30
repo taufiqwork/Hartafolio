@@ -13,6 +13,8 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface); col
 /* Button */
 .hf-btn { font: inherit; font-size: 15px; font-weight: 600; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
 .hf-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.hf-btn-outline { background: transparent; border-color: var(--brand); color: var(--brand); }
+.hf-btn-outline:not([disabled]):active { background: transparent; }
 .hf-btn-ghost { background: transparent; border-color: transparent; color: var(--brand); padding: 0 var(--space-3); }
 .hf-btn[disabled] { background: var(--surface-sunken); border-color: var(--surface-sunken); color: var(--ink-muted); cursor: not-allowed; }
 .hf-btn-block { width: 100%; }

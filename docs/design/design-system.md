@@ -556,4 +556,4 @@ Kolom grid segmented control selalu sama dengan jumlah opsinya (`repeat(n, minma
 
 ## Setup build notes (Claude Code, 24 Nov 2026)
 Setup (screens 00 and 01-2/3) is built with classes `su-*` at the end of `bundle.css`; values are copied one-to-one from the mockup boards. The form `hfForm` is one component (`src/web/screens/setup-form.js`) for anggota and lokasi. Step 1 only continues (no login button logic): Google handles sign-in before the web app opens.
-- Segarkan on 11 Harga is an outline button (`hf-btn hf-btn-sm`), not a text button: visible, but quieter than a primary action (Ticon, 30 Nov 2026). "Coba lagi" in the stale state uses the same button.
+- Segarkan on 11 Harga is an outline button (`hf-btn hf-btn-outline hf-btn-sm`): transparent fill, 1px brand border, brand text. Visible, quieter than a primary action, no white fill (Ticon, 30 Nov 2026). "Coba lagi" in the stale state uses the same button.
