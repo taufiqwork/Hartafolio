@@ -459,3 +459,7 @@
 - Piutang, pembayaran terakhir: langkah 4 "Piutang ini lunas. Pengingat berhenti." (bukan "Pengingat berikutnya diatur otomatis"). Disetujui Ticon.
 - **Baca semua tab dalam satu permintaan.** Ukuran di Google (log, @58): tiap baca tab lewat SpreadsheetApp ±450 ms berapa pun isinya (Pengaturan 312, Anggota 449, … Riwayat_Nilai 948, Harga 785 ms; total apiState 5,3 dtk). `apiState` kini memakai layanan lanjutan **Sheets** (`Sheets.Spreadsheets.Values.batchGet`, `UNFORMATTED_VALUE`) untuk 9 tab + potongan tab Harga sekaligus; tab yang header-nya tidak cocok atau layanan yang gagal kembali ke baca per tab. Manifest menambah layanan Sheets v4 (lingkup izin sama: `spreadsheets`). Uji baru: hasil batch sama persis dengan baca per tab, satu permintaan, dan jalur cadangan bila API gagal. `apiBootState` memakai `apiState` (sebelum Setup: jalur lama).
 - Hasil di Google (@60, buka hangat): doGet 1,0 dtk + apiBootState 2,4 dtk, tanpa apiState kedua. Sebelumnya doGet 0,9 + apiBootState 3,8 + apiState 7,1 dtk (+5–7 dtk bila harga diperbarui). Dengan dingin (pertama sesudah deploy) apiBootState 3,2 dtk.
+
+## 1 Des 2026 · Keputusan Ticon
+- Pengingat zakat dan piutang tidak dikirim ke keluarga; Pengelola meneruskan sendiri. Tidak ada yang perlu dibangun. Teks "Notifikasi untuk semua anggota" di board belum diubah (menunggu ya).
+- Unduhan template dan export di Google sampai ke perangkat Ticon: terverifikasi.
