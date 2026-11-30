@@ -161,3 +161,9 @@ function apiAsetTambah(d) {
     return baru;
   });
 }
+
+/** Nama dan alamat Google Sheet yang dipakai salinan ini (Alat › Google Sheet). */
+function apiSheetInfo() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  return { nama: ss.getName(), url: ss.getUrl() };
+}

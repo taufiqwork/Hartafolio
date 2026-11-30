@@ -196,6 +196,13 @@ export const impor = [['', 'belum'], ['-2k-Template', 'template'], ['-2a-File-Di
   ['-4g-File-Kosong', 'file-kosong'], ['-4h-Bukan-Template', 'bukan-template'], ['-4i-Tidak-Terbaca', 'tidak-terbaca']]
   .map(([id, m]) => ({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }));
 
+
+// Alat › Google Sheet (17-Google-Sheet*): satu board per keadaan `mulai`.
+export const gsheet = [['', 'default'], ['-2a-Ganti-Sheet', 'ganti'], ['-2b-Buat-Sheet-Baru', 'ganti-baru'], ['-2c-Sheet-Baru-Dibuat', 'dibuat'], ['-2d-Keluar', 'putus'], ['-2f-Terputus', 'terputus'], ['-2g-Hubungkan-Ulang', 'hubung'], ['-2h-Unduh-Data-Lengkap', 'data-lengkap']]
+  .map(([id, m]) => ({ id: '17-Google-Sheet' + id, board: '17-Google-Sheet' + id, query: 'demo=' + m, hash: '#/gsheet' }));
+
+export const gsheetFrames = [MF('17-Google-Sheet', 'gsheet', 'buka-ganti', KLIKI('Ganti atau buat sheet baru'), AT, 'default'), MF('17-Google-Sheet', 'gsheet', 'buka-export', KLIKI('Export'), AT, 'default')];
+
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
@@ -258,5 +265,5 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames, ...impor
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames, ...impor, ...gsheet, ...gsheetFrames
 ];

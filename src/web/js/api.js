@@ -117,6 +117,7 @@
     },
     apiEkspor: function (E) { return dev.apiState().then(function (s) { var sh = root.HF.berkas.dataLengkap(s)[0]; return { file: 'Hartafolio-dev-' + (E.jenis || 'export') + '.csv', mime: 'text/csv', data: root.btoa(unescape(encodeURIComponent(root.HF.berkas.csv(sh)))), ukuran: '1 KB' }; }); },
     apiTemplate: function () { return Promise.resolve({ file: 'Hartafolio-Template-dev.csv', mime: 'text/csv', data: root.btoa(root.HF.berkas.TRX.join(',')), ukuran: '1 KB' }); },
+    apiSheetInfo: function () { return Promise.resolve({ nama: 'Hartafolio · Keluarga (dev)', url: '#' }); },
     apiZakatBatal: function (id) {
       var s = load(), r = root.HF.zakatBayar.batal({ zakatBayar: s.zakatBayar || [] }, id);
       if (r.error) return fail(r.error);
