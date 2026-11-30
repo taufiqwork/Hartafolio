@@ -186,7 +186,7 @@
       minusTxt: '−' + q + ' ' + unit, plusTxt: '+' + q + ' ' + unit, recNote: recHas ? fKr : fKr + ' · posisi baru', famNote: hasFee ? 'Total harta turun sebesar biaya.' : 'Total harta keluarga tidak berubah.',
       totLabel: isTrade ? (fJ === 'Jual' ? 'Hasil bersih' : 'Total dibayar') : (isIn ? 'Nilai saat ini' : (isOut ? 'Nilai yang keluar' : 'Nilai harta')),
       totValue: nErrAda ? '—' : isTrade ? (cur === 'IDR' ? rp(net) : curTxt(net) + ' · ' + rp(net * rate)) : (isIn ? valueText : (isOut ? (qtyIdr != null ? '−' + rp(qtyIdr) : '—') : (hasFee ? '−' + ((st.fu || 'Rp') === 'Rp' ? 'Rp ' + fee : fee + ' ' + unit) : 'Tidak berubah'))),
-      foto: st.foto || null, nota: st.nota || '', pajakOn: !!st.pajakOn, pajakV: st.pajakV || '', catatanV: st.catatanV || '', showRecorded: mulai === 'awal-lanjut', avg: st.avg || '',
+      foto: st.foto || null, nota: st.nota || '', pajakOn: !!st.pajakOn, pajakV: st.pajakV || '', catatanV: st.catatanV || '', showRecorded: mulai === 'awal-lanjut' || !!(st.rec && st.rec.length), rec: st.rec || null, isKas: !!(ctx.kas && fA === ctx.kas), avg: st.avg || '',
       anggota: ctx.members, aset: fAs.map(function (x) { return x[0]; }), lokasi: fLs, keLokasi: isMoveMem ? ALL_LOC : toL, keAnggota: others,
       balColor: qErr ? 'var(--loss)' : 'var(--ink-muted)',
       catChips: ['Semua', 'Crypto', 'Saham', 'Emas', 'Mata uang'], byGroups: [

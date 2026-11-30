@@ -213,6 +213,7 @@
     if (ui.sheet === 'manual') A['add-manual']();
     el.innerHTML = html();
     root.HF.listen.reset(el); tok = root.HF.listen.own(el);
+    if (m.toast && m.real) say(m.toast); // toast dari layar lain (Saldo awal ... tersimpan) hilang sendiri
     root.HF.listen.on(el, 'click', function (e) {
       var t = e.target.closest('[data-act]'); if (!t || !el.contains(t) || t.disabled) return;
       var a = t.getAttribute('data-act'), v = t.getAttribute('data-v'); if (v === null) v = t.getAttribute('data-val');

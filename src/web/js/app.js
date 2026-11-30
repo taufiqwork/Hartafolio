@@ -52,7 +52,8 @@
     });
   }
   /* Toast setelah Catat menyimpan: tampil di tab yang akan dibuka (Beranda atau Riwayat). */
-  function flash(t) { (lastTab === 'riwayat' ? HF.riwayatScreen : lastTab === 'aset' ? HF.asetScreen : lastTab === 'alat' ? HF.alatScreen : HF.berandaScreen).flash(t); }
+  var kelolaToast = null; // toast untuk Kelola aset (layar tanpa flash): dipasang saat Kelola dibuka lagi
+  function flash(t) { if (lastTab === 'kelola') { kelolaToast = t.text; return; } (lastTab === 'riwayat' ? HF.riwayatScreen : lastTab === 'aset' ? HF.asetScreen : lastTab === 'alat' ? HF.alatScreen : HF.berandaScreen).flash(t); }
   /* Koreksi data nyata (Ubah, Hapus, Pulihkan): aturan yang sama dengan server dicek di perangkat dulu (jawaban cepat, tanpa menunggu Google),
      lalu layar langsung diperbarui dan server dikirimi; bila server menolak atau gagal, data dimuat ulang dari Sheet. */
   function koreksiLokal(id, aksi, isi) {
@@ -78,8 +79,9 @@
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
     var awalAset = catatAset; catatMulai = null; catatAset = null;
     function simpanBaru(ctx) {
-      return function (res, vm, c, photo) {
+      return function (res, vm, c, photo, st, opt) {
         if (res.error) return;
+        var lanjut = !!(opt && opt.lanjut); // Simpan & tambah aset lain: tetap di Catat
         var done = HF.catatSave.submit(res.rows, ctx.demo);
         // Perbarui data lokal langsung (Beranda dan Catat berikutnya tidak menunggu Google); ditolak server = muat ulang nanti.
         if (appState && done.rows) appState.transaksi = (appState.transaksi || []).concat(done.rows.map(function (t) { return Object.assign({ status: 'aktif' }, t); }));
@@ -88,7 +90,8 @@
         if (photo && !ctx.demo) done.then(function (r) { if (!(r.ditolak || []).length) unggah(r.utama, photo); });
         done.then(function (r) { if ((r.ditolak || []).length) flash({ text: 'Transaksi ditolak server: ' + (/saldo/.test(r.ditolak[0].error) ? 'saldo tidak cukup.' : r.ditolak[0].error) }); })
           .catch(function () { flash({ text: 'Transaksi belum terkirim. Tersimpan di perangkat, dikirim ulang saat aplikasi dibuka.' }); });
-        flash(ctx.demo ? { text: 'Contoh: ' + vm.fJ + ' ' + (vm.fA || '') + ' tidak masuk ke Sheet' } : { text: vm.fJ + ' ' + (vm.fA || '') + ' ' + vm.q + ' tersimpan', act: 'Lihat' });
+        if (lanjut) return { ok: true };
+        flash(ctx.demo ? { text: 'Contoh: ' + vm.fJ + ' ' + (vm.fA || '') + ' tidak masuk ke Sheet' } : { text: vm.awal ? 'Saldo awal ' + vm.fA + ' tersimpan' : vm.fJ + ' ' + (vm.fA || '') + ' ' + vm.q + ' tersimpan', act: 'Lihat' });
         location.hash = '#/' + lastTab;
       };
     }
@@ -172,7 +175,8 @@
     var ready = function (s) {
       appState = s;
       if (route() !== 'kelola' || seq !== loadSeq) return;
-      HF.kelolaScreen.mount(el, { data: HF.kelola.fromState(s), real: true, dari: dari, refresh: segar, net: HF.cariNet,
+      var kt = kelolaToast; kelolaToast = null;
+      HF.kelolaScreen.mount(el, { data: HF.kelola.fromState(s), real: true, dari: dari, toast: kt, refresh: segar, net: HF.cariNet,
         on: { ubah: function (id, d) { appState = null; return HF.api.call('apiAsetUbah', id, d); }, status: function (id, aksi) { appState = null; return HF.api.call('apiAsetStatus', id, aksi); },
           katalog: function (id) { appState = null; return HF.api.call('apiAsetKatalogTambah', id); }, cari: function (pilih) { appState = null; return HF.api.call('apiAsetCariTambah', pilih); }, manual: function (d) { appState = null; return HF.api.call('apiAsetTambah', d); },
           saldoAwal: function (n) { catatMulai = 'awal'; catatAset = n || null; location.hash = '#/catat'; } } });

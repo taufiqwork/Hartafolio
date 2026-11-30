@@ -80,10 +80,22 @@
       'fm-save': function () { return fm.k === 'aset' ? saveAset() : saveLokasi(); },
       save: function () {
         if (vm.invalid) return;
+        if (vm.awal && !vm.fA && st.rec && st.rec.length) return o.onClose(); // sesudah "tambah aset lain": form kosong = selesai
         if (vm.incomplete) { st = Object.assign({}, st, { tried: true }); return; }
         Promise.all(wait).then(function () {
           var r = o.onSave(HF.catatCtx.toRows(vm, ctx, { avg: st.avg, nomor: st.nota, pajak: st.pajakV, catatan: st.catatanV }), vm, ctx, photo, st);
           if (r && r.error) { st = Object.assign({}, st, { saveErr: r.error }); draw(); } // ditolak (mis. saldo sesudahnya kurang): tetap di form, pesan di atas tombol
+        });
+      },
+      'save-more': function () { // Simpan & tambah aset lain (board 04-Catat-2g): simpan, tetap di Saldo awal, daftar "Sudah dicatat" bertambah
+        if (vm.invalid) return;
+        if (vm.incomplete) { st = Object.assign({}, st, { tried: true }); return; }
+        var v0 = vm, s0 = st;
+        Promise.all(wait).then(function () {
+          var r = o.onSave(HF.catatCtx.toRows(v0, ctx, { avg: s0.avg, nomor: s0.nota, pajak: s0.pajakV, catatan: s0.catatanV }), v0, ctx, photo, s0, { lanjut: true });
+          if (r && r.error) { st = Object.assign({}, st, { saveErr: r.error }); draw(); return; }
+          var u = v0.isKas ? 'Rp ' + v0.q : v0.q + ' ' + (/^(token|koin|nominal)$/.test(v0.unit) ? v0.fA : v0.unit);
+          photo = null; st = { fM: s0.fM, rec: (s0.rec || []).concat([{ n: v0.fA, m: v0.fM + ' · ' + v0.fL, q: u }]), nl: s0.nl, ext: s0.ext }; main.scrollTop = 0; draw();
         });
       },
       'hapus-trx': function () { var r = o.onHapus && o.onHapus(); if (r && r.error) st = Object.assign({}, st, { saveErr: r.error }); }
