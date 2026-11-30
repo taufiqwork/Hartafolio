@@ -119,7 +119,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <!-- ===== /hfExport sheet ===== -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","ganti","ganti-baru","dibuat","putus","data-lengkap","terputus","hubung"],"default":"terputus"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","data-lengkap","terputus"],"default":"terputus"},"$preview":{"width":390,"height":844}}'>
 /* ===== hfExport: satu sumber untuk export (menu Alat, Laporan, Google Sheet) ===== */
 function hfExport(self, X) {
   const off = { exOn: false, exForm: false, exDone: false, exFail: false, exIdle: false, exBusy: false, exJenis: [], exJenisDesc: '', exSels: [], exFmts: [], exScope: '', exCta: '', exGo: undefined, exFootNote: '', exCtx: '', exDoneDesc: '', exExt: '', exFile: '', exFileMeta: '', exIsi: [], exHasHidden: false, exHidden: '', exFinish: undefined, exRetry: undefined, exClose: undefined, exPkOn: false, exPkTitle: '', exPkOpts: [], exPkClose: undefined };
@@ -163,27 +163,18 @@ function hfExport(self, X) {
 
 
 function CFG(m) {
-  const off = m === 'terputus' || m === 'hubung';
+  const off = m === 'terputus';
   const none = m === 'belum';
   const fresh = m === 'dibuat';
-  const T = { ganti: 'ganti', 'ganti-baru': 'ganti', putus: 'putus', hubung: 'hubung', 'data-lengkap': 'data-lengkap' };
+  const T = { 'data-lengkap': 'data-lengkap' };
   return {
     title: 'Google Sheet', intro: 'Semua data tersimpan di Google Sheet milik Anda. Hartafolio hanya membaca dan menulis sheet ini.',
-    notice: off ? { t: 'Tidak tersambung ke Google Sheet. Hubungkan ulang agar bisa mencatat transaksi.', tone: 'loss' } : (none ? { t: 'Belum ada sheet yang tersambung. Buat sheet baru atau pilih yang sudah ada.', tone: 'gold' } : null),
+    notice: off ? { t: 'Tidak tersambung ke Google Sheet. Periksa internet, lalu coba lagi.', tone: 'loss' } : (none ? { t: 'Belum ada sheet yang tersambung. Buat sheet baru atau pilih yang sudah ada.', tone: 'gold' } : null),
     sheet0: T[m] || null, toast0: fresh ? 'Sheet baru dibuat dan tersambung' : '',
-    groups: none ? [] : [{ t: 'Sheet aktif', rows: [{ a: fresh ? 'Hartafolio · Keluarga (2)' : 'Hartafolio · Keluarga', sub: fresh ? 'Baru dibuat · 0 transaksi' : (off ? 'Terakhir sinkron 9 Nov 14.32' : 'Disinkron 14.32 · 86 transaksi'), b: off ? 'Terputus' : 'Terhubung', bcls: off ? 'hf-badge hf-badge-loss' : 'hf-badge hf-badge-brand', sheet: 'ganti' }] }, { t: 'Tindakan', rows: [{ a: 'Buka di Google Sheet', href: '#' }, { a: 'Ganti atau buat sheet baru', sheet: 'ganti' }, { a: 'Export', sub: 'Data lengkap untuk cadangan, atau ringkasan', sheet: 'data-lengkap' }].concat(off ? [] : [{ a: 'Keluar dari akun Google', danger: true, sheet: 'putus' }]) }],
-    cta: off ? { l: 'Hubungkan ulang', sheet: 'hubung' } : (none ? { l: 'Buat sheet baru', sheet: 'ganti' } : null),
+    groups: none ? [] : [{ t: 'Sheet aktif', rows: [{ a: fresh ? 'Hartafolio · Keluarga (2)' : 'Hartafolio · Keluarga', sub: fresh ? 'Baru dibuat · 0 transaksi' : (off ? 'Terakhir sinkron 9 Nov 14.32' : 'Disinkron 14.32 · 86 transaksi'), b: off ? 'Terputus' : 'Terhubung', bcls: off ? 'hf-badge hf-badge-loss' : 'hf-badge hf-badge-brand', href: '#' }] }, { t: 'Tindakan', rows: [{ a: 'Buka di Google Sheet', href: '#' }, { a: 'Export', sub: 'Data lengkap untuk cadangan, atau ringkasan', sheet: 'data-lengkap' }] }],
+    cta: off ? { l: 'Coba lagi' } : (none ? { l: 'Buat sheet baru', sheet: 'ganti' } : null),
     exportSheet: function (id, go) { return id === 'data-lengkap' ? { id: 'gs-export', ctx: 'Salinan dari Google Sheet yang tersambung.', jenis: 'lengkap', onClose: go(null, '') } : null; },
-    sheets: {
-      ganti: (i, opt) => {
-        const o = opt === undefined ? ((m === 'ganti-baru' || none) ? 2 : 0) : opt;
-        const base = { title: none ? 'Pilih Google Sheet' : 'Ganti Google Sheet', desc: 'Data baru dibaca dari sheet yang Anda pilih. Sheet lain tidak diubah.', opts: [{ l: 'Hartafolio · Keluarga', d: none ? 'Ditemukan di Google Drive Anda · 86 transaksi' : 'Sheet aktif sekarang' }, { l: 'Hartafolio · Uji coba', d: '12 transaksi · dibuat 3 Okt' }, { l: 'Buat sheet baru', d: 'Sheet kosong, dibuat otomatis di Google Drive Anda' }], optDef: (m === 'ganti-baru' || none) ? 2 : 0, primary: { l: o === 2 ? 'Buat dan pakai sheet baru' : 'Pakai sheet ini', toast: o === 2 ? 'Sheet baru dibuat dan tersambung' : 'Sheet diganti' } };
-        if (o === 2) base.lines = ['Hartafolio membuat file "Hartafolio · Keluarga" di Google Drive Anda, berisi sheet Transaksi, Aset, Anggota, Lokasi, Nilai bulanan, dan Pengaturan.', 'Sheet baru kosong; sheet lama tidak diubah. Untuk memindahkan data, unduh data lengkap lalu import.', 'Anda diminta mengizinkan akses ke file yang dibuat Hartafolio saja, bukan seluruh Google Drive.'];
-        return base;
-      },
-      putus: () => ({ title: 'Keluar dari akun Google?', desc: 'Anda kembali ke halaman masuk. Data di Google Sheet tetap ada; masuk lagi dengan akun yang sama untuk melanjutkan.', primary: { l: 'Keluar', danger: true, href: '01-Setup-1-Akun.dc.html' }, secondary: { l: 'Batal' } }),
-      hubung: () => ({ title: 'Hubungkan ulang', desc: 'Anda akan diminta masuk ke Google dan mengizinkan akses ke satu sheet ini saja.', primary: { l: 'Lanjut ke Google', toast: 'Tersambung kembali' }, secondary: { l: 'Batal' } })
-    }
+    sheets: {}
   };
 }
 class Component extends DCLogic {

@@ -66,7 +66,7 @@
       payTitle: 'Zakat mal perak · Azlan · haul ' + rng, remSum: remN ? 'Aktif · ' + remN + ' pengingat' : 'Mati',
       hargaLabel: 'Harga acuan zakat · otomatis, 14.32', hargaText: 'Emas Rp 2.380.000/g · Perak Rp 46.600/g',
       nisabInfo: 'Batas wajib zakat: 85 g emas dan 595 g perak, dihitung terpisah. Emas dan perak digital (PAXG, XAUT, ETF) ikut dihitung dalam gram.',
-      remCap: 'Notifikasi untuk semua anggota. Jatuh tempo berikutnya 22 Nov 2026.', remOpts: REM.map(function (t, i) { return { t: t, on: !!remOn[i] }; }),
+      remCap: 'Muncul di Beranda untuk Pengelola. Jatuh tempo berikutnya 22 Nov 2026.', remOpts: REM.map(function (t, i) { return { t: t, on: !!remOn[i] }; }),
       remSample: 'Zakat perak Azlan jatuh tempo 7 hari lagi (22 Nov 2026). Perkiraan Rp 712.980.',
       srcOpts: [['luar', 'Dari luar Hartafolio', 'Uang tunai atau rekening Anda. Aset di aplikasi tidak berkurang.'], ['aset', 'Dari aset di Hartafolio', 'Mengurangi aset yang Anda pilih dan dicatat sebagai transaksi Zakat.']].map(function (o) { return { k: o[0], t: o[1], d: o[2], on: src === o[0] }; }),
       fromAset: src === 'aset', pickName: A[0], pickCut: A[2], pickBal: A[1], payAmt: rp(cutRp).replace('Rp ', ''), payAmtTxt: rp(cutRp),

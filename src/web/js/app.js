@@ -38,6 +38,10 @@
   }
   var demoParam = param('demo'), berandaData = demoParam === null ? null : HF.demo.get(demoParam); // ?demo = data contoh (src/demo)
 
+  /* Data tidak bisa dimuat: board 00-Splash-2a-Terputus. Coba lagi mengulang muat (sebelum shell: apiBootState; sesudahnya: layar yang sama). */
+  var shellJalan = false;
+  function putus(el, e) { if (window.console) console.warn('Gagal memuat:', e && e.message); el.innerHTML = HF.setup.splashPutus(); }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-act="coba-lagi"]'); if (!b) return; if (shellJalan) render(); else mulaiBoot(); });
   var lastTab = 'beranda', appState = null, loadSeq = 0; // loadSeq: data yang telat tiba tidak boleh menimpa layar yang sudah berganti (mis. Setup yang dibuka lagi)
   /* Beranda dari data nyata: hanya yang benar-benar ada di Sheet (tanpa grafik, persen "dari bulan lalu", dan kartu Harga terkini; ketiganya menunggu sumber harga, Tahap 6). */
   function berandaNyata(s) { var d = HF.beranda.fromState(s, {}); return d ? Object.assign(d, HF.hargaTerkini.kartu(s, hargaSeri || {})) : d; } // d kosong (belum ada aset) tetap kosong
@@ -131,7 +135,7 @@
       if (!ctx) { flash({ text: 'Transaksi ini tidak bisa diubah. Aset, anggota, atau lokasinya sudah tidak ada, atau jenisnya belum didukung.' }); location.hash = '#/riwayat'; return; }
       go(ctx, HF.catatCtx.stateOfTrx(baris, ctx));
     }
-    if (appState) ready(appState); else HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    if (appState) ready(appState); else HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Riwayat: data contoh (?demo=keadaan) atau data nyata dari apiState (transaksi + anggota, lokasi, aset). */
@@ -148,7 +152,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Aset: data contoh (?demo=keadaan) atau data nyata dari apiState (posisi dari saldo x harga). */
@@ -163,7 +167,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Kelola aset (layar penuh, tanpa menu bawah): data contoh (?demo=keadaan) atau data nyata dari apiState. Tulis ke Sheet lewat apiAset*. */
@@ -183,7 +187,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Alat › Pembaruan aplikasi: versi pustaka terpasang (HF_PARAMS.versi dari doGet) dan versi terbaru dari web app Hartafolio Rilis (apiPembaruanCek). */
@@ -216,7 +220,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Nishob (layar tumpuk dari Alat atau Zakat): data contoh (?demo=keadaan) atau data nyata dari apiState. Tulis lewat apiPengaturanUbah. */
@@ -231,7 +235,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Alat › Google Sheet: data contoh (?demo=keadaan) atau data nyata (nama sheet, jumlah transaksi, tautan, Export). Ganti sheet dan
@@ -244,12 +248,13 @@
       appState = s;
       if (route() !== 'gsheet' || seq !== loadSeq) return;
       var n = (s.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; }).length, jam = String(s.serverWaktu || '').slice(11, 16).replace(':', '.');
-      HF.gsheetScreen.mount(el, { vals: function (ui) { var v = HF.gsheetDemo.vals('default', ui, { real: true, nama: info.nama, url: info.url, sub: 'Disinkron ' + jam + ' · ' + n + ' transaksi' }); v.ex = v.ex && Object.assign({}, v.ex, { X: Object.assign({}, HF.laporan.fromState(s, {}).exX, { ctx: 'Salinan dari Google Sheet yang tersambung.', jenis: 'lengkap' }) }); return v; },
-        on: { ekspor: function (e) { return HF.berkasKlien.ekspor(s, e).then(HF.unduh.simpan); } } });
+      var putus = !!info.gagal; // apiSheetInfo gagal: board 17.f Terputus dengan Coba lagi
+      HF.gsheetScreen.mount(el, { vals: function (ui) { var v = HF.gsheetDemo.vals(putus ? 'terputus' : 'default', ui, { real: true, nama: info.nama, url: info.url, sub: (putus ? 'Terakhir sinkron ' + jam : 'Disinkron ' + jam + ' · ' + n + ' transaksi') }); v.ex = v.ex && Object.assign({}, v.ex, { X: Object.assign({}, HF.laporan.fromState(s, {}).exX, { ctx: 'Salinan dari Google Sheet yang tersambung.', jenis: 'lengkap' }) }); return v; },
+        on: { ekspor: function (e) { return HF.berkasKlien.ekspor(s, e).then(HF.unduh.simpan); }, coba: function () { if (route() === 'gsheet') renderGsheet(); } } });
     };
-    var info = HF.api.call('apiSheetInfo').catch(function () { return {}; });
+    var info = HF.api.call('apiSheetInfo').catch(function () { return { gagal: true }; });
     el.innerHTML = HF.setup.splash();
-    Promise.all([appState ? Promise.resolve(appState) : HF.api.call('apiState'), info]).then(function (x) { ready(x[0], x[1] || {}); }).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    Promise.all([appState ? Promise.resolve(appState) : HF.api.call('apiState'), info]).then(function (x) { ready(x[0], x[1] || {}); }).catch(function (e) { putus(el, e); });
   }
 
   /* Alat › Import / Export: data contoh (?demo=keadaan) atau data nyata (HF.imporLayar: baca file, periksa, simpan, urungkan, export). */
@@ -264,7 +269,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Laporan dan Rincian bulan (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan) atau data nyata (apiState: Snapshot,
@@ -281,7 +286,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Piutang (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan) atau data nyata (apiState). Tulis lewat apiPiutangTambah, apiPiutangTerima, apiPiutangRencana. */
@@ -296,7 +301,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Zakat mal (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan&dari=beranda) atau data nyata (apiState). Tulis lewat apiZakatBayar, apiZakatBatal, apiPengaturanUbah. */
@@ -313,7 +318,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   /* Harga terkini (layar penuh, tanpa menu bawah): data contoh (?demo=keadaan&dari=beranda|zakat) atau data nyata (apiState + riwayat harga 7 hari). */
@@ -341,7 +346,7 @@
       return;
     }
     el.innerHTML = HF.setup.splash(); // hanya saat dibuka langsung tanpa data apa pun
-    tunggu(muat()).then(function (d) { if (d) buka(d); }).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    tunggu(muat()).then(function (d) { if (d) buka(d); }).catch(function (e) { putus(el, e); });
   }
 
   /* Riwayat layar yang dibuka (tumpukan): tombol kembali layar tumpuk menuju layar yang membukanya, bukan induk tetap. */
@@ -369,7 +374,7 @@
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
   function render() {
@@ -412,7 +417,7 @@
       };
       if (appState) return ready(appState);
       el.innerHTML = HF.setup.splash();
-      HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+      HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
       return;
     }
     if (r === 'riwayat') return renderRiwayat();
@@ -425,6 +430,7 @@
   }
 
   function startShell() {
+    shellJalan = true;
     if (demoParam === null) HF.catatSave.flush().catch(function () { /* tetap di antrean perangkat */ }); // kirim ulang yang belum terkirim
     window.addEventListener('hashchange', render);
     render();
@@ -447,10 +453,13 @@
     HF.setup.mount(app, s, { err: err, step: forced ? +forced[1] : 0, onDone: startShell, onFail: function (now) { openSetup({ pengaturan: s.pengaturan, anggota: now.anggota, lokasi: now.lokasi }, 'lewati'); } });
   }
   if (demoParam !== null) startShell(); // data contoh: langsung ke aplikasi
-  else if (!hold) HF.api.call('apiBootState').then(function (s) {
-    if (s.pengaturan && s.pengaturan.setup_selesai === 'ya') { if (s.state) appState = s.state; startShell(); } // keadaan penuh ikut dikirim: tanpa apiState kedua
-    else openSetup(s);
-  }).catch(function (e) {
-    app.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message);
-  });
+  else if (dev && /[?&]putus\b/.test(location.search)) app.innerHTML = HF.setup.splashPutus(); // hanya mode dev: board 00-Splash-2a-Terputus
+  else if (!hold) mulaiBoot();
+  function mulaiBoot() {
+    app.innerHTML = HF.setup.splash();
+    HF.api.call('apiBootState').then(function (s) {
+      if (s.pengaturan && s.pengaturan.setup_selesai === 'ya') { if (s.state) appState = s.state; startShell(); } // keadaan penuh ikut dikirim: tanpa apiState kedua
+      else openSetup(s);
+    }).catch(function (e) { putus(app, e); });
+  }
 })();

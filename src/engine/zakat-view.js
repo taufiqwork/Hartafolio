@@ -128,7 +128,7 @@
       hargaLabel: 'Harga acuan zakat · ' + (X.auto.emas ? 'otomatis, ' + X.auto.emas : 'manual'),
       hargaText: 'Emas ' + (X.hg.emas ? rp(X.hg.emas) + '/g' : 'belum ada harga') + ' · Perak ' + (X.hg.perak ? rp(X.hg.perak) + '/g' : 'belum ada harga'),
       nisabInfo: 'Batas wajib zakat: ' + F.number(X.nisab.emas) + ' g emas dan ' + F.number(X.nisab.perak) + ' g perak, dihitung terpisah. Emas dan perak digital (PAXG, XAUT, ETF) ikut dihitung dalam gram.',
-      remCap: 'Notifikasi untuk semua anggota. ' + (next ? 'Jatuh tempo berikutnya ' + tgl(next.jatuh_tempo) + '.' : 'Belum ada haul yang berjalan.'),
+      remCap: 'Muncul di Beranda untuk Pengelola. ' + (next ? 'Jatuh tempo berikutnya ' + tgl(next.jatuh_tempo) + '.' : 'Belum ada haul yang berjalan.'),
       remOpts: REM.map(function (t, i) { return { t: t, on: !!remOn[i] }; }),
       remSample: next ? 'Zakat ' + next.logam + ' ' + nm(next.anggota_id) + ' jatuh tempo 7 hari lagi (' + tgl(next.jatuh_tempo) + ').' + (next.zakat_idr ? ' Perkiraan ' + rp(next.zakat_idr) + '.' : '') : 'Contoh muncul setelah ada haul yang berjalan.',
       srcOpts: [['luar', 'Dari luar Hartafolio', 'Uang tunai atau rekening Anda. Aset di aplikasi tidak berkurang.'], ['aset', 'Dari aset di Hartafolio', 'Mengurangi aset yang Anda pilih dan dicatat sebagai transaksi Zakat.']].map(function (o) { return { k: o[0], t: o[1], d: o[2], on: src === o[0] }; }),
