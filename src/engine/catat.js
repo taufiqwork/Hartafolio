@@ -62,6 +62,8 @@
     var unitOf = function (a) { return (AS[a] && AS[a].unit) || (ext.filter(function (e) { return e[0] === a; })[0] || [0, 0, 0, 'unit'])[3]; };
     var base = awal ? ctx.awalBase(ALL_LOC) : (FM[fM] || []);
     var fAs = canNew ? base.concat(ext.filter(function (e) { return !base.some(function (b) { return b[0] === e[0]; }); }).map(function (e) { return [e[0], ALL_LOC]; })) : base;
+    var bukanKas = function (n) { return !(isTrade && ctx.kas && n === ctx.kas); }; // Rupiah tidak dibeli atau dijual; ia alat bayar
+    fAs = fAs.filter(function (x) { return bukanKas(x[0]); });
     var fA0 = st.fA === undefined ? I.fA : st.fA;
     var fA = awal ? (st.fA === undefined ? null : st.fA) : (fA0 && fAs.some(function (x) { return x[0] === fA0; }) ? fA0 : (fAs[0] ? fAs[0][0] : null));
     var held = fA ? (fAs.filter(function (x) { return x[0] === fA; })[0] || [0, []])[1] : (awal ? ALL_LOC : []);
@@ -126,10 +128,10 @@
     var sq = st.sq || '', cat = st.cat || 'Semua';
     var haveA = function (n) { return base.some(function (b) { return b[0] === n; }) || ext.some(function (e) { return e[0] === n; }); };
     var okq = function (t) { return t.toLowerCase().indexOf(sq.toLowerCase()) >= 0; }, okc = function (c) { return cat === 'Semua' || c === cat; };
-    var kat = ctx.catalog.filter(function (c) { return !haveA(c[0]) && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
+    var kat = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
     var famMap = {};
     ctx.members.filter(function (m) { return m !== fM; }).forEach(function (m) { (FM[m] || []).forEach(function (x) { if (!haveA(x[0])) (famMap[x[0]] = famMap[x[0]] || []).push(m); }); });
-    var fam = Object.keys(famMap).filter(function (n) { return okq(n) && okc((AS[n] || {}).cat); }).map(function (n) { return { n: n, f: 'Dipakai ' + famMap[n].join(', '), c: (AS[n] || {}).cat, unit: unitOf(n) }; });
+    var fam = Object.keys(famMap).filter(function (n) { return bukanKas(n) && okq(n) && okc((AS[n] || {}).cat); }).map(function (n) { return { n: n, f: 'Dipakai ' + famMap[n].join(', '), c: (AS[n] || {}).cat, unit: unitOf(n) }; });
     var cal = calendar(st, ctx, { d: dd, m: dm, y: dy });
     var payNote;
     if (pay === 'luar') payNote = fJ === 'Jual' ? 'Ke rekening atau tunai yang tidak dicatat.' : 'Dari rekening atau tunai yang tidak dicatat.';

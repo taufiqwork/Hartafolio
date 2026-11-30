@@ -389,3 +389,10 @@
 ## 30 Nov 2026 · Harga terkini: tombol kembali dan tombol Segarkan
 - **Kembali ke Beranda gagal (Ticon):** tombol kembali memakai `history.back()`. Di Google halaman berjalan di dalam iframe dan perintah itu tidak andal, jadi tombol tidak berbuat apa-apa. Kini memakai `location.replace('#/layar-asal')` (mengganti entri, tidak menambah). Di dev terbukti: Beranda › Harga › Kembali = `#/beranda`. BELUM TERVERIFIKASI di Google, minta Ticon cek.
 - **Segarkan:** kelas baru `.hf-btn-outline` (isi transparan, garis 1px warna brand, teks brand) di `bundle.css` (docs dan dua salinan mockup). Dipakai di 6 board 11-Harga dan layar; piksel 0 pada board 11-Harga, 2c, 2e (yang lain memakai kelas yang sama). Alasan: tombol sekunder yang terlihat tapi lebih tenang dari tombol utama, tanpa isi putih.
+
+## 30 Nov 2026 · Rupiah sebagai kas (Ticon: "Build Rupiah as cash")
+- **Sebelumnya:** aset IDR (Rupiah, harga tetap 1) ada di Kelola tetapi Catat sengaja membuangnya dari semua pilihan, jadi tidak ada cara mencatat saldo Rupiah; Kelola selalu menulis "belum dimiliki".
+- **Sekarang** (`catat-ctx.js`, `catat.js`): IDR muncul di Saldo awal, Masuk, Keluar, Pindah (lewat "Aset lain" seperti aset lain) dan sebagai alat bayar Beli / tujuan hasil Jual bila ada saldonya di lokasi itu. Beli dan Jual tidak menawarkan IDR sebagai aset (Rupiah tidak dibeli dengan Rupiah). Harga IDR di Catat = 1, jadi "Nilai saat ini" langsung terisi. Aset menulis "tunai" (sudah ada).
+- Tidak ada kolom Sheet baru, `ledger.js` tidak diubah. Uji baru: Saldo awal/Masuk IDR, IDR tidak di Beli/Jual, Beli emas dibayar dari saldo IDR mengurangi saldo IDR dengan tepat (157 uji).
+- **Tidak digambar mockup:** tidak ada board Catat dengan baris Rupiah. Dibangun dengan komponen yang sudah ada (baris aset, "Jumlah (nominal)"), tanpa mengubah board. Bila Ticon ingin tampilan khusus (mis. label "Rupiah" bukan "IDR", atau "Jumlah (Rp)"), itu perlu board.
+- Dicek di dev: Masuk › Aset lain › cari "rupiah" › IDR, 5.000.000 › Simpan: toast "Masuk IDR 5.000.000 tersimpan", total naik Rp 48,7 jt → Rp 53,7 jt, Aset menampilkan "IDR · tunai · Rp 5,0 jt". BELUM TERVERIFIKASI di Google.
