@@ -35,6 +35,8 @@
   }
 
   function recorded(vm) {
+    if (vm.rec && vm.rec.length) return '<section class="hf-card ct-rec" aria-label="Sudah dicatat"><span class="label ct-m ct-rec-h">Sudah dicatat · ' + vm.rec.length + ' aset</span>' + // Simpan & tambah aset lain (data nyata)
+      vm.rec.map(function (r) { return '<div class="hf-detail ct-det"><div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.n) + '</span><span class="hf-detail-meta">' + esc(r.m) + '</span></div><span class="hf-detail-amount">' + esc(r.q) + '</span></div>'; }).join('') + '</section>';
     return vm.showRecorded ? '<section class="hf-card ct-rec" aria-label="Sudah dicatat"><span class="label ct-m ct-rec-h">Sudah dicatat · 2 aset</span>' +
       '<div class="hf-detail ct-det"><div class="hf-detail-main"><span class="hf-detail-name">PAXG</span><span class="hf-detail-meta">Azlan · Binance</span></div><span class="hf-detail-amount">0,52 PAXG</span></div>' +
       '<div class="hf-detail ct-det"><div class="hf-detail-main"><span class="hf-detail-name">Emas fisik</span><span class="hf-detail-meta">Azlan · Brankas</span></div><span class="hf-detail-amount">8 gram</span></div></section>' : '';
@@ -78,6 +80,7 @@
   }
   function awalBlock(vm) {
     var curs = vm.curTabs.map(function (c) { return { l: c, key: c, pressed: String(vm.curSel === c) }; });
+    if (vm.isKas) return dateBtn('tglA', 'Tanggal saldo', vm.tglAwal, 'Ubah bila sudah dimiliki sejak lama.'); // Rupiah: harganya selalu 1, tidak ada harga beli
     return '<div class="ct-f"><div class="ct-lr ct-lt"><label for="avg" class="label ct-m">Harga beli rata-rata (opsional)</label>' + mini(curs, 'cur') + '</div><input class="hf-input hf-input-num" id="avg" type="text" inputmode="decimal" value="' + esc(vm.avg) + '" placeholder="Kosongkan bila tidak tahu" data-in="avg"><span class="caption ct-m ct-note-i"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Per ' + esc(vm.unit) + ', dari catatan lama atau pernyataan pialang. Bila dikosongkan, untung-rugi aset ini tidak dihitung. Nilai aset tetap memakai harga hari ini.</span></span></div>' +
       dateBtn('tglA', 'Tanggal saldo', vm.tglAwal, 'Ubah bila sudah dimiliki sejak lama.');
   }

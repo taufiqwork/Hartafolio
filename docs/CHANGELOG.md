@@ -443,3 +443,6 @@
 - Tautan "Punya aset lama yang belum tercatat? Catat saldo awal." di Beli/Masuk tidak punya penangan klik. Sekarang form berganti ke Saldo awal.
 - Saldo awal hilang setelah 4 detik: timer toast layar sebelumnya (Kelola aset, juga Alat, Harga, Anggota, Zakat, Piutang, dll.) menggambar ulang `#app` walau layar sudah berganti. `HF.listen.own/mine`: tiap layar memegang tanda pemilik; `reset` menghapusnya, jadi timer dan jawaban server lama tidak lagi menimpa layar baru.
 - Dari Kelola aset (aset baru ditambahkan › Catat saldo awal) aset itu langsung terpilih.
+- "Simpan & tambah aset lain" di Saldo awal tidak punya penangan klik. Sekarang menyimpan, tetap di Saldo awal, dan menampilkan daftar "Sudah dicatat · N aset" (board 04-Catat-2g) dari data nyata. "Simpan & selesai" dengan form kosong sesudahnya = tutup.
+- Toast sesudah Saldo awal: "Saldo awal <aset> tersimpan" (board 14-Aset), bukan "Masuk ...". Bila dibuka dari Kelola aset, toast tampil di Kelola aset.
+- Saldo awal Rupiah: kolom "Harga beli rata-rata" disembunyikan (harga Rupiah selalu 1).
