@@ -30,6 +30,7 @@
           var lama = state;
           set(Object.assign({}, state, { zakatBayar: (state.zakatBayar || []).concat([r.bayar]), transaksi: r.trx ? (state.transaksi || []).concat([r.trx]) : state.transaksi }));
           ui.sheet = null; ui.toast = true; ui.msg = ''; ui.toastTxt = v.okTxt; ui.lastBayar = r.bayar.bayar_id; ui.src = undefined; ui.pick = undefined;
+          ui.zM = v.zM; // tetap di anggota yang baru membayar (tanpa ini pilihan awal "paling mendesak" pindah ke anggota lain)
           H.zakatScreen.refresh();
           return H.api.call('apiZakatBayar', req, trxId).then(function (x) {
             var id = x && x.bayar ? x.bayar.bayar_id : r.bayar.bayar_id;
