@@ -40,6 +40,7 @@
 
     var A = {
       close: function () { o.onClose(); },
+      'saldo-awal': function () { mulai = 'awal'; st = {}; main.scrollTop = 0; }, // tautan di bawah Beli/Masuk: form yang sama berganti ke Saldo awal
       jenis: function (v) { st = C.reduce(st, 'jenis', v); }, sub: function (v) { st = C.reduce(st, 'sub', v); },
       anggota: function (v) { st = C.reduce(st, 'anggota', v); }, aset: function (v) { st = C.reduce(st, 'aset', v); },
       lokasi: function (v) { st = C.reduce(st, 'lokasi', v); }, asal: function (v) { st = C.reduce(st, 'asal', v); },

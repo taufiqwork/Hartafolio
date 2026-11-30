@@ -12,7 +12,7 @@
   var PLUS20 = svg(['M5 12h14', 'M12 5v14'], 20);
 
   var ui = { sel: {}, fOpen: null, sheet: null, del: null, view: 'list', toast: null, q: '' };
-  var model = null, nav = '', saved = null, savedTimer = null, elRef = null;
+  var model = null, nav = '', saved = null, savedTimer = null, elRef = null, tok = 0; // tok: tanda pemilik #app (HF.listen.own)
 
   function icon(r, size, cls) { return '<span class="' + cls + '" style="background: ' + r.ibg + '; color: ' + r.ifg + ';" aria-hidden="true">' + svg(r.paths, size) + '</span>'; }
 
@@ -83,7 +83,7 @@
     nav = navHtml; model = m; elRef = el; if (m.saved) saved = m.saved;
     ui = Object.assign({ sel: {}, fOpen: null, sheet: null, del: [], view: 'list', toast: null, q: '' }, m.ui || {});
     if (m.data.delIds) ui.del = m.data.delIds.slice();
-    function paint() { root.HF.morph(el, html(model)); }
+    function paint() { if (root.HF.listen.mine(el, tok)) root.HF.morph(el, html(model)); }
     /* Hapus/Pulihkan: data nyata (m.on) dikirim ke server dan dikembalikan bila ditolak; data contoh hanya di layar. */
     function mark(id, v) { m.data.days.forEach(function (d) { d.rows.forEach(function (r) { if (String(r.id) === String(id)) { r.del = v; if (v) r.delText = 'dihapus hari ini'; } }); }); }
     function setDel(id, v) {
@@ -94,7 +94,7 @@
     }
     if (ui.toast) savedTimer = setTimeout(function () { ui.toast = null; paint(); }, 6000); // toast awal (mis. sesudah Hapus dari layar Ubah)
     function first() { var v = R.view(m.data, ui); el.innerHTML = head(v) + main(v) + nav + overlays(v); }
-    first();
+    first(); tok = root.HF.listen.own(el);
     el.onclick = function (e) {
       var t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
       var a = t.getAttribute('data-act'), id = t.getAttribute('data-id');
@@ -118,7 +118,7 @@
   /** Toast sementara di atas Riwayat (mis. setelah Catat menyimpan). Boleh dipanggil sebelum layar terpasang: tampil saat dipasang. */
   function flash(t) {
     saved = t.text; clearTimeout(flash.t);
-    flash.t = setTimeout(function () { saved = null; if (elRef && model && elRef.querySelector('.rw-main')) root.HF.morph(elRef, html(model)); }, 4000);
+    flash.t = setTimeout(function () { saved = null; if (model && root.HF.listen.mine(elRef, tok)) root.HF.morph(elRef, html(model)); }, 4000);
   }
 
   root.HF = root.HF || {};

@@ -2,6 +2,7 @@
    Data dan aturan di HF.hargaTerkini (engine); berkas ini hanya HTML dan interaksi. Pembaruan di tempat lewat HF.morph. Tanpa menu bawah (layar tumpuk). */
 (function (root) {
   'use strict';
+  var tok = 0; // tanda pemilik #app (HF.listen.own): timer dan jawaban server tidak menggambar bila layar sudah berganti
   var esc = root.HF.setupForm.esc, H = root.HF.hargaTerkini;
   var SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var BACK = '<svg ' + SV + ' width="20" height="20"><path d="m15 18-6-6 6-6"></path></svg>';
@@ -41,7 +42,7 @@
     return h;
   }
 
-  function paint() { root.HF.morph(elRef, html()); }
+  function paint() { if (!root.HF.listen.mine(elRef, tok)) return; root.HF.morph(elRef, html()); }
   function say(t) { ui.toast = t; clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = ''; if (elRef) paint(); }, 4000); }
 
   var A = {
@@ -64,7 +65,7 @@
   function mount(el, m) {
     M = m; elRef = el; ui = Object.assign({ grp: 'Semua', own: false, toast: '', busy: false }, m.ui || {});
     el.innerHTML = html();
-    root.HF.listen.reset(el);
+    root.HF.listen.reset(el); tok = root.HF.listen.own(el);
     root.HF.listen.on(el, 'click', function (e) {
       var t = e.target.closest('[data-act]'); if (!t || !el.contains(t) || t.disabled) return;
       var a = A[t.getAttribute('data-act')]; if (!a) return;

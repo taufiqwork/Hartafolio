@@ -13,14 +13,21 @@
     (el.__hfOff = el.__hfOff || []).push(function () { el.removeEventListener(type, fn); });
   }
 
+  /* Pemilik #app: tiap layar mengambil tanda baru saat dipasang (own) dan memeriksanya (mine) sebelum menggambar dari timer atau
+     jawaban server. reset menghapus tanda, jadi timer toast layar lama tidak menimpa layar baru (Catat saldo awal hilang setelah 4 detik). */
+  var seq = 0;
+  function own(el) { el.__hfOwner = ++seq; return seq; }
+  function mine(el, tok) { return !!el && !!tok && el.__hfOwner === tok; }
+
   /** Lepas semua pendengar yang dipasang lewat `on`, dan kosongkan handler berbentuk properti (layar Setup dan Riwayat). */
   function reset(el) {
     (el.__hfOff || []).forEach(function (off) { off(); });
     el.__hfOff = [];
+    el.__hfOwner = 0;
     PROP.forEach(function (p) { el[p] = null; });
   }
 
-  var api = { on: on, reset: reset };
+  var api = { on: on, reset: reset, own: own, mine: mine };
   root.HF = root.HF || {};
   root.HF.listen = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

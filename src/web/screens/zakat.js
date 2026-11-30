@@ -3,6 +3,7 @@
    (HF.zakatDemo.vals atau HF.zakatView.fromState); berkas ini hanya HTML dan interaksi. Pembaruan di tempat lewat HF.morph. */
 (function (root) {
   'use strict';
+  var tok = 0; // tanda pemilik #app (HF.listen.own): timer dan jawaban server tidak menggambar bila layar sudah berganti
   var esc = root.HF.setupForm.esc;
   var SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var BACK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>';
@@ -46,7 +47,7 @@
         '<span style="font-size: 14px; font-weight: 600; color: var(--brand); display: inline-flex; align-items: center; gap: 4px; line-height: 20px;">Lihat harga terkini' + I.chev + '</span></a>';
     } else {
       h += '<section class="hf-card" style="padding: 24px 16px; gap: 12px; justify-items: center; text-align: center;" aria-label="Belum ada emas atau perak"><span style="width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold);">' + I.coins + '</span>' +
-        '<span class="heading">Belum ada emas atau perak</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Zakat dihitung dari emas dan perak. Catat saldo awalnya dulu.</span><a class="hf-btn hf-btn-primary hf-btn-block" href="#/catat" data-act="awal">Catat saldo awal</a></section>';
+        '<span class="heading">Belum ada emas atau perak</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Zakat dihitung dari emas dan perak. Catat saldo awalnya dulu.</span><a class="hf-btn hf-btn-primary hf-btn-block" href="#/saldo-awal" data-act="awal">Catat saldo awal</a></section>';
     }
     return h + v.cards.map(card).join('');
   }
@@ -122,7 +123,7 @@
     return h;
   }
 
-  function paint() { if (elRef) root.HF.morph(elRef, html()); }
+  function paint() { if (!root.HF.listen.mine(elRef, tok)) return; root.HF.morph(elRef, html()); }
   function toastLater() { clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = false; ui.msg = ''; paint(); }, 5000); }
 
   var A = {
@@ -157,7 +158,7 @@
   function mount(el, m) {
     M = m; elRef = el; ui = Object.assign({}, m.ui || {});
     el.innerHTML = html();
-    root.HF.listen.reset(el);
+    root.HF.listen.reset(el); tok = root.HF.listen.own(el);
     root.HF.listen.on(el, 'click', function (e) {
       var t = e.target.closest('[data-act]'); if (!t || !el.contains(t) || t.disabled) return;
       var a = A[t.getAttribute('data-act')]; if (!a) return;

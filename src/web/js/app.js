@@ -11,7 +11,7 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { gsheet: 'Google Sheet', impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { gsheet: 'Google Sheet', impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', 'saldo-awal': 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var bulanP = null, ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
@@ -72,10 +72,11 @@
     pulihkan: function (id) { return kirimKoreksi('apiTransaksiPulihkan', id, 'pulihkan', null); }
   };
   var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat', zakatDari = 'alat', piutangDari = 'alat', laporanDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
+  var catatAset = null; // aset yang baru ditambah di Kelola aset: Catat saldo awal langsung memilihnya
   var tokoHapus = null; // id transaksi yang baru dihapus dari layar Ubah: Riwayat menampilkan toast Pulihkan
   function openCatat(ubah) {
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
-    catatMulai = null;
+    var awalAset = catatAset; catatMulai = null; catatAset = null;
     function simpanBaru(ctx) {
       return function (res, vm, c, photo) {
         if (res.error) return;
@@ -121,7 +122,7 @@
     function ready(s) {
       appState = s;
       var now = HF.catatCtx.nowOf();
-      if (!ubah) return go(HF.catatCtx.fromState(s, now));
+      if (!ubah) { var c0 = HF.catatCtx.fromState(s, now); return go(c0, mulai === 'awal' && awalAset && c0.assets[awalAset] ? { fA: awalAset } : undefined); }
       baris = (s.transaksi || []).filter(function (t) { return t.trx_id === ubahId && t.status !== 'dihapus'; })[0];
       var ctx = baris && ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah'].indexOf(baris.jenis) >= 0 && !baris.link_id ? HF.catatCtx.forUbah(s, baris, now) : null;
       if (!ctx) { flash({ text: 'Transaksi ini tidak bisa diubah. Aset, anggota, atau lokasinya sudah tidak ada, atau jenisnya belum didukung.' }); location.hash = '#/riwayat'; return; }
@@ -174,7 +175,7 @@
       HF.kelolaScreen.mount(el, { data: HF.kelola.fromState(s), real: true, dari: dari, refresh: segar, net: HF.cariNet,
         on: { ubah: function (id, d) { appState = null; return HF.api.call('apiAsetUbah', id, d); }, status: function (id, aksi) { appState = null; return HF.api.call('apiAsetStatus', id, aksi); },
           katalog: function (id) { appState = null; return HF.api.call('apiAsetKatalogTambah', id); }, cari: function (pilih) { appState = null; return HF.api.call('apiAsetCariTambah', pilih); }, manual: function (d) { appState = null; return HF.api.call('apiAsetTambah', d); },
-          saldoAwal: function () { catatMulai = 'awal'; location.hash = '#/catat'; } } });
+          saldoAwal: function (n) { catatMulai = 'awal'; catatAset = n || null; location.hash = '#/catat'; } } });
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
@@ -354,6 +355,7 @@
     catat(route());
     HF.listen.reset(document.getElementById('app')); // pendengar layar sebelumnya dilepas (kalau tidak, tombol Simpan di Catat jalan berlipat)
     var r = route();
+    if (r === 'saldo-awal') { document.title = 'Catat transaksi · Hartafolio'; catatMulai = 'awal'; return openCatat(); } // tautan Catat saldo awal (Aset, Zakat)
     if (r === 'catat') { document.title = 'Catat transaksi · Hartafolio'; return openCatat(); }
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }

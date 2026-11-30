@@ -104,6 +104,7 @@
   /** Pasang interaksi. Pembaruan sehalus board: menyorot baris hanya mengubah gaya lingkaran (transisi), mengganti tampilan
       memutar ulang sapuan donut dan naiknya baris (kelas sw0/sw1 dan rw0/rw1 bergantian), membuka menu tidak menyentuh yang lain. */
   function bind(el, d) {
+    var tok = root.HF.listen.own(el); // timer toast tidak menggambar di layar lain
     function $(sel) { return el.querySelector(sel); }
     function paintMenu(v) {
       var sel = $('.hf-select'), ul = sel.querySelector('.hf-select-menu'), scrim = el.querySelector('.hf-scrim');
@@ -132,6 +133,7 @@
       paintMenu(v);
     }
     function paintBell() {
+      if (!root.HF.listen.mine(el, tok)) return;
       var old = el.querySelector('.br-overlays'); if (old) old.remove();
       el.insertAdjacentHTML('beforeend', '<div class="br-overlays">' + overlays(d) + '</div>');
       var bellBtn = el.querySelector('[data-act="bell"]'); if (bellBtn) bellBtn.setAttribute('aria-expanded', String(ui.per));
