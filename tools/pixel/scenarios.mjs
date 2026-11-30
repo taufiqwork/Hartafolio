@@ -137,6 +137,13 @@ const HGA = (id, mulai, act, board, deviasi) => ({ deviasi, id: '11-Harga@' + id
 export const hargaAksi = [HGA('x-chip-crypto', 'default', KLIK('Crypto')), HGA('x-chip-saham', 'default', KLIK('Saham')), HGA('x-saklar-dimiliki', 'default', `document.querySelector('[role=switch]').click();`),
   HGA('x-coba-lagi', 'offline', KLIK('Coba lagi'), '11-Harga-2c-Offline'), HGA('x-dimiliki-saham-kosong', 'default', KLIK('Saham') + `document.querySelector('[role=switch]').click();`)];
 export const alat = [{ id: '09-Lainnya', board: '09-Lainnya', query: 'demo=default', hash: '#/alat' }];
+// Anggota dan Lokasi (boards 12-Anggota*, 13-Lokasi*): enam keadaan tiap layar.
+const MS = [['', 'default'], ['-2a-Tambah', 'tambah'], ['-2b-Ubah', 'ubah'], ['-2c-Hapus-Ditolak', 'hapus-ditolak'], ['-2d-Hapus-Konfirmasi', 'hapus-konfirmasi'], ['-2e-Tambah-Selesai', 'tambah-selesai']];
+const MF = (b, h, id, act, at, mulai, board) => ({ id: b + '@' + id, board: board || b, query: 'demo=' + (mulai || 'default'), hash: '#/' + h, frames: { act, at } });
+export const masterFrames = [MF('12-Anggota', 'anggota', 'buka-ubah', KLIKI('Al Ghafiqi'), [0, 100, 250, 450]), MF('12-Anggota', 'anggota', 'buka-tambah', KLIK('Tambah anggota'), [0, 100, 250, 450]),
+  MF('12-Anggota', 'anggota', 'ke-hapus', KLIKI('Al Ghafiqi') + `await new Promise(r=>setTimeout(r,700));` + KLIK('Hapus anggota'), [0, 120, 300]),
+  MF('13-Lokasi', 'lokasi', 'buka-ubah', KLIKI('Binance'), [0, 100, 250, 450]), MF('13-Lokasi', 'lokasi', 'buka-tambah', KLIK('Tambah lokasi'), [0, 100, 250, 450])];
+export const master = [['12-Anggota', 'anggota'], ['13-Lokasi', 'lokasi']].flatMap(([b, h]) => MS.map(([id, m]) => ({ id: b + id, board: b + id, query: 'demo=' + m, hash: '#/' + h })));
 
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
@@ -200,5 +207,5 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames
 ];

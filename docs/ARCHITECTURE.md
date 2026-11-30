@@ -53,6 +53,8 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 | Kelola aset: model dan aturan (satu sumber untuk layar, tiruan dev, server) | `src/engine/kelola.js` | `HF.kelola.fromState`, `list`, `sheet`, `patch`, `cekStatus`, `cekUbah`, `stats`; data contoh `src/demo/kelola-demo.js` (`?demo=<mulai board>#/kelola`) |
 | Alat (tab): tampilan | `src/web/screens/alat.js` | `HF.alatScreen.mount`; baris yang layarnya belum ada `aria-disabled` |
 | Alat: kelompok dan lencana dari data | `src/engine/alat.js` | `HF.alat.fromState`, `groups`; data contoh `src/demo/alat-demo.js` (`?demo=default#/alat`) |
+| Anggota dan Lokasi: daftar, ringkasan, teks Hapus | `src/engine/master.js` | `HF.master.fromState(state, 'anggota'|'lokasi')`, `hapusSheet`; data contoh `src/demo/master-demo.js` (`?demo=<keadaan>#/anggota`, `#/lokasi`) |
+| Anggota dan Lokasi: tampilan | `src/web/screens/master.js` | `HF.masterScreen.mount`; form dari `HF.setupForm` (sama dengan Setup); tulis lewat `apiAnggota*` / `apiLokasi*` |
 | Harga terkini: tampilan | `src/web/screens/harga.js` | `HF.hargaScreen.mount`; pembaruan lewat `HF.morph`; tanpa menu bawah |
 | Harga terkini: model (perubahan 24 jam, garis tren 7 hari, Live, kelompok) | `src/engine/harga-terkini.js` | `HF.hargaTerkini.fromState(state, seri)`, `view`, `tren`; data contoh `src/demo/harga-demo.js` (`?demo=default\|crypto\|dimiliki\|offline&dari=alat\|beranda\|zakat#/harga`) |
 | Harga terkini: riwayat harga dan Segarkan (server) | `src/gas/Harga.js` | `apiHargaSeri()` (hanya baca, 8 hari, 60 titik per aset), `apiHargaSegarkan(paksa)` (paksa: jeda 2 menit; dibuka biasa: 30 menit) |

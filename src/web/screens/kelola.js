@@ -14,7 +14,7 @@
 
   function head() {
     var back = M.dari === 'alat' ? ['Alat', '#/alat'] : (M.dari === 'beranda' ? ['Beranda', '#/beranda'] : ['Aset', '#/aset']);
-    return '<div class="hf-head"><a href="' + back[1] + '" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 22px;">' +
+    return '<div class="hf-head"><a href="' + back[1] + '" data-back style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 22px;">' +
       BACK + esc(back[0]) + '</a><h1 class="title" style="margin: 0;">Kelola aset</h1></div>';
   }
 

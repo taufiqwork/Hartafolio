@@ -146,7 +146,7 @@ Create a new sheet: "Ganti atau buat sheet baru" (or "Buat sheet baru" when noth
 Mockups: 17 default (terhubung), 2a ganti, 2b buat sheet baru, 2c sheet baru dibuat, 2d keluar dari akun, 2f terputus, 2g hubungkan ulang. (2e "belum terhubung" removed: see Google Sheet is mandatory.)
 
 ## Flow audit and entry rules (Ticon, 10 Nov 2026)
-Back rule: the back link of a pushed screen names the screen that opened it (a stack, not a fixed parent). A screen with more than one entry point therefore has one mockup per origin, differing only in the back label: 07 Laporan, 08 Zakat and 11 Harga from Beranda ("‹ Beranda") or Alat ("‹ Alat"); 11 Harga and 16 Nishob from Zakat ("‹ Zakat mal"). The real app can use plain history back.
+Back rule: the back link of a pushed screen names the screen that opened it (a stack, not a fixed parent). A screen with more than one entry point therefore has one mockup per origin, differing only in the back label: 07 Laporan, 08 Zakat and 11 Harga from Beranda ("‹ Beranda") or Alat ("‹ Alat"); 11 Harga and 16 Nishob from Zakat ("‹ Zakat mal"). In the real app the back link follows the screens the user actually came through (a visit stack), not a fixed parent: opened from Beranda it says "‹ Beranda" and returns there, opened from Alat it says "‹ Alat". Tapping it steps back in the browser history, so it does not add entries.
 Single home per object: Anggota and Lokasi live only in Alat; Import / Export only in Alat (Aset no longer links to it: the Aset empty state offers "Catat aset pertama"; Setup has its own import step); Aset dan harga only in the Aset tab.
 "Tambah aset" (superseded 11 Nov 2026, see Kelola aset below).
 Import states (10): no file chosen = upload card + "Belum punya file? Unduh template Hartafolio" card, NO footer. After a file is chosen the footer appears ("Lanjut: cocokkan kolom"). Reading the file shows "Membaca file…" (2m), moving from Cocokkan to Periksa shows "Memeriksa 86 baris…" (2n); both hide the footer and last a few seconds. Template sheet lists Sheet, Kolom wajib and Contoh as labelled rows.
@@ -556,3 +556,4 @@ Kolom grid segmented control selalu sama dengan jumlah opsinya (`repeat(n, minma
 
 ## Setup build notes (Claude Code, 24 Nov 2026)
 Setup (screens 00 and 01-2/3) is built with classes `su-*` at the end of `bundle.css`; values are copied one-to-one from the mockup boards. The form `hfForm` is one component (`src/web/screens/setup-form.js`) for anggota and lokasi. Step 1 only continues (no login button logic): Google handles sign-in before the web app opens.
+- Segarkan on 11 Harga is an outline button (`hf-btn hf-btn-sm`), not a text button: visible, but quieter than a primary action (Ticon, 30 Nov 2026). "Coba lagi" in the stale state uses the same button.

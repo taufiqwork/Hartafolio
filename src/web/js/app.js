@@ -11,7 +11,7 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini' };
+  var TITLES = { beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
@@ -222,14 +222,44 @@
     tunggu(muat()).then(function (d) { if (d) buka(d); }).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
+  /* Riwayat layar yang dibuka (tumpukan): tombol kembali layar tumpuk menuju layar yang membukanya, bukan induk tetap. */
+  var hist = [];
+  function catat(r) {
+    if (hist.length > 1 && hist[hist.length - 2] === r) hist.pop(); // kembali satu langkah
+    else if (hist[hist.length - 1] !== r) { hist.push(r); if (hist.length > 30) hist.shift(); }
+  }
+  function asal(boleh, bawaan) { var o = hist[hist.length - 2]; return boleh.indexOf(o) >= 0 ? o : bawaan; }
+  document.addEventListener('click', function (e) { // tombol kembali: bila tujuannya layar sebelumnya, mundur di riwayat peramban (bukan menambah entri)
+    var a = e.target.closest && e.target.closest('a[data-back]');
+    if (a && hist.length > 1 && a.getAttribute('href') === '#/' + hist[hist.length - 2]) { e.preventDefault(); history.back(); }
+  });
+
+  /* Anggota dan Lokasi (layar tumpuk dari Alat): data contoh (?demo=keadaan) atau data nyata dari apiState. Tulis lewat apiAnggota* / apiLokasi*. */
+  function renderMaster(kind) {
+    var el = document.getElementById('app'), seq = ++loadSeq, K = kind === 'anggota' ? 'Anggota' : 'Lokasi';
+    document.title = K + ' · Hartafolio';
+    if (demoParam !== null) { var g = HF.masterDemo.get(kind, demoParam); return HF.masterScreen.mount(el, { data: g.data, ui: g.ui, real: false }); }
+    var tulis = function (fn) { return function (a, b) { appState = null; return HF.api.call(fn, a, b); }; };
+    var ready = function (s) {
+      appState = s;
+      if (route() !== kind || seq !== loadSeq) return;
+      HF.masterScreen.mount(el, { data: HF.master.fromState(s, kind), real: true, on: { tambah: tulis('api' + K + 'Tambah'), ubah: tulis('api' + K + 'Ubah'), hapus: tulis('api' + K + 'Hapus') } });
+    };
+    if (appState) return ready(appState);
+    el.innerHTML = HF.setup.splash();
+    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+  }
+
   function render() {
+    catat(route());
     HF.listen.reset(document.getElementById('app')); // pendengar layar sebelumnya dilepas (kalau tidak, tombol Simpan di Catat jalan berlipat)
     var r = route();
     if (r === 'catat') { document.title = 'Catat transaksi · Hartafolio'; return openCatat(); }
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
-    if (r === 'harga') { hargaDari = lastTab === 'harga' ? hargaDari : lastTab; lastTab = r; return renderHarga(); }
+    if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
-    if (r === 'kelola') { kelolaDari = lastTab === 'kelola' ? kelolaDari : lastTab; lastTab = r; return renderKelola(); }
+    if (r === 'anggota' || r === 'lokasi') { lastTab = r; return renderMaster(r); }
+    if (r === 'kelola') { kelolaDari = asal(['aset', 'alat', 'beranda'], 'aset'); lastTab = r; return renderKelola(); }
     lastTab = r;
     if (r === 'beranda') {
       var el = document.getElementById('app');

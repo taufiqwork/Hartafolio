@@ -157,4 +157,6 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Alat: hanya Harga terkini dan Kelola aset yang bisa diketuk; baris lain tampil sama tetapi tidak berfungsi sampai layarnya ada. Kelola aset dari Alat punya tautan kembali "Alat".
 - [ ] Harga terkini: aset manual, terkunci manual, tersembunyi, dihapus dan Rupiah tidak tampil; aset baru tanpa harga kemarin menampilkan "-".
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: `apiHargaSeri` pada Sheet nyata, garis tren dan persen 24 jam dari data nyata, tombol Segarkan (jeda 2 menit, CoinGecko), lencana Live/Tertunda, jumlah di Alat.
+- [ ] Pixel Anggota dan Lokasi: `12-Anggota`, `2a` sampai `2e`, `13-Lokasi`, `2a` sampai `2e` dan animasi `12-Anggota@*`, `13-Lokasi@*` lulus. Tambah, ubah, dan hapus (ditolak dan konfirmasi) diuji di dev; di Google Sheet BELUM TERVERIFIKASI sampai Ticon mencoba.
+- [ ] Tombol kembali layar tumpuk menuju layar asal: Beranda › Harga terkini kembali ke Beranda, Alat › Harga terkini kembali ke Alat, dan mundur tidak menambah riwayat peramban.
 
