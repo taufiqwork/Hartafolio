@@ -657,3 +657,8 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 .hf-bar-neg{background:linear-gradient(0deg,color-mix(in srgb,var(--loss) 70%,#fff) 0%,var(--loss) 100%);transform-origin:top}
 @keyframes hfBar{from{transform:scaleY(0)}}
 @media (prefers-reduced-motion: reduce){.hf-bar{animation:none}}
+
+/* Garis proses (role=progressbar, board Import/Export dan Setup): bagian terisi meluncur ke kanan lalu masuk lagi dari kiri selama menunggu.
+   Bingkai pertama = posisi yang digambar board, jadi perbandingan piksel (animasi tak berujung dibekukan di 0) tetap sama. */
+.hf-progress > span { animation: hfProgress 1.6s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes hfProgress { 0% { transform: translateX(0); } 45% { transform: translateX(170%); } 45.01% { transform: translateX(-100%); } 100% { transform: translateX(0); } }

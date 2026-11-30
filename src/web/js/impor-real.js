@@ -1,5 +1,5 @@
 /* Alat › Import / Export dengan data nyata: pilih file (dibaca di perangkat, HF.xlsxBaca), Periksa (HF.impor.analisis),
-   Lengkapi aset, Simpan (apiImpor, server memeriksa ulang), Urungkan (apiImporUrungkan), template (apiTemplate), Export (apiEkspor). */
+   Lengkapi aset, Simpan (apiImpor, server memeriksa ulang), Urungkan (apiImporUrungkan), template dan Export dibuat di perangkat (HF.berkasKlien; PDF lewat apiPdf). */
 (function (root) {
   'use strict';
   var IC = { trx: ['M8 3 4 7l4 4', 'M4 7h16', 'm16 21 4-4-4-4', 'M20 17H4'], cal: ['M8 2v4', 'M16 2v4', 'M3 10h18', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2'], aset: ['M13.744 17.736a6 6 0 1 1-7.48-7.48', 'M15 6h1v4', 'm6.134 14.768.866-.5 2 3.464', 'M22 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0'] };
@@ -60,7 +60,7 @@
     var on = {
       template: function (ui) {
         ui.toast = 'Membuat template…'; scr();
-        H.api.call('apiTemplate').then(function (r) { var x = H.unduh.simpan(r); H.imporScreen.say(x.file + ' diunduh'); }).catch(function (e) { H.imporScreen.say((e && e.message) || 'Template belum bisa dibuat. Coba lagi.'); });
+        H.berkasKlien.template(state).then(function (r) { var x = H.unduh.simpan(r); H.imporScreen.say(x.file + ' diunduh'); }).catch(function (e) { H.imporScreen.say((e && e.message) || 'Template belum bisa dibuat. Coba lagi.'); });
       },
       pilih: function (ui) {
         var inp = root.document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.csv';
@@ -91,7 +91,7 @@
         ui.toast = ''; H.api.call('apiImporUrungkan', b).then(function (r) { ui.undone = true; ui.dihapus = r.baris; scr(); return muatUlang(); }).catch(function (e) { H.imporScreen.say((e && e.message) || 'Belum bisa diurungkan.'); });
       },
       ulang: function (ui) { Object.assign(ui, { stage: 1, fileName: '', book: null, hasil: null, hasilSimpan: null, undone: false, gagal: null }); },
-      ekspor: function (e) { return H.api.call('apiEkspor', e).then(H.unduh.simpan); },
+      ekspor: function (e) { return H.berkasKlien.ekspor(state, e).then(H.unduh.simpan); },
       buka: function (r) { H.unduh.buka(r); }, bagikan: function (r) { H.unduh.bagikan(r); }
     };
     return { vals: vals, on: on };
