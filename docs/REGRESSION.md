@@ -162,3 +162,8 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Tombol kembali layar tumpuk menuju layar asal: Beranda › Harga terkini kembali ke Beranda, Alat › Harga terkini kembali ke Alat, dan mundur tidak menambah riwayat peramban.
 - [ ] Pixel Nishob dan lembar Alat: `16-Nishob`, `2a` sampai `2d`, `09-Lainnya`, `2a`, `2c`, `2d` dan animasi `16-Nishob@*`, `09-Lainnya@*` lulus. Nishob disimpan lalu Alat menampilkan angka baru (diuji di dev); di Google Sheet BELUM TERVERIFIKASI sampai Ticon mencoba.
 
+
+## Zakat mal
+- [ ] `npm run pixel` untuk `08-Zakat*` (20 board) dan `zakatFrames` (5 animasi lembar) = lulus. Deviasi: tidak ada; lihat PATCH_NISHOB (beda antar-board, bukan beda aplikasi).
+- [ ] `npm test`: `tests/zakat-view.test.js` (Rp 712.980, bayar dari luar, dari aset, kosong, pengingat) dan uji gas "zakat: bayar dari aset" (tidak dobel saat dikirim ulang, urungkan menandai dihapus).
+- [ ] Dev: Alat › Zakat mal › Catat pembayaran › Simpan: kartu atas jadi "Rp 0 · Terakhir dibayar"; Urungkan mengembalikan "Jatuh tempo hari ini". Alat › Pengingat zakat membuka lembar Pengingat.

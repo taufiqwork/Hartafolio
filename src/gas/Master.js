@@ -125,9 +125,11 @@ function apiPengaturanUbah(kunci, nilai) {
       v = String(n);
     } else if (kunci === 'mata_uang_kedua') {
       if (['', 'USD', 'SGD', 'EUR', 'GBP', 'JPY'].indexOf(v) < 0) throw new Error('Mata uang kedua tidak dikenal.');
+    } else if (kunci === 'pengingat_zakat') {
+      if (v !== 'tidak' && !/^[01]{5}$/.test(v)) throw new Error('Pilihan pengingat tidak dikenal.');
     } else throw new Error('Pengaturan tidak dikenal.');
     if (!Repo_update_('Pengaturan', kunci, { nilai: v }))
-      Repo_append_('Pengaturan', [{ kunci: kunci, nilai: v, keterangan: kunci === 'mata_uang_kedua' ? 'Mata uang kedua (nilai pendamping)' : (kunci === 'nisab_emas_gram' ? 'Nisab emas (gram)' : 'Nisab perak (gram)') }]);
+      Repo_append_('Pengaturan', [{ kunci: kunci, nilai: v, keterangan: kunci === 'pengingat_zakat' ? 'Pengingat zakat: 30, 7, 1 hari sebelum, hari H, tiap hari sesudah (1 = nyala)' : kunci === 'mata_uang_kedua' ? 'Mata uang kedua (nilai pendamping)' : (kunci === 'nisab_emas_gram' ? 'Nisab emas (gram)' : 'Nisab perak (gram)') }]);
     return v;
   });
 }

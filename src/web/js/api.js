@@ -37,7 +37,7 @@
   var dev = {
     apiState: function () {
       var s = JSON.parse(JSON.stringify(load()));
-      s.aset = s.aset || (root.HF.catalog ? root.HF.catalog.all() : []); s.transaksi = s.transaksi || []; s.piutang = s.piutang || []; s.harga = s.harga || { terakhir: {}, kursSeries: [] }; return Promise.resolve(s);
+      s.aset = s.aset || (root.HF.catalog ? root.HF.catalog.all() : []); s.transaksi = s.transaksi || []; s.piutang = s.piutang || []; s.harga = s.harga || { terakhir: {}, kursSeries: [] }; s.zakatBayar = s.zakatBayar || []; return Promise.resolve(s);
     },
     apiTransaksiTambah: function (list) {
       var s = load(); s.transaksi = s.transaksi || []; var ok = [], dup = [], bad = [];
@@ -75,10 +75,27 @@
       var a = { anggota_id: id('PM', s.anggota, 'anggota_id'), nama: nama, hubungan: hub, is_pengelola: pertama, aktif: true };
       s.anggota.push(a); save(); return Promise.resolve(a);
     },
+    /* Zakat: aturan sama dengan src/gas/Zakat.js lewat HF.zakatBayar. */
+    apiZakatBayar: function (d, trxId) {
+      var s = load(), n = new Date(), p2 = function (x) { return ('0' + x).slice(-2); }, now = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate()) + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes());
+      var st = { transaksi: s.transaksi || [], aset: s.aset || root.HF.catalog.all(), anggota: s.anggota, lokasi: s.lokasi, pengaturan: s.pengaturan || {}, zakatBayar: s.zakatBayar || [] };
+      var r = root.HF.zakatBayar.buat(st, d, { hariIni: now.slice(0, 10), jam: now.slice(11), now: now, trxId: trxId });
+      if (r.error) return fail(r.error);
+      s.zakatBayar = st.zakatBayar.concat([r.bayar]); if (r.trx) { s.transaksi = st.transaksi.concat([r.trx]); }
+      save(); return Promise.resolve(r);
+    },
+    apiZakatBatal: function (id) {
+      var s = load(), r = root.HF.zakatBayar.batal({ zakatBayar: s.zakatBayar || [] }, id);
+      if (r.error) return fail(r.error);
+      s.zakatBayar.forEach(function (b) { if (b.bayar_id === id) b.status = 'dihapus'; });
+      (s.transaksi || []).forEach(function (t) { if (r.trxId && t.trx_id === r.trxId) t.status = 'dihapus'; });
+      save(); return Promise.resolve({ id: id });
+    },
     apiPengaturanUbah: function (kunci, nilai) {
       var s = load(), v = String(nilai == null ? '' : nilai).trim();
       if (kunci === 'nisab_emas_gram' || kunci === 'nisab_perak_gram') { var n = /^\d+([.,]\d{1,3})?$/.test(v) ? parseFloat(v.replace(',', '.')) : NaN; if (!(n >= 1 && n <= 100000)) return fail('Isi nishob dengan angka gram, mis. 85 atau 595.'); v = String(n); }
       else if (kunci === 'mata_uang_kedua') { if (['', 'USD', 'SGD', 'EUR', 'GBP', 'JPY'].indexOf(v) < 0) return fail('Mata uang kedua tidak dikenal.'); }
+      else if (kunci === 'pengingat_zakat') { if (v !== 'tidak' && !/^[01]{5}$/.test(v)) return fail('Pilihan pengingat tidak dikenal.'); }
       else return fail('Pengaturan tidak dikenal.');
       s.pengaturan = s.pengaturan || {}; s.pengaturan[kunci] = v; save(); return Promise.resolve(v);
     },

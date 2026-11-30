@@ -49,9 +49,9 @@ function boot() {
   });
   ctx.globalThis = ctx;
   const root = path.join(__dirname, '..', 'src');
-  ['beranda', 'catalog', 'dates', 'format', 'harga-fetch', 'kelola', 'kurs', 'ledger', 'piutang', 'populer', 'queue', 'schema', 'valuation', 'zakat'].forEach(m =>
+  ['beranda', 'catalog', 'dates', 'format', 'harga-fetch', 'kelola', 'kurs', 'ledger', 'piutang', 'populer', 'queue', 'schema', 'valuation', 'zakat', 'zakat-bayar'].forEach(m =>
     vm.runInContext(fs.readFileSync(path.join(root, 'engine', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
-  ['Repo', 'Setup', 'Master', 'Bukti', 'Cadangan', 'Harga', 'AsetKelola'].forEach(m => vm.runInContext(fs.readFileSync(path.join(root, 'gas', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
+  ['Repo', 'Setup', 'Master', 'Bukti', 'Cadangan', 'Harga', 'AsetKelola', 'Zakat'].forEach(m => vm.runInContext(fs.readFileSync(path.join(root, 'gas', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
   return { ctx, sheets, run: code => vm.runInContext(code, ctx) };
 }
 
@@ -611,4 +611,25 @@ test('pengaturan ubah: nishob dan mata uang kedua tersimpan, isian salah dan kun
   assert.throws(() => g.run('apiPengaturanUbah("nisab_emas_gram", "0")'), /angka gram/);
   assert.throws(() => g.run('apiPengaturanUbah("mata_uang_kedua", "XYZ")'), /tidak dikenal/);
   assert.throws(() => g.run('apiPengaturanUbah("setup_selesai", "tidak")'), /tidak dikenal/);
+});
+
+test('zakat: bayar dari aset menulis Zakat_Bayar dan transaksi Zakat; urungkan menandai keduanya dihapus; pengingat tersimpan', () => {
+  const g = boot();
+  g.run('setupHartafolio()');
+  g.run('apiAnggotaTambah({ nama: "Azlan" })'); g.run('apiLokasiTambah({ nama: "Brankas", jenis: "Simpanan fisik" })');
+  const mulai = g.run('HF.dates.addDays("2026-11-19", -354)');
+  const t = g.run(`apiTransaksiTambah([{ trx_id: 'TX-1', tanggal: '${mulai}', jenis: 'Saldo awal', anggota_id: 'PM-001', aset_id: 'AS-PERAK', lokasi_id: 'LK-001', jumlah: 612, sumber: 'manual' }])`);
+  assert.equal(t.diterima.length, 1);
+  const d = `{ anggota_id: 'PM-001', logam: 'perak', haul_id: 'HL-PM-001-perak-${mulai}', jumlah_idr: 712980, sumber: 'aset', aset_id: 'AS-PERAK', lokasi_id: 'LK-001', jumlah: 15.3, harga_per_unit: 46600 }`;
+  const r = g.run(`apiZakatBayar(${d}, 'TX-Z1')`);
+  assert.equal(r.bayar.bayar_id, 'ZB-001'); assert.equal(r.trx.jenis, 'Zakat');
+  assert.equal(g.run('Repo_read_("Zakat_Bayar").length'), 1);
+  assert.equal(g.run('Repo_read_("Transaksi").filter(x => x.jenis === "Zakat")[0].link_id'), 'ZB-001');
+  assert.equal(g.run(`apiZakatBayar(${d}, 'TX-Z1')`).duplikat, true); // dikirim ulang: tidak dobel
+  assert.throws(() => g.run(`apiZakatBayar(${d}, 'TX-Z2')`), /tidak sedang jatuh tempo/);
+  g.run('apiZakatBatal("ZB-001")');
+  assert.equal(g.run('Repo_read_("Zakat_Bayar")[0].status'), 'dihapus');
+  assert.equal(g.run('Repo_read_("Transaksi").filter(x => x.jenis === "Zakat")[0].status'), 'dihapus');
+  assert.equal(g.run('apiPengaturanUbah("pengingat_zakat", "10111")'), '10111');
+  assert.throws(() => g.run('apiPengaturanUbah("pengingat_zakat", "ya")'), /tidak dikenal/);
 });

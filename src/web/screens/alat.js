@@ -20,7 +20,7 @@
 
   function html(d) {
     return '<div class="hf-head"><h1 class="title" style="margin: 0;">Alat</h1></div><main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px;">' +
-      '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">' + card(null, 'brand', LAPORAN, 'Laporan') + card(null, 'gold', ZAKAT, 'Zakat mal') + '</div>' +
+      '<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">' + card(null, 'brand', LAPORAN, 'Laporan') + card('#/zakat', 'gold', ZAKAT, 'Zakat mal') + '</div>' +
       d.groups.map(function (g) {
         return '<section style="display: flex; flex-direction: column; gap: 8px;" aria-label="' + esc(g.t) + '"><span class="label" style="color: var(--ink-muted);">' + esc(g.t) + '</span><div class="hf-card" style="padding: 0 16px; gap: 0;">' + g.rows.map(row).join('') + '</div></section>';
       }).join('') +

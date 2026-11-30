@@ -18,7 +18,7 @@
       { t: 'Perhitungan', rows: [
         { a: 'Mata uang utama / kedua', b: o.mataUang || 'IDR / USD', bcls: BAD.share, href: null, sheet: 'mata-uang' },
         { a: 'Nishob emas / perak', b: o.nishob, bcls: BAD.share, href: '#/nishob' },
-        { a: 'Pengingat zakat', b: o.pengingat ? 'Aktif' : 'Mati', bcls: o.pengingat ? BAD.brand : BAD.share, href: null }] },
+        { a: 'Pengingat zakat', b: o.pengingat ? 'Aktif' : 'Mati', bcls: o.pengingat ? BAD.brand : BAD.share, href: '#/pengingat' }] },
       { t: 'Data & akun', rows: [
         { a: 'Import / Export', b: '', bcls: BAD.share, href: null },
         { a: 'Google Sheet', b: 'Terhubung', bcls: BAD.brand, href: null },
@@ -33,7 +33,7 @@
     var live = H.fromState(s, {}).live;
     return { groups: groups({ hargaLive: live, piutang: (s.piutang || []).filter(function (p) { return (p.status || 'aktif') === 'aktif'; }).length, perluHarga: perlu,
       anggota: (s.anggota || []).filter(aktif).length, lokasi: (s.lokasi || []).filter(aktif).length,
-      nishob: root.HF.pengaturan.nilai(P, 'emas') + ' / ' + root.HF.pengaturan.nilai(P, 'perak') + ' g', mataUang: root.HF.pengaturan.muLabel(P), pengingat: P.pengingat_zakat !== 'tidak' }) };
+      nishob: root.HF.pengaturan.nilai(P, 'emas') + ' / ' + root.HF.pengaturan.nilai(P, 'perak') + ' g', mataUang: root.HF.pengaturan.muLabel(P), pengingat: P.pengingat_zakat !== 'tidak' && P.pengingat_zakat !== '00000' }) };
   }
 
   var api = { fromState: fromState, groups: groups };

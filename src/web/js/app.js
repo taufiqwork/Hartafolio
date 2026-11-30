@@ -11,12 +11,13 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
     var h = (location.hash || '#/beranda').replace(/^#\//, '');
     if (/^ubah\//.test(h)) { ubahId = decodeURIComponent(h.slice(5)); return 'ubah'; }
+    if (h === 'pengingat') return 'zakat'; // Alat › Pengingat zakat: Zakat mal dengan lembar Pengingat terbuka (board 08-Zakat-2i)
     return TITLES[h] ? h : 'beranda';
   }
 
@@ -69,7 +70,7 @@
     hapus: function (id) { return kirimKoreksi('apiTransaksiHapus', id, 'hapus', null); },
     pulihkan: function (id) { return kirimKoreksi('apiTransaksiPulihkan', id, 'pulihkan', null); }
   };
-  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
+  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat', zakatDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
   var tokoHapus = null; // id transaksi yang baru dihapus dari layar Ubah: Riwayat menampilkan toast Pulihkan
   function openCatat(ubah) {
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
@@ -210,6 +211,23 @@
     HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
   }
 
+  /* Zakat mal (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan&dari=beranda) atau data nyata (apiState). Tulis lewat apiZakatBayar, apiZakatBatal, apiPengaturanUbah. */
+  function renderZakat() {
+    var el = document.getElementById('app'), seq = ++loadSeq, dari = zakatDari;
+    document.title = 'Zakat mal · Hartafolio';
+    if (demoParam !== null) { var dp = param('dari'); return HF.zakatScreen.mount(el, { vals: function (ui) { return HF.zakatDemo.vals(demoParam, ui, dp); } }); }
+    var ready = function (s) {
+      appState = s;
+      if (route() !== 'zakat' || seq !== loadSeq) return;
+      var m = HF.zakatLayar.real(s, dari, { saldoAwal: function () { catatMulai = 'awal'; }, ubah: function (s2) { appState = s2; } });
+      m.ui = /pengingat$/.test(location.hash) ? { sheet: 'rem' } : {};
+      HF.zakatScreen.mount(el, m);
+    };
+    if (appState) return ready(appState);
+    el.innerHTML = HF.setup.splash();
+    HF.api.call('apiState').then(ready).catch(function (e) { el.innerHTML = HF.setup.splash().replace('Menyiapkan data Anda', e.message); });
+  }
+
   /* Harga terkini (layar penuh, tanpa menu bawah): data contoh (?demo=keadaan&dari=beranda|zakat) atau data nyata (apiState + riwayat harga 7 hari). */
   function renderHarga() {
     var el = document.getElementById('app'), seq = ++loadSeq, dari = hargaDari;
@@ -274,6 +292,7 @@
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
     if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
+    if (r === 'zakat') { zakatDari = asal(['alat', 'beranda'], 'alat'); lastTab = r; return renderZakat(); }
     if (r === 'nishob') { nishobDari = asal(['alat', 'zakat'], 'alat'); lastTab = r; return renderNishob(); }
     if (r === 'anggota' || r === 'lokasi') { lastTab = r; return renderMaster(r); }
     if (r === 'kelola') { kelolaDari = asal(['aset', 'alat', 'beranda'], 'aset'); lastTab = r; return renderKelola(); }
