@@ -266,6 +266,7 @@ Rules live at the end of `components/bundle.css`. Short, calm, never bouncy; eve
 - Press: buttons, chips, select options and the + button scale to .97 (120 ms). Colour/state transitions 180 ms.
 - Bottom sheets (`[role="dialog"]`) rise 24 px + fade, 320 ms, `cubic-bezier(.2,.8,.2,1)`. Toasts rise 12 px, 300 ms. Select menus 160 ms.
 - Progress tracks (`.hf-track > span`, Zakat) grow from the left, 900 ms.
+- Waiting lines (`.hf-progress > span`, role=progressbar: Membaca file, Membuat file, Menyimpan) loop while waiting: the filled part slides out to the right and comes back from the left, 1,6 s, `cubic-bezier(.4,0,.2,1)`. The first frame is the drawn position, so a still board equals frame 0. Added 1 Dec 2026 (Ticon: "bring the loading line alive").
 - Beranda: the total counts up once (900 ms, `@property --n`), the sparkline draws in with a soft area fill, the donut sweeps in, member rows rise in a 60 ms stagger. Tapping a member row highlights its segment (others drop to 22% opacity, the selected one thickens) and the donut centre shows name, value and "x% dari total"; tap again to clear. Caption: "Ketuk baris untuk menyorot · % sejak awal dicatat".
 - Laporan: bars grow with a 60 ms stagger; each bar is a button. The selected bar is full strength, the others 55%; the card head shows that month's value and change.
 - Harga mini rows: a 24-hour sparkline per asset and a short flash when a price changes. Only one looping animation per screen (the live dot).

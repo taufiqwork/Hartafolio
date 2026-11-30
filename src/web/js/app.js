@@ -228,7 +228,7 @@
       if (route() !== 'gsheet' || seq !== loadSeq) return;
       var n = (s.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; }).length, jam = String(s.serverWaktu || '').slice(11, 16).replace(':', '.');
       HF.gsheetScreen.mount(el, { vals: function (ui) { var v = HF.gsheetDemo.vals('default', ui, { real: true, nama: info.nama, url: info.url, sub: 'Disinkron ' + jam + ' · ' + n + ' transaksi' }); v.ex = v.ex && Object.assign({}, v.ex, { X: Object.assign({}, HF.laporan.fromState(s, {}).exX, { ctx: 'Salinan dari Google Sheet yang tersambung.', jenis: 'lengkap' }) }); return v; },
-        on: { ekspor: function (e) { return HF.api.call('apiEkspor', e).then(HF.unduh.simpan); } } });
+        on: { ekspor: function (e) { return HF.berkasKlien.ekspor(s, e).then(HF.unduh.simpan); } } });
     };
     var info = HF.api.call('apiSheetInfo').catch(function () { return {}; });
     el.innerHTML = HF.setup.splash();
@@ -251,7 +251,7 @@
   }
 
   /* Laporan dan Rincian bulan (layar tumpuk dari Alat atau Beranda): data contoh (?demo=keadaan) atau data nyata (apiState: Snapshot,
-     Riwayat_Nilai, nilai hari ini). Export lewat apiEkspor. */
+     Riwayat_Nilai, nilai hari ini). Export dibuat di perangkat (HF.berkasKlien). */
   function renderLaporan(isBulan) {
     var el = document.getElementById('app'), seq = ++loadSeq, dari = laporanDari, p = bulanP;
     document.title = (isBulan ? 'Rincian bulan' : 'Laporan') + ' · Hartafolio';
@@ -260,7 +260,7 @@
       appState = s;
       if (route() !== (isBulan ? 'bulan' : 'laporan') || seq !== loadSeq) return;
       HF.laporanScreen.mount(el, { bulan: isBulan, vals: function (ui) { return isBulan ? HF.laporan.bulan(s, p, ui) : HF.laporan.fromState(s, ui, { dari: dari }); },
-        on: { ekspor: function (e) { return HF.api.call('apiEkspor', e).then(HF.unduh.simpan); } } });
+        on: { ekspor: function (e) { return HF.berkasKlien.ekspor(s, e).then(HF.unduh.simpan); } } });
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();

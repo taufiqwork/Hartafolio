@@ -463,3 +463,9 @@
 ## 1 Des 2026 · Keputusan Ticon
 - Pengingat zakat dan piutang tidak dikirim ke keluarga; Pengelola meneruskan sendiri. Tidak ada yang perlu dibangun. Teks "Notifikasi untuk semua anggota" di board belum diubah (menunggu ya).
 - Unduhan template dan export di Google sampai ke perangkat Ticon: terverifikasi.
+
+## 1 Des 2026 · Export dan template cepat, garis proses hidup
+- **Excel, CSV dan template dibuat di perangkat**, bukan lewat Spreadsheet sementara di server. Ukuran di Google (log Executions 30 Nov): apiEkspor 9,2 dan 23,5 dtk, apiTemplate 20,2 dtk. Sekarang di perangkat: Data lengkap .xlsx 10 ms, .csv.zip 1 ms, ringkasan .xlsx 2 ms, template 2 ms (dev, data uji). Penulis baru `src/web/js/xlsx-tulis.js` (zip + SpreadsheetML: sheet tersembunyi, judul tebal/wajib hijau, baris judul dibekukan, dropdown "boleh nama lain", kolom Tanggal teks) dan `src/web/js/berkas-klien.js`. Diperiksa dengan openpyxl dan dibaca ulang oleh `HF.xlsxBaca` (Data lengkap → Periksa tanpa masalah). Uji baru `tests/xlsx-tulis.test.js`.
+- PDF ringkasan tetap di server (`apiPdf`: HTML dari perangkat → PDF), tanpa membaca Sheet lagi. `apiEkspor` dan `apiTemplate` dihapus.
+- Lembar Export menampilkan "Membuat file" paling sedikit 0,45 dtk supaya tidak berkedip.
+- **Garis proses hidup**: `.hf-progress` (bundle.css, design-system.md "Motion"): bagian terisi meluncur ke kanan lalu masuk lagi dari kiri, 1,6 dtk, berulang selama menunggu (Membaca file, Menyimpan, Membuat file). Bingkai pertama = board, jadi pixel tetap 0 beda (39/39 board Import, Laporan, Google Sheet, Setup 4). Board mockup belum diberi kelas ini (menyusul bersama perubahan mockup lain).
