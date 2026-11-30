@@ -9,8 +9,9 @@ var REPO_LOCK_MS = 20000;
 
 function Repo_ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
 
+var REPO_SHEETS_ = {}; // tab yang sudah dicari dalam satu eksekusi (Apps Script mengosongkan variabel global tiap panggilan)
 function Repo_sheet_(tab) {
-  var sh = Repo_ss_().getSheetByName(tab);
+  var sh = REPO_SHEETS_[tab] || (REPO_SHEETS_[tab] = Repo_ss_().getSheetByName(tab));
   if (!sh) throw new Error('Tab "' + tab + '" tidak ada. Jalankan Hartafolio › Siapkan sheet.');
   return sh;
 }
@@ -39,14 +40,18 @@ function Repo_ensureGrid_(sh, rows, cols) {
 
 /** Semua baris tab sebagai objek (baris tanpa ID dilewati). */
 function Repo_read_(tab) {
-  var sh = Repo_sheet_(tab);
-  Repo_checkHeader_(tab, sh);
-  var last = sh.getLastRow(), cols = HF.schema.colNames(tab).length;
-  if (last < 2) return [];
-  var idIdx = 0, vals = sh.getRange(2, 1, last - 1, cols).getValues(), out = [];
-  for (var i = 0; i < vals.length; i++) {
-    if (vals[i][idIdx] === '' || vals[i][idIdx] === null) continue;
-    out.push(HF.schema.rowToObj(tab, vals[i]));
+  // Satu panggilan ke Sheet (header + isi sekaligus), bukan empat: apiState membaca 10 tab, tiap panggilan ±0,1-0,3 detik.
+  var sh = Repo_sheet_(tab), cols = HF.schema.colNames(tab).length, all = sh.getDataRange().getValues();
+  var header = (all[0] || []).slice(0, Math.max(cols, (all[0] || []).length));
+  while (header.length < cols) header.push('');
+  if (!HF.schema.checkHeader(tab, header).ok) { Repo_checkHeader_(tab, sh); all = sh.getDataRange().getValues(); } // perbaiki atau lempar galat seperti sebelumnya
+  var out = [];
+  for (var i = 1; i < all.length; i++) {
+    var row = all[i];
+    if (row[0] === '' || row[0] === null) continue;
+    if (row.length > cols) row = row.slice(0, cols);
+    while (row.length < cols) row.push('');
+    out.push(HF.schema.rowToObj(tab, row));
   }
   return out;
 }
@@ -123,7 +128,8 @@ function Repo_prices_() {
   }
   lipat(Repo_readRange_('Harga', awal, last));
   if (awal > 2) {
-    var kurang = Repo_read_('Aset').some(function (a) { return a.status === 'aktif' && !last_[a.aset_id]; });
+    // Rupiah (tetap) dan Dolar AS (kurs USD, memakai baris USDIDR) tidak pernah punya baris sendiri: jangan memicu baca seluruh tab karena mereka.
+    var kurang = Repo_read_('Aset').some(function (a) { return a.status === 'aktif' && a.sumber_harga !== 'tetap' && !(a.sumber_harga === 'kurs' && (a.kode_sumber || 'USD') === 'USD') && !last_[a.aset_id]; });
     if (kurang) lipat(Repo_readRange_('Harga', 2, awal - 1));
   }
   kursSeries = kursSeries.sort(function (a, b) { return a.waktu < b.waktu ? -1 : 1; }).slice(-300);
@@ -132,9 +138,10 @@ function Repo_prices_() {
 
 /** Seluruh keadaan yang dibutuhkan klien untuk menghitung layar. Pengelola hanya satu: akses web app MYSELF. */
 function apiState() {
+  var P = Repo_settings_();
   return {
     versi: HF.schema.VERSI,
-    pengaturan: Repo_settings_(),
+    pengaturan: P,
     anggota: Repo_read_('Anggota'),
     lokasi: Repo_read_('Lokasi'),
     aset: Repo_read_('Aset'),
@@ -142,7 +149,7 @@ function apiState() {
     piutang: Repo_read_('Piutang'),
     zakatBayar: Repo_read_('Zakat_Bayar'),
     snapshot: Repo_read_('Snapshot'),
-    riwayatNilai: HF.impor.saring({ pengaturan: Repo_settings_(), riwayatNilai: Repo_read_('Riwayat_Nilai') }).riwayatNilai, // import yang diurungkan tidak dipakai
+    riwayatNilai: HF.impor.saring({ pengaturan: P, riwayatNilai: Repo_read_('Riwayat_Nilai') }).riwayatNilai, // import yang diurungkan tidak dipakai
     harga: Repo_prices_(),
     serverWaktu: Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm')
   };

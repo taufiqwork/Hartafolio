@@ -20,6 +20,7 @@ function fakeSheet(name) {
   const chain = () => { const o = {}; ['setFontWeight', 'setBackground', 'setNumberFormat', 'setDescription', 'setWarningOnly'].forEach(k => { o[k] = () => o; }); return o; };
   g.getLastRow = () => { let l = 0; g.cells.forEach((row, i) => { if (row && row.some(v => v !== undefined && v !== '')) l = i + 1; }); return l; };
   g.getLastColumn = () => g.cells.reduce((m, row) => Math.max(m, row ? row.length : 0), 0);
+  g.getDataRange = () => g.getRange(1, 1, Math.max(1, g.getLastRow()), Math.max(1, g.getLastColumn())); // seperti Google: sheet kosong = A1
   g.setFrozenRows = n => { g.frozen = n; };
   g.getProtections = () => g.protections;
   g.getRange = (r, c, nr = 1, nc = 1) => (inGrid(r, c, nr, nc), Object.assign(chain(), {
