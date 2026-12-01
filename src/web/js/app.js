@@ -377,7 +377,14 @@
     HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
+  /* Menu samping tablet/desktop (shell-lebar.js): layar aktif dan nama pengelola. Lencana angka belum diisi (tersembunyi) sampai hitungannya tersedia di sini. */
+  function sisiPerbarui() {
+    var el = document.getElementById('wx-side'); if (!el || !HF.shellLebar) return;
+    var pm = appState && (appState.anggota || []).filter(function (m) { return m.is_pengelola && m.aktif !== false; })[0];
+    HF.shellLebar.perbarui(el, route(), { nama: pm ? pm.nama : (demoParam !== null ? 'Azlan' : ''), sinkron: appState ? 'Google Sheet' : '' });
+  }
   function render() {
+    sisiPerbarui();
     catat(route());
     HF.listen.reset(document.getElementById('app')); // pendengar layar sebelumnya dilepas (kalau tidak, tombol Simpan di Catat jalan berlipat)
     var r = route();
@@ -431,6 +438,7 @@
 
   function startShell() {
     shellJalan = true;
+    if (HF.shellLebar) { HF.shellLebar.pasang(document.getElementById('wx-side')); document.body.classList.remove('wx-polos'); sisiPerbarui(); }
     if (demoParam === null) HF.catatSave.flush().catch(function () { /* tetap di antrean perangkat */ }); // kirim ulang yang belum terkirim
     window.addEventListener('hashchange', render);
     render();

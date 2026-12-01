@@ -79,20 +79,21 @@
       var no = JT.i + k + 2, out = { baris: no, status: 'ok', err: '' }, g = function (n) { return sel(r, JT, n); };
       var tg = tanggal(g('Tanggal')), j = JENIS.filter(function (x) { return low(x) === low(g('Jenis')); })[0];
       var namaAset = String(g('Aset')).trim(), q = angka(g('Jumlah')), hp = angka(g('Harga per satuan')), by = angka(g('Biaya')), kr = angka(g('Kurs')), ref = String(g('No. referensi') || '').trim();
-      var gagal = function (t) { out.status = 'skip'; out.err = t; };
-      if (!tg) gagal('tanggal tidak dikenali ("' + g('Tanggal') + '"). Tulis seperti 2025-03-28.');
-      else if (!j) gagal('jenis "' + g('Jenis') + '" tidak dikenal. Pilih dari dropdown.');
-      else if (q === null || isNaN(q)) gagal('jumlah bukan angka ("' + g('Jumlah') + '"). Tulis angkanya saja; satuan ada di sheet Aset.');
-      else if (!(q > 0)) gagal('jumlah harus lebih dari 0.');
-      else if ((j === 'Beli' || j === 'Jual') && (hp === null || isNaN(hp))) gagal('harga per satuan wajib untuk ' + j + '.');
-      else if (ref && (refAda[ref] || refFile[ref])) { out.status = 'dupe'; out.err = j + ' ' + namaAset + ' · ' + (tg ? tg.tgl : '') + ' · ' + ref; }
+      /* gagal(teks, kolom, alasan, cara): teks = kalimat satu baris (kartu Dilewati); kolom, alasan, cara = rincian per baris dan CSV (board 4m). */
+      var gagal = function (t, kol, alasan, cara) { out.status = 'skip'; out.err = t; out.kol = kol || ''; out.alasan = alasan || t; out.cara = cara || ''; };
+      if (!tg) gagal('tanggal tidak dikenali ("' + g('Tanggal') + '"). Tulis seperti 2025-03-28.', 'Tanggal', 'Tidak terbaca: "' + g('Tanggal') + '".', 'Tulis dengan format 2025-03-28 atau pilih dari kalender.');
+      else if (!j) gagal('jenis "' + g('Jenis') + '" tidak dikenal. Pilih dari dropdown.', 'Jenis', 'Jenis "' + g('Jenis') + '" tidak dikenal.', 'Pilih dari dropdown di template.');
+      else if (q === null || isNaN(q)) gagal('jumlah bukan angka ("' + g('Jumlah') + '"). Tulis angkanya saja; satuan ada di sheet Aset.', 'Jumlah', 'Bukan angka: "' + g('Jumlah') + '".', 'Tulis angkanya saja. Satuan ada di sheet Aset.');
+      else if (!(q > 0)) gagal('jumlah harus lebih dari 0.', 'Jumlah', 'Harus lebih dari 0.', 'Isi jumlah yang benar.');
+      else if ((j === 'Beli' || j === 'Jual') && (hp === null || isNaN(hp))) gagal('harga per satuan wajib untuk ' + j + '.', 'Harga', 'Kosong, padahal jenisnya ' + j + '.', 'Isi harga per satuan, atau ubah jenis menjadi Saldo awal.');
+      else if (ref && (refAda[ref] || refFile[ref])) { out.status = 'dupe'; out.err = j + ' ' + namaAset + ' · ' + (tg ? tg.tgl : '') + ' · ' + ref; out.kol = 'No. referensi'; out.alasan = 'Sudah ada di Sheet Anda (' + ref + ').'; out.cara = 'Dilewati supaya tidak tercatat dua kali. Hapus nomornya bila memang transaksi baru.'; }
       if (ref) refFile[ref] = true;
       var ka = String(g('Ke anggota') || '').trim(), kl = String(g('Ke lokasi') || '').trim();
       var rm = tentu('A', g('Anggota')), rl = tentu('L', g('Lokasi')), rka = ka ? tentu('A', ka) : null, rkl = kl ? tentu('L', kl) : null, butuh = false;
       if (out.status === 'ok') {
-        if (rm.kosong) gagal('kolom Anggota kosong.');
-        else if (rl.kosong) gagal('kolom Lokasi kosong.');
-        else if ([rm, rl, rka, rkl].some(function (x) { return x && x.lewati; })) gagal('anggota atau lokasi di baris ini Anda lewati.');
+        if (rm.kosong) gagal('kolom Anggota kosong.', 'Anggota', 'Kolom kosong.', 'Pilih nama dari dropdown di template.');
+        else if (rl.kosong) gagal('kolom Lokasi kosong.', 'Lokasi', 'Kolom kosong.', 'Pilih nama dari dropdown di template.');
+        else if ([rm, rl, rka, rkl].some(function (x) { return x && x.lewati; })) gagal('anggota atau lokasi di baris ini Anda lewati.', 'Anggota / Lokasi', 'Anda memilih melewati baris ini.', 'Pilih lagi lewat Tentukan, atau perbaiki namanya di template.');
         else {
           [[rm, g('Anggota')], [rka, ka]].forEach(function (p) { if (p[0]) { catat('A', p[1], p[0], no); if (p[0].need) butuh = true; } });
           [[rl, g('Lokasi')], [rkl, kl]].forEach(function (p) { if (p[0]) { catat('L', p[1], p[0], no); if (p[0].need) butuh = true; } });
@@ -101,12 +102,12 @@
       var m = rm.x, l = rl.x;
       var a = aset[low(namaAset)], kat = !a && katalog[low(namaAset)], ds = !a && !kat && dariSheet[low(namaAset)], lk = lengkapi[low(namaAset)];
       if (out.status === 'ok') {
-        if (!namaAset) gagal('kolom Aset kosong.');
+        if (!namaAset) gagal('kolom Aset kosong.', 'Aset', 'Kolom kosong.', 'Isi nama aset dari dropdown di template.');
         else if (a) out.aset = { id: a.aset_id };
         else if (kat) { out.aset = { katalog: kat.aset_id, nama: lab(kat) }; kenal[lab(kat)] = true; }
         else if (ds) out.aset = { manual: ds.nama, def: ds };
         else if (lk) out.aset = { manual: namaAset, def: { nama: namaAset, jenis: lk.jenis, sat: lk.sat, gram: lk.gram, harga: lk.harga } };
-        else if (lewati.indexOf(low(namaAset)) >= 0) gagal(namaAset + ' · belum dilengkapi, jadi tidak ikut disimpan.');
+        else if (lewati.indexOf(low(namaAset)) >= 0) gagal(namaAset + ' · belum dilengkapi, jadi tidak ikut disimpan.', 'Aset', namaAset + ' belum dilengkapi.', 'Lengkapi lewat kartu Perlu dilengkapi, lalu periksa lagi.');
         else { butuh = true; (perlu[namaAset] = perlu[namaAset] || []).push(no); }
         if (out.status === 'ok' && butuh) out.status = 'need';
       }
@@ -114,16 +115,16 @@
       out.t = { tanggal: tg && tg.tgl, jam: tg && tg.jam, jenis: j, anggota_id: m && m.anggota_id, lokasi_id: l && l.lokasi_id, jumlah: q, harga_per_unit: hp === null || isNaN(hp) ? '' : hp, harga_mata_uang: ['IDR', 'USD', 'USDT'].indexOf(String(g('Mata uang')).trim().toUpperCase()) >= 0 ? String(g('Mata uang')).trim().toUpperCase() : (hp === null ? '' : 'IDR'),
         biaya: by === null || isNaN(by) ? '' : by, kurs: kr === null || isNaN(kr) ? '' : kr, catatan: String(g('Catatan') || '').trim(), bukti: ref,
         anggota_tujuan_id: (rka && rka.x && rka.x.anggota_id) || '', lokasi_tujuan_id: (rkl && rkl.x && rkl.x.lokasi_id) || '', bayar: String(g('Dibayar dengan') || '').trim(), lokasiBayar: (lok[low(g('Lokasi bayar'))] || {}).lokasi_id || '' };
-      if (out.status === 'ok' && j === 'Pindah' && !out.t.anggota_tujuan_id && !out.t.lokasi_tujuan_id) gagal('Pindah butuh Ke anggota atau Ke lokasi.');
+      if (out.status === 'ok' && j === 'Pindah' && !out.t.anggota_tujuan_id && !out.t.lokasi_tujuan_id) gagal('Pindah butuh Ke anggota atau Ke lokasi.', 'Ke anggota / Ke lokasi', 'Kosong, padahal jenisnya Pindah.', 'Isi salah satunya.');
       hasil.trx.push(out);
     });
     var bulanAda = {}; (state.snapshot || []).forEach(function (r) { bulanAda[String(r.periode)] = true; }); (state.riwayatNilai || []).forEach(function (r) { bulanAda[String(r.tanggal).slice(0, 7)] = true; });
     if (JN) NB.slice(JN.i + 1).forEach(function (r, k) {
       if (kosong(r) || /^contoh/i.test(String(r[0]))) return;
       var b = sel(r, JN, 'Bulan'), t = tanggal(typeof b === 'string' && /^\d{4}-\d{1,2}$/.test(b.trim()) ? b.trim() + '-01' : b), v = angka(sel(r, JN, 'Total (IDR)')), o = { baris: JN.i + k + 2, status: 'ok', err: '' };
-      if (!t) { o.status = 'skip'; o.err = 'bulan tidak dikenali ("' + b + '"). Tulis seperti 2025-05.'; }
-      else if (v === null || isNaN(v) || v < 0) { o.status = 'skip'; o.err = 'total bukan angka ("' + sel(r, JN, 'Total (IDR)') + '").'; }
-      else if (bulanAda[t.tgl.slice(0, 7)]) { o.status = 'skip'; o.err = 'bulan ' + t.tgl.slice(0, 7) + ' sudah tercatat, tidak ditimpa.'; }
+      if (!t) { o.status = 'skip'; o.err = 'bulan tidak dikenali ("' + b + '"). Tulis seperti 2025-05.'; o.kol = 'Bulan'; o.alasan = 'Tidak terbaca: "' + b + '".'; o.cara = 'Tulis seperti 2025-05.'; }
+      else if (v === null || isNaN(v) || v < 0) { o.status = 'skip'; o.err = 'total bukan angka ("' + sel(r, JN, 'Total (IDR)') + '").'; o.kol = 'Total'; o.alasan = 'Bukan angka: "' + sel(r, JN, 'Total (IDR)') + '".'; o.cara = 'Tulis angkanya saja, tanpa Rp.'; }
+      else if (bulanAda[t.tgl.slice(0, 7)]) { o.status = 'skip'; o.err = 'bulan ' + t.tgl.slice(0, 7) + ' sudah tercatat, tidak ditimpa.'; o.kol = 'Bulan'; o.alasan = 'Bulan ' + t.tgl.slice(0, 7) + ' sudah tercatat.'; o.cara = 'Tidak ditimpa. Hapus barisnya dari file bila tidak perlu.'; }
       o.periode = t ? t.tgl.slice(0, 7) : ''; o.total = v; if (t) bulanAda[t.tgl.slice(0, 7)] = true;
       hasil.nilai.push(o);
     });
@@ -132,7 +133,7 @@
     hasil.trx.filter(function (o) { return o.status === 'ok'; }).sort(function (x, y) { return (x.t.tanggal + x.t.jam) < (y.t.tanggal + y.t.jam) ? -1 : 1; }).forEach(function (o, k) {
       var t = Object.assign({ trx_id: 'CEK-' + k, aset_id: o.aset.id || o.aset.katalog || ('BARU:' + low(o.aset.manual)), status: 'aktif' }, o.t);
       var e = L.validate(t, { trxList: daftar });
-      if (e.length && /^saldo:kurang/.test(e[0])) { o.status = 'skip'; o.err = 'saldo ' + (o.aset.nama || o.aset.manual || '') + ' tidak cukup pada ' + o.t.tanggal + '. Catat saldo awalnya lebih dulu.'; }
+      if (e.length && /^saldo:kurang/.test(e[0])) { o.status = 'skip'; o.err = 'saldo ' + (o.aset.nama || o.aset.manual || '') + ' tidak cukup pada ' + o.t.tanggal + '. Catat saldo awalnya lebih dulu.'; o.kol = 'Jumlah'; o.alasan = 'Saldo ' + (o.aset.nama || o.aset.manual || '') + ' tidak cukup pada ' + o.t.tanggal + '.'; o.cara = 'Catat saldo awalnya lebih dulu.'; }
       else daftar.push(t);
     });
     hasil.need = Object.keys(perlu).map(function (n) { return { nama: n, baris: perlu[n] }; });
@@ -289,7 +290,61 @@
     } };
   }
 
-  var api = { gagal: gagal, analisis: analisis, baris: baris, batal: batal, saring: saring, tanggal: tanggal, JENIS: JENIS, perlu: perlu, lembarNama: lembarNama, namaBerikut: namaBerikut, barisNama: barisNama };
+  /* ===== Dilewati: kartu ringkas, rincian per baris, CSV (board 10-Import-4l, 4m, 4n, 4q) ===== */
+  function barisLewat(h) {
+    var rows = [];
+    h.trx.forEach(function (o) { if (o.status === 'skip' || o.status === 'dupe') rows.push({ no: o.baris, err: o.err, sheet: 'Transaksi', jenis: o.status === 'dupe' ? 'ganda' : 'trx', kol: o.kol || '', alasan: o.alasan || o.err, cara: o.cara || '', ket: o.status === 'dupe' ? o.err : '' }); });
+    h.nilai.forEach(function (o) { if (o.status === 'skip') rows.push({ no: o.baris, err: o.err, sheet: 'Nilai bulanan', jenis: 'nilai', kol: o.kol || '', alasan: o.alasan || o.err, cara: o.cara || '', ket: '' }); });
+    var urut = { trx: 0, nilai: 1, ganda: 2 };
+    return rows.sort(function (a, b) { return urut[a.jenis] - urut[b.jenis] || a.no - b.no; });
+  }
+  function contoh(rows) { var s = []; rows.forEach(function (r) { var m = /"([^"]*)"/.exec(r.alasan); if (m && s.indexOf(m[1]) < 0) s.push(m[1]); }); return s.slice(0, 2); }
+  /** Kalimat untuk "semua baris punya masalah yang sama". */
+  function samaTeks(rows) {
+    var r = rows[0], c = contoh(rows), q = c.length ? ' (' + c.map(function (x) { return '"' + x + '"'; }).join(', ') + ')' : '';
+    if (r.kol === 'Jumlah' && /^Bukan angka/.test(r.alasan)) return 'Sheet Transaksi · kolom Jumlah memakai satuan' + q + '. Tulis angkanya saja.';
+    return 'Sheet ' + r.sheet + ' · kolom ' + r.kol + ': ' + r.alasan + ' ' + r.cara;
+  }
+  /**
+   * Tampilan kartu Dilewati di layar Periksa. mode: 'baris' (sampai 3 baris, ditulis satu per satu), 'ganda' (semuanya sudah ada di Sheet),
+   * 'sama' (satu alasan untuk semuanya), 'ringkas' (ringkasan per sheet + Lihat rincian).
+   */
+  function lewatView(h) {
+    var rows = barisLewat(h), nT = rows.filter(function (r) { return r.jenis === 'trx'; }).length, nN = rows.filter(function (r) { return r.jenis === 'nilai'; }).length, nG = rows.filter(function (r) { return r.jenis === 'ganda'; }).length;
+    var n = rows.length, V = { n: n, nT: nT, nN: nN, nG: nG, rows: rows };
+    if (!n) return Object.assign(V, { mode: 'kosong' });
+    var kunci = {}; rows.forEach(function (r) { kunci[r.jenis + '|' + r.kol + '|' + r.alasan.replace(/"[^"]*"/g, '"…"')] = 1; });
+    V.mode = n <= 3 ? 'baris' : (nG === n ? 'ganda' : (Object.keys(kunci).length === 1 ? 'sama' : 'ringkas'));
+    V.baris = rows.map(function (r) { return { r: 'Baris ' + r.no, t: 'Sheet ' + r.sheet + ' · ' + (r.jenis === 'ganda' ? 'sudah ada di Sheet (No. referensi sama): ' + r.ket : r.err) }; });
+    V.sama = V.mode === 'sama' ? samaTeks(rows) : '';
+    V.kelompok = [['Transaksi', nT], ['Nilai bulanan', nN], ['Sudah ada di Sheet (No. referensi sama)', nG]].filter(function (x) { return x[1] > 0; });
+    V.contohGanda = rows.filter(function (r) { return r.jenis === 'ganda'; }).slice(0, 2).map(function (r) { return { r: 'Baris ' + r.no, t: r.ket }; });
+    return V;
+  }
+  /** "N baris: T transaksi (termasuk S saldo awal) dan V nilai bulanan." (kartu Yang akan disimpan). */
+  function simpanTeks(n) {
+    var t = n.trxOk + ' transaksi' + (n.saldoAwal ? ' (termasuk ' + n.saldoAwal + ' saldo awal)' : ''), v = n.nilaiOk ? n.nilaiOk + ' nilai bulanan' : '';
+    return n.ok + ' baris: ' + (n.trxOk ? t : '') + (n.trxOk && v ? ' dan ' : '') + v + '. Sisanya tidak tersentuh.';
+  }
+  /** Halaman rincian (board 4m): chip penyaring dan kartu per baris. saring = 'semua' | 'trx' | 'nilai' | 'ganda'. */
+  function rinciView(h, saring) {
+    var L = lewatView(h), sar = saring || 'semua', chips = [['semua', 'Semua', L.n], ['trx', 'Transaksi', L.nT], ['nilai', 'Nilai bulanan', L.nN], ['ganda', 'Ganda', L.nG]].filter(function (c) { return c[0] === 'semua' || c[2] > 0; });
+    return { title: L.n + ' baris dilewati', sub: 'Nomor baris sama dengan nomor di Excel, jadi mudah dicari.', saring: sar,
+      chips: chips.map(function (c) { return { k: c[0], l: c[1] + ' ' + c[2], on: c[0] === sar }; }),
+      kartu: L.rows.filter(function (r) { return sar === 'semua' || r.jenis === sar; }).map(function (r) { return { judul: 'Baris ' + r.no + ' · ' + r.kol, sheet: r.sheet, alasan: r.alasan, cara: r.cara }; }) };
+  }
+  function csvSel(x) { x = String(x == null ? '' : x); return /[",\n;]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+  function csv(kepala, baris) { return [kepala].concat(baris).map(function (r) { return r.map(csvSel).join(','); }).join('\r\n') + '\r\n'; }
+  /** CSV baris yang dilewati: nomor baris, sheet, kolom, alasan, cara memperbaiki. */
+  function csvLewat(h) { return csv(['Baris', 'Sheet', 'Kolom', 'Alasan', 'Cara memperbaiki'], barisLewat(h).map(function (r) { return [r.no, r.sheet, r.kol, r.alasan, r.cara]; })); }
+  /** CSV hasil periksa semua baris (layar Belum tersimpan, board 4o). */
+  function csvPeriksa(h) {
+    var st = { ok: 'Siap disimpan', need: 'Perlu dilengkapi', skip: 'Dilewati', dupe: 'Sudah ada di Sheet' };
+    return csv(['Baris', 'Sheet', 'Status', 'Keterangan'], h.trx.map(function (o) { return [o.baris, 'Transaksi', st[o.status], o.status === 'skip' || o.status === 'dupe' ? o.alasan + ' ' + o.cara : '']; })
+      .concat(h.nilai.map(function (o) { return [o.baris, 'Nilai bulanan', st[o.status], o.status === 'skip' ? o.alasan + ' ' + o.cara : '']; })));
+  }
+
+  var api = { lewatView: lewatView, rinciView: rinciView, simpanTeks: simpanTeks, csvLewat: csvLewat, csvPeriksa: csvPeriksa, gagal: gagal, analisis: analisis, baris: baris, batal: batal, saring: saring, tanggal: tanggal, JENIS: JENIS, perlu: perlu, lembarNama: lembarNama, namaBerikut: namaBerikut, barisNama: barisNama };
   root.HF = root.HF || {};
   root.HF.impor = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

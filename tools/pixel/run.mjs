@@ -1,17 +1,18 @@
-// Perbandingan piksel: board mockup (dirender dari sumber .dc.html) vs aplikasi, ukuran 390x844 @1x.
+// Perbandingan piksel: board mockup (dirender dari sumber .dc.html) vs aplikasi, ukuran 390x844 @1x (skenario ber-w/h: ukuran lain, mis. tablet 1024 dan desktop 1440).
 // Pakai: node tools/pixel/run.mjs [id ...]      (tanpa id = semua skenario)   atau   npm run pixel
 // Keluaran: .pixel/out/<id>.board.png, .app.png, .diff.png dan ringkasan di layar. Butuh Chrome dan Python (PIL, numpy).
 import { spawn, execFileSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { scenarios } from './scenarios.mjs';
+import { scenarios as dasar, lebar } from './scenarios.mjs';
+// Skenario lebar (tablet/desktop) hanya dijalankan bila disebut namanya atau PIXEL_LEBAR=1: layar lebar dibangun bertahap.
+const scenarios = dasar.concat(process.argv.length > 2 || process.env.PIXEL_LEBAR ? lebar : []);
 
 const root = path.resolve(import.meta.dirname, '../..');
 const OUT = path.join(root, '.pixel/out'), FARM = path.join(root, '.pixel/farm'), PROFILE = path.join(root, '.pixel/profile');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const MAX_RASIO = Number(process.env.PIXEL_MAX || 0.003); // 0,3% piksel beda = batas lulus
-const W = 390, H = 844;
 
 // Siapkan folder board: sumber .dc.html + runtime (support.js, token dan komponen) dari reference/mockups.
 fs.rmSync(FARM, { recursive: true, force: true }); fs.mkdirSync(FARM, { recursive: true }); fs.mkdirSync(OUT, { recursive: true });
@@ -40,7 +41,7 @@ const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9333', 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (let i = 0; i < 50; i++) { try { await fetch('http://127.0.0.1:9333/json/version'); break; } catch { await sleep(200); } }
 
-async function newPage() {
+async function newPage(W = 390, H = 844) {
   const t = await (await fetch('http://127.0.0.1:9333/json/new?about:blank', { method: 'PUT' })).json();
   const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
   let id = 0; const pend = new Map();
@@ -64,7 +65,7 @@ async function newPage() {
 const settle = `(async()=>{await document.fonts.ready;await new Promise(r=>setTimeout(r,400));
   document.getAnimations().forEach(a=>{const it=a.effect&&a.effect.getComputedTiming().iterations; if(it===Infinity){a.pause();a.currentTime=0}else{a.finish()}});
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur(); await new Promise(r=>setTimeout(r,100)); return true})()`;
-async function snap(page, file) {
+async function snap(page, file, W = 390, H = 844) {
   await page.ev(settle);
   const r = await page.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: W, height: H, scale: 1 } });
   fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
@@ -85,19 +86,20 @@ for (const sc of statis) {
   // board (sc.patch = [[dari, ke]]: salinan board dengan penggantian teks, untuk beda desain yang disengaja; wajib dicatat di deviasi)
   let boardName = sc.board;
   if (sc.patch) { boardName = sc.board + '__p'; let src = fs.readFileSync(path.join(FARM, sc.board + '.dc.html'), 'utf8'); for (const [x, y] of sc.patch) src = src.split(x).join(y); fs.writeFileSync(path.join(FARM, boardName + '.dc.html'), src); }
-  let p = await newPage();
+  const W = sc.w || 390, H = sc.h || 844;
+  let p = await newPage(W, H);
   await p.go(`${base}/farm/${boardName}.dc.html`);
   for (let i = 0; i < 50 && !(await p.ev(`!!document.querySelector('[data-theme]')&&document.querySelector('[data-theme]').children.length>0`)); i++) await sleep(100);
   if (sc.boardJs) { await p.ev(`(async()=>{${sc.boardJs}})()`); await sleep(100); }
-  await snap(p, b); if (process.env.PIXEL_EVAL) console.log('board:', JSON.stringify(await p.ev(process.env.PIXEL_EVAL))); await p.close();
+  await snap(p, b, W, H); if (process.env.PIXEL_EVAL) console.log('board:', JSON.stringify(await p.ev(process.env.PIXEL_EVAL))); await p.close();
   // aplikasi
-  p = await newPage();
+  p = await newPage(W, H);
   await p.go(`${base}/app/Index.html?hold&reset`);
   await p.ev(`localStorage.setItem('hf-dev-state', ${JSON.stringify(JSON.stringify(sc.seed || { pengaturan: {}, anggota: [], lokasi: [] }))})`);
   await p.go(`${base}/app/Index.html${sc.query ? '?' + sc.query : sc.hold ? '?hold' : sc.step ? '?step=' + sc.step : sc.hash ? '?go' : ''}${sc.hash || ''}`); // '?go' memaksa muat ulang (hanya beda hash = tidak memuat ulang)
   await sleep(500);
   if (sc.js) await p.ev(`(async()=>{${H_JS}${sc.js}})()`);
-  await snap(p, a); if (process.env.PIXEL_EVAL) console.log('app  :', JSON.stringify(await p.ev(process.env.PIXEL_EVAL))); await p.close();
+  await snap(p, a, W, H); if (process.env.PIXEL_EVAL) console.log('app  :', JSON.stringify(await p.ev(process.env.PIXEL_EVAL))); await p.close();
   const out = JSON.parse(execFileSync('python3', [path.join(import.meta.dirname, 'diff.py'), b, a, d, JSON.stringify((sc.deviasi || []).map((x) => x.box))]).toString());
   const ok = !out.error && out.rasio <= MAX_RASIO; if (!ok) gagal++;
   rows.push({ id: sc.id, ok, out });
@@ -106,6 +108,7 @@ for (const sc of statis) {
 // Animasi: setelah sebuah klik, bekukan semua animasi/transisi pada waktu T (ms) lalu bandingkan. Hanya skenario ber-`frames`.
 const freezeAt = (T) => `(async()=>{await new Promise(r=>setTimeout(r,40));document.getAnimations().forEach(a=>{const it=a.effect&&a.effect.getComputedTiming().iterations;a.pause();a.currentTime=it===Infinity?0:${T}});if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();await new Promise(r=>setTimeout(r,60));return true})()`;
 for (const sc of list.filter((x) => x.frames)) {
+  const W = 390, H = 844;
   for (const T of sc.frames.at) {
     const id = `${sc.id}@${T}ms`, b = path.join(OUT, id + '.board.png'), a = path.join(OUT, id + '.app.png'), d = path.join(OUT, id + '.diff.png');
     let p = await newPage(); await p.go(`${base}/farm/${sc.board}.dc.html`);

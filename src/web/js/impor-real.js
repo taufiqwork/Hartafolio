@@ -31,6 +31,11 @@
         base.errs = sk.length > 12 ? sk.slice(0, 12).concat([{ r: '…', t: 'Dan ' + (sk.length - 12) + ' baris lainnya.' }]) : sk;
         base.perlu = H.impor.perlu(h, ui.lengkapi);
         base.hasilPeriksa = h;
+        base.lew = H.impor.lewatView(h); base.simpanTeks = H.impor.simpanTeks(n);
+        if (!n.ok && !base.perlu.n && base.lew.n) base.titel = 'Tidak ada yang bisa disimpan';
+        if (ui.rinci && base.lew.n) base.rinci = H.impor.rinciView(h, ui.saring);
+        if (ui.gagalSimpan) base.gagalSimpan = { n: n.ok };
+        base.keluar = !!ui.keluar;
         base.namaBerikut = function (j) { return H.impor.namaBerikut(h, j); };
         base.barisNama = function (j, nama) { return H.impor.barisNama(h, j, nama); };
         if (ui.nm) { var L = H.impor.lembarNama(h, state, ui.nm); base.radio = L.radio || null; base.fm = L.fm || null; }
@@ -82,19 +87,25 @@
       ganti: function (ui) { Object.assign(ui, { fileName: '', book: null, hasil: null, gagal: null, stage: 1, reading: false }); },
       periksa: function (ui) { if (ui.hasil) ui.stage = 2; },
       ulangPeriksa: function (ui) { if (ui.book) periksa(ui); },
-      kembali: function (ui) { ui.stage = 1; },
+      kembali: function (ui, reset) { ui.stage = 1; if (reset) { ui.anggota = {}; ui.lokasi = {}; ui.lengkapi = {}; ui.lewati = []; ui.nm = null; ui.rinci = false; if (ui.book) periksa(ui); } },
+      csv: function (jenis) {
+        var ui = H.imporScreen.state(), h = ui.hasil; if (!h) return;
+        var dasar = String(ui.fileName || 'file').replace(/\.[^.]+$/, ''), isi = jenis === 'periksa' ? H.impor.csvPeriksa(h) : H.impor.csvLewat(h);
+        H.unduh.simpan({ file: (jenis === 'periksa' ? 'Hasil-periksa-' : 'Baris-dilewati-') + dasar + '.csv', mime: 'text/csv', blob: new root.Blob(['\ufeff' + isi], { type: 'text/csv;charset=utf-8' }) });
+        H.imporScreen.say(jenis === 'periksa' ? 'Hasil periksa diunduh' : 'Baris yang dilewati diunduh');
+      },
       simpan: function (ui) {
         if (!ui.hasil || ui.saving) return;
         ui.saving = true; ui.toast = ''; scr();
         H.api.call('apiImpor', ui.book, { lengkapi: ui.lengkapi || {}, lewati: ui.lewati || [], anggota: ui.anggota || {}, lokasi: ui.lokasi || {}, batch: kode() }).then(function (r) {
           ui.saving = false; ui.stage = 3; ui.hasilSimpan = r; ui.undone = false; scr(); return muatUlang();
-        }).catch(function (e) { ui.saving = false; H.imporScreen.say('Belum tersimpan. ' + ((e && e.message) || 'Coba lagi.')); });
+        }).catch(function () { ui.saving = false; ui.gagalSimpan = true; scr(); });
       },
       urung: function (ui) {
         var b = ui.hasilSimpan && ui.hasilSimpan.batch; if (!b) return;
         ui.toast = ''; H.api.call('apiImporUrungkan', b).then(function (r) { ui.undone = true; ui.dihapus = r.baris; scr(); return muatUlang(); }).catch(function (e) { H.imporScreen.say((e && e.message) || 'Belum bisa diurungkan.'); });
       },
-      ulang: function (ui) { Object.assign(ui, { stage: 1, fileName: '', book: null, hasil: null, hasilSimpan: null, undone: false, gagal: null }); },
+      ulang: function (ui) { Object.assign(ui, { stage: 1, fileName: '', book: null, hasil: null, hasilSimpan: null, undone: false, gagal: null, anggota: {}, lokasi: {}, lengkapi: {}, lewati: [], nm: null, rinci: false, gagalSimpan: false, keluar: false }); },
       ekspor: function (e) { return H.berkasKlien.ekspor(state, e).then(H.unduh.simpan); },
       buka: function (r) { H.unduh.buka(r); }, bagikan: function (r) { H.unduh.bagikan(r); }
     };
