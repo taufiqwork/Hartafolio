@@ -84,6 +84,7 @@
       fields.push(select('jenis', 'Jenis', 'Pilih jenis lokasi', ubah ? 'Hanya pengelompokan. Bisa diubah kapan saja.' : '', v.jenis, fm.pk === 'jenis'));
       ok = !!nama && !!v.jenis;
     }
+    if (fm.desc !== undefined && fm.k !== 'aset') desc = fm.desc; // Import: anggota/lokasi baru dari file (board 10-Import-4t)
     function field(label, inner, hint) {
       return '<div class="su-fld"><span class="label su-lbl">' + esc(label) + '</span>' + inner +
         (hint ? '<span class="caption su-lbl">' + esc(hint) + '</span>' : '') + '</div>';
@@ -111,7 +112,7 @@
       fields.join('') + (fm.error ? notice(fm.error.title, fm.error.text) : '') + '</div>' +
       '<div class="su-fm-foot">' +
       '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="fm-save"' + (ok && !fm.busy ? '' : ' disabled') + '>' + (fm.error && fm.error.retry ? 'Coba lagi' : primary) + '</button>' +
-      (fm.sec ? '<button class="hf-btn hf-btn-ghost hf-btn-block' + (fm.k === 'aset' ? '' : ' hf-btn-danger') + '" type="button" data-act="fm-sec">' + esc(fm.sec) + '</button>' : '') +
+      (fm.sec ? '<button class="hf-btn hf-btn-ghost hf-btn-block' + (fm.k === 'aset' || fm.secPlain ? '' : ' hf-btn-danger') + '" type="button" data-act="fm-sec">' + esc(fm.sec) + '</button>' : '') +
       '</div></section>';
   }
 

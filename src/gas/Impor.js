@@ -5,20 +5,22 @@
  */
 var IMPOR_HARI = 7;
 
-/** book = { sheets } hasil baca file di perangkat; opt = { lengkapi, lewati, batch }. */
+/** book = { sheets } hasil baca file di perangkat; opt = { lengkapi, lewati, anggota, lokasi, batch } (anggota/lokasi: pilihan Tentukan). */
 function apiImpor(book, opt) {
   return Master_dalamKunci_(function () {
     var s = apiState(), now = Master_now_(), batch = String(opt && opt.batch || '').replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 6) || String(Date.now()).slice(-6);
     var hasil = HF.impor.analisis(s, book, opt || {});
     if (hasil.masalah) throw new Error(hasil.masalah === 'kosong' ? 'File ini kosong.' : 'Ini bukan template Hartafolio.');
-    var r = HF.impor.baris(s, hasil, { now: now, batch: batch });
+    var r = HF.impor.baris(s, hasil, { now: now, batch: batch, opsi: opt || {} });
     if (!r.trx.length && !r.nilai.length) throw new Error('Tidak ada baris yang bisa disimpan.');
+    Repo_append_('Anggota', r.anggota); // anggota dan lokasi baru dari Tentukan › Tambahkan, ditulis sebelum transaksinya
+    Repo_append_('Lokasi', r.lokasi);
     Repo_append_('Aset', r.aset);
     Repo_append_('Harga', r.harga);
     Repo_append_('Transaksi', r.trx);
     Repo_append_('Riwayat_Nilai', r.nilai);
     Cadangan_set_('impor_terakhir', batch + '|' + now + '|' + (r.trx.length + r.nilai.length), 'Import terakhir (batch|waktu|baris), bisa diurungkan ' + IMPOR_HARI + ' hari');
-    return { batch: batch, trx: r.trx.length, nilai: r.nilai.length, aset: r.aset.length, saldoAwal: r.trx.filter(function (t) { return t.jenis === 'Saldo awal'; }).length, gagal: r.gagal, waktu: now };
+    return { batch: batch, trx: r.trx.length, nilai: r.nilai.length, aset: r.aset.length, anggota: r.anggota.length, lokasi: r.lokasi.length, saldoAwal: r.trx.filter(function (t) { return t.jenis === 'Saldo awal'; }).length, gagal: r.gagal, waktu: now };
   });
 }
 

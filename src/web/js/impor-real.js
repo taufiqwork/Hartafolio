@@ -10,12 +10,12 @@
   function real(s, hooks) {
     var H = root.HF, state = s;
     var scr = function () { H.imporScreen.refresh(); };
-    var periksa = function (ui) { ui.hasil = H.impor.analisis(state, ui.book, { lengkapi: ui.lengkapi || {}, lewati: ui.lewati || [] }); };
+    var periksa = function (ui) { ui.hasil = H.impor.analisis(state, ui.book, { lengkapi: ui.lengkapi || {}, lewati: ui.lewati || [], anggota: ui.anggota || {}, lokasi: ui.lokasi || {} }); };
     var muatUlang = function () { return H.api.call('apiState').then(function (s2) { state = s2; if (hooks.ubah) hooks.ubah(s2); }); };
 
     function vals(ui) {
       var X = Object.assign({}, H.laporan.fromState(state, {}).exX, { ctx: '', jenis: 'lengkap' });
-      var base = { tab: ui.tab || 'imp', stage: ui.stage || 1, file: !!ui.fileName, reading: !!ui.reading, saving: !!ui.saving, undone: !!ui.undone, toast: ui.toast || '', fileName: ui.fileName || '', exX: X, exE: null, legend: [{ n: 0 }, { n: 0 }, { n: 0 }], rows: [], errs: [], need: [], done: [], recog: { n: 0 }, fm: null };
+      var base = { tab: ui.tab || 'imp', stage: ui.stage || 1, file: !!ui.fileName, reading: !!ui.reading, saving: !!ui.saving, undone: !!ui.undone, toast: ui.toast || '', fileName: ui.fileName || '', exX: X, exE: null, legend: [{ n: 0 }, { n: 0 }, { n: 0 }], rows: [], errs: [], perlu: { items: [], n: 0, sudah: [], done: [] }, recog: { n: 0 }, fm: null };
       if (ui.gagal) return Object.assign(base, { gagal: ui.gagal });
       var h = ui.hasil, n = h ? h.n : { baris: 0 };
       base.label = { 1: 'Pilih file (1/3)', 2: 'Periksa (2/3)', 3: ui.undone ? 'Diurungkan' : 'Selesai (3/3)' }[base.stage];
@@ -29,13 +29,16 @@
         var sk = h.trx.filter(function (o) { return o.status === 'skip' || o.status === 'dupe'; }).map(function (o) { return { r: 'Baris ' + o.baris, t: 'Sheet Transaksi · ' + (o.status === 'dupe' ? 'sudah ada di Sheet (No. referensi sama): ' : '') + o.err }; })
           .concat(h.nilai.filter(function (o) { return o.status === 'skip'; }).map(function (o) { return { r: 'Baris ' + o.baris, t: 'Sheet Nilai bulanan · ' + o.err }; }));
         base.errs = sk.length > 12 ? sk.slice(0, 12).concat([{ r: '…', t: 'Dan ' + (sk.length - 12) + ' baris lainnya.' }]) : sk;
-        base.need = h.need.map(function (x) { return { n: x.nama, d: 'Dipakai di ' + x.baris.length + ' baris' }; });
-        base.done = Object.keys(ui.lengkapi || {}).map(function (k) { var d = ui.lengkapi[k], c = h.trx.filter(function (o) { return o.status === 'ok' && low(o.aset && o.aset.manual) === k; }).length; return { n: d.nama, d: d.jenis + ' · ' + d.sat + ' · harga diisi sendiri · ' + c + ' baris siap' }; });
+        base.perlu = H.impor.perlu(h, ui.lengkapi);
+        base.hasilPeriksa = h;
+        base.namaBerikut = function (j) { return H.impor.namaBerikut(h, j); };
+        base.barisNama = function (j, nama) { return H.impor.barisNama(h, j, nama); };
+        if (ui.nm) { var L = H.impor.lembarNama(h, state, ui.nm); base.radio = L.radio || null; base.fm = L.fm || null; }
         base.recog = { n: h.dikenali.length, t: h.dikenali.join(', ') + '. Ada di katalog, jadi harganya terisi otomatis.' };
         base.saveLabel = 'Simpan ' + n.ok + ' baris'; base.savingLabel = 'Menyimpan ' + n.ok + ' baris…';
         base.doneNote = n.skip + ' baris dilewati, tidak ada yang berubah di Sheet Anda. Perbaiki di template, lalu import lagi.';
-        var nd = h.need[ui.fmi || 0] || (base.done[ui.fmi || 0] && { nama: base.done[ui.fmi || 0].n, baris: [] });
-        if (ui.sheet && nd) {
+        var nd = h.need[ui.fmi || 0] || (base.perlu.done[ui.fmi || 0] && { nama: base.perlu.done[ui.fmi || 0].n, baris: [] });
+        if (ui.sheet && nd && !ui.nm) {
           var ada = (ui.lengkapi || {})[low(nd.nama)] || {};
           base.fm = { k: 'aset', mode: 'tambah', desc: nd.nama + ' muncul di ' + nd.baris.length + ' baris sheet Transaksi, tapi tidak ada di katalog maupun sheet Aset. Lengkapi agar barisnya bisa disimpan.',
             v: Object.assign({ nama: nd.nama, jenis: ada.jenis || null, sat: ada.sat || null, gram: ada.gram || '', harga: ada.harga || '' }, ui.fmv || {}), pk: ui.fmPk || null, sec: nd.baris.length ? 'Lewati ' + nd.baris.length + ' baris' : '' };
@@ -67,7 +70,7 @@
         inp.onchange = function () {
           var f = inp.files && inp.files[0]; if (!f) return;
           var ext = (String(f.name).split('.').pop() || '').toUpperCase(), size = (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
-          Object.assign(ui, { fileName: f.name, reading: true, gagal: null, hasil: null, lengkapi: {}, lewati: [], toast: '', stage: 1 }); scr();
+          Object.assign(ui, { fileName: f.name, reading: true, gagal: null, hasil: null, lengkapi: {}, lewati: [], anggota: {}, lokasi: {}, nm: null, toast: '', stage: 1 }); scr();
           H.xlsxBaca.baca(f).then(function (book) {
             ui.book = book; ui.reading = false; periksa(ui);
             if (ui.hasil.masalah) ui.gagal = H.impor.gagal(ui.hasil.masalah, { file: f.name, ext: ext, sheet: book.urutan });
@@ -78,11 +81,12 @@
       },
       ganti: function (ui) { Object.assign(ui, { fileName: '', book: null, hasil: null, gagal: null, stage: 1, reading: false }); },
       periksa: function (ui) { if (ui.hasil) ui.stage = 2; },
+      ulangPeriksa: function (ui) { if (ui.book) periksa(ui); },
       kembali: function (ui) { ui.stage = 1; },
       simpan: function (ui) {
         if (!ui.hasil || ui.saving) return;
         ui.saving = true; ui.toast = ''; scr();
-        H.api.call('apiImpor', ui.book, { lengkapi: ui.lengkapi || {}, lewati: ui.lewati || [], batch: kode() }).then(function (r) {
+        H.api.call('apiImpor', ui.book, { lengkapi: ui.lengkapi || {}, lewati: ui.lewati || [], anggota: ui.anggota || {}, lokasi: ui.lokasi || {}, batch: kode() }).then(function (r) {
           ui.saving = false; ui.stage = 3; ui.hasilSimpan = r; ui.undone = false; scr(); return muatUlang();
         }).catch(function (e) { ui.saving = false; H.imporScreen.say('Belum tersimpan. ' + ((e && e.message) || 'Coba lagi.')); });
       },

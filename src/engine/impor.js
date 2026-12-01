@@ -1,8 +1,8 @@
 /**
  * Import dari template Hartafolio (board 10-Import, design-system "Import"). Murni: dipakai layar (Periksa) dan server (Simpan),
  * jadi aturan yang sama dijalankan dua kali. book = { sheets: { nama: [[sel]] } } dari HF.xlsxBaca.
- * Baris Transaksi: siap (ok), perlu dilengkapi (aset belum dikenal), dilewati (galat atau sudah ada). Tidak ada yang ditebak:
- * anggota dan lokasi harus sudah ada; aset dikenali dari Hartafolio, katalog, atau sheet Aset; sisanya dilengkapi pengguna.
+ * Baris Transaksi: siap (ok), perlu dilengkapi (aset, anggota, atau lokasi belum dikenal), dilewati (galat atau sudah ada). Tidak ada yang ditebak:
+ * anggota dan lokasi yang belum ada ditentukan pengguna (tambahkan, gabungkan, lewati); aset dikenali dari Hartafolio, katalog, atau sheet Aset; sisanya dilengkapi.
  */
 (function (root) {
   'use strict';
@@ -55,21 +55,50 @@
     });
     var refAda = {}; (state.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; }).forEach(function (t) { String(t.bukti || '').split(/\s+/).forEach(function (x) { if (x && !/^https?:/.test(x)) refAda[x] = true; }); });
     var lengkapi = opt.lengkapi || {}, lewati = opt.lewati || [], perlu = {}, kenal = {}, refFile = {};
+    /* Anggota dan lokasi yang belum ada (board 10-Import-4k, 4r, 4s, 4t, 4u): pengguna memilih tambahkan, gabungkan, atau lewati.
+       opt.anggota / opt.lokasi = { namaLower: { gabung: id } | { tambah: { nama, hubungan|jenis } } | { lewati: true } }. Id sementara "BARU-A:" / "BARU-L:". */
+    var opsi = { A: opt.anggota || {}, L: opt.lokasi || {} }, perluN = { A: {}, L: {} }, selesai = { A: {}, L: {} };
+    var daftarAda = { A: (state.anggota || []).filter(function (m) { return m.aktif !== false; }), L: (state.lokasi || []).filter(function (l) { return l.aktif !== false; }) };
+    function tentu(jenis, nama) {
+      var k = low(nama), ada = jenis === 'A' ? ang : lok, idk = jenis === 'A' ? 'anggota_id' : 'lokasi_id';
+      if (!k) return { kosong: true };
+      if (ada[k]) return { x: ada[k] };
+      var o = opsi[jenis][k];
+      if (o && o.gabung) { var g = daftarAda[jenis].filter(function (z) { return z[idk] === o.gabung; })[0]; if (g) return { x: g, cara: 'gabung' }; }
+      if (o && o.tambah) { var b = { nama: String(o.tambah.nama || nama).trim() }; b[idk] = (jenis === 'A' ? 'BARU-A:' : 'BARU-L:') + k; return { x: b, cara: 'tambah' }; }
+      if (o && o.lewati) return { lewati: true };
+      return { need: true };
+    }
+    function catat(jenis, nama, r, no) {
+      var n = String(nama).trim();
+      if (r.need) (perluN[jenis][n] = perluN[jenis][n] || []).push(no);
+      if (r.cara) { var s = selesai[jenis][low(n)] = selesai[jenis][low(n)] || { nama: n, cara: r.cara, ke: r.x.nama, baris: [] }; s.baris.push(no); }
+    }
     if (JT) T.slice(JT.i + 1).forEach(function (r, k) {
       if (kosong(r) || /^contoh/i.test(String(r[0]))) return;
       var no = JT.i + k + 2, out = { baris: no, status: 'ok', err: '' }, g = function (n) { return sel(r, JT, n); };
-      var tg = tanggal(g('Tanggal')), j = JENIS.filter(function (x) { return low(x) === low(g('Jenis')); })[0], m = ang[low(g('Anggota'))], l = lok[low(g('Lokasi'))];
+      var tg = tanggal(g('Tanggal')), j = JENIS.filter(function (x) { return low(x) === low(g('Jenis')); })[0];
       var namaAset = String(g('Aset')).trim(), q = angka(g('Jumlah')), hp = angka(g('Harga per satuan')), by = angka(g('Biaya')), kr = angka(g('Kurs')), ref = String(g('No. referensi') || '').trim();
       var gagal = function (t) { out.status = 'skip'; out.err = t; };
       if (!tg) gagal('tanggal tidak dikenali ("' + g('Tanggal') + '"). Tulis seperti 2025-03-28.');
       else if (!j) gagal('jenis "' + g('Jenis') + '" tidak dikenal. Pilih dari dropdown.');
-      else if (!m) gagal('anggota "' + g('Anggota') + '" belum ada. Tambahkan di Anggota, atau pilih dari dropdown di template.');
-      else if (!l) gagal('lokasi "' + g('Lokasi') + '" belum ada. Tambahkan di Lokasi, atau pilih dari dropdown di template.');
       else if (q === null || isNaN(q)) gagal('jumlah bukan angka ("' + g('Jumlah') + '"). Tulis angkanya saja; satuan ada di sheet Aset.');
       else if (!(q > 0)) gagal('jumlah harus lebih dari 0.');
       else if ((j === 'Beli' || j === 'Jual') && (hp === null || isNaN(hp))) gagal('harga per satuan wajib untuk ' + j + '.');
       else if (ref && (refAda[ref] || refFile[ref])) { out.status = 'dupe'; out.err = j + ' ' + namaAset + ' · ' + (tg ? tg.tgl : '') + ' · ' + ref; }
       if (ref) refFile[ref] = true;
+      var ka = String(g('Ke anggota') || '').trim(), kl = String(g('Ke lokasi') || '').trim();
+      var rm = tentu('A', g('Anggota')), rl = tentu('L', g('Lokasi')), rka = ka ? tentu('A', ka) : null, rkl = kl ? tentu('L', kl) : null, butuh = false;
+      if (out.status === 'ok') {
+        if (rm.kosong) gagal('kolom Anggota kosong.');
+        else if (rl.kosong) gagal('kolom Lokasi kosong.');
+        else if ([rm, rl, rka, rkl].some(function (x) { return x && x.lewati; })) gagal('anggota atau lokasi di baris ini Anda lewati.');
+        else {
+          [[rm, g('Anggota')], [rka, ka]].forEach(function (p) { if (p[0]) { catat('A', p[1], p[0], no); if (p[0].need) butuh = true; } });
+          [[rl, g('Lokasi')], [rkl, kl]].forEach(function (p) { if (p[0]) { catat('L', p[1], p[0], no); if (p[0].need) butuh = true; } });
+        }
+      }
+      var m = rm.x, l = rl.x;
       var a = aset[low(namaAset)], kat = !a && katalog[low(namaAset)], ds = !a && !kat && dariSheet[low(namaAset)], lk = lengkapi[low(namaAset)];
       if (out.status === 'ok') {
         if (!namaAset) gagal('kolom Aset kosong.');
@@ -78,12 +107,13 @@
         else if (ds) out.aset = { manual: ds.nama, def: ds };
         else if (lk) out.aset = { manual: namaAset, def: { nama: namaAset, jenis: lk.jenis, sat: lk.sat, gram: lk.gram, harga: lk.harga } };
         else if (lewati.indexOf(low(namaAset)) >= 0) gagal(namaAset + ' · belum dilengkapi, jadi tidak ikut disimpan.');
-        else { out.status = 'need'; (perlu[namaAset] = perlu[namaAset] || []).push(no); }
+        else { butuh = true; (perlu[namaAset] = perlu[namaAset] || []).push(no); }
+        if (out.status === 'ok' && butuh) out.status = 'need';
       }
       if (a) kenal[lab(a)] = true;
       out.t = { tanggal: tg && tg.tgl, jam: tg && tg.jam, jenis: j, anggota_id: m && m.anggota_id, lokasi_id: l && l.lokasi_id, jumlah: q, harga_per_unit: hp === null || isNaN(hp) ? '' : hp, harga_mata_uang: ['IDR', 'USD', 'USDT'].indexOf(String(g('Mata uang')).trim().toUpperCase()) >= 0 ? String(g('Mata uang')).trim().toUpperCase() : (hp === null ? '' : 'IDR'),
         biaya: by === null || isNaN(by) ? '' : by, kurs: kr === null || isNaN(kr) ? '' : kr, catatan: String(g('Catatan') || '').trim(), bukti: ref,
-        anggota_tujuan_id: (ang[low(g('Ke anggota'))] || {}).anggota_id || '', lokasi_tujuan_id: (lok[low(g('Ke lokasi'))] || {}).lokasi_id || '', bayar: String(g('Dibayar dengan') || '').trim(), lokasiBayar: (lok[low(g('Lokasi bayar'))] || {}).lokasi_id || '' };
+        anggota_tujuan_id: (rka && rka.x && rka.x.anggota_id) || '', lokasi_tujuan_id: (rkl && rkl.x && rkl.x.lokasi_id) || '', bayar: String(g('Dibayar dengan') || '').trim(), lokasiBayar: (lok[low(g('Lokasi bayar'))] || {}).lokasi_id || '' };
       if (out.status === 'ok' && j === 'Pindah' && !out.t.anggota_tujuan_id && !out.t.lokasi_tujuan_id) gagal('Pindah butuh Ke anggota atau Ke lokasi.');
       hasil.trx.push(out);
     });
@@ -106,6 +136,9 @@
       else daftar.push(t);
     });
     hasil.need = Object.keys(perlu).map(function (n) { return { nama: n, baris: perlu[n] }; });
+    var tambahan = function (P) { return Object.keys(P).map(function (n) { return { nama: n, baris: P[n] }; }); };
+    hasil.needAnggota = tambahan(perluN.A); hasil.needLokasi = tambahan(perluN.L);
+    hasil.selesaiAnggota = Object.keys(selesai.A).map(function (k) { return selesai.A[k]; }); hasil.selesaiLokasi = Object.keys(selesai.L).map(function (k) { return selesai.L[k]; });
     hasil.dikenali = Object.keys(kenal);
     var c = function (arr, s) { return arr.filter(function (o) { return o.status === s; }).length; };
     hasil.n = { ok: c(hasil.trx, 'ok') + c(hasil.nilai, 'ok'), trxOk: c(hasil.trx, 'ok'), nilaiOk: c(hasil.nilai, 'ok'), need: c(hasil.trx, 'need'), skip: c(hasil.trx, 'skip') + c(hasil.trx, 'dupe') + c(hasil.nilai, 'skip'), dupe: c(hasil.trx, 'dupe'),
@@ -132,19 +165,28 @@
         mata_uang_harga: 'IDR', sumber_harga: 'manual', kode_sumber: '', kunci_manual: true, kategori_zakat: C.zakatKategori({ kelas: d.jenis }), status: 'aktif', dibuat_pada: o.now });
       if (+d.harga > 0) harga.push({ waktu: o.now, aset_id: idOf[key], harga: +d.harga, mata_uang: 'IDR', sumber: 'manual', status: 'manual' });
     });
+    /* Anggota dan lokasi yang dipilih "Tambahkan" di layar Periksa: dibuat bersama baris lain, id sementara BARU-A:/BARU-L: diganti. */
+    var opsiA = (o.opsi && o.opsi.anggota) || {}, opsiL = (o.opsi && o.opsi.lokasi) || {}, angBaru = [], lokBaru = [], ganti = {};
+    var idsA = (state.anggota || []).map(function (m) { return m.anggota_id; }), idsL = (state.lokasi || []).map(function (l) { return l.lokasi_id; });
+    Object.keys(opsiA).forEach(function (k) { var d = opsiA[k].tambah; if (!d) return; var id = S.nextId('PM', idsA); idsA.push(id); ganti['BARU-A:' + k] = id;
+      angBaru.push({ anggota_id: id, nama: String(d.nama || k).trim(), hubungan: d.hubungan || 'Lainnya', is_pengelola: false, warna: '', aktif: true, dibuat_pada: o.now }); });
+    Object.keys(opsiL).forEach(function (k) { var d = opsiL[k].tambah; if (!d) return; var id = S.nextId('LK', idsL); idsL.push(id); ganti['BARU-L:' + k] = id;
+      lokBaru.push({ lokasi_id: id, nama: String(d.nama || k).trim(), jenis: d.jenis || 'Lainnya', aktif: true, dibuat_pada: o.now }); });
+    var gid = function (x) { return ganti[x] || x; };
     var byLab = {}; aset.forEach(function (a) { byLab[low(lab(a))] = a.aset_id; byLab[low(a.simbol)] = byLab[low(a.simbol)] || a.aset_id; });
     var daftar = (state.transaksi || []).slice(), trx = [], gagal = 0, n = 0;
     hasil.trx.filter(function (r) { return r.status === 'ok'; }).sort(function (x, y) { return (x.t.tanggal + x.t.jam) < (y.t.tanggal + y.t.jam) ? -1 : 1; }).forEach(function (r) {
       var id = r.aset.id || r.aset.katalog || idOf[low(r.aset.manual)], t = r.t;
+      t = Object.assign({}, t, { anggota_id: gid(t.anggota_id), lokasi_id: gid(t.lokasi_id), anggota_tujuan_id: gid(t.anggota_tujuan_id), lokasi_tujuan_id: gid(t.lokasi_tujuan_id) });
       var row = { trx_id: 'TX-' + t.tanggal.replace(/-/g, '') + '-IM' + o.batch + ('000' + (++n)).slice(-4), tanggal: t.tanggal, jam: t.jam, jenis: t.jenis, anggota_id: t.anggota_id, aset_id: id, lokasi_id: t.lokasi_id,
         lokasi_tujuan_id: t.jenis === 'Pindah' ? t.lokasi_tujuan_id || t.lokasi_id : '', anggota_tujuan_id: t.jenis === 'Pindah' ? t.anggota_tujuan_id || t.anggota_id : '', jumlah: t.jumlah, harga_per_unit: t.harga_per_unit, harga_mata_uang: t.harga_mata_uang,
         kurs: t.kurs, kurs_sumber: t.kurs ? 'import' : '', biaya: t.biaya, alat_bayar_aset_id: t.bayar ? byLab[low(t.bayar)] || '' : '', alat_bayar_lokasi_id: t.bayar ? t.lokasiBayar || '' : '', bukti: t.bukti, catatan: t.catatan, sumber: 'import', status: 'aktif', dibuat_pada: o.now };
-      var e = L.validate(row, { trxList: daftar, asetIds: ids });
+      var e = L.validate(row, { trxList: daftar, asetIds: ids, anggotaIds: idsA, lokasiIds: idsL });
       if (e.length) { gagal++; return; }
       daftar.push(row); trx.push(row);
     });
     var nilai = hasil.nilai.filter(function (r) { return r.status === 'ok'; }).map(function (r) { return { tanggal: r.periode + '-01', anggota_id: 'IMPOR-' + o.batch, total_idr: Math.round(r.total), total_usd: '' }; });
-    return { aset: baru, harga: harga, trx: trx, nilai: nilai, gagal: gagal };
+    return { aset: baru, harga: harga, trx: trx, nilai: nilai, gagal: gagal, anggota: angBaru, lokasi: lokBaru };
   }
 
   /** Batch yang dibatalkan (Pengaturan "impor_batal", dipisah koma): nilai bulanannya tidak dipakai lagi. */
@@ -171,7 +213,83 @@
       buttons: [['Pilih file lain', 'hf-btn hf-btn-primary hf-btn-block', 'pilih', false]] };
   }
 
-  var api = { gagal: gagal, analisis: analisis, baris: baris, batal: batal, saring: saring, tanggal: tanggal, JENIS: JENIS };
+  /* ===== Layar Periksa: kartu "Perlu dilengkapi" dan lembar anggota/lokasi yang belum ada (board 10-Import-2f, 4j, 4k, 4r, 4s, 4t) ===== */
+  var KATA = { A: { satu: 'anggota', Satu: 'Anggota', rel: 'hubungannya', form: 'Tambah anggota', sama: 'orang yang sama', atas: 'atas nama', ubahDi: 'anggotanya' },
+    L: { satu: 'lokasi', Satu: 'Lokasi', rel: 'jenisnya', form: 'Tambah lokasi', sama: 'tempat yang sama', atas: 'di', ubahDi: 'lokasinya' } };
+  function unik(arr) { var s = {}; arr.forEach(function (x) { x.baris.forEach(function (b) { s[b] = 1; }); }); return Object.keys(s).length; }
+  function kutip(arr) { var q = arr.map(function (x) { return '"' + x.nama + '"'; }); return q.length < 3 ? q.join(' dan ') : q.slice(0, 2).join(', ') + ', dan ' + (q.length - 2) + ' lainnya'; }
+  /**
+   * Isi kartu Perlu dilengkapi dan Sudah dilengkapi. h = hasil analisis; lengkapi = pilihan aset yang sudah diisi (ui.lengkapi).
+   * Hanya aset: judul "N aset" dan keterangan board 2f. Bila ada anggota/lokasi: "N hal" (board 4j), yang sudah ditentukan di atas kartu (4s).
+   */
+  function perlu(h, lengkapi) {
+    var nA = h.needAnggota || [], nL = h.needLokasi || [], sA = h.selesaiAnggota || [], sL = h.selesaiLokasi || [];
+    var campur = !!(nA.length || nL.length || sA.length || sL.length);
+    var items = h.need.map(function (x, i) { return { n: x.nama, d: (campur ? 'Aset baru · ' : 'Dipakai di ') + x.baris.length + ' baris', act: 'lengkapi', v: String(i), btn: 'Lengkapi' }; });
+    if (nA.length) items.push({ n: kutip(nA), d: 'Anggota belum ada · ' + unik(nA) + ' baris', act: 'tentukan', v: 'A', btn: 'Tentukan' });
+    if (nL.length) items.push({ n: kutip(nL), d: 'Lokasi belum ada · ' + unik(nL) + ' baris', act: 'tentukan', v: 'L', btn: 'Tentukan' });
+    var sudah = sA.map(function (s) { return [s, 'A']; }).concat(sL.map(function (s) { return [s, 'L']; })).map(function (p) {
+      var s = p[0], K = KATA[p[1]], g = s.cara === 'gabung';
+      return { n: '"' + s.nama + '" ' + (g ? 'dicatat ' + K.atas + ' ' + s.ke : 'ditambahkan sebagai ' + K.satu + ' baru'), d: (g ? 'Digabung' : K.Satu + ' baru') + ' · ' + s.baris.length + ' baris · bisa diubah sebelum disimpan', act: 'ubah-nama', v: p[1] + ':' + s.nama };
+    });
+    var asetDone = Object.keys(lengkapi || {}).map(function (k) {
+      var d = lengkapi[k], c = h.trx.filter(function (o) { return o.status === 'ok' && low(o.aset && o.aset.manual) === k; }).length;
+      return { n: d.nama, d: d.jenis + ' · ' + d.sat + ' · harga diisi sendiri · ' + c + ' baris siap' };
+    });
+    var n = items.length, hanyaAset = !campur;
+    return {
+      items: items, n: n, sudah: n ? sudah : [], done: asetDone.concat(n ? [] : sudah),
+      head: 'Perlu dilengkapi · ' + n + (hanyaAset ? ' aset' : ' hal'),
+      sub: hanyaAset ? 'Nama ini tidak ada di katalog maupun sheet Aset. Tanpa jenis dan satuan, baris-barisnya belum bisa disimpan.' : 'Selesaikan semuanya sebelum bisa menyimpan, atau lewati barisnya.',
+      tombol: hanyaAset ? 'Lengkapi ' + n + ' aset dulu' : 'Selesaikan ' + n + ' hal dulu', lewatiSemua: n >= 2
+    };
+  }
+  /** Nama anggota/lokasi yang belum ditentukan berikutnya, atau yang dipilih lewat Ubah ("A:Fulan"). */
+  function namaBerikut(h, j) { var x = (j === 'A' ? h.needAnggota : h.needLokasi) || []; return x[0] ? x[0].nama : ''; }
+  function barisNama(h, j, nama) {
+    var all = ((j === 'A' ? h.needAnggota : h.needLokasi) || []).concat((j === 'A' ? h.selesaiAnggota : h.selesaiLokasi) || []);
+    var x = all.filter(function (z) { return low(z.nama) === low(nama); })[0]; return x ? x.baris.length : 0;
+  }
+  /**
+   * Lembar untuk satu nama. nm = { j: 'A'|'L', nama, step: 'tentukan'|'gabung'|'tambah', pilih, ke }.
+   * Hasil { radio } (4k, 4r) atau { fm } (4t: form Tambah anggota/lokasi yang sama dengan menu Alat).
+   */
+  function lembarNama(h, state, nm) {
+    var K = KATA[nm.j], k = barisNama(h, nm.j, nm.nama), idk = nm.j === 'A' ? 'anggota_id' : 'lokasi_id';
+    var ada = ((nm.j === 'A' ? state.anggota : state.lokasi) || []).filter(function (x) { return x.aktif !== false; });
+    if (nm.step === 'tambah') {
+      var v = Object.assign({ nama: nm.nama }, nm.j === 'A' ? { rel: '' } : { jenis: '' }, nm.v || {});
+      return { fm: { k: K.satu, mode: 'tambah', v: v, pk: nm.pk || null, desc: 'Nama ini muncul di ' + k + ' baris sheet Transaksi. ' + K.Satu + ' baru dibuat saat Anda menyimpan hasil periksa.', sec: 'Kembali', secPlain: true } };
+    }
+    if (nm.step === 'gabung') {
+      var aktif = (state.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; });
+      var opts = ada.map(function (x) {
+        var as = {}; aktif.forEach(function (t) { if (t[idk] === x[idk]) as[t.aset_id] = 1; });
+        return { v: x[idk], l: x.nama, sub: (nm.j === 'A' ? (x.is_pengelola ? 'Diri sendiri' : x.hubungan) : x.jenis) + ' · ' + Object.keys(as).length + ' aset', on: nm.ke === x[idk] };
+      });
+      var ke = opts.filter(function (o) { return o.on; })[0];
+      return { radio: {
+        title: 'Gabungkan "' + nm.nama + '" ke ' + K.satu, aria: K.Satu,
+        desc: k + ' baris di sheet Transaksi memakai nama "' + nm.nama + '". Pilih ' + K.satu + ' yang sebenarnya ' + K.sama + '.', opts: opts,
+        what: ke ? [k + ' baris ' + (nm.j === 'A' ? 'atas nama' : 'dengan lokasi') + ' "' + nm.nama + '" dicatat ' + K.atas + ' ' + ke.l + '. Nama "' + nm.nama + '" tidak dibuat sebagai ' + K.satu + ', dan data ' + ke.l + ' yang sudah ada tidak diubah.',
+          'Setelah disimpan, transaksi tidak bisa dipisah otomatis. Bila keliru, ubah ' + K.ubahDi + ' satu per satu di Riwayat.'] : null,
+        primary: ke ? 'Gabungkan ke ' + ke.l : 'Pilih ' + K.satu, ok: !!ke, sec: 'Kembali', act: 'nm-ke'
+      } };
+    }
+    var nama4 = ada.map(function (x) { return x.nama; }), daftar = nama4.length > 4 ? nama4.slice(0, 4).join(', ') + ', dan ' + (nama4.length - 4) + ' lainnya' : nama4.join(', ');
+    var pilih = nm.pilih || 'tambah';
+    return { radio: {
+      title: K.Satu + ' "' + nm.nama + '" belum ada', aria: 'Tindakan',
+      desc: 'Muncul di ' + k + ' baris sheet Transaksi. Pilih satu cara; berlaku untuk semua baris dengan nama ini.',
+      opts: [{ v: 'tambah', l: 'Tambahkan sebagai ' + K.satu + ' baru', sub: 'Isi nama dan ' + K.rel + ' dengan form ' + K.form + ' yang sama seperti di menu Alat' }]
+        .concat(ada.length ? [{ v: 'gabung', l: 'Gabungkan ke ' + K.satu + ' yang ada', sub: 'Pilih salah satu: ' + daftar }] : [])
+        .concat([{ v: 'lewati', l: 'Lewati ' + k + ' baris ini', sub: 'Baris tidak disimpan dan masuk daftar Dilewati' }])
+        .map(function (o) { return Object.assign(o, { on: o.v === pilih }); }),
+      what: null, primary: 'Lanjut', ok: true, sec: 'Batal', act: 'nm-pilih'
+    } };
+  }
+
+  var api = { gagal: gagal, analisis: analisis, baris: baris, batal: batal, saring: saring, tanggal: tanggal, JENIS: JENIS, perlu: perlu, lembarNama: lembarNama, namaBerikut: namaBerikut, barisNama: barisNama };
   root.HF = root.HF || {};
   root.HF.impor = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

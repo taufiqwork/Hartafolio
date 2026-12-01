@@ -27,20 +27,20 @@ const BOOK = { sheets: {
     R('2025-04-03', 'Masuk', 'Azlan', 'PAXG', '0,05 oz', 'Binance'), R('2025-04-04', 'Masuk', 'Azlan', 'USDT', 5, 'Binance', '', '', '', '', '', '', '', '', '', 'REF-LAMA'), R('2025-05-01', 'Keluar', 'Azlan', 'Emas fisik', 99, 'Brankas')],
   'Nilai bulanan': [['Bulan', 'Total (IDR)'], ['2025-05', 148300000], ['2026-10', 170000000]] } };
 
-test('Periksa: siap, perlu dilengkapi, dilewati (anggota tak dikenal, jumlah bersatuan, No. referensi sama, saldo kurang); baris contoh diabaikan', () => {
+test('Periksa: siap, perlu dilengkapi (aset dan anggota tak dikenal), dilewati (jumlah bersatuan, No. referensi sama, saldo kurang); baris contoh diabaikan', () => {
   const H = E(), h = H.impor.analisis(state(H), BOOK, {});
   assert.equal(h.masalah, null);
   const st = J(h.trx.map((o) => [o.baris, o.status]));
-  assert.deepEqual(st, [[3, 'ok'], [4, 'ok'], [5, 'need'], [6, 'skip'], [7, 'skip'], [8, 'dupe'], [9, 'skip']]);
-  assert.match(h.trx[3].err, /anggota "Fulan" belum ada/); assert.match(h.trx[4].err, /jumlah bukan angka \("0,05 oz"\)/); assert.match(h.trx[6].err, /saldo .* tidak cukup/);
+  assert.deepEqual(st, [[3, 'ok'], [4, 'ok'], [5, 'need'], [6, 'need'], [7, 'skip'], [8, 'dupe'], [9, 'skip']]);
+  assert.deepEqual(J(h.needAnggota), [{ nama: 'Fulan', baris: [6] }]); assert.deepEqual(J(h.needLokasi), []); assert.match(h.trx[4].err, /jumlah bukan angka \("0,05 oz"\)/); assert.match(h.trx[6].err, /saldo .* tidak cukup/);
   assert.equal(h.trx[1].t.tanggal, '2025-03-28'); assert.equal(h.trx[1].t.jam, '14:24'); // angka seri Excel jadi tanggal dan jam
   assert.deepEqual(J(h.need.map((x) => [x.nama, x.baris])), [['Emas perhiasan', [5]]]);
   assert.deepEqual(J(h.nilai.map((o) => o.status)), ['ok', 'skip']); // Okt 2026 sudah tercatat, tidak ditimpa
-  assert.deepEqual(J(h.n), { ok: 3, trxOk: 2, nilaiOk: 1, need: 1, skip: 5, dupe: 1, saldoAwal: 1, baris: 9, trx: 7, nilai: 2, aset: 0 });
+  assert.deepEqual(J(h.n), { ok: 3, trxOk: 2, nilaiOk: 1, need: 2, skip: 4, dupe: 1, saldoAwal: 1, baris: 9, trx: 7, nilai: 2, aset: 0 });
 });
 
 test('Lengkapi lalu Simpan: aset manual dibuat, transaksi bersumber import dengan penanda batch, nilai bulanan bertanda IMPOR', () => {
-  const H = E(), s = state(H), h = H.impor.analisis(s, BOOK, { lengkapi: { 'emas perhiasan': { nama: 'Emas perhiasan', jenis: 'Emas', sat: 'gram', harga: 1900000 } } });
+  const H = E(), s = state(H), h = H.impor.analisis(s, BOOK, { lengkapi: { 'emas perhiasan': { nama: 'Emas perhiasan', jenis: 'Emas', sat: 'gram', harga: 1900000 } }, anggota: { fulan: { lewati: true } } });
   assert.equal(h.n.need, 0); assert.equal(h.n.trxOk, 3);
   const r = H.impor.baris(s, h, { now: '2026-11-30 10:00', batch: 'AB12CD' });
   assert.deepEqual(J(r.aset.map((a) => [a.nama, a.kelas, a.sumber_harga])), [['Emas perhiasan', 'Emas', 'manual']]);
@@ -48,6 +48,44 @@ test('Lengkapi lalu Simpan: aset manual dibuat, transaksi bersumber import denga
   assert.equal(r.trx.length, 3); assert.ok(r.trx.every((t) => t.sumber === 'import' && /-IMAB12CD\d{4}$/.test(t.trx_id)));
   assert.deepEqual(J(r.nilai), [{ tanggal: '2025-05-01', anggota_id: 'IMPOR-AB12CD', total_idr: 148300000, total_usd: '' }]);
   assert.equal(J(H.impor.saring({ pengaturan: { impor_batal: 'AB12CD' }, riwayatNilai: r.nilai }).riwayatNilai).length, 0);
+});
+
+test('Anggota dan lokasi tak dikenal: tambahkan (dibuat saat Simpan), gabungkan ke yang ada, atau lewati', () => {
+  const H = E(), s = state(H);
+  const book = { sheets: { Transaksi: [HEAD, R('2025-04-02', 'Masuk', 'Fulan', 'Emas fisik', 1, 'Pegadaian'), R('2025-04-03', 'Masuk', 'Fulan', 'Emas fisik', 2, 'Brankas'), R('2025-04-04', 'Masuk', 'Siti', 'Emas fisik', 3, 'Brankas')] } };
+  const h0 = H.impor.analisis(s, book, {});
+  assert.deepEqual(J(h0.needAnggota), [{ nama: 'Fulan', baris: [2, 3] }, { nama: 'Siti', baris: [4] }]);
+  assert.deepEqual(J(h0.needLokasi), [{ nama: 'Pegadaian', baris: [2] }]);
+  assert.equal(h0.n.need, 3);
+  const opsi = { anggota: { fulan: { tambah: { nama: 'Fulan', hubungan: 'Anak' } }, siti: { gabung: 'PM-001' } }, lokasi: { pegadaian: { tambah: { nama: 'Pegadaian', jenis: 'Lainnya' } } } };
+  const h = H.impor.analisis(s, book, opsi);
+  assert.equal(h.n.need, 0); assert.equal(h.n.trxOk, 3);
+  assert.deepEqual(J(h.selesaiAnggota.map((x) => [x.nama, x.cara, x.ke, x.baris.length])), [['Fulan', 'tambah', 'Fulan', 2], ['Siti', 'gabung', 'Azlan', 1]]);
+  const r = H.impor.baris(s, h, { now: '2026-12-01 10:00', batch: 'ZZ', opsi });
+  assert.deepEqual(J(r.anggota.map((m) => [m.anggota_id, m.nama, m.hubungan, m.is_pengelola])), [['PM-002', 'Fulan', 'Anak', false]]);
+  assert.deepEqual(J(r.lokasi.map((l) => [l.lokasi_id, l.nama])), [['LK-003', 'Pegadaian']]);
+  assert.deepEqual(J(r.trx.map((t) => [t.anggota_id, t.lokasi_id])), [['PM-002', 'LK-003'], ['PM-002', 'LK-001'], ['PM-001', 'LK-001']]);
+  const hl = H.impor.analisis(s, book, { anggota: { fulan: { lewati: true }, siti: { lewati: true } }, lokasi: { pegadaian: { lewati: true } } });
+  assert.equal(hl.n.need, 0); assert.equal(hl.n.skip, 3); assert.match(hl.trx[0].err, /Anda lewati/);
+});
+
+test('Layar Periksa: kartu Perlu dilengkapi dan lembar Tentukan/Gabungkan/Tambah untuk nama yang belum ada (board 4j, 4k, 4r, 4s, 4t)', () => {
+  const H = E(), s = state(H);
+  const book = { sheets: { Transaksi: [HEAD, R('2025-04-02', 'Masuk', 'Fulan', 'Emas fisik', 1, 'Pegadaian'), R('2025-04-03', 'Masuk', 'Fulan', 'Emas fisik', 2, 'Brankas'), R('2025-04-04', 'Masuk', 'Siti', 'Emas fisik', 1, 'Brankas')] } };
+  const P = H.impor.perlu(H.impor.analisis(s, book, {}), {});
+  assert.deepEqual(J(P.items.map((x) => [x.n, x.d, x.btn])), [['"Fulan" dan "Siti"', 'Anggota belum ada · 3 baris', 'Tentukan'], ['"Pegadaian"', 'Lokasi belum ada · 1 baris', 'Tentukan']]);
+  assert.equal(P.head, 'Perlu dilengkapi · 2 hal'); assert.equal(P.tombol, 'Selesaikan 2 hal dulu'); assert.equal(P.lewatiSemua, true);
+  const h1 = H.impor.analisis(s, book, { anggota: { fulan: { gabung: 'PM-001' } } }), P1 = H.impor.perlu(h1, {});
+  assert.deepEqual(J(P1.sudah.map((x) => [x.n, x.d, x.v])), [['"Fulan" dicatat atas nama Azlan', 'Digabung · 2 baris · bisa diubah sebelum disimpan', 'A:Fulan']]);
+  assert.equal(H.impor.namaBerikut(h1, 'A'), 'Siti');
+  const t = H.impor.lembarNama(h1, s, { j: 'A', nama: 'Siti', step: 'tentukan' }).radio;
+  assert.equal(t.title, 'Anggota "Siti" belum ada'); assert.deepEqual(J(t.opts.map((o) => [o.v, o.on])), [['tambah', true], ['gabung', false], ['lewati', false]]);
+  const g = H.impor.lembarNama(h1, s, { j: 'L', nama: 'Pegadaian', step: 'gabung', ke: 'LK-002' }).radio;
+  assert.equal(g.primary, 'Gabungkan ke Binance'); assert.match(g.what[0], /^1 baris dengan lokasi "Pegadaian" dicatat di Binance\./);
+  const f = H.impor.lembarNama(h1, s, { j: 'A', nama: 'Siti', step: 'tambah' }).fm;
+  assert.deepEqual(J([f.k, f.v.nama, f.sec, f.secPlain]), ['anggota', 'Siti', 'Kembali', true]);
+  const hA = H.impor.analisis(s, { sheets: { Transaksi: [HEAD, R('2025-04-01', 'Masuk', 'Azlan', 'Emas perhiasan', 5, 'Brankas')] } }, {}), PA = H.impor.perlu(hA, {});
+  assert.deepEqual(J([PA.head, PA.items[0].d, PA.tombol, PA.lewatiSemua]), ['Perlu dilengkapi · 1 aset', 'Dipakai di 1 baris', 'Lengkapi 1 aset dulu', false]);
 });
 
 test('File bukan template dan file kosong dikenali', () => {
