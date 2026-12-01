@@ -194,7 +194,8 @@ export const impor = [['', 'belum'], ['-2k-Template', 'template'], ['-2a-File-Di
   ['-2h-Menyimpan', 'menyimpan'], ['-2i-Selesai', 'selesai'], ['-2j-Diurungkan', 'diurungkan'], ['-3a-Export', 'export'], ['-3c-Export-Ringkasan', 'export-ringkasan'], ['-3e-Export-Membuat', 'export-membuat'],
   ['-3b-Export-Selesai', 'export-berhasil'], ['-3d-Export-Berhasil', 'export-berhasil-ringkasan'], ['-3f-Export-Gagal', 'export-gagal'],
   ['-4g-File-Kosong', 'file-kosong'], ['-4h-Bukan-Template', 'bukan-template'], ['-4i-Tidak-Terbaca', 'tidak-terbaca'],
-  ['-4j-Banyak-Dilengkapi', 'banyak'], ['-4k-Anggota-Tak-Dikenal', 'tentukan'], ['-4r-Gabungkan-Anggota', 'gabung'], ['-4s-Sudah-Digabung', 'digabung'], ['-4t-Tambah-Anggota', 'tambah-anggota'], ['-4u-Lokasi-Tak-Dikenal', 'tentukan-lokasi']]
+  ['-4j-Banyak-Dilengkapi', 'banyak'], ['-4k-Anggota-Tak-Dikenal', 'tentukan'], ['-4r-Gabungkan-Anggota', 'gabung'], ['-4s-Sudah-Digabung', 'digabung'], ['-4t-Tambah-Anggota', 'tambah-anggota'], ['-4u-Lokasi-Tak-Dikenal', 'tentukan-lokasi'],
+  ['-4l-Baris-Dilewati', 'dilewati'], ['-4m-Rincian-Dilewati', 'rincian'], ['-4n-Tidak-Ada-Yang-Siap', 'tidak-siap'], ['-4o-Gagal-Simpan', 'gagal-simpan'], ['-4p-Konfirmasi-Keluar', 'keluar'], ['-4q-Sudah-Ada', 'sudah-ada']]
   .map(([id, m]) => ({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }));
 
 
@@ -271,3 +272,8 @@ export const scenarios = [
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
   ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames, ...impor, ...gsheet, ...pembaruan, ...gsheetFrames
 ];
+
+/** Tablet (1024) dan desktop (1440): board WT-* dan WD-* (ukuran sesuai board). Skenario lebar memakai `w`/`h`. */
+export const lebar = [
+  ['WD-Beranda', 1440, 1307, 'demo=default#/beranda'], ['WT-Beranda', 1024, 1656, 'demo=default#/beranda']
+].map(([board, w, h, q]) => ({ id: board, board, w, h, query: q.split('#')[0], hash: '#' + q.split('#')[1] }));

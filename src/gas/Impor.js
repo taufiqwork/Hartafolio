@@ -35,6 +35,11 @@ function apiImporUrungkan(batch) {
       else if (t.status !== 'dihapus') dipakai[t.aset_id] = true;
     });
     Repo_read_('Aset').forEach(function (a) { if (String(a.dibuat_pada) === String(last[1]) && !dipakai[a.aset_id] && a.status === 'aktif') Repo_update_('Aset', a.aset_id, { status: 'dihapus' }); });
+    // Anggota dan lokasi yang dibuat import ini (waktu buat sama dengan batch) dinonaktifkan bila tidak dipakai transaksi lain.
+    var sisa = Repo_read_('Transaksi').filter(function (t) { return t.status !== 'dihapus'; }), ang = {}, lok = {};
+    sisa.forEach(function (t) { ang[t.anggota_id] = ang[t.anggota_tujuan_id] = true; lok[t.lokasi_id] = lok[t.lokasi_tujuan_id] = true; });
+    Repo_read_('Anggota').forEach(function (a) { if (String(a.dibuat_pada) === String(last[1]) && a.aktif && !a.is_pengelola && !ang[a.anggota_id]) Repo_update_('Anggota', a.anggota_id, { aktif: false }); });
+    Repo_read_('Lokasi').forEach(function (l) { if (String(l.dibuat_pada) === String(last[1]) && l.aktif && !lok[l.lokasi_id]) Repo_update_('Lokasi', l.lokasi_id, { aktif: false }); });
     var nilai = Repo_read_('Riwayat_Nilai').filter(function (r) { return r.anggota_id === 'IMPOR-' + batch; }).length;
     Cadangan_set_('impor_batal', HF.impor.batal(P).concat([batch]).join(','), 'Import yang diurungkan (nilai bulanannya tidak dipakai)');
     Cadangan_set_('impor_terakhir', '', 'Import terakhir (batch|waktu|baris), bisa diurungkan ' + IMPOR_HARI + ' hari');

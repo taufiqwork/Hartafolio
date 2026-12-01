@@ -12,7 +12,7 @@
   /* Board 4j, 4k, 4r, 4s, 4t: dua aset baru dan dua anggota yang belum ada. Hasil periksa tiruan dihitung dari pilihan (ui), lalu
      kartu dan lembar memakai HF.impor.perlu / lembarNama yang sama dengan data nyata. */
   var CAMPUR = { banyak: {}, tentukan: { nm: { j: 'A', nama: 'Fulan', step: 'tentukan', pilih: 'tambah' } }, gabung: { nm: { j: 'A', nama: 'Fulan', step: 'gabung', pilih: 'gabung', ke: 'PM2' } },
-    digabung: { anggota: { fulan: { gabung: 'PM2' } } }, 'tambah-anggota': { nm: { j: 'A', nama: 'Fulan', step: 'tambah', pilih: 'tambah' } },
+    keluar: { keluar: true }, digabung: { anggota: { fulan: { gabung: 'PM2' } } }, 'tambah-anggota': { nm: { j: 'A', nama: 'Fulan', step: 'tambah', pilih: 'tambah' } },
     'tentukan-lokasi': { lokasi: true, nm: { j: 'L', nama: 'Tokopedia Emas', step: 'tentukan', pilih: 'tambah' } } };
   function low(x) { return String(x || '').trim().toLowerCase(); }
   function stateCampur() {
@@ -43,8 +43,42 @@
     }
     h.n = n; return h;
   }
+  /* Board 4l, 4m, 4n, 4o, 4p, 4q: baris dilewati dan gagal simpan. Baris contoh dibuat dengan bentuk yang sama seperti keluaran HF.impor.analisis. */
+  function br(no, kol, alasan, cara, sheet) { return { baris: no, status: 'skip', err: kol.toLowerCase() + ' · ' + alasan, kol: kol, alasan: alasan, cara: cara, sheet: sheet }; }
+  function ganda(no, ket) { return { baris: no, status: 'dupe', err: ket, kol: 'No. referensi', alasan: 'Sudah ada di Sheet Anda (' + ket.split(' · ').pop() + ').', cara: 'Dilewati supaya tidak tercatat dua kali. Hapus nomornya bila memang transaksi baru.' }; }
+  function barisSkip() {
+    return { trx: [br(31, 'Jenis', 'Jenis "Tukar" tidak dikenal.', 'Pilih dari dropdown di template.'), br(57, 'Jumlah', 'Bukan angka: "0,05 oz".', 'Tulis angkanya saja. Satuan ada di sheet Aset.'), br(61, 'Tanggal', 'Tidak terbaca: "31/02/2024".', 'Tulis dengan format 2025-03-28 atau pilih dari kalender.'),
+      br(64, 'Harga', 'Kosong, padahal jenisnya Beli.', 'Isi harga per satuan, atau ubah jenis menjadi Saldo awal.'), br(68, 'Jumlah', 'Bukan angka: "2 gr".', 'Tulis angkanya saja. Satuan ada di sheet Aset.'), br(72, 'Aset', 'Kolom kosong.', 'Isi nama aset dari dropdown di template.'),
+      ganda(80, 'Beli PAXG · 2024-03-02 · 22738838984383614976')],
+      nilai: [br(12, 'Bulan', 'Bulan 2024-03 sudah tercatat.', 'Tidak ditimpa. Hapus barisnya dari file bila tidak perlu.'), br(15, 'Total', 'Bukan angka: "n/a".', 'Tulis angkanya saja, tanpa Rp.')] };
+  }
+  var LEWAT = {
+    dilewati: function () { var h = barisSkip(); return { h: h, n: { ok: 79, trxOk: 72, saldoAwal: 11, nilaiOk: 7 }, baris: 88, skip: 9 }; },
+    rincian: function () { var h = barisSkip(); return { h: h, n: { ok: 79, trxOk: 72, saldoAwal: 11, nilaiOk: 7 }, baris: 88, skip: 9, rinci: true }; },
+    'tidak-siap': function () {
+      var t = []; for (var i = 0; i < 24; i++) t.push(br(i + 2, 'Jumlah', 'Bukan angka: "' + (i % 2 ? '2 gr' : '0,05 oz') + '".', 'Tulis angkanya saja. Satuan ada di sheet Aset.'));
+      return { h: { trx: t, nilai: [] }, n: { ok: 0, trxOk: 0, saldoAwal: 0, nilaiOk: 0 }, baris: 24, skip: 24 };
+    },
+    'sudah-ada': function () {
+      var t = []; for (var i = 0; i < 76; i++) t.push(ganda(i + 3, i === 0 ? 'Beli PAXG · 2024-03-02 · 22738838984383614976' : (i === 1 ? 'Beli BTC · 2024-03-09 · 0x9f2c…b81e' : 'Beli USDT · 2024-04-01 · REF' + i)));
+      return { h: { trx: t, nilai: [] }, n: { ok: 12, trxOk: 12, saldoAwal: 0, nilaiOk: 0 }, baris: 88, skip: 76, file: 'Hartafolio-Export-Azlan-2026.xlsx' };
+    },
+    'gagal-simpan': function () { var h = barisSkip(); return { h: h, n: { ok: 79, trxOk: 72, saldoAwal: 11, nilaiOk: 7 }, baris: 88, skip: 9, gagalSimpan: true }; }
+  };
+  function lewat(mulai, st) {
+    var C = LEWAT[mulai](), I = root.HF.impor, v = vals('periksa', Object.assign({}, st, { fix: 'skip' }));
+    v.legend = [{ l: 'Siap disimpan', n: C.n.ok, c: 'var(--brand)', fg: 'var(--ink)' }, { l: 'Perlu dilengkapi', n: 0, c: 'var(--gold-fill)', fg: 'var(--ink-muted)' }, { l: 'Dilewati', n: C.skip, c: 'var(--line-strong)', fg: 'var(--ink)' }];
+    v.nBaris = C.baris; v.fileMeta = 'Template dikenali · ' + C.baris + ' baris'; if (C.file) v.fileName = C.file;
+    v.lew = I.lewatView(C.h); v.simpanTeks = I.simpanTeks(C.n); v.perlu = I.perlu({ need: [], trx: [] }, {}); v.errs = []; v.recog = { n: 0 }; v.saveLabel = 'Simpan ' + C.n.ok + ' baris';
+    if (!C.n.ok) v.titel = 'Tidak ada yang bisa disimpan';
+    v.toast = st.toast || ''; v.fm = null; v.radio = null;
+    if (C.rinci || st.rinci) v.rinci = I.rinciView(C.h, st.saring);
+    if (C.gagalSimpan || st.gagalSimpan) v.gagalSimpan = { n: C.n.ok };
+    return v;
+  }
   function vals(mulai, st) {
     st = st || {};
+    if (LEWAT[mulai]) return lewat(mulai, st);
     if (CAMPUR[mulai]) return campur(mulai, st);
     var G = { 'file-kosong': ['kosong', { file: 'Hartafolio-Template-Azlan.xlsx' }], 'bukan-template': ['bukan-template', { file: 'Catatan-emas-2024.xlsx', sheet: ['Sheet1', 'Rekap'] }], 'tidak-terbaca': ['tidak-terbaca', { file: 'laporan-broker.pdf', ext: 'PDF', meta: 'PDF · 2,4 MB' }] }[mulai];
     if (G && !st.lepas) return { gagal: root.HF.impor.gagal(G[0], G[1]), tab: 'imp', stage: 1, exX: {}, legend: [], rows: [] };
@@ -91,7 +125,7 @@
     v.namaBerikut = function (j) { return I.namaBerikut(h, j); };
     v.barisNama = function (j, nama) { return I.barisNama(h, j, nama); };
     v.toast = st.toast || '';
-    v.fm = null; v.radio = null;
+    v.fm = null; v.radio = null; v.keluar = !!(D.keluar || st.keluar);
     if (nm) { var L = I.lembarNama(h, S, nm); v.radio = L.radio || null; v.fm = L.fm || null; }
     else if (st.sheet && h.need[st.fmi || 0]) {
       var nd = h.need[st.fmi || 0];

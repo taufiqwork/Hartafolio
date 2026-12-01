@@ -104,3 +104,18 @@ test('Export Data lengkap bisa di-import lagi ke salinan kosong dengan anggota d
   assert.equal(h.n.trxOk, 2); assert.equal(h.trx[1].t.jam, '09:30');
   assert.equal(H.berkas.csv({ head: ['a', 'b'], rows: [['x,y', 1]] }), 'a,b\n"x,y",1');
 });
+
+test('Dilewati: kartu ringkas, rincian, CSV, dan teks Yang akan disimpan (board 4l, 4m, 4n, 4q)', () => {
+  const H = E(), s = state(H);
+  const rows = [HEAD];
+  for (let i = 0; i < 4; i++) rows.push(R('2025-04-0' + (i + 1), 'Masuk', 'Azlan', 'Emas fisik', i % 2 ? '2 gr' : '0,05 oz', 'Brankas'));
+  const h = H.impor.analisis(s, { sheets: { Transaksi: rows } }, {}), L = H.impor.lewatView(h);
+  assert.equal(L.mode, 'sama'); assert.equal(L.n, 4);
+  assert.equal(L.sama, 'Sheet Transaksi · kolom Jumlah memakai satuan ("0,05 oz", "2 gr"). Tulis angkanya saja.');
+  const r = H.impor.rinciView(h, 'semua'); assert.equal(r.title, '4 baris dilewati'); assert.deepEqual(J(r.chips.map((c) => c.l)), ['Semua 4', 'Transaksi 4']);
+  assert.equal(r.kartu[0].judul, 'Baris 2 · Jumlah');
+  const csv = H.impor.csvLewat(h).split('\r\n'); assert.equal(csv[0], 'Baris,Sheet,Kolom,Alasan,Cara memperbaiki'); assert.match(csv[1], /^2,Transaksi,Jumlah,"Bukan angka: ""0,05 oz""\.",/);
+  assert.equal(H.impor.simpanTeks({ ok: 79, trxOk: 72, saldoAwal: 11, nilaiOk: 7 }), '79 baris: 72 transaksi (termasuk 11 saldo awal) dan 7 nilai bulanan. Sisanya tidak tersentuh.');
+  const d = H.impor.analisis(s, { sheets: { Transaksi: [HEAD].concat([1, 2, 3, 4].map((i) => R('2025-05-0' + i, 'Masuk', 'Azlan', 'USDT', 1, 'Binance', '', '', '', '', '', '', '', '', '', 'REF-LAMA'))) } }, {});
+  assert.equal(H.impor.lewatView(d).mode, 'ganda');
+});
