@@ -146,7 +146,7 @@ class Component extends DCLogic {
     if (cur) {
       const [r, d] = cur; const nilai = r.v.split(' · ')[0]; const aw = r.o.split(' · ');
       const imp = r.imp ? [{ k: 'Sumber', v: 'Import .xlsx' }, { k: 'No. referensi', v: '2273…4976' }] : [];
-      const tgl = { k: 'Tanggal', v: d.full };
+      const JAM = ['09.12', '14.20', '10.45', '16.05', '11.30']; const tgl = { k: 'Waktu', v: d.full + ' · ' + JAM[(r.j + r.a + r.q + d.full).length % 5] };
       const D = {
         'Beli': [{ k: 'Anggota', v: r.mem }, { k: 'Lokasi', v: r.loc }, tgl, { k: 'Harga satuan', v: 'Rp 69,3 jt' }, { k: 'Nilai saat itu', v: nilai }, { k: 'Bukti', v: 'Belum ada' }],
         'Jual': [{ k: 'Anggota', v: r.mem }, { k: 'Lokasi', v: r.loc }, tgl, { k: 'Harga satuan', v: 'Rp 9.800' }, { k: 'Nilai saat itu', v: nilai }, { k: 'Bukti', v: 'Belum ada' }],

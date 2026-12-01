@@ -139,6 +139,7 @@
       var a = t.getAttribute('data-act'), v = t.getAttribute('data-v'); if (v === null) v = t.getAttribute('data-val');
       if (!A[a]) return; if (st.saveErr && a !== 'save') st = Object.assign({}, st, { saveErr: null }); A[a](v, t); if (a !== 'close') draw();
     });
+    var idle = {};
     var ANGKA = { qv: 1, pv: 1, fee: 1, kv: 1, pajakV: 1, avg: 1 }; // kolom angka: titik ribuan disisipkan saat diketik
     root.HF.listen.on(el, 'input', function (e) {
       var k = e.target.getAttribute && e.target.getAttribute('data-in'); if (!k) return;
@@ -170,8 +171,12 @@
         var r2 = Object.assign({}, st.nRaw || {}), ga = HF.angka.analisis(nilai).galat;
         r2[k] = e.data === '.' ? true : (/\.$/.test(nilai) ? !!r2[k] : (ga && ga.jenis !== 'karakter' ? !!r2[k] : false));
         p.nRaw = r2;
+        if ((st.nBlur || {})[k]) { var nb = Object.assign({}, st.nBlur); delete nb[k]; p.nBlur = nb; } // mengetik lagi: tanda ragu menunggu jeda lagi
       }
       st = Object.assign({}, st, p); draw();
+      /* Yang masih ragu (titik atau koma ambigu) dulu baru ditandai saat kolom ditinggalkan, jadi sering telat dilihat. Sekarang ditandai juga
+         bila pengetikan berhenti 0,6 detik; selama masih mengetik tidak mengganggu ("0." menuju "0,5"). */
+      if (ANGKA[k]) { clearTimeout(idle[k]); idle[k] = setTimeout(function () { if (!el.isConnected || !el.querySelector('.ct') || (st.nBlur || {})[k]) return; var b = Object.assign({}, st.nBlur || {}); b[k] = true; st = Object.assign({}, st, { nBlur: b }); draw(); }, 600); }
     });
     root.HF.listen.on(el, 'focusout', function (e) { // yang masih ragu ditandai setelah kolom ditinggalkan
       var k = e.target.getAttribute && e.target.getAttribute('data-in');

@@ -10,7 +10,8 @@
     var p = o.split(' · '), mem = p[0], loc = p.slice(1).join(' · ');
     return Object.assign({ id: ++n, j: j, a: a, q: q, o: o, v: v, mem: mem, loc: loc, imp: false, hs: null, bukti: [], cat: '' }, R.style(j), x || {});
   }
-  function day(d, full, mo, tgl, rows) { rows.forEach(function (r) { r.tgl = tgl; }); return { d: d, full: full, mo: mo, rows: rows }; }
+  var JAM = ['09.12', '14.20', '10.45', '16.05', '11.30']; // jam contoh, sama dengan board 05-Riwayat*
+  function day(d, full, mo, tgl, rows) { rows.forEach(function (r) { r.tgl = tgl; r.jam = JAM[(r.j + r.a + r.q + full).length % 5]; }); return { d: d, full: full, mo: mo, rows: rows }; }
   var PIUT = '18-Piutang-2e-Detail', LUNAS = '18-Piutang-2b-Lunas';
 
   function data(kosong) {

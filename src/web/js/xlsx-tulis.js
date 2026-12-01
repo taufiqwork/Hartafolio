@@ -45,13 +45,18 @@
   function qn(name) { return "'" + String(name).replace(/'/g, "''") + "'"; }
   var DAFTAR = ['Jenis', 'Mata uang', 'Jenis aset', 'Satuan', 'Aset']; // kolom sheet Daftar (HF.berkas.template)
 
-  /** Gaya: 0 biasa, 1 judul kolom tebal, 2 judul kolom wajib (putih di hijau tua #1F6B4F), 3 teks (kolom Tanggal/Bulan tetap teks). */
+  /** Gaya: 0 biasa, 1 judul kolom tebal, 2 judul kolom wajib (putih di hijau tua #1F6B4F), 3 teks (kolom pertama sheet ber-judul),
+      4 tanggal yyyy-mm-dd, 5 bulan yyyy-mm, 6 angka sampai 8 desimal (jumlah, harga kripto), 7 uang 2 desimal, 8 rupiah bulat. Sheet memilihnya lewat `fmt: { kolom0: 'tanggal' | 'bulan' | 'jumlah' | 'uang' | 'rupiah' }. */
+  var FMT = { tanggal: 4, bulan: 5, jumlah: 6, uang: 7, rupiah: 8 };
   var STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="4"><numFmt numFmtId="164" formatCode="yyyy\-mm\-dd"/><numFmt numFmtId="165" formatCode="yyyy\-mm"/><numFmt numFmtId="166" formatCode="#,##0.########"/><numFmt numFmtId="167" formatCode="#,##0.##"/></numFmts>' +
     '<fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts>' +
     '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F6B4F"/><bgColor indexed="64"/></patternFill></fill></fills>' +
     '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-    '<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-    '<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>' +
+    '<cellXfs count="9"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="3" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs>' +
     '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 
   function sheetXml(sh, i, byName) {
@@ -60,14 +65,17 @@
       var n = ri + 1, isHead = sh.head && n === top;
       return '<row r="' + n + '">' + r.map(function (v, ci) {
         if (v === '' || v === null || v === undefined) return '';
-        var ref = col(ci + 1) + n, s = isHead ? (sh.wajib && ci < sh.wajib ? 2 : 1) : (sh.head && ci === 0 && n > top ? 3 : 0), st = s ? ' s="' + s + '"' : '';
+        var ref = col(ci + 1) + n, s = isHead ? (sh.wajib && ci < sh.wajib ? 2 : 1) : (sh.fmt && FMT[sh.fmt[ci]] && n > top ? FMT[sh.fmt[ci]] : (sh.head && ci === 0 && n > top ? 3 : 0)), st = s ? ' s="' + s + '"' : '';
         lebar[ci] = Math.max(lebar[ci] || 0, String(v).length);
         if (typeof v === 'number' && isFinite(v)) return '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>';
         return '<c r="' + ref + '"' + st + ' t="inlineStr"><is><t xml:space="preserve">' + esc(v) + '</t></is></c>';
       }).join('') + '</row>';
     }).join('');
+    /* Kolom ber-format: 500 baris kosong ikut diberi format, supaya sel yang diisi nanti langsung berformat tanggal atau angka (Excel dan Google Sheets). */
+    var fk = Object.keys(sh.fmt || {}).filter(function (c) { return FMT[sh.fmt[c]]; });
+    if (sh.head && fk.length) for (var rn = rows.length + 1; rn <= top + 500; rn++) data += '<row r="' + rn + '">' + fk.map(function (c) { return '<c r="' + col(+c + 1) + rn + '" s="' + FMT[sh.fmt[c]] + '"/>'; }).join('') + '</row>';
     var view = '<sheetViews><sheetView workbookViewId="0"' + (i === 0 ? ' tabSelected="1"' : '') + '>' + (sh.head ? '<pane ySplit="' + top + '" topLeftCell="A' + (top + 1) + '" activePane="bottomLeft" state="frozen"/>' : '') + '</sheetView></sheetViews>';
-    var cols = lebar.length ? '<cols>' + lebar.map(function (w, ci) { return '<col min="' + (ci + 1) + '" max="' + (ci + 1) + '" width="' + Math.min(48, Math.max(10, (w || 0) + 2)) + '" customWidth="1"' + (sh.head && ci === 0 ? ' style="3"' : '') + '/>'; }).join('') + '</cols>' : '';
+    var cols = lebar.length ? '<cols>' + lebar.map(function (w, ci) { return '<col min="' + (ci + 1) + '" max="' + (ci + 1) + '" width="' + Math.min(48, Math.max(10, (w || 0) + 2)) + '" customWidth="1"' + (sh.fmt && FMT[sh.fmt[ci]] ? ' style="' + FMT[sh.fmt[ci]] + '"' : (sh.head && ci === 0 ? ' style="3"' : '')) + '/>'; }).join('') + '</cols>' : '';
     var dv = Object.keys(sh.dropdown || {}).map(function (c) {
       var src = sh.dropdown[c], f = null, di = DAFTAR.indexOf(src);
       if ((src === 'Anggota' || src === 'Lokasi') && byName[src]) f = qn(src) + '!$A$2:$A$200';
@@ -76,6 +84,12 @@
       var k = col(+c); // nama lain tetap boleh diketik (showErrorMessage 0), sama seperti setAllowInvalid(true) dulu
       return '<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="' + k + (top + 1) + ':' + k + '1000"><formula1>' + esc(f) + '</formula1></dataValidation>';
     }).filter(Boolean);
+    /* Tanggal: validasi tanggal (Google Sheets memunculkan kalender saat sel diketuk; Excel memeriksa isinya). Angka: validasi desimal bukan negatif. Keduanya hanya peringatan, tidak menolak. */
+    fk.forEach(function (c) {
+      var t = sh.fmt[c], k = col(+c + 1), rng = k + (top + 1) + ':' + k + '1000';
+      if (t === 'tanggal' || t === 'bulan') dv.push('<dataValidation type="date" operator="greaterThan" errorStyle="warning" allowBlank="1" showErrorMessage="1" errorTitle="' + (t === 'bulan' ? 'Bulan' : 'Tanggal') + '" error="' + (t === 'bulan' ? 'Pilih satu tanggal di bulan itu, atau tulis seperti 2025-05.' : 'Pilih dari kalender atau tulis seperti 2025-03-28.') + '" sqref="' + rng + '"><formula1>36526</formula1></dataValidation>');
+      else dv.push('<dataValidation type="decimal" operator="greaterThanOrEqual" errorStyle="warning" allowBlank="1" showErrorMessage="1" errorTitle="Angka" error="Tulis angkanya saja, tanpa satuan atau Rp." sqref="' + rng + '"><formula1>0</formula1></dataValidation>');
+    });
     return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
       view + cols + '<sheetData>' + data + '</sheetData>' + (dv.length ? '<dataValidations count="' + dv.length + '">' + dv.join('') + '</dataValidations>' : '') + '</worksheet>';
   }

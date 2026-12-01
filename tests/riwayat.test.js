@@ -57,6 +57,11 @@ test('view: sheet detail, hapus lokal dan toast', () => {
   const real = R.fromState(state([T({ trx_id: 'a', tanggal: '2026-11-02', jenis: 'Beli', aset_id: 'AS-EMAS', jumlah: 1, harga_per_unit: 2240000, bukti: 'https://drive.google.com/file/d/1/view', catatan: 'c' })]), { hariIni: '2026-11-09' });
   const sh = R.view(real, { sheet: 'a' }).sheet.det;
   assert.deepEqual(sh.filter((x) => x.k === 'Bukti').map((x) => [x.v, x.ext]), [['1 foto', true]]);
+  // Baris Waktu: tanggal dan jam (14:20 -> 14.20); tanpa jam (import tanpa jam) hanya tanggal.
+  const wj = R.fromState(state([T({ trx_id: 'w', tanggal: '2026-11-02', jam: '14:20', jenis: 'Beli', aset_id: 'AS-EMAS', jumlah: 1, harga_per_unit: 2240000 }), T({ trx_id: 'x', tanggal: '2026-11-03', jam: '', jenis: 'Beli', aset_id: 'AS-EMAS', jumlah: 1, harga_per_unit: 2240000 })]), { hariIni: '2026-11-09' });
+  assert.deepEqual(R.view(wj, { sheet: 'w' }).sheet.det.filter((x) => x.k === 'Waktu').map((x) => x.v), ['2 Nov 2026 · 14.20']);
+  assert.deepEqual(R.view(wj, { sheet: 'x' }).sheet.det.filter((x) => x.k === 'Waktu').map((x) => x.v), ['3 Nov 2026']);
+  assert.ok(!R.view(wj, { sheet: 'w' }).sheet.det.some((x) => x.k === 'Tanggal'));
   // Hanya nomor yang diketik di Catat (tanpa foto): bukan "1 foto", tanpa tautan; nomornya tampil sebagai No. referensi.
   const no = R.fromState(state([T({ trx_id: 'b', tanggal: '2026-11-02', jenis: 'Beli', aset_id: 'AS-EMAS', jumlah: 1, harga_per_unit: 2240000, bukti: '01' })]), { hariIni: '2026-11-09' });
   const sn = R.view(no, { sheet: 'b' }).sheet.det;

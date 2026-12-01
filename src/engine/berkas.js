@@ -60,9 +60,9 @@
     return [{ name: 'Petunjuk', rows: [['Template Hartafolio · ' + pengelola], ['Dibuat ' + tanggal + ' dari akun Anda. Import hanya membaca file dengan format ini; judul kolom jangan diubah.'], [''], ['Sheet di file ini'],
       ['Transaksi', 'Wajib. Satu baris = satu kejadian. Judul hijau tua wajib diisi.'], ['Aset', 'Opsional. Isi hanya untuk aset yang belum ada di Hartafolio dan tidak ada di katalog harga.'],
       ['Nilai bulanan', 'Opsional. Total bulan sebelum memakai Hartafolio. Bulan yang sudah tercatat tidak ditimpa.'], ['Disembunyikan', 'Anggota, Lokasi, Pengaturan, Daftar. Untuk dropdown dan pencocokan. Susunan file ini sama dengan export Data lengkap.'],
-      [''], ['Cara mengisi'], ['1.', 'Pilih dari dropdown bila ada: Jenis, Mata uang, Jenis aset, Satuan, serta Anggota, Lokasi, Aset milik Anda.'], ['2.', 'Nama baru boleh diketik. Hartafolio menunjukkannya saat Periksa dan menawarkan menggabungkan bila mirip.'], ['3.', 'Baris contoh (abu-abu miring) boleh dihapus.']] },
-      { name: 'Transaksi', head: TRX, rows: [], wajib: 6, dropdown: { 2: 'Jenis', 3: 'Anggota', 4: 'Aset', 6: 'Lokasi', 8: 'Mata uang' } },
-      { name: 'Aset', head: ASET, rows: [], dropdown: { 3: 'Jenis aset', 4: 'Satuan', 6: 'Mata uang' } }, { name: 'Nilai bulanan', head: ['Bulan', 'Total (IDR)'], rows: [] },
+      [''], ['Cara mengisi'], ['1.', 'Pilih dari dropdown bila ada: Jenis, Mata uang, Jenis aset, Satuan, serta Anggota, Lokasi, Aset milik Anda.'], ['2.', 'Nama baru boleh diketik. Hartafolio menunjukkannya saat Periksa dan menawarkan menggabungkan bila mirip.'], ['3.', 'Tanggal: pilih dari kalender (di Google Sheets ketuk selnya dua kali) atau ketik seperti 2025-03-28. Jam boleh ditambahkan: 2025-03-28 14.30.'], ['4.', 'Jumlah, Harga per satuan, Biaya, Kurs: tulis angkanya saja, tanpa satuan atau Rp. Koma atau titik desimal mengikuti pengaturan bahasa Excel atau Sheets Anda.'], ['5.', 'Baris contoh (abu-abu miring) boleh dihapus.']] },
+      { name: 'Transaksi', head: TRX, rows: [], wajib: 6, dropdown: { 2: 'Jenis', 3: 'Anggota', 4: 'Aset', 6: 'Lokasi', 8: 'Mata uang' }, fmt: { 0: 'tanggal', 4: 'jumlah', 6: 'jumlah', 8: 'uang', 9: 'uang' } },
+      { name: 'Aset', head: ASET, rows: [], dropdown: { 3: 'Jenis aset', 4: 'Satuan', 6: 'Mata uang' }, fmt: { 4: 'jumlah', 7: 'uang' } }, { name: 'Nilai bulanan', head: ['Bulan', 'Total (IDR)'], rows: [], fmt: { 0: 'bulan', 1: 'rupiah' } },
       d[3], d[4], d[5], { name: 'Daftar', hidden: true, rows: daftar }];
   }
 
