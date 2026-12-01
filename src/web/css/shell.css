@@ -53,3 +53,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); ou
   .wx-side .wt-rail { display: none; }
   .wx-side .wd-side { display: flex; width: 248px; height: 100%; box-sizing: border-box; overflow-y: auto; }
 }
+@media (min-width: 1200px) {
+  /* Beranda: hero dan banner selebar isi, kartu Pembagian harta (7) dan Harga terkini (5) berdampingan, seperti board WD-Beranda. */
+  .wx-frame .app > .br-main { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; align-content: start; }
+  .wx-frame .app > .br-main, .wx-frame .app > .hf-head:has(.br-header) { padding-left: max(40px, calc((100% - 1120px) / 2)) !important; padding-right: max(40px, calc((100% - 1120px) / 2)) !important; }
+  .wx-frame .app > .br-main > * { grid-column: span 12; }
+  .wx-frame .app > .br-main > .hf-card[aria-label="Pembagian harta"] { grid-column: span 7; }
+  .wx-frame .app > .br-main > .br-harga { grid-column: span 5; }
+}

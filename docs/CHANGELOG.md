@@ -501,3 +501,4 @@
 - Mockup: 4m diberi 9 kartu (sebelumnya 6 kartu untuk "9 baris"), 4o disesuaikan dengan teks di atas.
 - **Tablet dan desktop, tahap 1 (menu samping)**: rel 88 px (mulai 744 px) dan sisi 248 px (mulai 1200 px), disalin dari board WT-Beranda dan WD-Beranda (`src/web/js/shell-lebar.js`), layar aktif ditandai, nama pengelola di bawah. Isi tiap layar untuk sementara memakai tata letak telepon, di tengah (maks. 720 px). Perbandingan piksel lebar: `node tools/pixel/run.mjs WD-Beranda WT-Beranda` (skenario ber-`w`/`h`).
 - **Belum**: tata letak lebar tiap layar (49 board WD-* dan WT-*) belum dibangun; lencana angka di menu samping (Zakat, Kelola aset) belum diisi; lembar (sheet) di layar lebar masih bentuk telepon.
+- Desktop (1200 px ke atas): Beranda memakai dua kolom (Pembagian harta 7, Harga terkini 5) selebar isi 1120 px. Ini tata letak sementara, belum sama dengan board WD-Beranda (grafik hero lebar, Transaksi terakhir, Zakat mal belum ada).
