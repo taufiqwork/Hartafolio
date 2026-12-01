@@ -57,6 +57,14 @@ test('view: sheet detail, hapus lokal dan toast', () => {
   const real = R.fromState(state([T({ trx_id: 'a', tanggal: '2026-11-02', jenis: 'Beli', aset_id: 'AS-EMAS', jumlah: 1, harga_per_unit: 2240000, bukti: 'https://drive.google.com/file/d/1/view', catatan: 'c' })]), { hariIni: '2026-11-09' });
   const sh = R.view(real, { sheet: 'a' }).sheet.det;
   assert.deepEqual(sh.filter((x) => x.k === 'Bukti').map((x) => [x.v, x.ext]), [['1 foto', true]]);
+  // Hanya nomor yang diketik di Catat (tanpa foto): bukan "1 foto", tanpa tautan; nomornya tampil sebagai No. referensi.
+  const no = R.fromState(state([T({ trx_id: 'b', tanggal: '2026-11-02', jenis: 'Beli', aset_id: 'AS-EMAS', jumlah: 1, harga_per_unit: 2240000, bukti: '01' })]), { hariIni: '2026-11-09' });
+  const sn = R.view(no, { sheet: 'b' }).sheet.det;
+  assert.deepEqual(sn.filter((x) => x.k === 'Bukti').map((x) => [x.v, x.href]), [['Belum ada', '']]);
+  assert.deepEqual(sn.filter((x) => x.k === 'No. referensi').map((x) => x.v), ['01']);
+  const dua = R.fromState(state([T({ trx_id: 'c', tanggal: '2026-11-02', jenis: 'Beli', aset_id: 'AS-EMAS', jumlah: 1, harga_per_unit: 2240000, bukti: '01\nhttps://drive.google.com/file/d/1/view' })]), { hariIni: '2026-11-09' });
+  const sd = R.view(dua, { sheet: 'c' }).sheet.det;
+  assert.deepEqual(sd.filter((x) => x.k === 'Bukti').map((x) => [x.v, x.ext]), [['1 foto', true]]); assert.equal(sd.filter((x) => x.k === 'No. referensi')[0].v, '01');
   assert.equal(sh.filter((x) => x.k === 'Harga satuan')[0].v, 'Rp 2,24 jt');
 });
 

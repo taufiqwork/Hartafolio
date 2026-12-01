@@ -119,6 +119,8 @@
     var gross = (bad(q) ? 0 : num(q)) * (bad(pv) ? 0 : num(pv)), feeN = (bad(fee) ? 0 : num(fee)) || 0, pajN = num(pajn) || 0;
     var net = fJ === 'Jual' ? gross - feeN - pajN : gross + feeN + pajN; // pajak ikut total, seperti biaya (ledger.fees)
     var curTxt = function (n) { return cur === 'IDR' ? rp(n) : fmt(n, dC) + ' ' + cur; };
+    /* Total dibayar / Hasil bersih ditampilkan paling banyak 3 angka di belakang koma (6 angka memakan tempat); nilai yang disimpan tetap utuh. Di bawah 1 tetap penuh supaya jumlah kecil tidak jadi 0. */
+    var totCur = function (n) { return cur === 'IDR' ? rp(n) : fmt(n, Math.abs(n) >= 1 ? Math.min(dC, 3) : dC) + ' ' + cur; };
     var payBal = pay !== 'luar' ? (BAL[fM + '|' + pc + '|' + pl] || 0) : 0;
     var payErr = fJ === 'Beli' && pay !== 'luar' && net > payBal;
     var avgCur = st.cur != null ? st.cur : ((asetInfo && asetInfo.quote) || 'IDR');
@@ -185,7 +187,7 @@
       fromSum: fM + ' · ' + (fA || '—') + ' · ' + (fL || '—'), toSum: isMoveMem ? fR + ' · ' + fKr : fKr,
       minusTxt: '−' + q + ' ' + unit, plusTxt: '+' + q + ' ' + unit, recNote: recHas ? fKr : fKr + ' · posisi baru', famNote: hasFee ? 'Total harta turun sebesar biaya.' : 'Total harta keluarga tidak berubah.',
       totLabel: isTrade ? (fJ === 'Jual' ? 'Hasil bersih' : 'Total dibayar') : (isIn ? 'Nilai saat ini' : (isOut ? 'Nilai yang keluar' : 'Nilai harta')),
-      totValue: nErrAda ? '—' : isTrade ? (cur === 'IDR' ? rp(net) : curTxt(net) + ' · ' + rp(net * rate)) : (isIn ? valueText : (isOut ? (qtyIdr != null ? '−' + rp(qtyIdr) : '—') : (hasFee ? '−' + ((st.fu || 'Rp') === 'Rp' ? 'Rp ' + fee : fee + ' ' + unit) : 'Tidak berubah'))),
+      totValue: nErrAda ? '—' : isTrade ? (cur === 'IDR' ? rp(net) : totCur(net) + ' · ' + rp(net * rate)) : (isIn ? valueText : (isOut ? (qtyIdr != null ? '−' + rp(qtyIdr) : '—') : (hasFee ? '−' + ((st.fu || 'Rp') === 'Rp' ? 'Rp ' + fee : fee + ' ' + unit) : 'Tidak berubah'))),
       foto: st.foto || null, nota: st.nota || '', pajakOn: !!st.pajakOn, pajakV: st.pajakV || '', catatanV: st.catatanV || '', showRecorded: mulai === 'awal-lanjut' || !!(st.rec && st.rec.length), rec: st.rec || null, isKas: !!(ctx.kas && fA === ctx.kas), avg: st.avg || '',
       anggota: ctx.members, aset: fAs.map(function (x) { return x[0]; }), lokasi: fLs, keLokasi: isMoveMem ? ALL_LOC : toL, keAnggota: others,
       balColor: qErr ? 'var(--loss)' : 'var(--ink-muted)',

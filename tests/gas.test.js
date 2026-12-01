@@ -52,7 +52,7 @@ function boot() {
   const root = path.join(__dirname, '..', 'src');
   ['beranda', 'catalog', 'dates', 'format', 'harga-fetch', 'kelola', 'kurs', 'ledger', 'piutang', 'populer', 'queue', 'schema', 'valuation', 'zakat', 'zakat-bayar', 'piutang-catat', 'impor'].forEach(m =>
     vm.runInContext(fs.readFileSync(path.join(root, 'engine', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
-  ['Repo', 'Setup', 'Master', 'Bukti', 'Cadangan', 'Harga', 'AsetKelola', 'Zakat', 'Piutang'].forEach(m => vm.runInContext(fs.readFileSync(path.join(root, 'gas', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
+  ['Repo', 'Setup', 'Master', 'Bukti', 'Berkas', 'Cadangan', 'Harga', 'AsetKelola', 'Zakat', 'Piutang'].forEach(m => vm.runInContext(fs.readFileSync(path.join(root, 'gas', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
   return { ctx, sheets, run: code => vm.runInContext(code, ctx) };
 }
 
@@ -682,4 +682,24 @@ test('piutang: catat menulis Piutang + Pinjamkan (tidak dobel), terima sampai lu
   const t = g.run(`apiPiutangTerima('PT-001', 1, 'LK-001', 'TX-C3')`);
   assert.equal(t.trx.jenis, 'Pelunasan diterima');
   assert.equal(g.run('Repo_read_("Piutang")[0].status'), 'lunas');
+});
+
+test('apiBerkasSimpan (Buka file dan Bagikan): file export masuk folder "Hartafolio Ekspor" di Drive, folder dibuat sekali, jenis dan ukuran dijaga', () => {
+  const g = boot();
+  const dibuat = [], folder = [];
+  g.ctx.Drive = { Files: {
+    get: (id) => { if (id !== 'FOLDER9') throw new Error('404'); return { id, trashed: false }; },
+    list: () => ({ files: [] }),
+    create(res, blob) { if (res.mimeType === 'application/vnd.google-apps.folder') { folder.push(res.name); return { id: 'FOLDER9' }; } dibuat.push({ res, blob }); return { id: 'F1', webViewLink: 'https://drive.google.com/file/d/F1/view' }; }
+  } };
+  g.ctx.Utilities.base64Decode = (b) => Buffer.from(b, 'base64'); g.ctx.Utilities.newBlob = (data, mime, nama) => ({ data, mime, nama });
+  g.run('setupHartafolio()');
+  const xlsx = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  const r = JSON.parse(JSON.stringify(g.run(`apiBerkasSimpan('QUJD', 'Hartafolio-Export/../2026.xlsx', '${xlsx}')`)));
+  assert.equal(r.url, 'https://drive.google.com/file/d/F1/view');
+  assert.deepEqual(folder, ['Hartafolio Ekspor']); assert.deepEqual(Array.from(dibuat[0].res.parents), ['FOLDER9']); assert.equal(dibuat[0].res.name, 'Hartafolio-Export..2026.xlsx'); assert.equal(dibuat[0].res.mimeType, xlsx);
+  g.run(`apiBerkasSimpan('QUJD', 'b.pdf', 'application/pdf')`);
+  assert.equal(folder.length, 1); assert.equal(g.run('apiState()').pengaturan.folder_ekspor_id, 'FOLDER9');
+  assert.throws(() => g.run(`apiBerkasSimpan('QUJD', 'x.exe', 'application/x-msdownload')`), /tidak didukung/);
+  assert.throws(() => g.run(`apiBerkasSimpan('', 'x.csv', 'text/csv')`), /terlalu besar/);
 });

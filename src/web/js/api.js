@@ -250,7 +250,8 @@
 
   function call(name) {
     var args = Array.prototype.slice.call(arguments, 1);
-    return run ? remote(name, args) : dev[name].apply(null, args);
+    var p = run ? remote(name, args) : dev[name].apply(null, args);
+    return root.HF.sibuk ? root.HF.sibuk.bungkus(p) : p; // umpan balik menunggu (sibuk.js)
   }
   root.HF = root.HF || {};
   root.HF.api = { call: call, isDev: !run, resetDev: function () { mem = null; try { root.localStorage.removeItem(KEY); } catch (e) { /* abaikan */ } } };
