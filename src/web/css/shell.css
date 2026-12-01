@@ -3,7 +3,17 @@
 html, body { height: 100%; }
 body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 22px; }
 a { color: var(--brand); }
-.app { --safe-top: max(env(safe-area-inset-top, 0px), 47px); --safe-bottom: max(env(safe-area-inset-bottom, 0px), 34px); display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--surface); position: relative; overflow: hidden; }
+.app { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--surface); position: relative; overflow: hidden; }
+/* Bingkai board (status bar 47 px, home bar 34 px): hanya untuk perbandingan piksel (tools/pixel menambahkan kelas ini). Di Chrome HP, alamat web dan bilah navigasi sudah di luar halaman, jadi tidak ada area aman yang dipaksakan. */
+/* Menunggu server (sibuk.js): tombol redup dengan putaran kecil, dan garis tipis di tepi atas. */
+[aria-busy="true"] { opacity: .65; cursor: progress; }
+.hf-btn[aria-busy="true"]::after { content: ''; display: inline-block; flex: none; width: 14px; height: 14px; margin-left: 8px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: hfSpin .7s linear infinite; }
+.hf-tunggu { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 100; overflow: hidden; pointer-events: none; background: color-mix(in srgb, var(--brand) 18%, transparent); }
+.hf-tunggu span { display: block; width: 40%; height: 100%; background: var(--brand); border-radius: 999px; animation: hfTunggu 1s ease-in-out infinite; }
+@keyframes hfSpin { to { transform: rotate(360deg); } }
+@keyframes hfTunggu { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .hf-tunggu span { animation: none; width: 100%; opacity: .6; } .hf-btn[aria-busy="true"]::after { animation-duration: 2s; } }
+html.bingkai .app { --safe-top: 47px; --safe-bottom: 34px; }
 @media (min-width: 481px) and (max-width: 743px) { .app { border-left: 1px solid var(--line); border-right: 1px solid var(--line); } }
 .app-screen { flex: 1; min-height: 0; overflow-y: auto; padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-4) 28px; display: flex; flex-direction: column; gap: var(--space-6); }
 .app-title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em; }

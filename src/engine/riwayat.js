@@ -82,12 +82,13 @@
       else if (t.jenis === 'Saldo awal' && +t.harga_beli_rata2 > 0) per = +t.harga_beli_rata2;
       else if (t.jenis === 'Zakat' && +t.harga_per_unit > 0) per = +t.harga_per_unit; // harga pasar saat bayar (Zakat dari aset)
       else if (last[t.aset_id]) per = last[t.aset_id];
-      var urls = String(t.bukti || '').split(/\s+/).filter(Boolean);
+      var isi = String(t.bukti || '').split(/\s+/).filter(Boolean); // kolom bukti memuat tautan foto (http) dan nomor referensi/nota yang diketik; hanya tautan yang dihitung "foto"
+      var urls = isi.filter(function (x) { return /^https?:\/\//i.test(x); }), nomor = isi.filter(function (x) { return !/^https?:\/\//i.test(x); }).join(', ');
       var v = per > 0 ? ringkas(per * Math.abs(+t.jumlah || 0)) : null;
       var imp = t.sumber === 'import';
       rows.push(Object.assign({ id: t.trx_id, j: j, a: label(a), q: qtext(t.jenis === 'Pindah' ? 'Pindah' : t.jenis, +t.jumlah || 0, a && a.satuan),
         o: mem + ' · ' + loc, fee: t.jenis === 'Pindah' && +t.biaya > 0 ? numStr(+t.biaya) + (UNIT[a && a.satuan] || '') : null, v: v ? v + (t.jenis === 'Saldo awal' ? ' · saldo awal' : '') : null, imp: imp, mem: mem, loc: loc,
-        tgl: t.tanggal, del: t.status === 'dihapus', delText: 'dihapus', edit: ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah'].indexOf(t.jenis) >= 0 && !t.link_id, hs: hs ? F().rupiahShort(hs) : null, nilai: v, bukti: urls, cat: t.catatan || '' },
+        tgl: t.tanggal, del: t.status === 'dihapus', delText: 'dihapus', edit: ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah'].indexOf(t.jenis) >= 0 && !t.link_id, hs: hs ? F().rupiahShort(hs) : null, nilai: v, bukti: urls, ref: nomor, cat: t.catatan || '' },
         t.jenis === 'Zakat' ? { haul: (/perak/.test(t.catatan || '') ? 'Perak' : 'Emas') + ' · ' + (ang[t.anggota_id] || '?'), haulHref: '#/zakat' } : {}, style(j)));
     });
     return build(rows, hariIni);
@@ -129,7 +130,9 @@
       'Cicilan diterima': [{ k: 'Dari', v: r.dari || '—' }, { k: 'Diterima oleh', v: r.mem }, { k: 'Lokasi', v: aw[1] }, tgl, val, { k: 'Cicilan ke', v: r.cicilan || '—' }, { k: 'Sisa piutang', v: r.sisa || '—' }, { k: 'Piutang', v: 'Lihat detail', href: r.piutangHref }],
       'Pelunasan diterima': [{ k: 'Dari', v: r.dari || '—' }, { k: 'Diterima oleh', v: r.mem }, { k: 'Lokasi', v: aw[1] }, tgl, val, { k: 'Cara bayar', v: r.cara || '—' }, { k: 'Sisa piutang', v: r.sisa || '—' }, { k: 'Piutang', v: 'Lihat detail', href: r.piutangHref }]
     };
-    return (D[r.j] || base.concat([val])).map(function (x) { return { k: x.k, v: x.v, href: x.href || '', ext: !!x.ext }; });
+    var out = D[r.j] || base.concat([val]);
+    if (r.ref && !out.some(function (x) { return x.k === 'No. referensi'; })) out = out.concat([{ k: 'No. referensi', v: r.ref }]); // nomor yang diketik di Catat (bukan foto)
+    return out.map(function (x) { return { k: x.k, v: x.v, href: x.href || '', ext: !!x.ext }; });
   }
 
   function cocok(r, d, sel, q, del) {

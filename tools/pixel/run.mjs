@@ -24,7 +24,7 @@ const fontCss = [400, 500, 600, 700, 800].map((w) => {
   const b64 = fs.readFileSync(path.join(root, `src/web/fonts/plus-jakarta-sans-latin-${w}-normal.woff2`)).toString('base64');
   return `@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:${w};src:url(data:font/woff2;base64,${b64}) format("woff2");}`;
 }).join('');
-const fontScript = `document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=${JSON.stringify(fontCss)};document.head.appendChild(s);});`;
+const fontScript = `document.addEventListener('DOMContentLoaded',()=>{document.documentElement.classList.add('bingkai');const s=document.createElement('style');s.textContent=${JSON.stringify(fontCss)};document.head.appendChild(s);});`;
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
