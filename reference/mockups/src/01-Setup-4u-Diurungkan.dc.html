@@ -280,7 +280,7 @@ class Component extends DCLogic {
       { l: 'Dilewati', n: N.skip, c: 'var(--line-strong)', fg: 'var(--ink)' }
     ];
     const errs = [
-      { r: 'Baris 31', t: 'Sheet Transaksi · anggota "Fulan" belum ada. Tambahkan di Anggota, atau pilih dari dropdown di template.' },
+      { r: 'Baris 31', t: 'Sheet Transaksi · tanggal tidak dikenali ("31/02/2024"). Tulis seperti 2025-03-28.' },
       { r: 'Baris 57', t: 'Sheet Transaksi · jumlah bukan angka ("0,05 oz"). Tulis angkanya saja; satuan ada di sheet Aset.' }
     ].concat(fix === 'skip' ? [{ r: '5 baris', t: 'Emas perhiasan · belum dilengkapi, jadi tidak ikut disimpan.' }] : []);
     const BR = 'hf-badge hf-badge-brand', NE = 'hf-badge';

@@ -193,7 +193,8 @@ export const laporanFrames = [MF('07-Laporan', 'laporan', 'buka-export', KLIKI('
 export const impor = [['', 'belum'], ['-2k-Template', 'template'], ['-2a-File-Dipilih', 'file'], ['-2b-Membaca-File', 'membaca'], ['-2e-Periksa', 'periksa'], ['-2f-Lengkapi-Aset', 'lengkapi'], ['-2g-Periksa-Lengkap', 'siap'],
   ['-2h-Menyimpan', 'menyimpan'], ['-2i-Selesai', 'selesai'], ['-2j-Diurungkan', 'diurungkan'], ['-3a-Export', 'export'], ['-3c-Export-Ringkasan', 'export-ringkasan'], ['-3e-Export-Membuat', 'export-membuat'],
   ['-3b-Export-Selesai', 'export-berhasil'], ['-3d-Export-Berhasil', 'export-berhasil-ringkasan'], ['-3f-Export-Gagal', 'export-gagal'],
-  ['-4g-File-Kosong', 'file-kosong'], ['-4h-Bukan-Template', 'bukan-template'], ['-4i-Tidak-Terbaca', 'tidak-terbaca']]
+  ['-4g-File-Kosong', 'file-kosong'], ['-4h-Bukan-Template', 'bukan-template'], ['-4i-Tidak-Terbaca', 'tidak-terbaca'],
+  ['-4j-Banyak-Dilengkapi', 'banyak'], ['-4k-Anggota-Tak-Dikenal', 'tentukan'], ['-4r-Gabungkan-Anggota', 'gabung'], ['-4s-Sudah-Digabung', 'digabung'], ['-4t-Tambah-Anggota', 'tambah-anggota'], ['-4u-Lokasi-Tak-Dikenal', 'tentukan-lokasi']]
   .map(([id, m]) => ({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }));
 
 

@@ -48,10 +48,15 @@
         '<section class="hf-card" style="gap: 12px;" aria-label="Hasil pemeriksaan"><div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="heading">Hasil pemeriksaan</span><span class="caption" style="color: var(--ink-muted);">' + v.nBaris + ' baris</span></div>' +
         '<div style="display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden;" role="img" aria-label="' + v.legend[0].n + ' siap disimpan, ' + v.legend[1].n + ' perlu dilengkapi, ' + v.legend[2].n + ' dilewati">' + segs.map(function (g) { return '<span style="flex: ' + g.n + ' 1 0; background: ' + g.c + ';"></span>'; }).join('') + '</div>' +
         '<div style="display: flex; flex-direction: column; gap: 8px;">' + v.legend.map(function (g) { return '<div style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span style="width: 10px; height: 10px; border-radius: 999px; background: ' + g.c + ';"></span><span style="font-size: 14px; line-height: 20px; color: ' + g.fg + ';">' + esc(g.l) + '</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; color: ' + g.fg + ';">' + g.n + '</span></div>'; }).join('') + '</div></section>';
-      if (v.need.length) h += '<section class="hf-card" style="gap: 12px; background: var(--gold-soft); border-color: transparent;" aria-label="Perlu dilengkapi"><div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Perlu dilengkapi · ' + v.need.length + ' aset</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Nama ini tidak ada di katalog maupun sheet Aset. Tanpa jenis dan satuan, baris-barisnya belum bisa disimpan.</span></div>' +
-        v.need.map(function (n, i) { return '<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">' + esc(n.n) + '</span><span class="caption" style="color: var(--ink-muted);">' + esc(n.d) + '</span></span><button class="hf-btn hf-btn-sm hf-btn-gold" type="button" data-act="lengkapi" data-v="' + i + '">Lengkapi</button></div>'; }).join('') + '</section>';
-      if (v.done.length) h += '<section class="hf-card" style="gap: 12px;" aria-label="Sudah dilengkapi"><span class="heading">Sudah dilengkapi</span>' + v.done.map(function (n, i) { return '<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">' + esc(n.n) + '</span><span class="caption" style="color: var(--ink-muted);">' + esc(n.d) + '</span></span><span style="color: var(--brand); display: grid;">' + CK + '</span></div>'; }).join('') +
-        '<button class="hf-btn hf-btn-ghost" type="button" data-act="lengkapi" data-v="0" style="justify-self: start;">Ubah</button></section>';
+      var P = v.perlu;
+      var item = function (n, right, left) { return '<div style="display: grid; grid-template-columns: ' + (left ? '20px ' : '') + 'minmax(0, 1fr) auto; gap: 12px; align-items: center;">' + (left || '') + '<span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">' + esc(n.n) + '</span><span class="caption" style="color: var(--ink-muted); white-space: normal;">' + esc(n.d) + '</span></span>' + right + '</div>'; };
+      var ubahBtn = function (n) { return '<button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" data-act="' + n.act + '" data-v="' + esc(n.v) + '">Ubah</button>'; };
+      var CK12 = '<span style="width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; background: var(--brand); color: var(--on-brand);"><svg ' + SV + ' width="12" height="12"><path d="M20 6 9 17l-5-5"></path></svg></span>';
+      if (P.n) h += '<section class="hf-card" style="gap: 12px; background: var(--gold-soft); border-color: transparent;" aria-label="' + esc(P.head) + '"><div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">' + esc(P.head) + '</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(P.sub) + '</span></div>' +
+        (P.sudah.length ? P.sudah.map(function (n) { return item(n, ubahBtn(n), CK12); }).join('') + '<div style="height: 1px; background: var(--line);"></div>' : '') +
+        '<div style="display: flex; flex-direction: column; gap: 8px;">' + P.items.map(function (n) { return item(n, '<button class="hf-btn hf-btn-sm hf-btn-gold" type="button" data-act="' + n.act + '" data-v="' + esc(n.v) + '">' + esc(n.btn) + '</button>'); }).join('') + '</div></section>';
+      if (P.done.length) h += '<section class="hf-card" style="gap: 12px;" aria-label="Sudah dilengkapi"><span class="heading">Sudah dilengkapi</span>' + P.done.map(function (n) { return item(n, n.act ? ubahBtn(n) : '<span style="color: var(--brand); display: grid;">' + CK + '</span>'); }).join('') +
+        (P.done.some(function (n) { return !n.act; }) ? '<button class="hf-btn hf-btn-ghost" type="button" data-act="lengkapi" data-v="0" style="justify-self: start;">Ubah</button>' : '') + '</section>';
       if (v.legend[2].n > 0 || v.errs.length) h += '<section class="hf-card" style="gap: 12px;" aria-label="Dilewati"><div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Dilewati · ' + v.legend[2].n + ' baris</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Tidak ikut disimpan. Perbaiki di template, lalu import lagi dari menu Alat. Data tidak akan dobel.</span></div>' +
         v.errs.map(function (e) { return '<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 12px; border-radius: 8px; background: var(--surface-sunken); font-size: 13px; line-height: 20px;"><span style="font-weight: 700;">' + esc(e.r) + '</span><span>' + esc(e.t) + '</span></div>'; }).join('') + '</section>';
       if (v.recog.n) h += '<section class="hf-card" style="gap: 8px;" aria-label="Dikenali otomatis"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span class="heading">Dikenali otomatis · ' + v.recog.n + ' aset</span><span style="color: var(--brand); display: grid;">' + CK + '</span></div><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(v.recog.t) + '</span></section>';
@@ -70,7 +75,7 @@
       if (s1 && imp && v.file && !v.reading) h += '<a class="hf-btn hf-btn-primary hf-btn-block" href="#/impor" data-act="periksa">Periksa ' + v.nBaris + ' baris</a>';
       if (s1 && imp && v.reading) h += '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">Membaca file…</button>';
       if (v.stage === 2 && imp) {
-        if (v.need.length) h += '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">Lengkapi ' + v.need.length + ' aset dulu</button>';
+        if (v.perlu.n) h += '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">' + esc(v.perlu.tombol) + '</button>' + (v.perlu.lewatiSemua ? '<button class="hf-btn hf-btn-ghost hf-btn-block" type="button" data-act="lewati-semua">Lewati semua yang belum lengkap</button>' : '');
         else if (!v.legend[0].n) h += '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">' + esc(v.saveLabel) + '</button>'; // tidak ada yang siap (board 4n)
         else if (!v.saving) h += '<a class="hf-btn hf-btn-primary hf-btn-block" href="#/impor" data-act="simpan">' + esc(v.saveLabel) + '</a>';
         else h += '<div class="hf-progress" style="height: 4px; border-radius: 999px; background: var(--surface-sunken); overflow: hidden;" role="progressbar" aria-label="Menyimpan" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><span style="display: block; width: 70%; height: 100%; background: var(--brand);"></span></div><button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">' + esc(v.savingLabel) + '</button>';
@@ -86,7 +91,20 @@
     } else if (v.toast && imp) h += '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 16px);">' + esc(v.toast) + '</div>';
     if (!imp && X.pkOn) h += pick(X);
     if (v.fm) h += root.HF.setupForm.render(v.fm);
+    else if (v.radio) h += radioSheet(v.radio);
     return h;
+  }
+  /** Lembar pilihan satu nama (board 10-Import-4k Tentukan, 4r Gabungkan). r = HF.impor.lembarNama(...).radio. */
+  function radioSheet(r) {
+    return '<div class="hf-scrim" data-act="nm-tutup"></div><section class="hf-sheet hf-sheet-flush" role="dialog" aria-label="' + esc(r.title) + '"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span>' +
+      '<div style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 16px;"><div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">' + esc(r.title) + '</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(r.desc) + '</span></div>' +
+      '<div role="radiogroup" aria-label="' + esc(r.aria) + '" style="display: flex; flex-direction: column; gap: 8px;">' + r.opts.map(function (o) {
+        return '<div role="radio" tabindex="0" aria-checked="' + !!o.on + '" data-act="' + r.act + '" data-v="' + esc(o.v) + '" style="display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 16px; border-radius: 12px; border: 1.5px solid ' + (o.on ? 'var(--brand)' : 'var(--line)') + '; background: ' + (o.on ? 'var(--brand-soft)' : 'transparent') + '; cursor: pointer;">' +
+          '<span style="width: 20px; height: 20px; border-radius: 999px; box-sizing: border-box; border: 2px solid ' + (o.on ? 'var(--brand)' : 'var(--line-strong)') + '; display: grid; place-items: center;">' + (o.on ? '<span style="width: 10px; height: 10px; border-radius: 999px; background: var(--brand);"></span>' : '') + '</span>' +
+          '<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">' + esc(o.l) + '</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(o.sub) + '</span></span></div>';
+      }).join('') + '</div>' +
+      (r.what ? '<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-radius: 12px; background: var(--surface-sunken);"><span style="font-size: 13px; line-height: 20px; font-weight: 600;">Yang akan terjadi</span>' + r.what.map(function (t) { return '<span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div style="flex: none; padding: 10px 16px calc(var(--safe-bottom) + 12px); display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); background: var(--surface-raised);"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="nm-lanjut"' + (r.ok ? '' : ' disabled=""') + '>' + esc(r.primary) + '</button><button class="hf-btn hf-btn-ghost hf-btn-block" type="button" data-act="nm-batal">' + esc(r.sec) + '</button></div></section>';
   }
   function eksporBody(X) { return root.HF.eksporLembar.body(X, false); }
   function eksporFoot(X) { return root.HF.eksporLembar.foot(X); }
@@ -116,10 +134,37 @@
     pilih: function () { if (M.on && M.on.pilih) M.on.pilih(ui); else { ui.file = true; ui.toast = ''; } },
     ganti: function () { ui.file = false; if (M.on && M.on.ganti) M.on.ganti(ui); },
     lengkapi: function (i) { ui.sheet = true; ui.toast = ''; ui.fmi = +i; },
-    'fm-close': function () { ui.sheet = false; }, sel: function (v, t) { ui.fmPk = M.last.fm && M.last.fm.pk === 'jenis' ? null : 'jenis'; },
-    opt: function (v, t) { ui.fmv = Object.assign({}, (M.last.fm || {}).v, { jenis: t.getAttribute('data-val'), sat: null }); ui.fmPk = null; },
+    'fm-close': function () { if (ui.nm) ui.nm = null; else ui.sheet = false; },
+    sel: function (v, t) { var k = t.getAttribute('data-key'); if (ui.nm) ui.nm = Object.assign({}, ui.nm, { v: (M.last.fm || {}).v, pk: ui.nm.pk === k ? null : k }); else ui.fmPk = M.last.fm && M.last.fm.pk === k ? null : k; },
+    opt: function (v, t) {
+      if (ui.nm) { var o = {}; o[ui.nm.j === 'A' ? 'rel' : 'jenis'] = t.getAttribute('data-val'); ui.nm = Object.assign({}, ui.nm, { v: Object.assign({}, (M.last.fm || {}).v, o), pk: null }); return; }
+      ui.fmv = Object.assign({}, (M.last.fm || {}).v, { jenis: t.getAttribute('data-val'), sat: null }); ui.fmPk = null;
+    },
     seg: function (v, t) { ui.fmv = Object.assign({}, (M.last.fm || {}).v, { sat: t.getAttribute('data-val') }); },
-    'fm-save': function () { Object.assign(ui, M.last.onFmSave(ui)); }, 'fm-sec': function () { Object.assign(ui, M.last.onFmSec(ui)); },
+    'fm-save': function () { if (ui.nm) return simpanNama(); Object.assign(ui, M.last.onFmSave(ui)); }, 'fm-sec': function () { if (ui.nm) { ui.nm = Object.assign({}, ui.nm, { step: 'tentukan' }); return; } Object.assign(ui, M.last.onFmSec(ui)); },
+    /* Anggota/lokasi yang belum ada (board 4k, 4r, 4s, 4t): ui.nm = lembar terbuka, ui.anggota/ui.lokasi = pilihan per nama. */
+    tentukan: function (j) { ui.toast = ''; ui.nm = { j: j, nama: M.last.namaBerikut(j), step: 'tentukan', pilih: 'tambah' }; },
+    'ubah-nama': function (v) {
+      var j = v.slice(0, 1), nama = v.slice(2), o = opsi(j)[low(nama)] || {};
+      ui.toast = ''; ui.nm = { j: j, nama: nama, step: 'tentukan', pilih: o.gabung ? 'gabung' : (o.tambah ? 'tambah' : 'tambah'), ke: o.gabung || null, v: o.tambah ? (j === 'A' ? { nama: o.tambah.nama, rel: o.tambah.hubungan } : { nama: o.tambah.nama, jenis: o.tambah.jenis }) : null };
+    },
+    'nm-pilih': function (v) { ui.nm = Object.assign({}, ui.nm, { pilih: v }); },
+    'nm-ke': function (v) { ui.nm = Object.assign({}, ui.nm, { ke: v }); },
+    'nm-tutup': function () { ui.nm = null; },
+    'nm-batal': function () { if (ui.nm.step === 'gabung') ui.nm = Object.assign({}, ui.nm, { step: 'tentukan' }); else ui.nm = null; },
+    'nm-lanjut': function () {
+      var nm = ui.nm;
+      if (nm.step === 'gabung') { if (nm.ke) atur(nm.j, nm.nama, { gabung: nm.ke }, '"' + nm.nama + '" digabung · ' + M.last.barisNama(nm.j, nm.nama) + ' baris siap'); return; }
+      if (nm.pilih === 'lewati') { atur(nm.j, nm.nama, { lewati: true }, ''); return; }
+      ui.nm = Object.assign({}, nm, { step: nm.pilih });
+    },
+    'lewati-semua': function () {
+      var h = M.last.hasilPeriksa; if (!h) return;
+      (h.needAnggota || []).forEach(function (x) { opsi('A')[low(x.nama)] = { lewati: true }; });
+      (h.needLokasi || []).forEach(function (x) { opsi('L')[low(x.nama)] = { lewati: true }; });
+      ui.lewati = (ui.lewati || []).concat(h.need.map(function (x) { return low(x.nama); }));
+      ui.toast = ''; ulang();
+    },
     periksa: function () { if (M.on && M.on.periksa) M.on.periksa(ui); }, simpan: function () { if (M.on && M.on.simpan) M.on.simpan(ui); },
     urung: function () { if (M.on && M.on.urung) M.on.urung(ui); }, ulang: function () { if (M.on && M.on.ulang) M.on.ulang(ui); }, kembali: function () { if (M.on && M.on.kembali) M.on.kembali(ui); },
     'ex-go': function () { ui.ex = root.HF.ekspor.aksi(E(), 'ex-go'); kirim(); }, 'ex-retry': function () { ui.ex = root.HF.ekspor.aksi(E(), 'ex-retry'); kirim(); },
@@ -131,6 +176,14 @@
     if (!M.on || !M.on.ekspor) return; // data contoh: berhenti di "Membuat file…" seperti board
     var e = Object.assign({}, ui.ex, { fmt: root.HF.ekspor.vals(M.last.exX, ui.ex).fmt });
     Promise.resolve(M.on.ekspor(e)).then(function (r) { ui.ex = Object.assign({}, ui.ex, { view: 'done', hasil: r }); paint(); }).catch(function () { ui.ex = Object.assign({}, ui.ex, { view: 'fail' }); paint(); });
+  }
+  function low(x) { return String(x || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function opsi(j) { var k = j === 'A' ? 'anggota' : 'lokasi'; ui[k] = Object.assign({}, ui[k]); return ui[k]; }
+  function ulang() { if (M.on && M.on.ulangPeriksa) M.on.ulangPeriksa(ui); }
+  function atur(j, nama, o, toast) { opsi(j)[low(nama)] = o; ui.nm = null; ui.toast = toast; ulang(); }
+  function simpanNama() {
+    var nm = ui.nm, v = (M.last.fm || {}).v || {}, nama = String(v.nama || '').trim() || nm.nama;
+    atur(nm.j, nm.nama, { tambah: nm.j === 'A' ? { nama: nama, hubungan: v.rel } : { nama: nama, jenis: v.jenis } }, nama + ' ditambahkan · ' + M.last.barisNama(nm.j, nm.nama) + ' baris siap');
   }
   function say(t) { ui.toast = t; paint(); clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = ''; paint(); }, 4000); }
 
@@ -146,7 +199,7 @@
       if (!a) return;
       e.preventDefault(); a(t.getAttribute('data-v'), t); paint();
     });
-    root.HF.listen.on(el, 'input', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-in'); if (k) { ui.fmv = Object.assign({}, (M.last.fm || {}).v); ui.fmv[k] = e.target.value; } });
+    root.HF.listen.on(el, 'input', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-in'); if (!k) return; if (ui.nm) { ui.nm.v = Object.assign({}, (M.last.fm || {}).v); ui.nm.v[k] = e.target.value; return; } ui.fmv = Object.assign({}, (M.last.fm || {}).v); ui.fmv[k] = e.target.value; });
   }
   root.HF = root.HF || {};
   root.HF.imporScreen = { mount: mount, refresh: paint, say: say };

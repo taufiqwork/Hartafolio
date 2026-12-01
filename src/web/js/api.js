@@ -104,11 +104,12 @@
       var st = load(), n = new Date(), p2 = function (x) { return ('0' + x).slice(-2); }, now = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate()) + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes());
       st.aset = st.aset || root.HF.catalog.all(); st.transaksi = st.transaksi || []; st.riwayatNilai = st.riwayatNilai || [];
       var h = root.HF.impor.analisis(st, book, opt || {}); if (h.masalah) return fail('Ini bukan template Hartafolio.');
-      var r = root.HF.impor.baris(st, h, { now: now, batch: (opt && opt.batch) || 'DEV' });
+      var r = root.HF.impor.baris(st, h, { now: now, batch: (opt && opt.batch) || 'DEV', opsi: opt || {} });
+      st.anggota = (st.anggota || []).concat(r.anggota); st.lokasi = (st.lokasi || []).concat(r.lokasi);
       st.aset = st.aset.concat(r.aset); st.transaksi = st.transaksi.concat(r.trx); st.riwayatNilai = st.riwayatNilai.concat(r.nilai);
       st.harga = st.harga || { terakhir: {}, kursSeries: [] }; r.harga.forEach(function (x) { st.harga.terakhir[x.aset_id] = x; });
       st.pengaturan.impor_terakhir = (opt && opt.batch) + '|' + now; save();
-      return Promise.resolve({ batch: opt && opt.batch, trx: r.trx.length, nilai: r.nilai.length, aset: r.aset.length, saldoAwal: r.trx.filter(function (t) { return t.jenis === 'Saldo awal'; }).length, gagal: r.gagal });
+      return Promise.resolve({ batch: opt && opt.batch, trx: r.trx.length, nilai: r.nilai.length, aset: r.aset.length, anggota: r.anggota.length, lokasi: r.lokasi.length, saldoAwal: r.trx.filter(function (t) { return t.jenis === 'Saldo awal'; }).length, gagal: r.gagal });
     },
     apiImporUrungkan: function (batch) {
       var st = load(), n = 0; (st.transaksi || []).forEach(function (t) { if (String(t.trx_id).indexOf('-IM' + batch) >= 0 && t.status !== 'dihapus') { t.status = 'dihapus'; n++; } });
