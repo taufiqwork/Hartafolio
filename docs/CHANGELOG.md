@@ -550,3 +550,4 @@
 - **Banner biru "This application was created by a Google Apps Script user"**: dari Google, bukan dari kode kami. Tampil di setiap aplikasi web Apps Script untuk akun Gmail biasa, tidak bisa dimatikan dari kode (hanya hilang bila aplikasi ditanam di halaman lain atau akun Google Workspace). Panduan menjelaskan: ketuk X untuk menutup.
 - **Panduan**: gambar layar aplikasi rusak di artifact karena disisipkan sebagai data base64; kini berkas gambar terpisah. Tautan Buat salinan diisi (Sheet "Hartafolio" Taufiq), nama "Taufiq", kontak dihapus, catatan banner ditambahkan.
 - **Sheet template belum dibagikan** ke publik: unduhan CSV tanpa login ditolak (401). Bagikan sebagai Pelihat, siapa saja dengan link, supaya akun lain bisa Buat salinan.
+- Rilis 6 (tampilan dikunci seperti HP) terbit; template induk di pustaka versi 6.
