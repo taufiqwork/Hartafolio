@@ -3,7 +3,7 @@
 html, body { height: 100%; }
 body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 22px; }
 a { color: var(--brand); }
-.app { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--surface); position: relative; overflow: hidden; }
+.app { --safe-top: max(env(safe-area-inset-top, 0px), 16px); --safe-bottom: env(safe-area-inset-bottom, 0px); display: flex; flex-direction: column; height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--surface); position: relative; overflow: hidden; }
 /* Bingkai board (status bar 47 px, home bar 34 px): hanya untuk perbandingan piksel (tools/pixel menambahkan kelas ini). Di Chrome HP, alamat web dan bilah navigasi sudah di luar halaman, jadi tidak ada area aman yang dipaksakan. */
 /* Menunggu server (sibuk.js): tombol redup dengan putaran kecil, dan garis tipis di tepi atas. */
 [aria-busy="true"] { opacity: .65; cursor: progress; }
@@ -13,6 +13,12 @@ a { color: var(--brand); }
 @keyframes hfSpin { to { transform: rotate(360deg); } }
 @keyframes hfTunggu { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @media (prefers-reduced-motion: reduce) { .hf-tunggu span { animation: none; width: 100%; opacity: .6; } .hf-btn[aria-busy="true"]::after { animation-duration: 2s; } }
+/* Tombol silang toast (toast.js). */
+.hf-toast-x { flex: none; width: 36px; height: 36px; margin: -4px 0 -4px 4px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: .8; cursor: pointer; }
+.hf-toast-x:hover { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+/* Tarik ke bawah di paling atas tidak memuat ulang halaman (perilaku Chrome HP): gulir tidak diteruskan ke halaman atau pembungkus Apps Script. */
+html, body { overscroll-behavior-y: none; }
+.hf-scroll, .app-screen, .app main, .hf-sheet, .ct-main { overscroll-behavior-y: contain; }
 html.bingkai .app { --safe-top: 47px; --safe-bottom: 34px; }
 @media (min-width: 481px) and (max-width: 743px) { .app { border-left: 1px solid var(--line); border-right: 1px solid var(--line); } }
 .app-screen { flex: 1; min-height: 0; overflow-y: auto; padding: calc(var(--space-4) + env(safe-area-inset-top, 0px)) var(--space-4) 28px; display: flex; flex-direction: column; gap: var(--space-6); }

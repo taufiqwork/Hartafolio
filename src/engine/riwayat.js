@@ -46,13 +46,13 @@
     return (PLUS.indexOf(j) >= 0 ? '+' : KURANG.indexOf(j) >= 0 ? MINUS : '') + numStr(x) + (UNIT[satuan] || '');
   }
 
-  /** Label hari. Hari ini dan Kemarin disebut; tanggal lebih dari 120 hari lalu memakai tahun ("20 Mei 2026"). */
+  /** Label hari: selalu dengan tahun supaya tidak tertukar saat berganti tahun ("Hari ini · 9 Nov 2026", "20 Sep 2026"). */
   function dayLabel(tgl, hariIni) {
     var p = tgl.split('-'), a = Date.UTC(+p[0], +p[1] - 1, +p[2]), q = hariIni.split('-'), b = Date.UTC(+q[0], +q[1] - 1, +q[2]);
     var diff = Math.round((b - a) / 86400000), short = +p[2] + ' ' + BLN[+p[1] - 1];
-    if (diff === 0) return 'Hari ini · ' + short;
-    if (diff === 1) return 'Kemarin · ' + short;
-    return diff > 120 || diff < 0 ? short + ' ' + p[0] : short;
+    if (diff === 0) return 'Hari ini · ' + short + ' ' + p[0];
+    if (diff === 1) return 'Kemarin · ' + short + ' ' + p[0];
+    return short + ' ' + p[0];
   }
   function full(tgl) { var p = tgl.split('-'); return +p[2] + ' ' + BLN[+p[1] - 1] + ' ' + p[0]; }
   function bulan(tgl) { var p = tgl.split('-'); return BLN[+p[1] - 1] + ' ' + p[0]; }
@@ -165,7 +165,7 @@
     return {
       kosong: kosong, hasAny: !kosong, days: days, chips: chips, noMatch: !kosong && live.length > 0 && !days.length,
       listView: (ui.view || 'list') === 'list', delView: ui.view === 'del', hasDel: gone.length > 0, delLabel: 'Terhapus (' + gone.length + ')',
-      delRows: gone.map(function (p) { return Object.assign({}, p[0], { d: p[0].delText || 'dihapus hari ini' }); }),
+      delRows: gone.map(function (p) { return Object.assign({}, p[0], { d: p[0].delText || 'dihapus hari ini', tglFull: p[1].full + (p[0].jam ? ' · ' + p[0].jam : '') }); }), // kartu terhapus: anggota · lokasi, tanggal dan jam, jumlah dan nilai (sama dengan kartu biasa)
       sheet: cur ? { id: cur[0].id, edit: cur[0].edit !== false, title: cur[0].j + ' · ' + cur[0].a, q: cur[0].q, ibg: cur[0].ibg, ifg: cur[0].ifg, paths: cur[0].paths, det: detail(cur[0], cur[1]) } : null,
       toast: toast && !cur && (ui.view || 'list') === 'list' ? 'Transaksi dihapus' : null, toastId: toast ? toast[0].id : null,
       scrim: !!ui.fOpen || !!cur

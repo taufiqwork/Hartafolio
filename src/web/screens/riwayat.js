@@ -38,8 +38,9 @@
     if (v.delView) {
       return '<main class="hf-scroll rw-main"><p class="rw-lead">Tidak dihitung dalam total. Pulihkan untuk mengembalikan.</p>' +
         (v.delRows.length ? '<div class="hf-card rw-card rw-del">' + v.delRows.map(function (r) {
-          return '<div class="hf-detail">' + icon(r, 18, 'rw-ico') + '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.j + ' · ' + r.a) + '</span><span class="hf-detail-meta">' + esc(r.mem + ' · ' + r.d) + '</span></div>' +
-            '<button class="hf-btn hf-btn-ghost" type="button" data-act="restore" data-id="' + esc(r.id) + '">Pulihkan</button></div>';
+          return '<div class="hf-detail">' + icon(r, 18, 'rw-ico') + '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.j + ' · ' + r.a) + '</span><span class="hf-detail-meta">' + esc(r.o) + '</span><span class="hf-detail-meta">' + esc(r.tglFull || '') + '</span></div>' +
+            '<div class="hf-detail-figs" style="gap: 4px;"><span class="hf-detail-amount">' + esc(r.q) + '</span>' + (r.v ? '<span class="hf-share">' + esc(r.v) + '</span>' : '') +
+            '<button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" data-act="restore" data-id="' + esc(r.id) + '">Pulihkan</button></div></div>';
         }).join('') + '</div>' : '<p class="rw-note" style="padding: 32px 0;">Tidak ada transaksi terhapus.</p>') + '</main>';
     }
     var h = '<main class="hf-scroll rw-main">';

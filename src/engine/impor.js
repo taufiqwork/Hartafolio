@@ -48,13 +48,20 @@
     ((H().catalog.katalog && H().catalog.katalog()) || []).forEach(function (c) { var k = low(c.simbol), kk = low(lab(c)); if (!aset[k] && !katalog[k]) katalog[k] = c; if (!aset[kk] && !katalog[kk]) katalog[kk] = c; });
     var dariSheet = {};
     if (JA) AS.slice(JA.i + 1).forEach(function (r, k) {
-      if (kosong(r) || /^contoh/i.test(String(r[0]))) return;
+      if (kosong(r) || /^(contoh|petunjuk)/i.test(String(r[0]))) return;
       var nama = String(sel(r, JA, 'Nama') || sel(r, JA, 'Kode')).trim(), kode = String(sel(r, JA, 'Kode') || nama).trim(), jenis = String(sel(r, JA, 'Jenis aset') || sel(r, JA, 'Jenis')).trim();
       var d = { nama: nama, kode: kode, jenis: jenis, sat: String(sel(r, JA, 'Satuan')).trim(), gram: angka(sel(r, JA, 'Gram per satuan')), harga: angka(sel(r, JA, 'Harga manual')), baris: JA.i + k + 2 };
       if (nama && H().schema.ENUM.kelas.indexOf(jenis) >= 0 && d.sat) { dariSheet[low(kode)] = d; dariSheet[low(nama)] = d; hasil.asetSheet.push(d); }
     });
     var refAda = {}; (state.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; }).forEach(function (t) { String(t.bukti || '').split(/\s+/).forEach(function (x) { if (x && !/^https?:/.test(x)) refAda[x] = true; }); });
     var lengkapi = opt.lengkapi || {}, lewati = opt.lewati || [], perlu = {}, kenal = {}, refFile = {};
+    /* Baris tanpa No. referensi yang sama persis dengan transaksi yang sudah ada (tanggal, jenis, anggota, aset, lokasi, jumlah) dianggap sudah diimpor:
+       tanpa ini, mengimpor file yang sama dua kali menggandakan semuanya. Dihitung per kemunculan: 2 baris sama di file dan 1 di Sheet = 1 dilewati, 1 baru. Jam tidak dibandingkan. */
+    function kunciT(t) {
+      var pi = t.jenis === 'Pindah', n = +(+t.jumlah).toFixed(8);
+      return [t.tanggal, t.jenis, t.anggota_id, t.aset_id, t.lokasi_id, n, pi ? (t.anggota_tujuan_id || t.anggota_id) : '', pi ? (t.lokasi_tujuan_id || t.lokasi_id) : ''].join('|');
+    }
+    var sudahAda = {}; (state.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; }).forEach(function (t) { var k = kunciT(t); sudahAda[k] = (sudahAda[k] || 0) + 1; });
     /* Anggota dan lokasi yang belum ada (board 10-Import-4k, 4r, 4s, 4t, 4u): pengguna memilih tambahkan, gabungkan, atau lewati.
        opt.anggota / opt.lokasi = { namaLower: { gabung: id } | { tambah: { nama, hubungan|jenis } } | { lewati: true } }. Id sementara "BARU-A:" / "BARU-L:". */
     var opsi = { A: opt.anggota || {}, L: opt.lokasi || {} }, perluN = { A: {}, L: {} }, selesai = { A: {}, L: {} };
@@ -75,7 +82,7 @@
       if (r.cara) { var s = selesai[jenis][low(n)] = selesai[jenis][low(n)] || { nama: n, cara: r.cara, ke: r.x.nama, baris: [] }; s.baris.push(no); }
     }
     if (JT) T.slice(JT.i + 1).forEach(function (r, k) {
-      if (kosong(r) || /^contoh/i.test(String(r[0]))) return;
+      if (kosong(r) || /^(contoh|petunjuk)/i.test(String(r[0]))) return;
       var no = JT.i + k + 2, out = { baris: no, status: 'ok', err: '' }, g = function (n) { return sel(r, JT, n); };
       var tg = tanggal(g('Tanggal')), j = JENIS.filter(function (x) { return low(x) === low(g('Jenis')); })[0];
       var namaAset = String(g('Aset')).trim(), q = angka(g('Jumlah')), hp = angka(g('Harga per satuan')), by = angka(g('Biaya')), kr = angka(g('Kurs')), ref = String(g('No. referensi') || '').trim();
@@ -115,12 +122,16 @@
       out.t = { tanggal: tg && tg.tgl, jam: tg && tg.jam, jenis: j, anggota_id: m && m.anggota_id, lokasi_id: l && l.lokasi_id, jumlah: q, harga_per_unit: hp === null || isNaN(hp) ? '' : hp, harga_mata_uang: ['IDR', 'USD', 'USDT'].indexOf(String(g('Mata uang')).trim().toUpperCase()) >= 0 ? String(g('Mata uang')).trim().toUpperCase() : (hp === null ? '' : 'IDR'),
         biaya: by === null || isNaN(by) ? '' : by, kurs: kr === null || isNaN(kr) ? '' : kr, catatan: String(g('Catatan') || '').trim(), bukti: ref,
         anggota_tujuan_id: (rka && rka.x && rka.x.anggota_id) || '', lokasi_tujuan_id: (rkl && rkl.x && rkl.x.lokasi_id) || '', bayar: String(g('Dibayar dengan') || '').trim(), lokasiBayar: (lok[low(g('Lokasi bayar'))] || {}).lokasi_id || '' };
+      if (out.status === 'ok' && !ref && out.aset && (out.aset.id || out.aset.katalog) && !/^BARU-/.test(String(out.t.anggota_id) + String(out.t.lokasi_id) + String(out.t.anggota_tujuan_id) + String(out.t.lokasi_tujuan_id))) {
+        var kt = kunciT({ tanggal: out.t.tanggal, jenis: j, anggota_id: out.t.anggota_id, aset_id: out.aset.id || out.aset.katalog, lokasi_id: out.t.lokasi_id, jumlah: q, anggota_tujuan_id: out.t.anggota_tujuan_id, lokasi_tujuan_id: out.t.lokasi_tujuan_id });
+        if (sudahAda[kt] > 0) { sudahAda[kt]--; out.status = 'dupe'; out.err = j + ' ' + namaAset + ' · ' + out.t.tanggal + ' · ' + q; out.kol = 'Baris sama'; out.alasan = 'Transaksi yang sama persis sudah ada (tanggal, jenis, anggota, aset, lokasi, jumlah).'; out.cara = 'Dilewati supaya tidak tercatat dua kali. Bila memang transaksi lain, isi No. referensi yang berbeda.'; }
+      }
       if (out.status === 'ok' && j === 'Pindah' && !out.t.anggota_tujuan_id && !out.t.lokasi_tujuan_id) gagal('Pindah butuh Ke anggota atau Ke lokasi.', 'Ke anggota / Ke lokasi', 'Kosong, padahal jenisnya Pindah.', 'Isi salah satunya.');
       hasil.trx.push(out);
     });
     var bulanAda = {}; (state.snapshot || []).forEach(function (r) { bulanAda[String(r.periode)] = true; }); (state.riwayatNilai || []).forEach(function (r) { bulanAda[String(r.tanggal).slice(0, 7)] = true; });
     if (JN) NB.slice(JN.i + 1).forEach(function (r, k) {
-      if (kosong(r) || /^contoh/i.test(String(r[0]))) return;
+      if (kosong(r) || /^(contoh|petunjuk)/i.test(String(r[0]))) return;
       var b = sel(r, JN, 'Bulan'), t = tanggal(typeof b === 'string' && /^\d{4}-\d{1,2}$/.test(b.trim()) ? b.trim() + '-01' : b), v = angka(sel(r, JN, 'Total (IDR)')), o = { baris: JN.i + k + 2, status: 'ok', err: '' };
       if (!t) { o.status = 'skip'; o.err = 'bulan tidak dikenali ("' + b + '"). Tulis seperti 2025-05.'; o.kol = 'Bulan'; o.alasan = 'Tidak terbaca: "' + b + '".'; o.cara = 'Tulis seperti 2025-05.'; }
       else if (v === null || isNaN(v) || v < 0) { o.status = 'skip'; o.err = 'total bukan angka ("' + sel(r, JN, 'Total (IDR)') + '").'; o.kol = 'Total'; o.alasan = 'Bukan angka: "' + sel(r, JN, 'Total (IDR)') + '".'; o.cara = 'Tulis angkanya saja, tanpa Rp.'; }

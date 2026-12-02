@@ -115,10 +115,10 @@
   function lewatCards(v) {
     var L = v.lew, ok = v.legend[0].n, h = '', teks = function (t) { return '<span style="font-size: 14px; line-height: 22px; color: var(--ink-muted);">' + esc(t) + '</span>'; };
     if (L.mode === 'ganda') {
-      h += CARD('Sudah ada di Sheet · ' + L.n + ' baris', HEAD('Sudah ada di Sheet · ' + L.n + ' baris', 'No. referensi sama dengan transaksi yang sudah tersimpan, jadi dianggap file yang pernah diimpor. Tidak dicatat dua kali.') +
+      h += CARD('Sudah ada di Sheet · ' + L.n + ' baris', HEAD('Sudah ada di Sheet · ' + L.n + ' baris', 'No. referensi sama, atau tanggal, jenis, anggota, aset, lokasi, dan jumlahnya sama persis, dengan transaksi yang sudah tersimpan. Dianggap file yang pernah diimpor, jadi tidak dicatat dua kali.') +
         '<div style="display: flex; flex-direction: column; gap: 8px;">' + L.contohGanda.map(function (r) { return '<div style="' + LR + '"><span style="font-weight: 600;">' + esc(r.r) + '</span><span style="color: var(--ink-muted);">' + esc(r.t) + '</span></div>'; }).join('') +
         (L.n > 2 ? '<span class="caption" style="color: var(--ink-muted);">Dan ' + (L.n - 2) + ' baris lainnya.</span>' : '') + '</div>');
-      return h + CARD('Yang akan disimpan · ' + ok + ' baris', HEAD('Yang akan disimpan · ' + ok + ' baris', 'Baris tanpa No. referensi tidak bisa dicocokkan, jadi dianggap baru. Periksa tanggal dan jumlahnya sebelum menyimpan.'));
+      return h + CARD('Yang akan disimpan · ' + ok + ' baris', HEAD('Yang akan disimpan · ' + ok + ' baris', 'Yang belum ada di Sheet akan disimpan. Periksa tanggal dan jumlahnya sebelum menyimpan.'));
     }
     h += CARD('Dilewati · ' + L.n + ' baris', HEAD('Dilewati · ' + L.n + ' baris', L.mode === 'sama' ? 'Semua baris punya masalah yang sama.' : 'Tidak ikut disimpan. Perbaiki di template lalu import lagi, atau terima dan lanjut.') +
       (L.mode === 'sama' ? '<div style="display: flex; flex-direction: column; gap: 8px;"><div style="' + LR + '"><span style="font-weight: 600;">' + L.n + ' baris</span><span style="color: var(--ink-muted);">' + esc(L.sama) + '</span></div></div>' :
