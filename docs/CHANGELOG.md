@@ -543,3 +543,4 @@
 ## 2 Des 2026 · Panduan bergambar dan kotak "Sheet siap"
 - **Panduan memasang** (`docs/panduan/panduan-pasang.html`, juga artifact privat): tujuh langkah dengan gambar tiruan tampilan Google (halaman Buat salinan, menu Hartafolio, empat layar izin, menu Ekstensi, editor Apps Script, kotak Deployment baru dan URL, menu Chrome HP) dan layar aplikasi asli (Setup, Beranda, Alat). Gambar Google adalah ilustrasi buatan, bukan tangkapan layar; nama tombol Google belum dicocokkan dengan akun berbahasa Indonesia sungguhan (Ticon cek saat uji akun baru). Dua isian `[...]` (tautan Buat salinan, kontak) diisi sebelum dikirim.
 - **Menu Hartafolio › Siapkan sheet** sebelumnya diam saja (hanya tab bermunculan). Kini memakai `siapkanSheetMenu` yang menampilkan kotak "Sheet siap" berisi jumlah tab. Perlu rilis berikutnya dan template induk dipasang ulang.
+- Rilis 5 (kotak Sheet siap) terbit; template induk dipasang ulang ke pustaka versi 5 (2 Des 2026).

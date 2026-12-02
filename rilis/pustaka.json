@@ -1,14 +1,10 @@
 {
   "simbol": "HartafolioInti",
   "libraryId": "17oOQ1_N2B_IFQyRAO9nEdD1WiHf4t4HGCdE8TjGRxzUcf15hALhrfv2S",
-  "version": 4,
+  "version": 5,
   "tanggal": "2026-12-02",
   "catatan": [
-    "Tombol yang sedang diproses kini berputar dan tidak bisa diketuk dua kali",
-    "Lembar bisa digeser ke bawah atau ditutup dengan tombol Kembali di HP",
-    "Import: template punya kalender dan petunjuk tiap kolom, file yang sama tidak lagi tercatat dua kali",
-    "Riwayat: tanggal memakai tahun, rincian menampilkan Waktu, kartu Terhapus lebih jelas",
-    "Hasil Export bisa dibuka dan dibagikan lewat Google Drive"
+    "Menu Hartafolio › Siapkan sheet kini memberi tahu bila sudah selesai"
   ],
   "infoUrl": "https://script.google.com/macros/s/AKfycbw0SJjrPxNclwxpleUp1P8r-v4QDeCGEdGdkY3CCSawD4Hgo-_Yrf_TcWGvTxBTImbe/exec",
   "infoScriptId": "1BfMAO1zGVzt5jgIlU_XQNrD28XYtAkF4_yit4VNYlMVLGK2H2aIytKnW",
