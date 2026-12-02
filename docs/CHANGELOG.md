@@ -538,3 +538,4 @@
 - Pustaka HartafolioInti versi 4 dirilis (`npm run rilis`) dengan lima catatan untuk keluarga; Hartafolio Rilis menjawab versi 4. Versi 3 hanya uji alur pembaruan.
 - `docs/PANDUAN_KLIEN.md`: catatan untuk Ticon diperbarui (jalur pembaruan dan layar Alat sudah ada).
 - **Belum (butuh Ticon)**: bagikan library sebagai Pelihat; buat Sheet kosong "Hartafolio", kirim Script ID, lalu template induk dipasang ke versi 4; uji pasang dari akun Google baru mengikuti panduan.
+- **Template induk**: `npm run template -- <ScriptID>` (`tools/template.mjs`) memasang salinan tipis (pustaka versi bernomor dari `rilis/pustaka.json`, bukan mode pengembangan) ke skrip Sheet "Hartafolio". Dijalankan 2 Des 2026 ke Sheet kosong Ticon: terkirim, pustaka versi 4. Belum diperiksa di Google (menu Hartafolio muncul? library bisa dimuat dari akun lain?). Setelah rilis berikutnya, jalankan lagi perintah ini agar template memakai versi terbaru.
