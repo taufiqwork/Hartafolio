@@ -9,7 +9,8 @@
     "dev": "node tools/build.mjs && python3 -m http.server 8080 -d dist",
     "pixel": "node tools/pixel/run.mjs",
     "push": "node tools/push.mjs",
-    "rilis": "node tools/rilis.mjs"
+    "rilis": "node tools/rilis.mjs",
+    "template": "node tools/template.mjs"
   },
   "devDependencies": {
     "@google/clasp": "^3.4.1"
