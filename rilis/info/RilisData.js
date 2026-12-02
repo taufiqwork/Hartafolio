@@ -1,1 +1,1 @@
-var RILIS = {"versi":3,"tanggal":"2026-12-01","catatan":["Uji alur pembaruan (tidak ada perubahan untuk pengguna)"]};
+var RILIS = {"versi":4,"tanggal":"2026-12-02","catatan":["Tombol yang sedang diproses kini berputar dan tidak bisa diketuk dua kali","Lembar bisa digeser ke bawah atau ditutup dengan tombol Kembali di HP","Import: template punya kalender dan petunjuk tiap kolom, file yang sama tidak lagi tercatat dua kali","Riwayat: tanggal memakai tahun, rincian menampilkan Waktu, kartu Terhapus lebih jelas","Hasil Export bisa dibuka dan dibagikan lewat Google Drive"]};
