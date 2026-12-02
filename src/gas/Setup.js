@@ -3,25 +3,6 @@
  * Aman dijalankan berulang: tidak menimpa data, hanya melengkapi yang belum ada.
  */
 
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Hartafolio')
-    .addItem('Siapkan sheet', 'siapkanSheetMenu')
-    .addItem('Periksa struktur', 'periksaStruktur')
-    .addItem('Perbaiki header', 'perbaikiHeader')
-    .addItem('Rapikan biaya Pindah', 'rapikanBiayaPindah')
-    .addItem('Izinkan Google Drive', 'izinkanDrive')
-    .addSeparator()
-    .addItem('Nyalakan cadangan mingguan', 'cadanganNyalakan')
-    .addItem('Matikan cadangan mingguan', 'cadanganMatikan')
-    .addItem('Cadangkan sekarang', 'cadanganSekarang')
-    .addSeparator()
-    .addItem('Nyalakan harga otomatis', 'hargaNyalakan')
-    .addItem('Matikan harga otomatis', 'hargaMatikan')
-    .addItem('Perbarui harga sekarang', 'hargaSekarang')
-    .addItem('Rapikan tab Harga sekarang', 'hargaPadatkanSekarang')
-    .addToUi();
-}
-
 /** Pintu menu Hartafolio › Siapkan sheet: menjalankan setupHartafolio lalu memberi tahu pengguna (tanpa ini tidak ada tanda apa pun selain tab yang bermunculan). */
 function siapkanSheetMenu() {
   var laporan = setupHartafolio(), n = SpreadsheetApp.getActiveSpreadsheet().getSheets().length;

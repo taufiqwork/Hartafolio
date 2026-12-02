@@ -555,3 +555,8 @@
 ## 2 Des 2026 · Uji pasang dari akun baru: temuan pertama (Ticon)
 - **Temuan**: di HP, setelah Buat salinan, Google menawarkan aplikasi Sheets; di aplikasi itu menu Hartafolio tidak terlihat dan editor Apps Script tidak ada. Jadi pemasangan (menu Hartafolio, Deploy, cadangan) **wajib dari komputer**; HP hanya untuk pintasan dan pemakaian harian. Pembaruan aplikasi juga dari komputer.
 - **Panduan**: kotak peringatan di awal (pasang dari komputer), gambar halaman Buat salinan diganti mirip aslinya (Copy document, peringatan kuning, Make a copy / View Apps Script file), baris baru di tabel masalah untuk kasus HP. Pemakaian "Situs desktop" Chrome di HP sebagai cadangan belum diuji, jadi belum ditulis.
+
+## 2 Des 2026 · Uji pasang dari akun baru: HP dengan Situs desktop, menu lambat (Ticon)
+- **HP**: pemasangan ternyata bisa dari Chrome HP bila "Situs desktop" (Desktop site) dinyalakan **sebelum** membuka tautan salinan (diuji Ticon). Panduan: bagian baru "Pasang dari HP", gambar menu Chrome, catatan matikan lagi sesudahnya, dan catatan bahwa menu Hartafolio di layar sempit bisa tersembunyi di balik "…".
+- **Menu Hartafolio muncul paling akhir dan lama**: `onOpen` di salinan dulu diteruskan ke library, jadi library (semua kode) dimuat dulu baru menu dibuat. Kini menu dibuat langsung di `Salinan.js` (butirnya disalin otomatis dari `src/gas/Menu.js` oleh `tools/build.mjs`; fungsi tiap butir tetap diteruskan ke library saat diklik). Uji menjaga kedua daftar tetap sama. BELUM TERVERIFIKASI seberapa cepat di Google: Sheets tetap menjalankan pemicu setelah halaman terbuka, jadi tetap ada jeda; panduan meminta pembaca menunggu sampai 30 detik.
+- Panduan: butir menu "Rapikan tab Harga sekarang" ditambahkan di gambar.

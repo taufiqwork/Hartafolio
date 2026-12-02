@@ -710,3 +710,17 @@ test('menu Siapkan sheet (siapkanSheetMenu): menjalankan setup lalu memberi tahu
   g.run('siapkanSheetMenu()');
   assert.equal(pesan.length, 1); assert.equal(pesan[0][0], 'Sheet siap'); assert.match(pesan[0][1], /11 tab/);
 });
+
+test('menu Hartafolio: tiap butir menunjuk fungsi yang ada di library, dan Salinan.js (hasil build) membuat menu yang sama langsung', () => {
+  const dir = path.join(__dirname, '..', 'src', 'gas');
+  const sumber = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+  const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(dir, 'Menu.js'), 'utf8') + '\nthis.__M = HF_MENU;', ctx);
+  const butir = ctx.__M.filter(Boolean); assert.ok(butir.length >= 10);
+  for (const [teks, fn] of butir) { assert.ok(teks, 'butir tanpa teks'); assert.match(sumber, new RegExp('^function ' + fn + '\\(', 'm'), fn + ' tidak ada di src/gas'); }
+  const pasang = (kode) => { const out = []; const c = vm.createContext({ SpreadsheetApp: { getUi: () => ({ createMenu: (n) => { out.push(['menu', n]); const m = { addItem: (t, f) => (out.push([t, f]), m), addSeparator: () => (out.push('-'), m), addToUi: () => m }; return m; } }) } });
+    vm.runInContext(kode + '\nonOpen();', c); return out; };
+  const lib = pasang(fs.readFileSync(path.join(dir, 'Menu.js'), 'utf8'));
+  assert.equal(lib[0][1], 'Hartafolio'); assert.equal(lib.filter((x) => x === '-').length, 2);
+  const salinan = path.join(__dirname, '..', 'dist-salinan', 'Salinan.js');
+  if (fs.existsSync(salinan)) assert.deepEqual(pasang(fs.readFileSync(salinan, 'utf8').replace(/HartafolioInti\./g, 'X.').replace(/^function (?!onOpen)\w+\(.*\n/gm, '')), lib);
+});
