@@ -1,1 +1,1 @@
-var RILIS = {"versi":6,"tanggal":"2026-12-02","catatan":["Tampilan di tablet dan komputer kini sama seperti di HP"]};
+var RILIS = {"versi":7,"tanggal":"2026-12-02","catatan":["Menu Hartafolio di Sheet kini muncul lebih cepat"]};
