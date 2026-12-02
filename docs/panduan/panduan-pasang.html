@@ -120,14 +120,20 @@ footer { color: var(--muted); font-size: 14px; }
 <header>
   <h1>Memasang Hartafolio di Google Anda</h1>
   <p class="lead">Panduan langkah demi langkah dengan gambar. Setelah selesai, data keluarga Anda tersimpan di Google Sheet milik Anda sendiri, dan Hartafolio bisa dibuka dari HP seperti aplikasi.</p>
-  <div class="meta"><span class="pill">Sekitar 15 menit</span><span class="pill">Di komputer, kecuali langkah 5 (HP)</span></div>
+  <div class="meta"><span class="pill">Sekitar 15 menit</span><span class="pill">Wajib di komputer, kecuali langkah 5 (HP)</span></div>
 </header>
+
+<section class="box warn" aria-label="Penting: pakai komputer">
+  <h3>Penting: pasang dari komputer atau laptop, bukan dari HP</h3>
+  <p>Aplikasi Google Sheets di HP tidak menampilkan menu Hartafolio dan tidak punya editor Apps Script, jadi langkah 2, 3, dan 6 tidak bisa dilakukan di sana. Bila Anda menerima tautan lewat WhatsApp, kirim dulu ke komputer (misalnya ke email sendiri). Hanya langkah 5 yang dikerjakan di HP. Memperbarui aplikasi nanti juga dari komputer.</p>
+  <p>Tidak punya komputer? Pinjam laptop orang rumah atau kantor selama 15 menit. Cukup Chrome dan akun Google Anda.</p>
+</section>
 
 <section class="box gold" aria-label="Sebelum mulai">
   <h3>Sebelum mulai, siapkan</h3>
   <ul>
     <li>Satu akun Google (Gmail). Semua data tersimpan di Google Drive akun ini. Pembuat aplikasi tidak bisa membukanya.</li>
-    <li>Komputer atau laptop dengan Chrome, dan HP untuk langkah 5. Langkah di komputer jauh lebih mudah di layar besar.</li>
+    <li>Komputer atau laptop dengan Chrome, dan HP untuk langkah 5.</li>
     <li>Tautan <b>Buat salinan</b> dari Taufiq: <a class="url" href="https://docs.google.com/spreadsheets/d/1A-IExj_B-JtRj89TOG6GU9XM_APvRC6QHIlm2D1babk/copy">https://docs.google.com/spreadsheets/d/1A-IExj_B-JtRj89TOG6GU9XM_APvRC6QHIlm2D1babk/copy</a></li>
   </ul>
   <p>Gambar di panduan ini adalah ilustrasi. Tampilan Google bisa sedikit berbeda menurut bahasa akun dan versinya, tetapi nama tombol dan urutannya sama.</p>
@@ -137,24 +143,26 @@ footer { color: var(--muted); font-size: 14px; }
 <section class="step" id="langkah-1">
   <header><span class="num">1</span><div><h2>Buat salinan Sheet</h2><p>Sheet ini wadah data Anda. Anda cukup menyalinnya sekali.</p></div></header>
   <div class="steps">
-    <div class="sub"><b class="k">a</b><p>Buka tautan Buat salinan dari Taufiq di Chrome. Bila diminta, masuk dengan akun Google Anda.</p></div>
-    <div class="sub"><b class="k">b</b><p>Klik <span class="btn">Buat salinan</span>. Nama bawaannya boleh diubah, misalnya jadi "Hartafolio Keluarga".</p></div>
+    <div class="sub"><b class="k">a</b><p>Di <b>komputer</b>, buka tautan Buat salinan dari Taufiq di Chrome. Google meminta Anda masuk dengan akun Google Anda. Masuklah, lalu halaman di bawah ini muncul.</p></div>
+    <div class="sub"><b class="k">b</b><p>Klik <span class="btn">Make a copy</span> (di akun berbahasa Indonesia: <b>Buat salinan</b>). Jangan klik "View Apps Script file".</p></div>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Halaman Buat salinan dokumen dengan kolom Nama, Folder, dan tombol Buat salinan">
+    <div class="shot" role="img" aria-label="Halaman Copy document dengan peringatan Apps Script ikut disalin dan tombol Make a copy">
       <div class="chrome"><i></i><i></i><i></i><span class="addr">docs.google.com/spreadsheets/d/…/copy</span></div>
-      <div style="background:#f8f9fa;padding:8px 0 20px">
-        <div class="dlg" style="max-width:380px">
-          <h4>Buat salinan dokumen</h4>
-          <div><div class="flab">Nama</div><div class="field">Salinan dari Hartafolio</div></div>
-          <div><div class="flab">Folder</div><div class="field">Drive Saya</div></div>
-          <div style="display:flex;gap:8px;align-items:center"><span style="width:14px;height:14px;border:2px solid #5f6368;border-radius:2px;display:inline-block"></span><span>Bagikan dengan orang yang sama</span></div>
-          <div class="acts"><span class="gbtn t">Batal</span><span class="gbtn p gbtn red">Buat salinan</span></div>
-        </div>
+      <div style="background:#fff;padding:28px 24px 32px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:10px"><span class="gico" style="height:24px;width:30px;border-radius:5px"></span><span style="font-size:20px;color:#5f6368">Google Sheets</span></div>
+        <div style="font-size:30px;line-height:1.2;color:#202124;margin-top:6px">Copy document</div>
+        <div style="background:#f4c542;border-radius:4px;padding:10px 14px;display:flex;gap:10px;align-items:center;color:#202124"><span style="font-weight:700">▲</span><span>The attached Apps Script file and functionality will also be copied</span></div>
+        <div style="font-size:16px;color:#202124">Would you like to make a copy of<br><b style="font-weight:500">Hartafolio</b>?</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="gbtn p gbtn red" style="border-radius:4px">Make a copy</span><span class="gbtn" style="background:#f1f3f4;border:1px solid #dadce0;color:#3c4043">View Apps Script file</span></div>
       </div>
     </div>
-    <figcaption>Jangan centang "Bagikan dengan orang yang sama". Data keluarga sebaiknya hanya Anda yang bisa membuka.</figcaption>
+    <figcaption>Tampilan sama di laptop dan HP. Tulisannya bisa berbahasa Inggris seperti ini atau Indonesia. Peringatan kuning itu normal: Apps Script ikut disalin karena di situlah Hartafolio bekerja.</figcaption>
   </figure>
+  <div class="steps">
+    <div class="sub"><b class="k">c</b><p>Sheet baru langsung terbuka dengan nama "Copy of Hartafolio" atau "Salinan dari Hartafolio". Namanya boleh diganti kapan saja.</p></div>
+  </div>
+  <div class="box warn"><p><b>Terbuka di HP dan diminta memakai aplikasi Sheets?</b> Berhenti di sini. Di aplikasi Sheets HP, menu Hartafolio tidak terlihat dan tidak ada yang bisa dipasang. Buka Sheet yang sama dari komputer: <b>docs.google.com/spreadsheets</b>, pilih "Copy of Hartafolio" di daftar.</p></div>
   <div class="box ok"><p><b>Hasilnya:</b> Sheet baru muncul di Google Drive Anda, dan langsung terbuka di layar.</p></div>
 </section>
 
@@ -408,7 +416,7 @@ footer { color: var(--muted); font-size: 14px; }
 
 <section class="step" id="perbarui">
   <header><div style="grid-column:1/-1"><h2>Memperbarui aplikasi (sekitar 1 menit, lebih mudah di komputer)</h2></div></header>
-  <p>Perbaikan dan fitur baru dirilis dari satu tempat. Data di Sheet Anda tidak berubah. Di aplikasi, <b>Alat › Pembaruan aplikasi</b> menunjukkan bila ada versi baru, lengkap dengan isinya.</p>
+  <p>Perbaikan dan fitur baru dirilis dari satu tempat. Data di Sheet Anda tidak berubah. Langkah ini dikerjakan <b>dari komputer</b>. Di aplikasi, <b>Alat › Pembaruan aplikasi</b> menunjukkan bila ada versi baru, lengkap dengan isinya.</p>
   <div class="steps">
     <div class="sub"><b class="k">1</b><p>Di Pembaruan aplikasi, ketuk <b>Buka editor skrip</b>. Editor Apps Script terbuka.</p></div>
     <div class="sub"><b class="k">2</b><p>Di menu kiri, klik <b>HartafolioInti</b> di bagian <b>Library</b>. Pilih nomor versi yang disebut aplikasi, lalu <b>Simpan</b>.</p></div>
@@ -431,6 +439,7 @@ footer { color: var(--muted); font-size: 14px; }
 <section class="step" id="masalah">
   <header><div style="grid-column:1/-1"><h2>Bila ada masalah</h2></div></header>
   <div class="tw"><table><thead><tr><th>Yang terlihat</th><th>Yang dilakukan</th></tr></thead><tbody>
+    <tr><td>Di HP: diminta memakai aplikasi Sheets, dan tidak ada menu Hartafolio</td><td>Normal. Pemasangan harus dari komputer (langkah 1 sampai 4 dan 6). HP baru dipakai di langkah 5 dan untuk memakai aplikasinya sehari-hari.</td></tr>
     <tr><td>Banner biru "This application was created by a Google Apps Script user"</td><td>Normal. Itu pemberitahuan Google untuk semua aplikasi Apps Script, dan tidak bisa dimatikan. Ketuk <b>X</b> untuk menutupnya.</td></tr>
     <tr><td>Menu Hartafolio tidak muncul di Sheet</td><td>Muat ulang halaman (F5) dan tunggu 10 detik. Pastikan Anda membuka Sheet salinan Anda, bukan tautan dari Taufiq.</td></tr>
     <tr><td>"Authorization is required" atau layar izin muncul lagi</td><td>Buka Sheet, klik menu Hartafolio apa saja, dan setujui izinnya. Lalu buka lagi URL aplikasi.</td></tr>

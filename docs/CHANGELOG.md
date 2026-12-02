@@ -551,3 +551,7 @@
 - **Panduan**: gambar layar aplikasi rusak di artifact karena disisipkan sebagai data base64; kini berkas gambar terpisah. Tautan Buat salinan diisi (Sheet "Hartafolio" Taufiq), nama "Taufiq", kontak dihapus, catatan banner ditambahkan.
 - **Sheet template belum dibagikan** ke publik: unduhan CSV tanpa login ditolak (401). Bagikan sebagai Pelihat, siapa saja dengan link, supaya akun lain bisa Buat salinan.
 - Rilis 6 (tampilan dikunci seperti HP) terbit; template induk di pustaka versi 6.
+
+## 2 Des 2026 · Uji pasang dari akun baru: temuan pertama (Ticon)
+- **Temuan**: di HP, setelah Buat salinan, Google menawarkan aplikasi Sheets; di aplikasi itu menu Hartafolio tidak terlihat dan editor Apps Script tidak ada. Jadi pemasangan (menu Hartafolio, Deploy, cadangan) **wajib dari komputer**; HP hanya untuk pintasan dan pemakaian harian. Pembaruan aplikasi juga dari komputer.
+- **Panduan**: kotak peringatan di awal (pasang dari komputer), gambar halaman Buat salinan diganti mirip aslinya (Copy document, peringatan kuning, Make a copy / View Apps Script file), baris baru di tabel masalah untuk kasus HP. Pemakaian "Situs desktop" Chrome di HP sebagai cadangan belum diuji, jadi belum ditulis.
