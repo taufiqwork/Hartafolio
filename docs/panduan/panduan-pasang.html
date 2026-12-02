@@ -120,13 +120,34 @@ footer { color: var(--muted); font-size: 14px; }
 <header>
   <h1>Memasang Hartafolio di Google Anda</h1>
   <p class="lead">Panduan langkah demi langkah dengan gambar. Setelah selesai, data keluarga Anda tersimpan di Google Sheet milik Anda sendiri, dan Hartafolio bisa dibuka dari HP seperti aplikasi.</p>
-  <div class="meta"><span class="pill">Sekitar 15 menit</span><span class="pill">Wajib di komputer, kecuali langkah 5 (HP)</span></div>
+  <div class="meta"><span class="pill">Sekitar 15 menit</span><span class="pill">Paling mudah di komputer</span><span class="pill">Bisa dari HP dengan "Situs desktop"</span></div>
 </header>
 
-<section class="box warn" aria-label="Penting: pakai komputer">
-  <h3>Penting: pasang dari komputer atau laptop, bukan dari HP</h3>
-  <p>Aplikasi Google Sheets di HP tidak menampilkan menu Hartafolio dan tidak punya editor Apps Script, jadi langkah 2, 3, dan 6 tidak bisa dilakukan di sana. Bila Anda menerima tautan lewat WhatsApp, kirim dulu ke komputer (misalnya ke email sendiri). Hanya langkah 5 yang dikerjakan di HP. Memperbarui aplikasi nanti juga dari komputer.</p>
-  <p>Tidak punya komputer? Pinjam laptop orang rumah atau kantor selama 15 menit. Cukup Chrome dan akun Google Anda.</p>
+<section class="box warn" aria-label="Penting: komputer atau Situs desktop">
+  <h3>Penting: pasang dari komputer, atau dari HP dengan "Situs desktop"</h3>
+  <p>Aplikasi Google Sheets di HP tidak menampilkan menu Hartafolio dan tidak punya editor Apps Script. Ada dua cara yang berhasil:</p>
+  <ul>
+    <li><b>Komputer atau laptop (disarankan).</b> Layar lebar, semua tombol terlihat jelas.</li>
+    <li><b>HP dengan Chrome, mode "Situs desktop".</b> Nyalakan <b>sebelum</b> membuka tautan salinan. Cara dan gambarnya ada di bawah. Layar kecil, jadi tombol dan menu lebih sulit ditekan.</li>
+  </ul>
+  <p>Bila tautan datang lewat WhatsApp, buka di Chrome (bukan di dalam WhatsApp). Memperbarui aplikasi nanti juga paling mudah dari komputer.</p>
+</section>
+
+<section class="step" id="situs-desktop" aria-label="Situs desktop di HP">
+  <header><div style="grid-column:1/-1"><h2>Pasang dari HP: nyalakan "Situs desktop" dulu</h2><p>Lewati bagian ini bila Anda memakai komputer.</p></div></header>
+  <div class="steps">
+    <div class="sub"><b class="k">1</b><p>Buka <b>Chrome</b> di HP. Ketuk titik tiga di pojok kanan atas, lalu centang <b>Situs desktop</b> (Desktop site).</p></div>
+    <div class="sub"><b class="k">2</b><p>Baru setelah itu buka tautan Buat salinan dari Taufiq. Bila Anda membukanya lebih dulu dan Google menawarkan aplikasi Sheets, tutup, nyalakan Situs desktop, lalu buka tautan lagi.</p></div>
+    <div class="sub"><b class="k">3</b><p>Sheet terbuka seperti di komputer, hanya lebih kecil. Cubit layar untuk memperbesar bagian yang perlu ditekan.</p></div>
+  </div>
+  <figure>
+    <div class="phone-ui" role="img" aria-label="Menu Chrome di HP dengan Situs desktop dicentang">
+      <div class="pt"><span class="addr">docs.google.com/spreadsheets/…</span><span>⋮</span></div>
+      <div class="cmenu"><div>Riwayat</div><div>Download</div><div>Bookmark</div><div>Tab terbaru</div><hr><div>Bagikan…</div><div>Cari di halaman</div><div>Terjemahkan…</div><div>Pasang dan buat pintasan</div><div class="hl" style="display:flex;justify-content:space-between"><span>Situs desktop</span><span style="color:#1a73e8;font-weight:700">☑</span></div></div>
+    </div>
+    <figcaption>Menu Chrome di HP (di HP berbahasa Inggris: Desktop site). Tanda centang harus menyala.</figcaption>
+  </figure>
+  <div class="box gold"><p>Setelah semua selesai, <b>matikan lagi</b> Situs desktop supaya situs lain di HP tampil biasa. Aplikasi Hartafolio sendiri tidak terpengaruh.</p></div>
 </section>
 
 <section class="box gold" aria-label="Sebelum mulai">
@@ -162,7 +183,7 @@ footer { color: var(--muted); font-size: 14px; }
   <div class="steps">
     <div class="sub"><b class="k">c</b><p>Sheet baru langsung terbuka dengan nama "Copy of Hartafolio" atau "Salinan dari Hartafolio". Namanya boleh diganti kapan saja.</p></div>
   </div>
-  <div class="box warn"><p><b>Terbuka di HP dan diminta memakai aplikasi Sheets?</b> Berhenti di sini. Di aplikasi Sheets HP, menu Hartafolio tidak terlihat dan tidak ada yang bisa dipasang. Buka Sheet yang sama dari komputer: <b>docs.google.com/spreadsheets</b>, pilih "Copy of Hartafolio" di daftar.</p></div>
+  <div class="box warn"><p><b>Di HP diminta memakai aplikasi Sheets ("Edit with the Sheets app")?</b> Jangan lanjut di sana: menu Hartafolio tidak terlihat di aplikasi itu. Nyalakan <b>Situs desktop</b> di Chrome (lihat bagian di atas) lalu buka tautan lagi, atau pakai komputer.</p></div>
   <div class="box ok"><p><b>Hasilnya:</b> Sheet baru muncul di Google Drive Anda, dan langsung terbuka di layar.</p></div>
 </section>
 
@@ -170,7 +191,7 @@ footer { color: var(--muted); font-size: 14px; }
 <section class="step" id="langkah-2">
   <header><span class="num">2</span><div><h2>Siapkan Sheet</h2><p>Hartafolio membuat tab-tab yang dibutuhkannya. Pertama kali, Google meminta izin Anda.</p></div></header>
   <div class="steps">
-    <div class="sub"><b class="k">a</b><p>Di Sheet yang terbuka, lihat menu paling atas. Di paling kanan ada menu baru bernama <b>Hartafolio</b>. Bila belum ada, tunggu sebentar atau muat ulang halaman (F5).</p></div>
+    <div class="sub"><b class="k">a</b><p>Di Sheet yang terbuka, lihat menu paling atas. Di paling kanan ada menu baru bernama <b>Hartafolio</b>. <b>Menu ini muncul paling akhir</b>, sekitar 5 sampai 30 detik sesudah Sheet terbuka. Tunggu dulu, jangan buru-buru muat ulang. Bila setelah satu menit belum ada, muat ulang halaman sekali (F5).</p></div>
     <div class="sub"><b class="k">b</b><p>Klik <b>Hartafolio</b>, lalu klik <b>Siapkan sheet</b>.</p></div>
   </div>
   <figure>
@@ -181,14 +202,14 @@ footer { color: var(--muted); font-size: 14px; }
         <div class="drop" style="top:28px;right:8px">
           <div class="hl">Siapkan sheet</div><div>Periksa struktur</div><div>Perbaiki header</div><div>Rapikan biaya Pindah</div><div>Izinkan Google Drive</div><hr>
           <div>Nyalakan cadangan mingguan</div><div>Matikan cadangan mingguan</div><div>Cadangkan sekarang</div><hr>
-          <div>Nyalakan harga otomatis</div><div>Matikan harga otomatis</div><div>Perbarui harga sekarang</div>
+          <div>Nyalakan harga otomatis</div><div>Matikan harga otomatis</div><div>Perbarui harga sekarang</div><div>Rapikan tab Harga sekarang</div>
         </div>
       </div>
       <div class="grid" style="margin-top:0"><div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div><div class="h">D</div><div class="h">E</div><div class="h">F</div>
         <div class="h">1</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">2</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">3</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">4</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">5</div><div></div><div></div><div></div><div></div><div></div><div></div></div>
       <div style="height:210px;background:#fff"></div><div class="tabs"><span class="on">Sheet1</span></div>
     </div>
-    <figcaption>Menu Hartafolio ada di paling kanan deretan menu. Sebelum Siapkan sheet, Sheet masih kosong dengan satu tab.</figcaption>
+    <figcaption>Menu Hartafolio ada di paling kanan deretan menu. Sebelum Siapkan sheet, Sheet masih kosong dengan satu tab. Di layar sempit (HP), menu paling kanan bisa tersembunyi di balik tulisan <b>…</b> (tiga titik): ketuk itu untuk melihat Hartafolio, atau putar HP ke mendatar.</figcaption>
   </figure>
   <h3>Layar izin dari Google (muncul sekali saja)</h3>
   <p>Google akan bertanya apakah Anda mengizinkan Hartafolio bekerja di Sheet Anda. Ini normal. Ikuti empat layar ini berurutan:</p>
@@ -375,7 +396,7 @@ footer { color: var(--muted); font-size: 14px; }
     <div class="shot" role="img" aria-label="Menu Hartafolio dengan Nyalakan cadangan mingguan disorot, dan kotak pemberitahuan">
       <div class="gtop"><span class="gico"></span><span class="gtitle">Salinan dari Hartafolio</span><span class="gshare">Bagikan</span></div>
       <div class="menubar"><span>File</span><span>Edit</span><span>Tampilan</span><span>Sisipkan</span><span>Format</span><span>Data</span><span>Alat</span><span>Ekstensi</span><span>Bantuan</span><span class="hf on">Hartafolio</span>
-        <div class="drop" style="top:28px;right:8px"><div>Siapkan sheet</div><div>Periksa struktur</div><div>Perbaiki header</div><div>Rapikan biaya Pindah</div><div>Izinkan Google Drive</div><hr><div class="hl">Nyalakan cadangan mingguan</div><div>Matikan cadangan mingguan</div><div>Cadangkan sekarang</div><hr><div>Nyalakan harga otomatis</div><div>Matikan harga otomatis</div><div>Perbarui harga sekarang</div></div>
+        <div class="drop" style="top:28px;right:8px"><div>Siapkan sheet</div><div>Periksa struktur</div><div>Perbaiki header</div><div>Rapikan biaya Pindah</div><div>Izinkan Google Drive</div><hr><div class="hl">Nyalakan cadangan mingguan</div><div>Matikan cadangan mingguan</div><div>Cadangkan sekarang</div><hr><div>Nyalakan harga otomatis</div><div>Matikan harga otomatis</div><div>Perbarui harga sekarang</div><div>Rapikan tab Harga sekarang</div></div>
       </div>
       <div style="min-height:340px;background:#f8f9fa"><div class="dlg" style="max-width:320px;margin:12px auto"><p>Cadangan mingguan menyala: setiap Minggu sekitar pukul 03.00. Cadangan pertama sudah dibuat.</p><div class="acts"><span class="gbtn p">OK</span></div></div></div>
     </div>
@@ -439,9 +460,9 @@ footer { color: var(--muted); font-size: 14px; }
 <section class="step" id="masalah">
   <header><div style="grid-column:1/-1"><h2>Bila ada masalah</h2></div></header>
   <div class="tw"><table><thead><tr><th>Yang terlihat</th><th>Yang dilakukan</th></tr></thead><tbody>
-    <tr><td>Di HP: diminta memakai aplikasi Sheets, dan tidak ada menu Hartafolio</td><td>Normal. Pemasangan harus dari komputer (langkah 1 sampai 4 dan 6). HP baru dipakai di langkah 5 dan untuk memakai aplikasinya sehari-hari.</td></tr>
+    <tr><td>Di HP: diminta memakai aplikasi Sheets, dan tidak ada menu Hartafolio</td><td>Normal untuk aplikasi Sheets. Nyalakan <b>Situs desktop</b> di Chrome sebelum membuka tautan salinan, atau pasang dari komputer.</td></tr>
     <tr><td>Banner biru "This application was created by a Google Apps Script user"</td><td>Normal. Itu pemberitahuan Google untuk semua aplikasi Apps Script, dan tidak bisa dimatikan. Ketuk <b>X</b> untuk menutupnya.</td></tr>
-    <tr><td>Menu Hartafolio tidak muncul di Sheet</td><td>Muat ulang halaman (F5) dan tunggu 10 detik. Pastikan Anda membuka Sheet salinan Anda, bukan tautan dari Taufiq.</td></tr>
+    <tr><td>Menu Hartafolio tidak muncul di Sheet</td><td>Menu ini muncul paling akhir, bisa sampai 30 detik. Tunggu dulu, lalu muat ulang sekali bila perlu. Di layar sempit, cari tulisan <b>…</b> di ujung kanan menu dan ketuk. Pastikan Anda membuka Sheet salinan Anda, bukan tautan dari Taufiq.</td></tr>
     <tr><td>"Authorization is required" atau layar izin muncul lagi</td><td>Buka Sheet, klik menu Hartafolio apa saja, dan setujui izinnya. Lalu buka lagi URL aplikasi.</td></tr>
     <tr><td>Aplikasi menulis "Tidak tersambung" atau layar putih lama</td><td>Periksa internet, ketuk <b>Coba lagi</b>. Bila berulang, buka Sheet untuk memastikan tidak terhapus atau dipindah.</td></tr>
     <tr><td>Foto belum terunggah</td><td>Transaksi sudah tersimpan. Ketuk <b>Coba lagi</b>, atau lampirkan lagi lewat Ubah.</td></tr>

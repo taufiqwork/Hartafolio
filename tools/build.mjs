@@ -59,10 +59,19 @@ console.log('dist/ siap:', readdirSync(out).join(', '));
   const nama = [];
   for (const f of readdirSync(join(root, 'src/gas'))) if (f.endsWith('.js')) for (const m of read('src/gas/' + f).matchAll(/^function ([A-Za-z][A-Za-z0-9]*)\s*\(/gm)) if (!m[1].endsWith('_') && !nama.includes(m[1])) nama.push(m[1]);
   const S = pustaka.simbol;
+  // Menu Hartafolio dibuat langsung di salinan (butirnya disalin dari src/gas/Menu.js): onOpen yang diteruskan ke pustaka membuat menu muncul paling akhir.
+  const daftarMenu = /var HF_MENU = (\[[\s\S]*?\n\]);/.exec(read('src/gas/Menu.js'));
+  if (!daftarMenu) throw new Error('HF_MENU tidak ditemukan di src/gas/Menu.js');
+  const menuKode = `var HF_MENU = ${daftarMenu[1]};
+function onOpen(e) {
+  var menu = SpreadsheetApp.getUi().createMenu('Hartafolio');
+  HF_MENU.forEach(function (b) { if (b) menu.addItem(b[0], b[1]); else menu.addSeparator(); });
+  menu.addToUi();
+}`;
   const kode = `/* Hartafolio · salinan keluarga. Seluruh kode ada di pustaka ${S} (menu kiri Pustaka, versi yang dipilih).
    Berkas ini dibuat otomatis oleh tools/build.mjs; jangan diubah. Pemicu, menu, dan google.script.run memanggil nama-nama di sini. */
 function doGet(e) { return ${S}.doGet(e); }
-function onOpen(e) { return ${S}.onOpen(e); }
+${menuKode}
 ` + nama.filter((n) => n !== 'doGet' && n !== 'onOpen').map((n) => `function ${n}() { return ${S}.${n}.apply(null, arguments); }`).join('\n') + '\n';
   writeFileSync(join(salinan, 'Salinan.js'), kode);
   const man = JSON.parse(read('src/gas/appsscript.json'));
