@@ -703,3 +703,10 @@ test('apiBerkasSimpan (Buka file dan Bagikan): file export masuk folder "Hartafo
   assert.throws(() => g.run(`apiBerkasSimpan('QUJD', 'x.exe', 'application/x-msdownload')`), /tidak didukung/);
   assert.throws(() => g.run(`apiBerkasSimpan('', 'x.csv', 'text/csv')`), /terlalu besar/);
 });
+
+test('menu Siapkan sheet (siapkanSheetMenu): menjalankan setup lalu memberi tahu jumlah tab', () => {
+  const g = boot(); const pesan = [];
+  g.ctx.SpreadsheetApp.getUi = () => ({ alert: (...a) => pesan.push(a), ButtonSet: { OK: 'OK' } });
+  g.run('siapkanSheetMenu()');
+  assert.equal(pesan.length, 1); assert.equal(pesan[0][0], 'Sheet siap'); assert.match(pesan[0][1], /11 tab/);
+});

@@ -5,7 +5,7 @@
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Hartafolio')
-    .addItem('Siapkan sheet', 'setupHartafolio')
+    .addItem('Siapkan sheet', 'siapkanSheetMenu')
     .addItem('Periksa struktur', 'periksaStruktur')
     .addItem('Perbaiki header', 'perbaikiHeader')
     .addItem('Rapikan biaya Pindah', 'rapikanBiayaPindah')
@@ -20,6 +20,13 @@ function onOpen() {
     .addItem('Perbarui harga sekarang', 'hargaSekarang')
     .addItem('Rapikan tab Harga sekarang', 'hargaPadatkanSekarang')
     .addToUi();
+}
+
+/** Pintu menu Hartafolio › Siapkan sheet: menjalankan setupHartafolio lalu memberi tahu pengguna (tanpa ini tidak ada tanda apa pun selain tab yang bermunculan). */
+function siapkanSheetMenu() {
+  var laporan = setupHartafolio(), n = SpreadsheetApp.getActiveSpreadsheet().getSheets().length;
+  SpreadsheetApp.getUi().alert('Sheet siap', 'Hartafolio sudah menyiapkan ' + n + ' tab di Sheet ini (Anggota, Lokasi, Aset, Transaksi, dan lainnya). Langkah berikutnya: terbitkan aplikasi web seperti di panduan.' + (laporan.length && laporan[0] !== 'Struktur sudah lengkap' ? '\n\n' + laporan.join('\n') : ''), SpreadsheetApp.getUi().ButtonSet.OK);
+  return laporan;
 }
 
 function setupHartafolio() {
