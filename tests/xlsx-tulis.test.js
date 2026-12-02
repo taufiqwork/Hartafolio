@@ -30,7 +30,7 @@ test('template .xlsx: sheet tersembunyi, dropdown boleh nama lain, judul wajib h
   const wb = f['xl/workbook.xml'];
   assert.match(wb, /name="Daftar" sheetId="8" state="hidden"/); assert.match(wb, /name="Transaksi" sheetId="2" r:id/);
   const trx = f['xl/worksheets/sheet2.xml'];
-  assert.match(trx, /<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="C2:C1000"><formula1>'Anggota'!\$A\$2:\$A\$200<\/formula1>/);
+  assert.match(trx, /<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="C3:C1000"><formula1>'Anggota'!\$A\$2:\$A\$200<\/formula1>/);
   assert.match(trx, /<c r="A1" s="2" t="inlineStr"><is><t xml:space="preserve">Tanggal<\/t>/); // wajib
   assert.match(trx, /<c r="G1" s="1" t="inlineStr">/); // judul biasa, tebal
   assert.match(trx, /state="frozen"/);
@@ -43,13 +43,13 @@ test('template .xlsx: kolom Tanggal berformat tanggal dengan validasi tanggal, k
     anggota: [{ anggota_id: 'PM-001', nama: 'Azlan', is_pengelola: true, aktif: true }], lokasi: [{ lokasi_id: 'LK-001', nama: 'Brankas', aktif: true }] };
   const blob = await H.xlsxTulis.xlsx(H.berkas.template(s, 'Azlan', '1 Des 2026'));
   const f = await isi(H, blob);
-  assert.match(f['xl/styles.xml'], /numFmtId="164" formatCode="yyyy-mm-dd"/); assert.match(f['xl/styles.xml'], /cellXfs count="9"/);
+  assert.match(f['xl/styles.xml'], /numFmtId="164" formatCode="yyyy-mm-dd"/); assert.match(f['xl/styles.xml'], /cellXfs count="10"/);
   const trx = f['xl/worksheets/sheet2.xml'];
   assert.match(trx, /<col min="1" max="1" width="\d+" customWidth="1" style="4"\/>/); // Tanggal
-  assert.match(trx, /<c r="A2" s="4"\/>/); assert.match(trx, /<c r="E500" s="6"\/>/); assert.match(trx, /<c r="I2" s="7"\/>/); // Jumlah/Harga: 6, Biaya/Kurs: 7
-  assert.match(trx, /<dataValidation type="date" operator="greaterThan" errorStyle="warning" allowBlank="1" showErrorMessage="1" errorTitle="Tanggal"[^>]*sqref="A2:A1000"><formula1>36526<\/formula1>/);
-  assert.match(trx, /<dataValidation type="decimal" operator="greaterThanOrEqual"[^>]*sqref="E2:E1000">/); assert.match(trx, /sqref="J2:J1000">/);
-  assert.match(f['xl/worksheets/sheet4.xml'], /<c r="A2" s="5"\/>/); // Nilai bulanan: Bulan yyyy-mm
+  assert.match(trx, /<c r="A3" s="4"\/>/); assert.match(trx, /<c r="E500" s="6"\/>/); assert.match(trx, /<c r="I3" s="7"\/>/); assert.ok(!/<c r="A2" s="4"/.test(trx)); assert.match(trx, /<c r="A2" s="9" t="inlineStr"><is><t xml:space="preserve">Petunjuk: pilih dari kalender/); // Jumlah/Harga: 6, Biaya/Kurs: 7
+  assert.match(trx, /<dataValidation type="date" operator="greaterThan" errorStyle="warning" allowBlank="1" showErrorMessage="1" errorTitle="Tanggal"[^>]*sqref="A3:A1000"><formula1>36526<\/formula1>/);
+  assert.match(trx, /<dataValidation type="decimal" operator="greaterThanOrEqual"[^>]*sqref="E3:E1000">/); assert.match(trx, /sqref="J3:J1000">/);
+  assert.match(f['xl/worksheets/sheet4.xml'], /<c r="A3" s="5"\/>/); // Nilai bulanan: Bulan yyyy-mm
   // Isi kalender (nomor seri Excel) terbaca sebagai tanggal dan jam oleh Import (pembaca xlsx mengubah sel kosong berformat jadi '', jadi bukan baris).
   assert.equal(H.impor.tanggal(45744.6).tgl, '2025-03-28'); assert.equal(H.impor.tanggal(45744.6).jam, '14:24'); assert.equal(H.impor.tanggal(45744).jam, '');
 });

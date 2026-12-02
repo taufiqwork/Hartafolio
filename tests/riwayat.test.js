@@ -14,9 +14,9 @@ test('format baris: tanda, satuan, label hari', () => {
   assert.equal(R.qtext('Keluar', 15.3, 'gram'), '−15,3 g');
   assert.equal(R.qtext('Jual', 1, 'lot'), '−1 lot');
   assert.equal(R.qtext('Pindah', 0.002, 'koin'), '0,002');
-  assert.equal(R.dayLabel('2026-11-09', '2026-11-09'), 'Hari ini · 9 Nov');
-  assert.equal(R.dayLabel('2026-11-08', '2026-11-09'), 'Kemarin · 8 Nov');
-  assert.equal(R.dayLabel('2026-09-20', '2026-11-09'), '20 Sep');
+  assert.equal(R.dayLabel('2026-11-09', '2026-11-09'), 'Hari ini · 9 Nov 2026');
+  assert.equal(R.dayLabel('2026-11-08', '2026-11-09'), 'Kemarin · 8 Nov 2026');
+  assert.equal(R.dayLabel('2026-09-20', '2026-11-09'), '20 Sep 2026');
   assert.equal(R.dayLabel('2026-05-20', '2026-11-09'), '20 Mei 2026');
   assert.equal(R.ringkas(1560000), 'Rp 1,56 jt'); assert.equal(R.ringkas(980000), 'Rp 0,98 jt'); assert.equal(R.ringkas(11900000), 'Rp 11,9 jt'); assert.equal(R.ringkas(7560000000), 'Rp 7,56 M');
 });
@@ -27,7 +27,7 @@ test('fromState: Beli, Pindah anggota dan lokasi, terbaru di atas, nilai dari ha
     T({ trx_id: 'b', tanggal: '2026-11-03', jenis: 'Pindah', aset_id: 'AS-PAXG', jumlah: 0.0225, anggota_tujuan_id: 'PM-002' }),
     T({ trx_id: 'c', tanggal: '2026-11-03', jam: '10:00', jenis: 'Pindah', aset_id: 'AS-BTC', jumlah: 0.002, lokasi_tujuan_id: 'LK-002' }),
     T({ trx_id: 'x', tanggal: '2026-11-04', jenis: 'Keluar', aset_id: 'AS-EMAS', jumlah: 1, status: 'dihapus' })]), { hariIni: '2026-11-09' });
-  assert.deepEqual(d.days.map((x) => x.d), ['4 Nov', '3 Nov', '2 Nov']);
+  assert.deepEqual(d.days.map((x) => x.d), ['4 Nov 2026', '3 Nov 2026', '2 Nov 2026']);
   const rows = d.days[1].rows;
   assert.equal(rows[0].j + '|' + rows[0].mem + '|' + rows[0].loc, 'Pindah lokasi|Azlan|Binance → Bybit'); // jam 10.00 lebih baru
   assert.equal(rows[1].j + '|' + rows[1].mem, 'Pindah anggota|Azlan → Yumna');

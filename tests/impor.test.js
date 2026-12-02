@@ -119,3 +119,27 @@ test('Dilewati: kartu ringkas, rincian, CSV, dan teks Yang akan disimpan (board 
   const d = H.impor.analisis(s, { sheets: { Transaksi: [HEAD].concat([1, 2, 3, 4].map((i) => R('2025-05-0' + i, 'Masuk', 'Azlan', 'USDT', 1, 'Binance', '', '', '', '', '', '', '', '', '', 'REF-LAMA'))) } }, {});
   assert.equal(H.impor.lewatView(d).mode, 'ganda');
 });
+
+test('Import file yang sama dua kali: baris tanpa No. referensi yang sama persis dengan transaksi yang ada dilewati (per kemunculan); beda jumlah, tanggal, atau No. referensi tetap baru', () => {
+  const H = E(), s = state(H);
+  const mk = (...rows) => ({ sheets: { Transaksi: [HEAD].concat(rows) } });
+  const sama = R('2025-01-01', 'Masuk', 'Azlan', 'USDT', 100, 'Binance'); // = TX-1 di state (Masuk 100 USDT, Azlan, Binance)
+  let h = H.impor.analisis(s, mk(sama), {});
+  assert.deepEqual(J(h.trx.map((x) => x.status)), ['dupe']); assert.equal(h.trx[0].kol, 'Baris sama'); assert.match(h.trx[0].alasan, /sama persis/);
+  h = H.impor.analisis(s, mk(R('2025-01-01', 'Masuk', 'Azlan', 'USDT', 101, 'Binance'), R('2025-01-02', 'Masuk', 'Azlan', 'USDT', 100, 'Binance')), {});
+  assert.deepEqual(J(h.trx.map((x) => x.status)), ['ok', 'ok']); // beda jumlah, beda tanggal
+  h = H.impor.analisis(s, mk(R('2025-01-01', 'Masuk', 'Azlan', 'USDT', 100, 'Binance', '', '', '', '', '', '', '', '', '', 'REF-BARU')), {});
+  assert.deepEqual(J(h.trx.map((x) => x.status)), ['ok']); // No. referensi baru = identitas sendiri
+  h = H.impor.analisis(s, mk(sama, sama), {});
+  assert.deepEqual(J(h.trx.map((x) => x.status)), ['dupe', 'ok']); // 1 di Sheet, 2 di file
+  const hapus = Object.assign({}, s, { transaksi: s.transaksi.map((t) => Object.assign({}, t, { status: 'dihapus' })) });
+  h = H.impor.analisis(hapus, mk(sama), {});
+  assert.deepEqual(J(h.trx.map((x) => x.status)), ['ok']); // yang sudah dihapus (mis. diurungkan) tidak dihitung
+});
+
+test('Baris petunjuk di bawah judul kolom template (diawali "Petunjuk") dilewati Import, bukan baris galat', () => {
+  const H = E(), s = state(H);
+  const pet = HEAD.map((x, i) => (i ? 'Opsional ' + x : 'Petunjuk: pilih dari kalender'));
+  const h = H.impor.analisis(s, { sheets: { Transaksi: [HEAD, pet, R('2025-02-01', 'Masuk', 'Azlan', 'USDT', 5, 'Binance')], 'Nilai bulanan': [['Bulan', 'Total (IDR)'], ['Petunjuk: pilih satu tanggal', 'Total harta'], ['2025-05', 1000]] } }, {});
+  assert.equal(h.trx.length, 1); assert.equal(h.nilai.length, 1); assert.equal(h.n.skip, 0);
+});

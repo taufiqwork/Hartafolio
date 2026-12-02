@@ -94,7 +94,7 @@ export const riwayatFrames = [
   RWF('hapus', 'detail', '05-Riwayat-2b-Detail', `document.querySelector('.hf-btn-danger').click();`, [0, 150, 400]),
   RWF('pilih-filter', 'filter', '05-Riwayat-2a-Filter', `document.querySelectorAll('.hf-select-opt')[1].click();`, [0, 150, 400])
 ];
-export const riwayat = [RW('', 'default'), RW('-2a-Filter', 'filter'), RW('-2b-Detail', 'detail', UBAH), RW('-2c-Terhapus', 'terhapus'), RW('-2d-Kosong', 'kosong'), RW('-2e-Daftar-Terhapus', 'daftar-terhapus'),
+export const riwayat = [RW('', 'default'), RW('-2a-Filter', 'filter'), RW('-2b-Detail', 'detail', UBAH), RW('-2c-Terhapus', 'terhapus'), RW('-2d-Kosong', 'kosong'), RW('-2e-Daftar-Terhapus', 'daftar-terhapus', { deviasi: [{ box: [16, 215, 360, 260], alasan: 'Kartu terhapus kini memuat jumlah, nilai, tanggal-jam, dan lokasi (permintaan Ticon 2 Des); board menunggu diperbarui' }] }),
   RW('-2f-Tersimpan', 'tersimpan'), RW('-2g-Diubah', 'diubah'), RW('-2h-Detail-Zakat', 'detail-zakat', UBAH), RW('-2i-Detail-Pinjamkan', 'detail-pinjam', UBAH), RW('-2j-Detail-Cicilan', 'detail-cicilan', UBAH),
   RW('-2k-Detail-Pelunasan', 'detail-lunas', UBAH), RW('-2l-Detail-Pindah', 'detail-pindah', UBAH)];
 
@@ -196,7 +196,7 @@ export const impor = [['', 'belum'], ['-2k-Template', 'template'], ['-2a-File-Di
   ['-4g-File-Kosong', 'file-kosong'], ['-4h-Bukan-Template', 'bukan-template'], ['-4i-Tidak-Terbaca', 'tidak-terbaca'],
   ['-4j-Banyak-Dilengkapi', 'banyak'], ['-4k-Anggota-Tak-Dikenal', 'tentukan'], ['-4r-Gabungkan-Anggota', 'gabung'], ['-4s-Sudah-Digabung', 'digabung'], ['-4t-Tambah-Anggota', 'tambah-anggota'], ['-4u-Lokasi-Tak-Dikenal', 'tentukan-lokasi'],
   ['-4l-Baris-Dilewati', 'dilewati'], ['-4m-Rincian-Dilewati', 'rincian'], ['-4n-Tidak-Ada-Yang-Siap', 'tidak-siap'], ['-4o-Gagal-Simpan', 'gagal-simpan'], ['-4p-Konfirmasi-Keluar', 'keluar'], ['-4q-Sudah-Ada', 'sudah-ada']]
-  .map(([id, m]) => ({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }));
+  .map(([id, m]) => Object.assign({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }, id === '-4q-Sudah-Ada' ? { deviasi: [{ box: [16, 480, 360, 300], alasan: 'Teks kartu Sudah ada memuat pencocokan isi baris (bukan hanya No. referensi); board menunggu diperbarui' }] } : {}));
 
 
 // Alat › Google Sheet (17-Google-Sheet*): satu board per keadaan `mulai`.
