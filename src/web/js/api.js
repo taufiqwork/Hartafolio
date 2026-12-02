@@ -114,7 +114,7 @@
     apiImporUrungkan: function (batch) {
       var st = load(), n = 0; (st.transaksi || []).forEach(function (t) { if (String(t.trx_id).indexOf('-IM' + batch) >= 0 && t.status !== 'dihapus') { t.status = 'dihapus'; n++; } });
       var m = (st.riwayatNilai || []).filter(function (r) { return r.anggota_id === 'IMPOR-' + batch; }).length; st.riwayatNilai = (st.riwayatNilai || []).filter(function (r) { return r.anggota_id !== 'IMPOR-' + batch; });
-      var waktu = String((st.pengaturan || {}).impor_terakhir || '').split('|')[1]; var pakai = function (k1, k2, v) { return (st.transaksi || []).some(function (t) { return t.status !== 'dihapus' && (t[k1] === v || t[k2] === v); }); };
+      var waktu = String((st.pengaturan || {}).impor_terakhir || '').split('|')[1]; st.pengaturan = st.pengaturan || {}; st.pengaturan.impor_batal = String(st.pengaturan.impor_batal || '').split(',').filter(Boolean).concat([batch]).join(','); var pakai = function (k1, k2, v) { return (st.transaksi || []).some(function (t) { return t.status !== 'dihapus' && (t[k1] === v || t[k2] === v); }); };
       (st.anggota || []).forEach(function (a) { if (a.dibuat_pada === waktu && !a.is_pengelola && !pakai('anggota_id', 'anggota_tujuan_id', a.anggota_id)) a.aktif = false; });
       (st.lokasi || []).forEach(function (l) { if (l.dibuat_pada === waktu && !pakai('lokasi_id', 'lokasi_tujuan_id', l.lokasi_id)) l.aktif = false; });
       save(); return Promise.resolve({ batch: batch, baris: n + m });

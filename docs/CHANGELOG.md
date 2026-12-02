@@ -528,3 +528,8 @@
 - **Riwayat**: label hari selalu bertahun ("Hari ini · 9 Nov 2026", "4 Nov 2026").
 - Uji: 186 lulus. Piksel: semua lulus; dua skenario memakai pengecualian tertulis (Riwayat 2e dan Import 4q) sampai mockup diperbarui.
 - **Mockup yang MENUNGGU diubah (jangan lupa)**: (1) 05-Riwayat-2e-Daftar-Terhapus (dan 2c bila memuat kartu terhapus): kartu terhapus baru; (2) semua board 05-Riwayat*: label hari bertahun; (3) semua board yang menampilkan toast: tombol silang; (4) 10-Import-4q: teks kartu Sudah ada dan Yang akan disimpan; (5) template 10-Import-Template*: baris petunjuk dan langkah Petunjuk 4 dan 5 baru; (6) tepi atas HP (area aman 16 px) hanya perilaku, board memakai bingkai 47 px.
+
+## 2 Des 2026 · Terhapus ditata ulang, petunjuk Aset, Urungkan (Ticon)
+- **Kartu Terhapus** ditata ulang supaya sejajar: bagian atas sama dengan kartu Riwayat biasa (ikon, nama, anggota · lokasi di kiri; jumlah dan nilai di kanan, rata kanan), baris bawah: tanggal dan jam di kiri sejajar dengan teks di atasnya, **Pulihkan** di kanan, selalu di tempat yang sama di tiap kartu. Board 05-Riwayat-2e tetap menunggu diperbarui (pengecualian piksel tertulis).
+- **Petunjuk kolom Aset**: "Tidak dibaca" membingungkan. Diganti "Boleh dikosongkan: Import tidak memakai kolom ini" (Mata uang harga, Sumber harga; kolom itu ada supaya susunannya sama dengan export Data lengkap).
+- **Urungkan import** kini juga menyembunyikan baris-barisnya dari Terhapus (dicocokkan lewat catatan batal di Pengaturan), jadi tidak bisa dipulihkan lagi. Transaksi lain yang dihapus tetap ada di Terhapus. Uji: 187 lulus.

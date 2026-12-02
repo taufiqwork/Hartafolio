@@ -11,7 +11,7 @@
     'Opsional untuk Masuk, Keluar, Pindah. Harga per 1 satuan, dalam Mata uang di kolom H', 'Opsional: IDR (bila kosong), USD, atau USDT', 'Opsional. Biaya transaksi, dalam satuan aset yang sama dengan Jumlah (bukan rupiah)', 'Wajib bila Mata uang bukan IDR: berapa rupiah untuk 1 USD atau 1 USDT',
     'Opsional. Aset yang dipakai membayar Beli, mis. USDT', 'Opsional. Tempat aset pembayar tadi disimpan', 'Hanya untuk jenis Pindah: anggota tujuan', 'Hanya untuk jenis Pindah: lokasi tujuan', 'Opsional. Catatan bebas',
     'Opsional. Nomor transaksi atau nota. Mencegah dobel bila file ini diimpor lagi'];
-  var PET_ASET = ['Petunjuk: singkatan aset, mis. EMAS-P', 'Nama aset persis seperti di sheet Transaksi', 'Pilih dari daftar', 'Pilih dari daftar', 'Hanya untuk Emas atau Perak yang satuannya bukan gram: berat gram per 1 satuan', 'Tidak dibaca. Harga manual selalu dalam rupiah', 'Tidak dibaca', 'Opsional. Rupiah per 1 satuan'];
+  var PET_ASET = ['Petunjuk: singkatan aset, mis. EMAS-P', 'Nama aset persis seperti di sheet Transaksi', 'Pilih dari daftar', 'Pilih dari daftar', 'Hanya untuk Emas atau Perak yang satuannya bukan gram: berat gram per 1 satuan', 'Boleh dikosongkan: Import tidak memakai kolom ini. Harga manual selalu dalam rupiah', 'Boleh dikosongkan: Import tidak memakai kolom ini', 'Opsional. Rupiah per 1 satuan'];
   var PET_NILAI = ['Petunjuk: pilih satu tanggal di bulan itu (hanya bulannya yang dibaca)', 'Total harta bulan itu dalam rupiah, angka saja'];
   var ASET = ['Kode', 'Nama', 'Jenis aset', 'Satuan', 'Gram per satuan', 'Mata uang harga', 'Sumber harga', 'Harga manual'];
   var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
