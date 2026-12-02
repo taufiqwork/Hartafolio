@@ -1,6 +1,6 @@
 # Panduan Hartafolio untuk keluarga
 
-> **Status draf (27 Nov 2026).** Langkah di bawah mengikuti aplikasi seperti yang ada sekarang. Belum diuji dari awal di akun Google yang baru. Tulisan di dalam tanda kurung siku `[...]` diisi Ticon sebelum panduan dikirim. Nama tombol Google bisa sedikit berbeda menurut bahasa akun Anda.
+> **Status draf (diperbarui 2 Des 2026).** Langkah di bawah mengikuti aplikasi seperti yang ada sekarang. Belum diuji dari awal di akun Google yang baru. Tulisan di dalam tanda kurung siku `[...]` diisi Ticon sebelum panduan dikirim. Nama tombol Google bisa sedikit berbeda menurut bahasa akun Anda.
 
 Hartafolio mencatat emas, perak, crypto, saham, dan uang keluarga Anda di satu tempat. Datanya disimpan di Google Sheet milik Anda sendiri. Tidak ada orang lain yang bisa membukanya, termasuk pembuat aplikasi.
 
@@ -92,9 +92,9 @@ Pertanyaan lain: `[kontak Ticon]`.
 
 1. Isi dua tempat `[...]`: tautan Buat salinan, kontak.
 2. **Belum diuji dari akun baru:** semua langkah Bagian 1, terutama nama tombol Google, peringatan "belum diverifikasi", dan apakah layar izin Drive hanya meminta berkas yang dibuat aplikasi (`drive.file`). Uji sekali di satu akun Google yang belum pernah dipakai.
-3. **Pembaruan aplikasi belum ada jalurnya.** CLAUDE.md menyebut library pusat, tetapi kode sekarang satu proyek. Setiap salinan harus di-deploy ulang dengan kode baru (clasp ke tiap salinan, atau tempel manual). Putuskan sebelum serah terima.
+3. **Pembaruan aplikasi sudah ada jalurnya** (Bagian 4 di bawah, diuji di Google dari versi 2 ke 3). Sebelum keluarga pertama: bagikan library "Hartafolio Inti (pustaka)" (Pelihat, siapa saja dengan link) dan buat template induk yang memakai library versi terbaru.
 4. **Cadangan belum diuji di Google:** menyalin Sheet, memindah ke folder, dan membuang yang lama memakai izin sempit; bila Google menolak, salinan tetap tersimpan di Drive utama dan ada catatan di Pengaturan.
-5. Aplikasi belum punya layar Alat, jadi pengaturan cadangan hanya lewat menu Sheet.
+5. Pengaturan cadangan ada di menu Sheet; layar Alat sudah ada di aplikasi (Import/Export, Google Sheet, Pembaruan aplikasi, dan lain-lain).
 
 ---
 

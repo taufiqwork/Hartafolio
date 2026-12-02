@@ -533,3 +533,8 @@
 - **Kartu Terhapus** ditata ulang supaya sejajar: bagian atas sama dengan kartu Riwayat biasa (ikon, nama, anggota · lokasi di kiri; jumlah dan nilai di kanan, rata kanan), baris bawah: tanggal dan jam di kiri sejajar dengan teks di atasnya, **Pulihkan** di kanan, selalu di tempat yang sama di tiap kartu. Board 05-Riwayat-2e tetap menunggu diperbarui (pengecualian piksel tertulis).
 - **Petunjuk kolom Aset**: "Tidak dibaca" membingungkan. Diganti "Boleh dikosongkan: Import tidak memakai kolom ini" (Mata uang harga, Sumber harga; kolom itu ada supaya susunannya sama dengan export Data lengkap).
 - **Urungkan import** kini juga menyembunyikan baris-barisnya dari Terhapus (dicocokkan lewat catatan batal di Pengaturan), jadi tidak bisa dipulihkan lagi. Transaksi lain yang dihapus tetap ada di Terhapus. Uji: 187 lulus.
+
+## 2 Des 2026 · Rilis 4 (tahap 2 serah terima)
+- Pustaka HartafolioInti versi 4 dirilis (`npm run rilis`) dengan lima catatan untuk keluarga; Hartafolio Rilis menjawab versi 4. Versi 3 hanya uji alur pembaruan.
+- `docs/PANDUAN_KLIEN.md`: catatan untuk Ticon diperbarui (jalur pembaruan dan layar Alat sudah ada).
+- **Belum (butuh Ticon)**: bagikan library sebagai Pelihat; buat Sheet kosong "Hartafolio", kirim Script ID, lalu template induk dipasang ke versi 4; uji pasang dari akun Google baru mengikuti panduan.
