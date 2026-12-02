@@ -114,6 +114,24 @@ footer { color: var(--muted); font-size: 14px; }
 .cmenu hr { border: 0; border-top: 1px solid #e8eaed; margin: 4px 0; }
 .scrap { background: #fff; padding: 32px 16px; text-align: center; color: #9aa0a6; font-size: 12px; }
 @media (max-width: 520px) { .asbody { grid-template-columns: 44px 100px minmax(0, 1fr); } .menubar span { padding: 3px 5px; font-size: 12px; } }
+
+.cb { width: 16px; height: 16px; border-radius: 2px; background: #1a73e8; flex: none; position: relative; margin-top: 2px; }
+.cb::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.twocol { display: grid; grid-template-columns: 112px minmax(0, 1fr); border-top: 1px solid #dadce0; border-bottom: 1px solid #dadce0; }
+.twocol > div { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.twocol > div:first-child { border-right: 1px solid #dadce0; }
+.md { background: #fff; border-radius: 8px; box-shadow: 0 4px 16px rgba(60,64,67,.28); border: 1px solid #dadce0; max-width: 520px; margin: 12px auto; }
+.md > h4 { margin: 0; padding: 14px 16px; font-size: 14px; font-weight: 500; color: #3c4043; }
+.md .foot { display: flex; justify-content: flex-end; gap: 12px; padding: 10px 16px; border-top: 1px solid #dadce0; }
+.mbtn { padding: 6px 16px; border-radius: 4px; font-weight: 500; font-size: 12px; }
+.mbtn.p { background: #1a73e8; color: #fff; }
+.mbtn.p * { color: #fff; }
+.of { border: 1px solid #747775; border-radius: 4px; padding: 8px 10px; position: relative; color: #202124; font-size: 12px; }
+.of small { position: absolute; top: -8px; left: 8px; background: #fff; padding: 0 4px; color: #5f6368; font-size: 10px; }
+.info { background: #e8f0fe; color: #174ea6; border-radius: 4px; padding: 8px 10px; font-size: 11px; }
+.gl { color: #1a73e8; }
+.gwarn { background: #fef7e0; border-radius: 8px; padding: 12px; color: #3c4043; font-size: 12px; display: flex; gap: 10px; }
+.hl2 { outline: 3px solid #d93025; outline-offset: 2px; border-radius: 4px; }
 </style>
 
 <main>
@@ -133,6 +151,16 @@ footer { color: var(--muted); font-size: 14px; }
   <p>Bila tautan datang lewat WhatsApp, buka di Chrome (bukan di dalam WhatsApp). Memperbarui aplikasi nanti juga paling mudah dari komputer.</p>
 </section>
 
+<section class="box gold" aria-label="Sebelum mulai">
+  <h3>Sebelum mulai, siapkan</h3>
+  <ul>
+    <li>Satu akun Google (Gmail). Semua data tersimpan di Google Drive akun ini. Pembuat aplikasi tidak bisa membukanya.</li>
+    <li>Komputer atau laptop dengan Chrome, dan HP untuk langkah 5.</li>
+    <li>Tautan <b>Buat salinan</b> dari Taufiq: <a class="url" href="https://docs.google.com/spreadsheets/d/1A-IExj_B-JtRj89TOG6GU9XM_APvRC6QHIlm2D1babk/copy">https://docs.google.com/spreadsheets/d/1A-IExj_B-JtRj89TOG6GU9XM_APvRC6QHIlm2D1babk/copy</a></li>
+  </ul>
+  <p>Gambar layar Google di panduan ini dibuat ulang mengikuti tampilan aslinya (nama akun dan email diganti contoh). Tulisan Google bisa berbahasa Inggris atau Indonesia, tergantung pengaturan bahasa HP dan akun Anda. Artinya sama, urutannya sama.</p>
+</section>
+
 <section class="step" id="situs-desktop" aria-label="Situs desktop di HP">
   <header><div style="grid-column:1/-1"><h2>Pasang dari HP: nyalakan "Situs desktop" dulu</h2><p>Lewati bagian ini bila Anda memakai komputer.</p></div></header>
   <div class="steps">
@@ -143,28 +171,18 @@ footer { color: var(--muted); font-size: 14px; }
   <figure>
     <div class="phone-ui" role="img" aria-label="Menu Chrome di HP dengan Situs desktop dicentang">
       <div class="pt"><span class="addr">docs.google.com/spreadsheets/…</span><span>⋮</span></div>
-      <div class="cmenu"><div>Riwayat</div><div>Download</div><div>Bookmark</div><div>Tab terbaru</div><hr><div>Bagikan…</div><div>Cari di halaman</div><div>Terjemahkan…</div><div>Pasang dan buat pintasan</div><div class="hl" style="display:flex;justify-content:space-between"><span>Situs desktop</span><span style="color:#1a73e8;font-weight:700">☑</span></div></div>
+      <div class="cmenu"><div>History</div><div>Downloads</div><div>Bookmarks</div><div>Recent tabs</div><hr><div>Share…</div><div>Find in page</div><div>Translate…</div><div>Install and create shortcut</div><div class="hl" style="display:flex;justify-content:space-between"><span>Desktop site</span><span style="color:#1a73e8;font-weight:700">☑</span></div></div>
     </div>
-    <figcaption>Menu Chrome di HP (di HP berbahasa Inggris: Desktop site). Tanda centang harus menyala.</figcaption>
+    <figcaption>Menu Chrome di HP (di HP berbahasa Indonesia: Situs desktop). Tanda centang harus menyala.</figcaption>
   </figure>
-  <div class="box gold"><p>Setelah semua selesai, <b>matikan lagi</b> Situs desktop supaya situs lain di HP tampil biasa. Aplikasi Hartafolio sendiri tidak terpengaruh.</p></div>
-</section>
-
-<section class="box gold" aria-label="Sebelum mulai">
-  <h3>Sebelum mulai, siapkan</h3>
-  <ul>
-    <li>Satu akun Google (Gmail). Semua data tersimpan di Google Drive akun ini. Pembuat aplikasi tidak bisa membukanya.</li>
-    <li>Komputer atau laptop dengan Chrome, dan HP untuk langkah 5.</li>
-    <li>Tautan <b>Buat salinan</b> dari Taufiq: <a class="url" href="https://docs.google.com/spreadsheets/d/1A-IExj_B-JtRj89TOG6GU9XM_APvRC6QHIlm2D1babk/copy">https://docs.google.com/spreadsheets/d/1A-IExj_B-JtRj89TOG6GU9XM_APvRC6QHIlm2D1babk/copy</a></li>
-  </ul>
-  <p>Gambar di panduan ini adalah ilustrasi. Tampilan Google bisa sedikit berbeda menurut bahasa akun dan versinya, tetapi nama tombol dan urutannya sama.</p>
+  <div class="box gold"><p><b>Matikan lagi</b> Situs desktop setelah langkah 4 selesai dan sebelum langkah 5 (pintasan). Aplikasi Hartafolio lebih nyaman dibuka dalam tampilan HP biasa.</p></div>
 </section>
 
 <!-- LANGKAH 1 -->
 <section class="step" id="langkah-1">
   <header><span class="num">1</span><div><h2>Buat salinan Sheet</h2><p>Sheet ini wadah data Anda. Anda cukup menyalinnya sekali.</p></div></header>
   <div class="steps">
-    <div class="sub"><b class="k">a</b><p>Di <b>komputer</b>, buka tautan Buat salinan dari Taufiq di Chrome. Google meminta Anda masuk dengan akun Google Anda. Masuklah, lalu halaman di bawah ini muncul.</p></div>
+    <div class="sub"><b class="k">a</b><p>Buka tautan Buat salinan dari Taufiq di Chrome. Google meminta Anda masuk dengan akun Google Anda. Masuklah, lalu halaman di bawah ini muncul.</p></div>
     <div class="sub"><b class="k">b</b><p>Klik <span class="btn">Make a copy</span> (di akun berbahasa Indonesia: <b>Buat salinan</b>). Jangan klik "View Apps Script file".</p></div>
   </div>
   <figure>
@@ -178,13 +196,12 @@ footer { color: var(--muted); font-size: 14px; }
         <div style="display:flex;gap:12px;flex-wrap:wrap"><span class="gbtn p gbtn red" style="border-radius:4px">Make a copy</span><span class="gbtn" style="background:#f1f3f4;border:1px solid #dadce0;color:#3c4043">View Apps Script file</span></div>
       </div>
     </div>
-    <figcaption>Tampilan sama di laptop dan HP. Tulisannya bisa berbahasa Inggris seperti ini atau Indonesia. Peringatan kuning itu normal: Apps Script ikut disalin karena di situlah Hartafolio bekerja.</figcaption>
+    <figcaption>Tampilan sama di laptop dan HP. Peringatan kuning itu normal: Apps Script ikut disalin karena di situlah Hartafolio bekerja.</figcaption>
   </figure>
   <div class="steps">
     <div class="sub"><b class="k">c</b><p>Sheet baru langsung terbuka dengan nama "Copy of Hartafolio" atau "Salinan dari Hartafolio". Namanya boleh diganti kapan saja.</p></div>
   </div>
   <div class="box warn"><p><b>Di HP diminta memakai aplikasi Sheets ("Edit with the Sheets app")?</b> Jangan lanjut di sana: menu Hartafolio tidak terlihat di aplikasi itu. Nyalakan <b>Situs desktop</b> di Chrome (lihat bagian di atas) lalu buka tautan lagi, atau pakai komputer.</p></div>
-  <div class="box ok"><p><b>Hasilnya:</b> Sheet baru muncul di Google Drive Anda, dan langsung terbuka di layar.</p></div>
 </section>
 
 <!-- LANGKAH 2 -->
@@ -205,74 +222,83 @@ footer { color: var(--muted); font-size: 14px; }
           <div>Nyalakan harga otomatis</div><div>Matikan harga otomatis</div><div>Perbarui harga sekarang</div><div>Rapikan tab Harga sekarang</div>
         </div>
       </div>
-      <div class="grid" style="margin-top:0"><div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div><div class="h">D</div><div class="h">E</div><div class="h">F</div>
-        <div class="h">1</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">2</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">3</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">4</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">5</div><div></div><div></div><div></div><div></div><div></div><div></div></div>
-      <div style="height:210px;background:#fff"></div><div class="tabs"><span class="on">Sheet1</span></div>
+      <div class="grid"><div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div><div class="h">D</div><div class="h">E</div><div class="h">F</div>
+        <div class="h">1</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">2</div><div></div><div></div><div></div><div></div><div></div><div></div><div class="h">3</div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div style="height:290px;background:#fff"></div><div class="tabs"><span class="on">Sheet1</span></div>
     </div>
-    <figcaption>Menu Hartafolio ada di paling kanan deretan menu. Sebelum Siapkan sheet, Sheet masih kosong dengan satu tab. Di layar sempit (HP), menu paling kanan bisa tersembunyi di balik tulisan <b>…</b> (tiga titik): ketuk itu untuk melihat Hartafolio, atau putar HP ke mendatar.</figcaption>
+    <figcaption>Menu Hartafolio ada di paling kanan deretan menu. Di layar sempit (HP), menu paling kanan bisa tersembunyi di balik tulisan <b>…</b> (tiga titik): ketuk itu untuk melihat Hartafolio, atau putar HP ke mendatar.</figcaption>
   </figure>
   <h3>Layar izin dari Google (muncul sekali saja)</h3>
-  <p>Google akan bertanya apakah Anda mengizinkan Hartafolio bekerja di Sheet Anda. Ini normal. Ikuti empat layar ini berurutan:</p>
+  <p>Google bertanya apakah Anda mengizinkan Hartafolio bekerja di Sheet Anda. Ini normal. Ikuti layar-layar ini berurutan. Bila di antaranya diminta memilih akun, pilih akun Google Anda.</p>
+  <figure>
+    <div class="shot" role="img" aria-label="Kotak Authorization required dengan tombol OK">
+      <div style="background:#9aa0a6;padding:20px 12px"><div class="dlg" style="margin:0 auto;max-width:360px">
+        <h4>Authorization required</h4><p>A script attached to this document needs your permission to run.</p>
+        <div class="acts"><span class="gbtn t">Cancel</span><span class="gbtn t hl2" style="font-weight:700">OK</span></div></div></div>
+    </div>
+    <figcaption><b>1.</b> Klik <b>OK</b> (Indonesia: <b>Diperlukan otorisasi</b>, tombol <b>OK</b>).</figcaption>
+  </figure>
   <div class="row2">
     <figure>
-      <div class="shot" role="img" aria-label="Kotak Diperlukan otorisasi dengan tombol Lanjutkan">
-        <div style="background:#f1f3f4;padding:4px 0"><div class="dlg" style="margin:12px;max-width:none">
-          <h4>Diperlukan otorisasi</h4><p>Skrip ini memerlukan izin Anda untuk berjalan.</p>
-          <div class="acts"><span class="gbtn t">Batal</span><span class="gbtn p gbtn red">Lanjutkan</span></div></div></div>
+      <div class="shot" role="img" aria-label="Google hasn't verified this app dengan tautan Advanced">
+        <div style="background:#fff;padding:20px 18px;display:flex;flex-direction:column;gap:10px">
+          <div style="color:#d93025;font-size:34px;line-height:1">⚠</div>
+          <div style="font-size:16px;color:#202124">Google hasn't verified this app</div>
+          <p style="color:#3c4043;font-size:11px">The app is requesting access to sensitive info in your Google Account. Until the developer (<span style="text-decoration:underline">nama.developer@gmail.com</span>) verifies this app with Google, you shouldn't use it.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="text-decoration:underline;color:#5f6368;font-size:11px" class="hl2">Advanced</span><span class="mbtn p" style="font-size:10px">BACK TO SAFETY</span></div>
+        </div>
       </div>
-      <figcaption><b>1.</b> Klik <b>Lanjutkan</b>.</figcaption>
+      <figcaption><b>2.</b> Klik tulisan kecil <b>Advanced</b> (<b>Lanjutan</b>) di kiri. Jangan klik tombol biru BACK TO SAFETY.</figcaption>
     </figure>
     <figure>
-      <div class="shot" role="img" aria-label="Pilih akun">
-        <div style="background:#fff;padding:16px"><div style="font-size:18px;margin-bottom:4px">Pilih akun</div><div style="color:#5f6368;margin-bottom:8px">untuk melanjutkan ke Hartafolio</div>
-          <div class="acct" style="outline:2px solid #d93025;outline-offset:2px;border-radius:4px;padding:8px"><span class="av">A</span><div><div>Nama Anda</div><div style="color:#5f6368;font-size:12px">nama.anda@gmail.com</div></div></div></div>
+      <div class="shot" role="img" aria-label="Setelah Advanced muncul tautan Go to Untitled Project (unsafe)">
+        <div style="background:#fff;padding:20px 18px;display:flex;flex-direction:column;gap:10px">
+          <div style="color:#d93025;font-size:34px;line-height:1">⚠</div>
+          <div style="font-size:16px;color:#202124">Google hasn't verified this app</div>
+          <p style="color:#3c4043;font-size:11px">The app is requesting access to sensitive info in your Google Account. Until the developer (<span style="text-decoration:underline">nama.developer@gmail.com</span>) verifies this app with Google, you shouldn't use it.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span style="text-decoration:underline;color:#5f6368;font-size:11px">Hide Advanced</span><span class="mbtn p" style="font-size:10px">BACK TO SAFETY</span></div>
+          <p style="color:#3c4043;font-size:11px">Continue only if you understand the risks and trust the developer (<span style="text-decoration:underline">nama.developer@gmail.com</span>).</p>
+          <span style="text-decoration:underline;color:#3c4043;font-size:11px;align-self:flex-start" class="hl2">Go to Untitled Project (unsafe)</span>
+        </div>
       </div>
-      <figcaption><b>2.</b> Pilih akun Google Anda.</figcaption>
-    </figure>
-    <figure>
-      <div class="shot" role="img" aria-label="Peringatan Google belum memverifikasi aplikasi ini">
-        <div style="background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;gap:10px;align-items:center"><span class="warnico">!</span><div style="font-size:16px">Google belum memverifikasi aplikasi ini</div></div>
-          <p style="color:#3c4043">Aplikasi ini meminta akses ke data sensitif di Akun Google Anda. Lanjutkan hanya jika Anda mengenal developernya.</p>
-          <div style="display:flex;justify-content:space-between"><span style="color:#1a73e8;outline:3px solid #d93025;outline-offset:3px;border-radius:4px;padding:0 4px">Lanjutan</span><span class="gbtn p">Kembali ke keamanan</span></div></div>
-      </div>
-      <figcaption><b>3.</b> Klik tulisan kecil <b>Lanjutan</b> di kiri bawah. Jangan klik tombol biru.</figcaption>
-    </figure>
-    <figure>
-      <div class="shot" role="img" aria-label="Setelah Lanjutan: Buka Hartafolio (tidak aman)">
-        <div style="background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;gap:10px;align-items:center"><span class="warnico">!</span><div style="font-size:16px">Google belum memverifikasi aplikasi ini</div></div>
-          <p style="color:#3c4043">Bila Anda mengenal developer-nya, Anda dapat melanjutkan.</p>
-          <div style="color:#1a73e8;outline:3px solid #d93025;outline-offset:3px;border-radius:4px;padding:0 4px;align-self:flex-start">Buka Hartafolio (tidak aman)</div></div>
-      </div>
-      <figcaption><b>4.</b> Klik <b>Buka Hartafolio (tidak aman)</b>. Peringatan ini muncul pada semua aplikasi pribadi yang belum didaftarkan ke Google. Salinan ini milik Anda sendiri.</figcaption>
+      <figcaption><b>3.</b> Klik tautan di bawah: <b>Go to Untitled Project (unsafe)</b> (Indonesia: <b>Buka Untitled Project (tidak aman)</b>). Nama proyek bisa tertulis "Untitled Project" atau "Hartafolio". Peringatan ini muncul di semua aplikasi pribadi yang belum didaftarkan ke Google. Salinan ini milik Anda sendiri.</figcaption>
     </figure>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Layar Hartafolio ingin mengakses Akun Google Anda dengan tombol Izinkan">
-      <div style="background:#fff;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:440px;margin:0 auto">
-        <div style="font-size:18px">Hartafolio ingin mengakses Akun Google Anda</div>
-        <div style="color:#5f6368">nama.anda@gmail.com</div>
-        <div style="color:#3c4043">Ini akan memungkinkan Hartafolio untuk:</div>
-        <div class="steps" style="gap:8px">
-          <div style="display:flex;gap:10px"><span style="width:16px;height:16px;border:2px solid #1a73e8;border-radius:2px;background:#1a73e8;flex:none;margin-top:2px"></span><span>Melihat, mengedit, membuat, dan menghapus semua spreadsheet Google Anda</span></div>
-          <div style="display:flex;gap:10px"><span style="width:16px;height:16px;border:2px solid #1a73e8;border-radius:2px;background:#1a73e8;flex:none;margin-top:2px"></span><span>Melihat dan mengelola file Google Drive yang Anda buka atau buat dengan aplikasi ini</span></div>
-          <div style="display:flex;gap:10px"><span style="width:16px;height:16px;border:2px solid #1a73e8;border-radius:2px;background:#1a73e8;flex:none;margin-top:2px"></span><span>Menampilkan dan menjalankan layanan web yang terhubung ke Anda</span></div>
+    <div class="shot" role="img" aria-label="Layar Untitled Project meminta akses ke Akun Google Anda dengan lima izin dan tombol Lanjutkan">
+      <div style="background:#f0f4f9;padding:16px 8px"><div style="background:#fff;border-radius:16px;padding:20px 18px;max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px;color:#202124">
+        <div style="font-size:11px;color:#5f6368">Login dengan Google</div>
+        <div style="font-size:22px;line-height:1.25">Untitled Project meminta akses ke Akun Google Anda</div>
+        <div style="font-size:11px;color:#5f6368;display:flex;gap:6px;align-items:center"><span class="av" style="width:16px;height:16px;font-size:9px">N</span>nama.anda@gmail.com</div>
+        <div class="gwarn"><span>⚠</span><div>Aplikasi ini belum diverifikasi oleh Google. Karena aplikasi ini meminta akses tertentu ke Akun Google Anda, sebaiknya Anda melanjutkan hanya jika Anda mengetahui dan memercayai developer aplikasi ini.</div></div>
+        <div style="font-size:15px">Pilih fungsi yang dapat diakses oleh <b style="color:#1a73e8;font-weight:500">Untitled Project</b></div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px"><span class="cb hl2" style="margin:0"></span>Pilih semua</div>
+        <div class="steps" style="gap:10px;font-size:12px;color:#3c4043">
+          <div style="display:flex;gap:10px;border-top:1px solid #dadce0;padding-top:10px"><span style="flex:1">Hanya melihat, mengedit, membuat, dan menghapus file Google Drive tertentu yang digunakan dengan aplikasi ini.</span><span class="cb"></span></div>
+          <div style="display:flex;gap:10px;border-top:1px solid #dadce0;padding-top:10px"><span style="flex:1">Melihat, mengedit, membuat, dan menghapus semua spreadsheet Google Spreadsheet Anda.</span><span class="cb"></span></div>
+          <div style="display:flex;gap:10px;border-top:1px solid #dadce0;padding-top:10px"><span style="flex:1">Menghubungkan ke layanan eksternal.</span><span class="cb"></span></div>
+          <div style="display:flex;gap:10px;border-top:1px solid #dadce0;padding-top:10px"><span style="flex:1">Mengizinkan aplikasi ini berjalan saat Anda sedang tidak ada.</span><span class="cb"></span></div>
+          <div style="display:flex;gap:10px;border-top:1px solid #dadce0;padding-top:10px"><span style="flex:1">Menampilkan dan menjalankan konten web pihak ketiga pada perintah dan sidebar di dalam aplikasi Google.</span><span class="cb"></span></div>
         </div>
-        <div class="acts"><span class="gbtn t">Batal</span><span class="gbtn p gbtn red">Izinkan</span></div>
-      </div>
+        <div style="display:flex;gap:10px;margin-top:6px"><span style="flex:1;border:1px solid #747775;border-radius:999px;padding:8px;text-align:center;color:#1a73e8;font-size:12px">Batal</span><span style="flex:1;border:1px solid #747775;border-radius:999px;padding:8px;text-align:center;color:#1a73e8;font-size:12px" class="hl2">Lanjutkan</span></div>
+      </div></div>
     </div>
-    <figcaption><b>5.</b> Klik <b>Izinkan</b>. Daftar izin dijelaskan di Bagian "Izin yang diminta Google" di bawah. Aplikasi hanya melihat file Drive yang dibuatnya sendiri, bukan seluruh Drive Anda.</figcaption>
+    <figcaption><b>4.</b> Pastikan <b>kelima kotak tercentang</b> (cukup centang <b>Pilih semua</b>), lalu klik <b>Lanjutkan</b>. Bila ada yang tidak dicentang, sebagian fitur Hartafolio tidak akan jalan. Arti tiap izin ada di bagian "Izin yang diminta Google".</figcaption>
   </figure>
   <div class="steps">
-    <div class="sub"><b class="k">c</b><p>Bila setelah mengizinkan tidak terjadi apa-apa, klik lagi <b>Hartafolio › Siapkan sheet</b>. Tunggu sampai muncul kotak <b>Sheet siap</b> (sekitar 10 sampai 30 detik), lalu klik <span class="btn">OK</span>.</p></div>
+    <div class="sub"><b class="k">c</b><p>Sesudah <b>Lanjutkan</b>, Hartafolio langsung menyiapkan Sheet. Tunggu sekitar 10 sampai 30 detik sambil tab-tab baru bermunculan di bawah. Jangan klik apa pun. Bila tidak terjadi apa-apa, klik lagi <b>Hartafolio › Siapkan sheet</b>.</p></div>
+    <div class="sub"><b class="k">d</b><p>Muncul kotak <b>Sheet siap</b>. Klik <span class="btn">Oke</span>.</p></div>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Kotak Sheet siap, dan tab-tab di bagian bawah Sheet">
-      <div class="dlg" style="margin:16px auto"><h4>Sheet siap</h4><p>Hartafolio sudah menyiapkan 11 tab di Sheet ini (Anggota, Lokasi, Aset, Transaksi, dan lainnya). Langkah berikutnya: terbitkan aplikasi web seperti di panduan.</p><div class="acts"><span class="gbtn p">OK</span></div></div>
-      <div class="tabs"><span class="on">Pengaturan</span><span>Anggota</span><span>Lokasi</span><span>Aset</span><span>Transaksi</span><span>Harga</span><span>Snapshot</span><span>Riwayat_Nilai</span><span>Zakat</span><span>…</span></div>
+    <div class="shot" role="img" aria-label="Kotak Sheet siap dengan daftar tab yang dibuat">
+      <div style="background:#9aa0a6;padding:16px 10px"><div class="dlg" style="margin:0 auto;max-width:400px;border:0">
+        <h4>Sheet siap</h4>
+        <p>Hartafolio sudah menyiapkan 11 tab di Sheet ini (Anggota, Lokasi, Aset, Transaksi, dan lainnya). Langkah berikutnya: terbitkan aplikasi web seperti di panduan.</p>
+        <p style="line-height:1.55">Pengaturan: dibuat<br>Anggota: dibuat<br>Lokasi: dibuat<br>Aset: dibuat<br>Transaksi: dibuat<br>Harga: dibuat<br>Snapshot: dibuat<br>Riwayat_Nilai: dibuat<br>Zakat: dibuat<br>Piutang: dibuat<br>Zakat_Bayar: dibuat</p>
+        <div class="acts"><span class="gbtn t hl2" style="font-weight:700">Oke</span></div></div></div>
+      <div class="tabs"><span>Harga</span><span>Snapshot</span><span>Riwayat_Nilai</span><span>Zakat</span><span>Piutang</span><span class="on">Zakat_Bayar</span></div>
     </div>
-    <figcaption>Di bagian bawah Sheet kini ada tab-tab baru. Jangan mengubah isi tab ini langsung.</figcaption>
+    <figcaption>Di bagian bawah Sheet kini ada 11 tab. Kata "dibuat" berarti tab itu baru dibuat. Menjalankan lagi nanti hanya melengkapi, tidak menghapus data.</figcaption>
   </figure>
   <div class="box warn"><p><b>Jangan</b> mengetik atau menghapus isi di tab Transaksi dan tab lainnya secara langsung. Semua pencatatan dilakukan dari aplikasi. Baris judul di tab sudah dikunci.</p></div>
 </section>
@@ -281,79 +307,92 @@ footer { color: var(--muted); font-size: 14px; }
 <section class="step" id="langkah-3">
   <header><span class="num">3</span><div><h2>Terbitkan aplikasi web</h2><p>Langkah ini membuat alamat (URL) khusus Anda untuk membuka Hartafolio.</p></div></header>
   <div class="steps">
-    <div class="sub"><b class="k">a</b><p>Di Sheet, klik menu <b>Ekstensi</b>, lalu <b>Apps Script</b>. Tab baru terbuka berisi editor.</p></div>
+    <div class="sub"><b class="k">a</b><p>Di Sheet, klik menu <b>Ekstensi</b> (Extensions), lalu <b>Apps Script</b>. Tab baru terbuka berisi editor.</p></div>
   </div>
   <figure>
     <div class="shot" role="img" aria-label="Menu Ekstensi dengan Apps Script disorot">
       <div class="gtop"><span class="gico"></span><span class="gtitle">Salinan dari Hartafolio</span><span class="gshare">Bagikan</span></div>
       <div class="menubar"><span>File</span><span>Edit</span><span>Tampilan</span><span>Sisipkan</span><span>Format</span><span>Data</span><span>Alat</span><span class="on">Ekstensi</span><span>Bantuan</span><span class="hf">Hartafolio</span>
-        <div class="drop" style="top:28px;left:288px"><div>Pengaya</div><div>Makro</div><div class="hl">Apps Script</div></div>
+        <div class="drop" style="top:28px;left:288px;min-width:200px"><div style="display:flex;justify-content:space-between"><span>Add-on</span><span>▸</span></div><div style="display:flex;justify-content:space-between"><span>Makro</span><span>▸</span></div><div class="hl">Apps Script</div><hr><div style="display:flex;justify-content:space-between"><span>AppSheet</span><span>▸</span></div><div style="display:flex;justify-content:space-between"><span>Data Studio</span><span>▸</span></div></div>
       </div>
-      <div class="scrap" style="min-height:120px">&nbsp;</div>
+      <div class="scrap" style="min-height:150px">&nbsp;</div>
     </div>
-    <figcaption>Di Sheet berbahasa Inggris, menunya Extensions › Apps Script.</figcaption>
   </figure>
   <div class="steps">
-    <div class="sub"><b class="k">b</b><p>Di editor, klik tombol biru <b>Deploy</b> di kanan atas, lalu <b>Deployment baru</b> (New deployment).</p></div>
+    <div class="sub"><b class="k">b</b><p>Di editor, klik tombol biru <b>Terapkan</b> (Deploy) di kanan atas, lalu <b>Deployment baru</b>.</p></div>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Editor Apps Script dengan menu Deploy terbuka">
-      <div class="asbar"><span class="aslogo">Apps Script</span><span style="color:#5f6368">Salinan dari Hartafolio</span><span class="asbtn">Deploy ▾
+    <div class="shot" role="img" aria-label="Editor Apps Script dengan menu Terapkan terbuka">
+      <div class="asbar"><span class="aslogo">Apps Script</span><span style="color:#5f6368">Untitled Project</span><span class="asbtn">Terapkan ▾
         <div class="drop" style="top:34px;right:0;min-width:190px;color:#202124;font-weight:400"><div class="hl" style="color:#202124">Deployment baru</div><div style="color:#202124">Kelola deployment</div><div style="color:#202124">Uji deployment</div></div></span></div>
       <div class="asbody">
-        <div class="rail"><b>i</b>Ringkasan<b class="on">&lt;&gt;</b>Editor<b>⏰</b>Pemicu<b>▶</b>Eksekusi<b>⚙</b>Setelan</div>
-        <div class="files"><span class="t">Berkas</span><span class="f on">Salinan.js</span><span class="t" style="margin-top:8px">Library</span><span class="f">HartafolioInti</span></div>
-        <div class="code"><div><span class="c">/* Hartafolio · salinan keluarga. */</span></div><div><span class="k">function</span> doGet(e) { <span class="k">return</span> HartafolioInti.doGet(e); }</div><div><span class="k">function</span> onOpen(e) { <span class="k">return</span> HartafolioInti.onOpen(e); }</div><div><span class="k">function</span> apiAsetUbah() { … }</div><div><span class="k">function</span> apiAsetStatus() { … }</div></div>
+        <div class="rail"><b>i</b><b class="on">&lt;&gt;</b><b>⏰</b><b>▶</b><b>⚙</b></div>
+        <div class="files"><span class="t">File</span><span class="f on">Salinan.gs</span><span class="t" style="margin-top:8px">Library</span><span class="f">HartafolioInti</span><span class="t" style="margin-top:8px">Layanan</span><span class="f">Drive</span><span class="f">Sheets</span></div>
+        <div class="code"><div><span class="c">/* Hartafolio · salinan keluarga. */</span></div><div><span class="k">function</span> doGet(e) { <span class="k">return</span> HartafolioInti.doGet(e); }</div><div><span class="k">var</span> HF_MENU = [ … ];</div><div><span class="k">function</span> onOpen(e) { … }</div><div><span class="k">function</span> apiAsetUbah() { … }</div></div>
       </div>
     </div>
-    <figcaption>Anda tidak perlu mengubah apa pun di kode. Cukup tekan Deploy.</figcaption>
+    <figcaption>Anda tidak perlu mengubah apa pun di kode. Nama proyek di kiri atas bisa "Untitled Project" atau "Hartafolio".</figcaption>
   </figure>
   <div class="steps">
-    <div class="sub"><b class="k">c</b><p>Di kotak yang muncul, klik ikon roda gigi di samping <b>Pilih jenis</b>, lalu pilih <b>Aplikasi web</b>.</p></div>
-    <div class="sub"><b class="k">d</b><p>Isi seperti gambar: <b>Jalankan sebagai: Saya</b> dan <b>Siapa yang memiliki akses: Hanya saya</b>. Deskripsi boleh diisi "Hartafolio". Lalu klik <span class="btn">Deploy</span>.</p></div>
+    <div class="sub"><b class="k">c</b><p>Di kotak <b>Deployment baru</b>, jenisnya biasanya sudah <b>Aplikasi web</b> (di kiri, di bawah "Pilih jenis"). Bila belum, klik ikon roda gigi di samping "Pilih jenis" lalu pilih <b>Aplikasi web</b>.</p></div>
+    <div class="sub"><b class="k">d</b><p>Isi seperti gambar: <b>Jalankan sebagai: Saya</b> dan <b>Yang memiliki akses: Hanya saya sendiri</b>. Deskripsi boleh diisi "Hartafolio". Lalu klik <span class="btn">Terapkan</span>.</p></div>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Kotak Deployment baru dengan jenis Aplikasi web">
-      <div style="background:#f1f3f4;padding:8px 0"><div class="dlg" style="max-width:460px">
+    <div class="shot" role="img" aria-label="Kotak Deployment baru dengan Aplikasi web, Jalankan sebagai Saya, Yang memiliki akses Hanya saya sendiri">
+      <div style="background:#8f9396;padding:14px 8px"><div class="md">
         <h4>Deployment baru</h4>
-        <div style="display:flex;gap:8px;align-items:center"><span style="color:#5f6368;outline:2px solid #d93025;outline-offset:2px;border-radius:50%;width:26px;height:26px;display:grid;place-items:center">⚙</span><span style="color:#5f6368">Pilih jenis</span><span class="field" style="margin-left:auto">Aplikasi web</span></div>
-        <div><div class="flab">Deskripsi</div><div class="field">Hartafolio</div></div>
-        <div style="font-weight:500">Aplikasi web</div>
-        <div><div class="flab">Jalankan sebagai</div><div class="field">Saya (nama.anda@gmail.com)</div></div>
-        <div><div class="flab">Siapa yang memiliki akses</div><div class="field">Hanya saya</div></div>
-        <div class="acts"><span class="gbtn t">Batal</span><span class="gbtn p gbtn red">Deploy</span></div>
+        <div class="twocol">
+          <div><div style="display:flex;justify-content:space-between;font-size:11px;color:#3c4043"><span>Pilih jenis</span><span class="hl2" style="border-radius:50%">⚙</span></div><div style="font-size:12px;padding:2px 0">Aplikasi web</div></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#3c4043"><span>Konfigurasi</span><span>?</span></div>
+            <div style="font-size:11px;font-weight:600">Deskripsi</div><div class="of" style="color:#80868b">Deskripsi baru</div>
+            <div style="font-size:11px;font-weight:600">Aplikasi web</div>
+            <div class="of"><small>Jalankan sebagai</small>Saya (nama.anda@gmail.com)</div>
+            <div style="font-size:10px;color:#5f6368">Aplikasi web akan dijalankan menggunakan data akun Anda.</div>
+            <div class="of"><small>Yang memiliki akses</small>Hanya saya sendiri</div>
+            <div class="info">Project ini juga dapat digunakan sebagai library. Pelajari lebih lanjut</div>
+          </div>
+        </div>
+        <div class="foot"><span class="mbtn" style="color:#1a73e8">Batal</span><span class="mbtn p hl2">Terapkan</span></div>
       </div></div>
     </div>
-    <figcaption>"Hanya saya" penting: orang lain yang punya alamatnya tetap tidak bisa membuka data Anda.</figcaption>
+    <figcaption>"Hanya saya sendiri" penting: orang lain yang punya alamatnya tetap tidak bisa membuka data Anda. Pesan biru tentang library boleh diabaikan.</figcaption>
   </figure>
   <div class="steps">
-    <div class="sub"><b class="k">e</b><p>Bila Google meminta <b>Otorisasi akses</b>, ulangi layar izin seperti di langkah 2 (Lanjutkan, pilih akun, Lanjutan, Buka Hartafolio, Izinkan).</p></div>
-    <div class="sub"><b class="k">f</b><p>Setelah berhasil, muncul <b>URL aplikasi web</b>. Klik <span class="btn">Salin</span>, lalu simpan di catatan atau kirim ke diri sendiri lewat WhatsApp. Alamat ini berakhiran <span class="url">/exec</span>.</p></div>
+    <div class="sub"><b class="k">e</b><p>Bila Google meminta <b>Otorisasi akses</b>, ulangi layar izin seperti di langkah 2 (OK, Advanced, Go to ... (unsafe), centang semua, Lanjutkan).</p></div>
+    <div class="sub"><b class="k">f</b><p>Setelah berhasil, muncul <b>URL</b> aplikasi web. Ketuk <b>Salin</b> di bawah URL, lalu simpan di catatan atau kirim ke diri sendiri lewat WhatsApp. Alamat ini berakhiran <span class="url">/exec</span>. Klik <span class="btn">Selesai</span>.</p></div>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Deployment berhasil diperbarui dengan URL aplikasi web">
-      <div style="background:#f1f3f4;padding:8px 0"><div class="dlg" style="max-width:480px">
-        <h4>Deployment berhasil dibuat</h4><p>Versi 1 pada 2 Des 2026</p>
-        <div><div class="flab">ID Deployment</div><div class="field" style="overflow-wrap:anywhere;font-size:12px">AKfycb…………………………</div></div>
-        <div><div class="flab">Aplikasi web · URL</div><div style="display:flex;gap:8px;align-items:center"><div class="field" style="flex:1;min-width:0;overflow-wrap:anywhere;font-size:12px">https://script.google.com/macros/s/AKfycb…/exec</div><span class="gbtn t gbtn red" style="padding:6px 12px">Salin</span></div></div>
-        <div class="acts"><span class="gbtn p">Selesai</span></div>
+    <div class="shot" role="img" aria-label="Deployment baru berhasil dengan ID Penerapan dan URL aplikasi web">
+      <div style="background:#8f9396;padding:14px 8px"><div class="md">
+        <h4>Deployment baru</h4>
+        <div style="padding:6px 16px 14px;display:flex;flex-direction:column;gap:10px;font-size:12px;color:#202124;border-top:1px solid #dadce0">
+          <div>Penerapan berhasil diperbarui.</div>
+          <div style="font-weight:600">Versi 1 pada 2 Des 2026, pukul 20.46</div>
+          <div style="font-size:11px;color:#5f6368">ID Penerapan</div><div style="overflow-wrap:anywhere;font-size:11px">AKfycb…………………………………</div><div class="gl" style="font-size:11px">⧉ Salin</div>
+          <div style="font-weight:600;margin-top:4px">Aplikasi web</div><div style="font-size:11px;color:#5f6368">URL</div><div class="gl" style="overflow-wrap:anywhere;font-size:11px">https://script.google.com/macros/s/AKfycb…/exec</div><div class="gl hl2" style="font-size:11px;align-self:flex-start;padding:0 4px">⧉ Salin</div>
+        </div>
+        <div class="foot"><span class="mbtn p">Selesai</span></div>
       </div></div>
     </div>
     <figcaption>URL di gambar hanya contoh. URL Anda sendiri lebih panjang.</figcaption>
   </figure>
-  <div class="box gold"><p><b>Kehilangan URL-nya?</b> Di Apps Script klik <b>Deploy › Kelola deployment</b>. URL aplikasi web ada di sana.</p></div>
+  <div class="box gold"><p><b>Kehilangan URL-nya?</b> Di Apps Script klik <b>Terapkan › Kelola deployment</b>. URL aplikasi web ada di sana.</p></div>
 </section>
 
 <!-- LANGKAH 4 -->
 <section class="step" id="langkah-4">
   <header><span class="num">4</span><div><h2>Buka aplikasi dan isi data awal</h2><p>Buka URL tadi di Chrome. Hartafolio menyambut Anda dengan empat langkah awal.</p></div></header>
+  <div class="row2">
+    <figure><img alt="Layar sambutan Hartafolio dengan banner biru dari Google" src="img/hp-banner.jpg" style="width:100%;max-width:320px;border-radius:14px;border:1px solid var(--line)"><figcaption>Layar pertama di HP, dengan banner biru dari Google di atas.</figcaption></figure>
+    <div class="box gold"><p><b>Banner biru di atas?</b> Tulisannya "Aplikasi ini dibuat oleh pengguna Google Apps Script" (di akun berbahasa Inggris: "This application was created by a Google Apps Script user"). Itu pemberitahuan dari Google untuk semua aplikasi seperti ini, bukan tanda ada yang salah. Ketuk <b>X</b> di kanannya untuk menutup. Ia muncul lagi tiap aplikasi dibuka.</p></div>
+  </div>
   <div class="phones">
-    <figure><img alt="Layar Setup langkah 1: Akun" src="img/akun.jpg"><figcaption><b>Akun.</b> Pastikan akun Google dan Sheet-nya benar, lalu lanjut.</figcaption></figure>
+    <figure><img alt="Layar Setup langkah 1: Akun" src="img/akun.jpg"><figcaption><b>Akun.</b> Masuk dengan akun Google, lalu lanjut.</figcaption></figure>
     <figure><img alt="Layar Setup langkah 2: Anggota" src="img/anggota.jpg"><figcaption><b>Anggota.</b> Isi nama Anda dan anggota keluarga yang hartanya dicatat.</figcaption></figure>
     <figure><img alt="Layar Setup langkah 3: Lokasi" src="img/lokasi.jpg"><figcaption><b>Lokasi.</b> Tempat aset disimpan: Brankas, Binance, bank, dan sebagainya.</figcaption></figure>
     <figure><img alt="Layar Setup langkah 4: Import" src="img/import.jpg"><figcaption><b>Import (opsional).</b> Punya catatan lama? Bisa dipindahkan sekarang, atau lewati dan lakukan nanti dari menu Alat.</figcaption></figure>
   </div>
-  <div class="box gold"><p><b>Ada banner biru di atas?</b> Tulisannya "This application was created by a Google Apps Script user". Itu pemberitahuan dari Google untuk semua aplikasi seperti ini, bukan tanda ada yang salah. Ketuk <b>X</b> di kanannya untuk menutup. Ia muncul lagi tiap aplikasi dibuka.</p></div>
   <div class="box ok"><ul><li>Anggota dan lokasi bisa ditambah, diubah, atau dinonaktifkan kapan saja dari menu <b>Alat</b>.</li><li>Cukup nama panggilan untuk anggota. Saldo awal aset dicatat sesudahnya.</li></ul></div>
 </section>
 
@@ -361,26 +400,14 @@ footer { color: var(--muted); font-size: 14px; }
 <section class="step" id="langkah-5">
   <header><span class="num">5</span><div><h2>Pasang pintasan di HP</h2><p>Supaya Hartafolio terbuka satu ketukan dari layar utama.</p></div></header>
   <div class="steps">
-    <div class="sub"><b class="k">a</b><p>Kirim URL aplikasi (dari langkah 3) ke HP Anda, lalu buka di <b>Chrome</b>. Masuk dengan akun Google yang sama.</p></div>
-    <div class="sub"><b class="k">b</b><p>Ketuk titik tiga di pojok kanan atas, lalu <b>Tambahkan ke layar utama</b>. Ketuk <b>Tambahkan</b>.</p></div>
+    <div class="sub"><b class="k">a</b><p>Buka URL aplikasi di <b>Chrome HP</b>, dalam tampilan biasa (<b>matikan Situs desktop</b> bila tadi menyalakannya). Masuk dengan akun Google yang sama.</p></div>
+    <div class="sub"><b class="k">b</b><p>Ketuk titik tiga di pojok kanan atas, lalu <b>Install and create shortcut</b> (Pasang dan buat pintasan).</p></div>
+    <div class="sub"><b class="k">c</b><p>Di kotak yang muncul, pilih <b>Create shortcut</b> (Buat pintasan). Pilihan "Install" tidak aktif dan bertuliskan "This app cannot be installed". Itu normal.</p></div>
+    <div class="sub"><b class="k">d</b><p>Beri nama "Hartafolio", lalu tambahkan ke layar utama.</p></div>
   </div>
   <div class="row2">
-    <figure>
-      <div class="phone-ui" role="img" aria-label="Menu Chrome di HP dengan Tambahkan ke layar utama disorot">
-        <div class="pt"><span class="addr">script.google.com/macros/s/…/exec</span><span>⋮</span></div>
-        <div class="cmenu"><div>Tab baru</div><div>Histori</div><div>Download</div><div>Bookmark</div><hr><div>Bagikan…</div><div>Cari di halaman</div><div class="hl">Tambahkan ke layar utama</div><div>Situs desktop</div></div>
-      </div>
-      <figcaption>Menu Chrome di HP.</figcaption>
-    </figure>
-    <figure>
-      <div class="phone-ui" role="img" aria-label="Kotak Tambahkan ke layar utama">
-        <div style="background:#e8eaed;padding:24px 12px"><div class="dlg" style="margin:0;max-width:none;gap:10px">
-          <h4 style="font-size:16px">Tambahkan ke layar utama</h4>
-          <div class="field">Hartafolio</div>
-          <div class="acts"><span class="gbtn t">Batal</span><span class="gbtn p gbtn red">Tambahkan</span></div></div></div>
-      </div>
-      <figcaption>Bila Chrome menawarkan "Pasang" atau "Buat pintasan", pilih <b>Buat pintasan</b>.</figcaption>
-    </figure>
+    <figure><img alt="Menu Chrome dengan Install and create shortcut dan Desktop site tidak dicentang" src="img/hp-menu.jpg" style="width:100%;max-width:320px;border-radius:14px;border:1px solid var(--line)"><figcaption>Menu Chrome di HP. Perhatikan Desktop site tidak dicentang.</figcaption></figure>
+    <figure><img alt="Kotak Install and create shortcut dengan pilihan Create shortcut" src="img/hp-pasang.jpg" style="width:100%;max-width:320px;border-radius:14px;border:1px solid var(--line)"><figcaption>Pilih <b>Create shortcut</b>.</figcaption></figure>
   </div>
   <div class="box gold"><p><b>Penting:</b> ini pintasan ke halaman Hartafolio di Chrome, bukan aplikasi dari Play Store. Itu normal untuk aplikasi pribadi seperti ini. Layar atas dan bawah mengikuti Chrome. Data tetap hanya di Sheet Anda.</p></div>
 </section>
@@ -389,25 +416,21 @@ footer { color: var(--muted); font-size: 14px; }
 <section class="step" id="langkah-6">
   <header><span class="num">6</span><div><h2>Nyalakan cadangan mingguan</h2><p>Setiap Minggu, seluruh Sheet disalin otomatis ke Drive Anda. Salah hapus tidak jadi bencana.</p></div></header>
   <div class="steps">
-    <div class="sub"><b class="k">a</b><p>Buka lagi Sheet Hartafolio di komputer. Klik <b>Hartafolio › Nyalakan cadangan mingguan</b>.</p></div>
-    <div class="sub"><b class="k">b</b><p>Google meminta satu izin tambahan (menjalankan jadwal otomatis). Ikuti layar izin seperti di langkah 2, lalu <b>Izinkan</b>. Cadangan pertama dibuat saat itu juga.</p></div>
+    <div class="sub"><b class="k">a</b><p>Buka lagi Sheet Hartafolio. Klik <b>Hartafolio › Nyalakan cadangan mingguan</b>.</p></div>
+    <div class="sub"><b class="k">b</b><p>Bila Google meminta izin tambahan, ikuti layar izin seperti di langkah 2. Cadangan pertama dibuat saat itu juga, lalu muncul kotak pemberitahuan. Klik <b>Oke</b>.</p></div>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Menu Hartafolio dengan Nyalakan cadangan mingguan disorot, dan kotak pemberitahuan">
+    <div class="shot" role="img" aria-label="Menu Hartafolio dengan Nyalakan cadangan mingguan disorot">
       <div class="gtop"><span class="gico"></span><span class="gtitle">Salinan dari Hartafolio</span><span class="gshare">Bagikan</span></div>
       <div class="menubar"><span>File</span><span>Edit</span><span>Tampilan</span><span>Sisipkan</span><span>Format</span><span>Data</span><span>Alat</span><span>Ekstensi</span><span>Bantuan</span><span class="hf on">Hartafolio</span>
         <div class="drop" style="top:28px;right:8px"><div>Siapkan sheet</div><div>Periksa struktur</div><div>Perbaiki header</div><div>Rapikan biaya Pindah</div><div>Izinkan Google Drive</div><hr><div class="hl">Nyalakan cadangan mingguan</div><div>Matikan cadangan mingguan</div><div>Cadangkan sekarang</div><hr><div>Nyalakan harga otomatis</div><div>Matikan harga otomatis</div><div>Perbarui harga sekarang</div><div>Rapikan tab Harga sekarang</div></div>
       </div>
-      <div style="min-height:340px;background:#f8f9fa"><div class="dlg" style="max-width:320px;margin:12px auto"><p>Cadangan mingguan menyala: setiap Minggu sekitar pukul 03.00. Cadangan pertama sudah dibuat.</p><div class="acts"><span class="gbtn p">OK</span></div></div></div>
+      <div style="min-height:340px;background:#f8f9fa">&nbsp;</div>
     </div>
-    <figcaption>Pesan di kanan bawah muncul sesudah izin diberikan. Salinan cadangan ada di folder "Hartafolio Cadangan" di Drive Anda (8 terakhir disimpan).</figcaption>
+    <figcaption>Salinan cadangan ada di folder "Hartafolio Cadangan" di Drive Anda (8 terakhir disimpan).</figcaption>
   </figure>
-</section>
-
-<!-- LANGKAH 7 -->
-<section class="step" id="langkah-7">
-  <header><span class="num">7</span><div><h2>Opsional: nyalakan harga otomatis</h2><p>Harga emas, crypto, dan saham tetap diperbarui saat aplikasi dibuka. Langkah ini membuatnya diperbarui juga di latar belakang.</p></div></header>
-  <div class="steps"><div class="sub"><b class="k">a</b><p>Klik <b>Hartafolio › Nyalakan harga otomatis</b>, lalu izinkan bila diminta. Harga diperbarui beberapa kali sehari.</p></div></div>
+  <h3>Opsional: harga otomatis</h3>
+  <p>Harga emas, crypto, dan saham tetap diperbarui saat aplikasi dibuka. Bila ingin diperbarui juga di latar belakang, klik <b>Hartafolio › Nyalakan harga otomatis</b>.</p>
 </section>
 
 <hr style="border:0;border-top:1px solid var(--line);width:100%">
@@ -426,50 +449,76 @@ footer { color: var(--muted); font-size: 14px; }
 
 <section class="step" id="izin">
   <header><div style="grid-column:1/-1"><h2>Izin yang diminta Google, dan artinya</h2></div></header>
+  <p>Ini lima izin di layar "meminta akses ke Akun Google Anda" (langkah 2). Tulisannya persis seperti di layar Google.</p>
   <div class="tw"><table><thead><tr><th>Izin</th><th>Untuk apa</th></tr></thead><tbody>
-    <tr><td>Melihat dan mengubah Google Sheet</td><td>Menyimpan dan membaca transaksi di Sheet Anda.</td></tr>
-    <tr><td>Menampilkan menu dan kotak di Sheet</td><td>Menu Hartafolio dan kotak pemberitahuan.</td></tr>
-    <tr><td>Mengelola file Drive yang dibuat aplikasi ini</td><td>Folder foto nota, folder cadangan, dan file Export. Aplikasi tidak bisa melihat file Drive Anda yang lain.</td></tr>
-    <tr><td>Menjalankan jadwal otomatis</td><td>Cadangan mingguan dan harga otomatis.</td></tr>
+    <tr><td>Melihat, mengedit, membuat, dan menghapus semua spreadsheet Google Spreadsheet Anda</td><td>Menyimpan dan membaca transaksi di Sheet Anda.</td></tr>
+    <tr><td>Hanya melihat, mengedit, membuat, dan menghapus file Google Drive tertentu yang digunakan dengan aplikasi ini</td><td>Folder foto nota, folder cadangan, dan file Export. Aplikasi hanya melihat file yang ia buat sendiri, bukan file Drive Anda yang lain.</td></tr>
+    <tr><td>Menghubungkan ke layanan eksternal</td><td>Mengambil harga emas, crypto, saham, dan kurs dari internet.</td></tr>
+    <tr><td>Mengizinkan aplikasi ini berjalan saat Anda sedang tidak ada</td><td>Jadwal otomatis: cadangan mingguan dan harga otomatis.</td></tr>
+    <tr><td>Menampilkan dan menjalankan konten web pihak ketiga pada perintah dan sidebar di dalam aplikasi Google</td><td>Menu Hartafolio dan kotak pemberitahuan di Sheet.</td></tr>
   </tbody></table></div>
   <p>Semua izin diberikan ke salinan milik Anda sendiri. Anda bisa mencabutnya kapan saja di <span class="url">myaccount.google.com/permissions</span>.</p>
 </section>
 
 <section class="step" id="perbarui">
   <header><div style="grid-column:1/-1"><h2>Memperbarui aplikasi (sekitar 1 menit, lebih mudah di komputer)</h2></div></header>
-  <p>Perbaikan dan fitur baru dirilis dari satu tempat. Data di Sheet Anda tidak berubah. Langkah ini dikerjakan <b>dari komputer</b>. Di aplikasi, <b>Alat › Pembaruan aplikasi</b> menunjukkan bila ada versi baru, lengkap dengan isinya.</p>
+  <p>Perbaikan dan fitur baru dirilis dari satu tempat. Data di Sheet Anda tidak berubah. Di aplikasi, <b>Alat › Pembaruan aplikasi</b> menunjukkan bila ada versi baru, lengkap dengan isinya. Langkah ini dikerjakan <b>dari komputer</b> (atau Situs desktop di HP).</p>
   <div class="steps">
     <div class="sub"><b class="k">1</b><p>Di Pembaruan aplikasi, ketuk <b>Buka editor skrip</b>. Editor Apps Script terbuka.</p></div>
-    <div class="sub"><b class="k">2</b><p>Di menu kiri, klik <b>HartafolioInti</b> di bagian <b>Library</b>. Pilih nomor versi yang disebut aplikasi, lalu <b>Simpan</b>.</p></div>
-    <div class="sub"><b class="k">3</b><p>Klik <b>Deploy › Kelola deployment</b>, ikon pensil, pada <b>Versi</b> pilih <b>Versi baru</b>, lalu <b>Deploy</b>.</p></div>
-    <div class="sub"><b class="k">4</b><p>Kembali ke aplikasi dan muat ulang halaman. Layar Pembaruan aplikasi sekarang menulis "Terbaru".</p></div>
+    <div class="sub"><b class="k">2</b><p>Di menu kiri, bagian <b>Library</b>, klik <b>HartafolioInti</b>. Di kotak <b>Setelan library</b>, pilih nomor <b>Versi</b> yang disebut aplikasi, lalu <b>Simpan</b>.</p></div>
   </div>
   <figure>
-    <div class="shot" role="img" aria-label="Editor Apps Script, pilihan versi library HartafolioInti">
-      <div class="asbar"><span class="aslogo">Apps Script</span><span style="color:#5f6368">Salinan dari Hartafolio</span><span class="asbtn">Deploy ▾</span></div>
-      <div class="asbody" style="grid-template-columns:56px 170px minmax(0,1fr)">
-        <div class="rail"><b>i</b>Ringkasan<b class="on">&lt;&gt;</b>Editor<b>⏰</b>Pemicu<b>▶</b>Eksekusi<b>⚙</b>Setelan</div>
-        <div class="files"><span class="t">Berkas</span><span class="f">Salinan.js</span><span class="t" style="margin-top:8px">Library</span><span class="f on" style="outline:2px solid #d93025;outline-offset:-2px">HartafolioInti</span></div>
-        <div style="padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0"><div style="font-size:15px">HartafolioInti</div><div><div class="flab">Versi</div><div class="field" style="outline:2px solid #d93025;outline-offset:2px">4 ▾</div></div><div class="acts" style="justify-content:flex-start"><span class="gbtn p">Simpan</span></div></div>
-      </div>
+    <div class="shot" role="img" aria-label="Kotak Setelan library HartafolioInti dengan pilihan Versi">
+      <div style="background:#8f9396;padding:14px 8px"><div class="md" style="max-width:420px">
+        <h4 style="font-weight:600;color:#202124">Setelan library HartafolioInti</h4>
+        <div style="padding:6px 16px 14px;display:flex;flex-direction:column;gap:12px">
+          <div class="of hl2" style="border:2px solid #1a73e8"><small style="color:#1a73e8">Versi</small>7 <span style="float:right">▾</span></div>
+          <div style="font-size:10px;color:#5f6368;margin-top:-8px">Versi yang tersedia.</div>
+          <div class="of"><small>ID *</small>HartafolioInti</div>
+          <div style="font-size:10px;color:#5f6368;margin-top:-8px">Ini digunakan untuk merujuk library ini dalam project ini.</div>
+        </div>
+        <div class="foot"><span class="mbtn" style="color:#1a73e8">Batal</span><span class="mbtn p">Simpan</span></div>
+      </div></div>
     </div>
-    <figcaption>Nomor 4 hanya contoh. Pilih nomor yang disebut aplikasi.</figcaption>
+    <figcaption>Nomor 7 hanya contoh. Pilih nomor yang disebut aplikasi.</figcaption>
   </figure>
+  <div class="steps">
+    <div class="sub"><b class="k">3</b><p>Klik <b>Terapkan › Kelola deployment</b>. Di kotak itu klik ikon pensil (✎) di kanan atas, pada <b>Versi</b> pilih <b>Versi baru</b>, lalu klik <b>Terapkan</b>.</p></div>
+  </div>
+  <figure>
+    <div class="shot" role="img" aria-label="Kotak Kelola deployment dengan pilihan Versi baru">
+      <div style="background:#8f9396;padding:14px 8px"><div class="md">
+        <h4>Kelola deployment</h4>
+        <div class="twocol">
+          <div><div style="font-size:11px;color:#5f6368">Aktif</div><div style="background:#e8f0fe;border-radius:4px;padding:6px 8px;font-size:12px">Tanpa judul</div><div style="font-size:11px;color:#5f6368;margin-top:6px">Diarsipkan</div><div style="font-size:10px;color:#5f6368">Tidak ada deployment yang diarsipkan</div></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#3c4043"><span>Konfigurasi</span><span>? <span class="hl2" style="padding:0 3px">✎</span> ▣</span></div>
+            <div class="of" style="border:2px solid #1a73e8"><small style="color:#1a73e8">Versi</small>Versi 1 pada 2 Des 2026, pukul 20.46 ▾</div>
+            <div style="border-radius:4px;box-shadow:0 2px 6px rgba(60,64,67,.3);font-size:12px;overflow:hidden"><div style="padding:8px 10px" class="hl2">Versi baru</div><div style="padding:8px 10px;background:#e8f0fe">Versi 1 pada 2 Des 2026, pukul 20.46</div></div>
+          </div>
+        </div>
+        <div class="foot"><span class="mbtn" style="color:#1a73e8">Batal</span><span class="mbtn p">Terapkan</span></div>
+      </div></div>
+    </div>
+  </figure>
+  <div class="steps">
+    <div class="sub"><b class="k">4</b><p>Kembali ke aplikasi dan muat ulang halaman. Layar Pembaruan aplikasi sekarang menulis "Terbaru".</p></div>
+  </div>
 </section>
 
 <section class="step" id="masalah">
   <header><div style="grid-column:1/-1"><h2>Bila ada masalah</h2></div></header>
   <div class="tw"><table><thead><tr><th>Yang terlihat</th><th>Yang dilakukan</th></tr></thead><tbody>
     <tr><td>Di HP: diminta memakai aplikasi Sheets, dan tidak ada menu Hartafolio</td><td>Normal untuk aplikasi Sheets. Nyalakan <b>Situs desktop</b> di Chrome sebelum membuka tautan salinan, atau pasang dari komputer.</td></tr>
-    <tr><td>Banner biru "This application was created by a Google Apps Script user"</td><td>Normal. Itu pemberitahuan Google untuk semua aplikasi Apps Script, dan tidak bisa dimatikan. Ketuk <b>X</b> untuk menutupnya.</td></tr>
     <tr><td>Menu Hartafolio tidak muncul di Sheet</td><td>Menu ini muncul paling akhir, bisa sampai 30 detik. Tunggu dulu, lalu muat ulang sekali bila perlu. Di layar sempit, cari tulisan <b>…</b> di ujung kanan menu dan ketuk. Pastikan Anda membuka Sheet salinan Anda, bukan tautan dari Taufiq.</td></tr>
+    <tr><td>Banner biru "Aplikasi ini dibuat oleh pengguna Google Apps Script"</td><td>Normal. Itu pemberitahuan Google untuk semua aplikasi Apps Script, dan tidak bisa dimatikan. Ketuk <b>X</b> untuk menutupnya.</td></tr>
     <tr><td>"Authorization is required" atau layar izin muncul lagi</td><td>Buka Sheet, klik menu Hartafolio apa saja, dan setujui izinnya. Lalu buka lagi URL aplikasi.</td></tr>
     <tr><td>Aplikasi menulis "Tidak tersambung" atau layar putih lama</td><td>Periksa internet, ketuk <b>Coba lagi</b>. Bila berulang, buka Sheet untuk memastikan tidak terhapus atau dipindah.</td></tr>
     <tr><td>Foto belum terunggah</td><td>Transaksi sudah tersimpan. Ketuk <b>Coba lagi</b>, atau lampirkan lagi lewat Ubah.</td></tr>
     <tr><td>"Tidak bisa: saldo tidak cukup untuk transaksi sesudahnya"</td><td>Lihat aturan saldo di "Dipakai sehari-hari".</td></tr>
-    <tr><td>URL aplikasi hilang</td><td>Di Apps Script: <b>Deploy › Kelola deployment</b>, salin URL aplikasi web.</td></tr>
+    <tr><td>URL aplikasi hilang</td><td>Di Apps Script: <b>Terapkan › Kelola deployment</b>, salin URL aplikasi web.</td></tr>
   </tbody></table></div>
 </section>
 
-<footer>Panduan Hartafolio · diperbarui 2 Des 2026 · gambar adalah ilustrasi tampilan Google</footer>
+<footer>Panduan Hartafolio · diperbarui 2 Des 2026 · gambar layar Google dibuat ulang mengikuti tampilan aslinya</footer>
 </main>
