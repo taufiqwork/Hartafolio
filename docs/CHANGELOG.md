@@ -561,3 +561,11 @@
 - **Menu Hartafolio muncul paling akhir dan lama**: `onOpen` di salinan dulu diteruskan ke library, jadi library (semua kode) dimuat dulu baru menu dibuat. Kini menu dibuat langsung di `Salinan.js` (butirnya disalin otomatis dari `src/gas/Menu.js` oleh `tools/build.mjs`; fungsi tiap butir tetap diteruskan ke library saat diklik). Uji menjaga kedua daftar tetap sama. BELUM TERVERIFIKASI seberapa cepat di Google: Sheets tetap menjalankan pemicu setelah halaman terbuka, jadi tetap ada jeda; panduan meminta pembaca menunggu sampai 30 detik.
 - Panduan: butir menu "Rapikan tab Harga sekarang" ditambahkan di gambar.
 - Rilis 7 (menu langsung) terbit; template induk di pustaka versi 7. Salinan yang sudah dibuat sebelumnya tetap memakai onOpen lama; salinan baru memakai yang cepat.
+
+## 2 Des 2026 · Uji pasang dari akun baru (HP, mode desktop): panduan disamakan dengan layar asli (Ticon)
+- Ticon memotret tiap layar Google di HP (mode Situs desktop) sampai aplikasi terbuka dan pintasan dibuat. Panduan ditulis ulang mengikuti tangkapan itu, dengan email diganti contoh:
+  - Sebelum izin: kotak **Authorization required** (OK), lalu "Google hasn't verified this app" → **Advanced** → **Go to Untitled Project (unsafe)** (bukan "Buka Hartafolio (tidak aman)"), lalu layar izin berbahasa Indonesia dengan **Pilih semua** dan lima izin dan tombol **Lanjutkan** (bukan Izinkan). Tabel izin kini memuat lima izin persis tulisan Google.
+  - Kotak **Sheet siap** memuat daftar 11 tab ("dibuat") dan tombol **Oke**.
+  - Editor Apps Script: tombol **Terapkan** (bukan Deploy), berkas **Salinan.gs**, "Yang memiliki akses: Hanya saya sendiri", keberhasilan "Penerapan berhasil diperbarui", Kelola deployment dengan ikon pensil, Setelan library (Versi). Menu Ekstensi: Add-on, Makro, Apps Script, AppSheet, Data Studio.
+  - Pintasan di HP: **Install and create shortcut** → pilih **Create shortcut** ("Install" tidak aktif: "This app cannot be installed"); matikan Situs desktop dulu. Banner biru berbahasa Indonesia ("Aplikasi ini dibuat oleh pengguna Google Apps Script").
+- **Nama proyek**: layar izin menyebut "Untitled Project". Sebaiknya Ticon mengganti nama proyek skrip di Sheet template menjadi "Hartafolio" (buka Ekstensi › Apps Script, klik "Untitled Project", ganti nama) supaya klien membaca nama yang dikenal. Belum diperiksa apakah salinan mewarisi nama itu.
