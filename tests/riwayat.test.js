@@ -93,3 +93,13 @@ test('Pindah dengan biaya: rincian menampilkan Biaya dalam satuan aset; tanpa bi
   const rows = d.days[0].rows, det = (id) => R.view(d, { sheet: id }).sheet.det.map((x) => x.k + '=' + x.v);
   assert.ok(det('p').includes('Biaya=0,02 g')); assert.ok(!det('q').some((x) => /^Biaya/.test(x)));
 });
+
+test('Import yang diurungkan tidak muncul di Terhapus; transaksi lain yang dihapus tetap ada', () => {
+  const dihapusImpor = T({ trx_id: 'TX-20261101-IMABC1230001', tanggal: '2026-11-01', jenis: 'Masuk', aset_id: 'AS-EMAS', jumlah: 1, status: 'dihapus', sumber: 'import' });
+  const dihapusBiasa = T({ trx_id: 'TX-20261102-0001', tanggal: '2026-11-02', jenis: 'Masuk', aset_id: 'AS-EMAS', jumlah: 1, status: 'dihapus' });
+  const st = Object.assign(state([dihapusImpor, dihapusBiasa]), { pengaturan: { impor_batal: 'XYZ999,ABC123' } });
+  const v = R.view(R.fromState(st, { hariIni: '2026-11-09' }), { view: 'del' });
+  assert.deepEqual(v.delRows.map((r) => r.id), ['TX-20261102-0001']); assert.equal(v.delLabel, 'Terhapus (1)');
+  const tanpa = R.view(R.fromState(state([dihapusImpor, dihapusBiasa]), { hariIni: '2026-11-09' }), {});
+  assert.equal(tanpa.delLabel, 'Terhapus (2)'); // tanpa catatan batal (import belum diurungkan lewat aplikasi) tetap tampil
+});

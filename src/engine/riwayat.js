@@ -71,8 +71,9 @@
     (state.lokasi || []).forEach(function (l) { lok[l.lokasi_id] = l.nama; });
     function label(a) { return !a ? '?' : a.sumber_harga === 'manual' ? a.nama : (a.bentuk === 'Fisik' ? a.nama + ' fisik' : a.simbol); }
     function idr(t, harga) { var usd = t.harga_mata_uang === 'USD' || t.harga_mata_uang === 'USDT'; return usd ? (+t.kurs > 0 ? harga * t.kurs : (kurs ? harga * kurs.harga : 0)) : harga; }
-    var rows = [];
+    var rows = [], batal = String((state.pengaturan || {}).impor_batal || '').split(',').filter(Boolean); // import yang diurungkan: barisnya tidak muncul lagi, juga tidak di Terhapus
     Lg.sortTrx(state.transaksi || []).forEach(function (t) {
+      if (t.status === 'dihapus' && batal.some(function (b) { return String(t.trx_id).indexOf('-IM' + b) >= 0; })) return;
       var a = aset[t.aset_id], j = t.jenis, mem = ang[t.anggota_id] || '?', loc = lok[t.lokasi_id] || '?', per = 0, hs = null;
       if (j === 'Pindah') {
         if (t.anggota_tujuan_id && t.anggota_tujuan_id !== t.anggota_id) { j = 'Pindah anggota'; mem += ' → ' + (ang[t.anggota_tujuan_id] || '?'); }

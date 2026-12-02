@@ -37,9 +37,12 @@
   function main(v) {
     if (v.delView) {
       return '<main class="hf-scroll rw-main"><p class="rw-lead">Tidak dihitung dalam total. Pulihkan untuk mengembalikan.</p>' +
-        (v.delRows.length ? '<div class="hf-card rw-card rw-del">' + v.delRows.map(function (r) {
-          return '<div class="hf-detail">' + icon(r, 18, 'rw-ico') + '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.j + ' · ' + r.a) + '</span><span class="hf-detail-meta">' + esc(r.o) + '</span><span class="hf-detail-meta">' + esc(r.tglFull || '') + '</span></div>' +
-            '<div class="hf-detail-figs" style="gap: 4px;"><span class="hf-detail-amount">' + esc(r.q) + '</span>' + (r.v ? '<span class="hf-share">' + esc(r.v) + '</span>' : '') +
+        (v.delRows.length ? '<div class="hf-card rw-card rw-del">' + v.delRows.map(function (r, i) {
+          /* Sama dengan kartu biasa di bagian atas (ikon, nama, anggota · lokasi, jumlah, nilai), jadi semua baris sejajar; baris bawah: waktu di kiri, Pulihkan di kanan. */
+          return '<div style="' + (i ? 'border-top: 1px solid var(--line); ' : '') + 'padding-bottom: 8px;">' +
+            '<div class="hf-detail" style="border: 0; padding-bottom: 0;">' + icon(r, 18, 'rw-ico') + '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.j + ' · ' + r.a) + '</span><span class="hf-detail-meta">' + esc(r.o) + '</span></div>' +
+            '<div class="hf-detail-figs"><span class="hf-detail-amount">' + esc(r.q) + '</span>' + (r.v ? '<span class="hf-share">' + esc(r.v) + '</span>' : '') + '</div></div>' +
+            '<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-left: 49px;"><span class="caption" style="color: var(--ink-muted);">' + esc(r.tglFull || '') + '</span>' +
             '<button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" data-act="restore" data-id="' + esc(r.id) + '">Pulihkan</button></div></div>';
         }).join('') + '</div>' : '<p class="rw-note" style="padding: 32px 0;">Tidak ada transaksi terhapus.</p>') + '</main>';
     }
