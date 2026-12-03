@@ -711,16 +711,37 @@ test('menu Siapkan sheet (siapkanSheetMenu): menjalankan setup lalu memberi tahu
   assert.equal(pesan.length, 1); assert.equal(pesan[0][0], 'Sheet siap'); assert.match(pesan[0][1], /11 tab/);
 });
 
-test('menu Hartafolio: tiap butir menunjuk fungsi yang ada di library, dan Salinan.js (hasil build) membuat menu yang sama langsung', () => {
+test('menu Hartafolio: menu utama pendek, sisanya di submenu Lanjutan; tiap butir menunjuk fungsi yang ada, dan Salinan.js (hasil build) membuat menu yang sama langsung', () => {
   const dir = path.join(__dirname, '..', 'src', 'gas');
   const sumber = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
   const ctx = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(dir, 'Menu.js'), 'utf8') + '\nthis.__M = HF_MENU;', ctx);
-  const butir = ctx.__M.filter(Boolean); assert.ok(butir.length >= 10);
+  const datar = (b) => b.filter(Boolean).reduce((a, x) => a.concat(typeof x[1] === 'string' ? [x] : datar(x[1])), []);
+  const butir = datar(ctx.__M); assert.ok(butir.length >= 12);
   for (const [teks, fn] of butir) { assert.ok(teks, 'butir tanpa teks'); assert.match(sumber, new RegExp('^function ' + fn + '\\(', 'm'), fn + ' tidak ada di src/gas'); }
-  const pasang = (kode) => { const out = []; const c = vm.createContext({ SpreadsheetApp: { getUi: () => ({ createMenu: (n) => { out.push(['menu', n]); const m = { addItem: (t, f) => (out.push([t, f]), m), addSeparator: () => (out.push('-'), m), addToUi: () => m }; return m; } }) } });
-    vm.runInContext(kode + '\nonOpen();', c); return out; };
+  assert.equal(ctx.__M.filter((b) => b && typeof b[1] === 'string').length, 4); // menu utama: Siapkan sheet dan tiga yang sering dipakai (+ submenu)
+  const pasang = (kode) => {
+    const out = [];
+    const buat = (n) => { out.push(['menu', n]); const m = { addItem: (t, f) => (out.push([t, f]), m), addSeparator: () => (out.push('-'), m), addSubMenu: (x) => (out.push(['sub', x.nama]), m), addToUi: () => m, nama: n }; return m; };
+    const c = vm.createContext({ SpreadsheetApp: { getUi: () => ({ createMenu: buat }) } });
+    vm.runInContext(kode + '\nonOpen();', c); return out;
+  };
   const lib = pasang(fs.readFileSync(path.join(dir, 'Menu.js'), 'utf8'));
-  assert.equal(lib[0][1], 'Hartafolio'); assert.equal(lib.filter((x) => x === '-').length, 2);
+  assert.equal(lib[0][1], 'Hartafolio'); assert.ok(lib.some((x) => x[0] === 'sub' && x[1] === 'Lanjutan'));
   const salinan = path.join(__dirname, '..', 'dist-salinan', 'Salinan.js');
-  if (fs.existsSync(salinan)) assert.deepEqual(pasang(fs.readFileSync(salinan, 'utf8').replace(/HartafolioInti\./g, 'X.').replace(/^function (?!onOpen)\w+\(.*\n/gm, '')), lib);
+  if (fs.existsSync(salinan)) assert.deepEqual(pasang(fs.readFileSync(salinan, 'utf8').replace(/HartafolioInti\./g, 'X.').replace(/^function (?!onOpen|Menu_isi_)\w+\(.*\n/gm, '')), lib);
+});
+
+test('cadangan: disalin langsung ke folder lewat Drive v3 (berkas buatan aplikasi), tanpa ss.copy dan tanpa catatan; bila Drive v3 menolak, jalan lama dengan catatan yang jelas', () => {
+  const g = boot(); const ss = g.ctx.SpreadsheetApp.getActiveSpreadsheet(); const salin = [], sampah = []; let n = 0;
+  ss.copy = () => { throw new Error('ss.copy tidak boleh dipakai'); };
+  g.ctx.Drive = { Files: { get: () => { throw new Error('404'); }, create: () => ({ id: 'FOLDERC' }), copy(res, id) { salin.push([res.name, res.parents, id]); return { id: 'D' + (++n) }; }, update(res, id) { if (res.trashed) sampah.push(id); return { id }; } } };
+  g.ctx.SpreadsheetApp.getUi = () => ({ alert() {} });
+  g.run('setupHartafolio()');
+  const r = JSON.parse(JSON.stringify(g.run('cadanganSekarang()')));
+  assert.equal(salin.length, 1); assert.deepEqual(Array.from(salin[0][1]), ['FOLDERC']); assert.equal(salin[0][2], 'SS1'); assert.deepEqual(r.catatan, []);
+  for (let i = 0; i < 9; i++) g.run('cadanganSekarang()');
+  assert.equal(sampah.length, 2); // 10 cadangan, 8 disimpan: 2 tertua dibuang tanpa galat
+  let m = 0; ss.copy = () => ({ getId: () => 'K' + (++m) }); g.ctx.Drive.Files.copy = () => { throw new Error('ditolak'); }; g.ctx.Drive.Files.update = (res) => { if (!res.trashed) throw new Error('izin'); return {}; };
+  const lama = JSON.parse(JSON.stringify(g.run('cadanganSekarang()')));
+  assert.equal(lama.catatan[0], 'Cadangan tersimpan di Drive Saya, bukan di folder "Hartafolio Cadangan".');
 });

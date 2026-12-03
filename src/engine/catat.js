@@ -171,6 +171,7 @@
       cal: cal, kTgl: kTgl,
       sheet: sheet, sq: sq, cat: cat, kat: kat, fam: fam,
       qErr: qErr, payErr: payErr, invalid: !!invalid, incomplete: !!incomplete, nErr: nErr, tried: !!st.tried, missing: miss, missOn: !!(st.tried && miss.length), missTxt: 'Lengkapi dulu: ' + miss.join(', ') + '.',
+      asetMiss: !!(st.tried && !fA), lokMiss: !!(st.tried && !fL), krMiss: !!(st.tried && isMove && !fKr), rMiss: !!(st.tried && isMoveMem && !fR), // bagian pilihan yang belum dipilih ditandai merah setelah Simpan diketuk
       qMiss: !!(st.tried && !(num(q) > 0)), pMiss: !!(st.tried && isTrade && !String(pv).trim()), kMiss: !!(st.tried && isTrade && cur !== 'IDR' && !(rate > 0)), bal: balTxt0, balTxt: qErr ? 'Melebihi saldo ' + fM + ' di ' + fL + ': ' + balTxt0 + ' ' + unit + '.' : 'Saldo ' + fM + ' di ' + fL + ': ' + (balTxt0 || '—') + ' ' + unit,
       showBalQ: (fJ === 'Jual' || isOut) && !!bal, payNote: payNote, payColor: payErr ? 'var(--loss)' : 'var(--ink-muted)',
       modeHint: awal ? 'Aset yang sudah Anda miliki. Bukan pembelian, jadi tidak memengaruhi untung-rugi.' : (isMoveMem ? 'Saldo pengirim berkurang, penerima bertambah. Lokasinya boleh berbeda.' : HINT[fJ]),

@@ -27,14 +27,20 @@ function Cadangan_buat_() {
   return Master_dalamKunci_(function () {
     var ss = SpreadsheetApp.getActiveSpreadsheet(), catatan = [];
     var hari = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd'), nama = 'Hartafolio cadangan ' + hari;
-    var id = ss.copy(nama).getId();
-    try { Drive.Files.update({}, id, null, { addParents: Cadangan_folderId_(), removeParents: 'root', fields: 'id' }); }
-    catch (e) { catatan.push('Salinan tidak bisa dipindah ke folder Hartafolio Cadangan; tetap ada di Drive utama.'); }
+    /* Disalin LANGSUNG ke folder lewat Drive v3: berkas buatan aplikasi, jadi (dengan izin sempit drive.file) aplikasi juga boleh memindah dan membuangnya
+       nanti. ss.copy() membuat berkas yang tidak dikenali izin sempit itu, sehingga pindah ke folder dan membuang cadangan lama gagal. Bila Drive v3 menolak, jalan lama. */
+    var id;
+    try { id = Drive.Files.copy({ name: nama, parents: [Cadangan_folderId_()] }, ss.getId(), { fields: 'id' }).id; }
+    catch (e0) {
+      id = ss.copy(nama).getId();
+      try { Drive.Files.update({}, id, null, { addParents: Cadangan_folderId_(), removeParents: 'root', fields: 'id' }); }
+      catch (e) { catatan.push('Cadangan tersimpan di Drive Saya, bukan di folder "Hartafolio Cadangan".'); }
+    }
     var ids = String(Repo_settings_().cadangan_ids || '').split(',').filter(Boolean);
     ids.push(id);
     while (ids.length > CADANGAN_SIMPAN) {
       var lama = ids.shift();
-      try { Drive.Files.update({ trashed: true }, lama, null, { fields: 'id' }); } catch (e2) { catatan.push('Cadangan lama tidak bisa dibuang otomatis; hapus sendiri dari Drive.'); }
+      try { Drive.Files.update({ trashed: true }, lama, null, { fields: 'id' }); } catch (e2) { catatan.push('Cadangan lama tidak bisa dibuang otomatis. Hapus sendiri dari Drive bila sudah penuh.'); }
     }
     Cadangan_set_('cadangan_ids', ids.join(','), 'Id salinan cadangan (terlama dulu)');
     Cadangan_set_('cadangan_terakhir', hari + (catatan.length ? ' (dengan catatan)' : ''), 'Cadangan terakhir');
