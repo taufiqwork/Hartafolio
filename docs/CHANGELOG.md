@@ -593,3 +593,7 @@
 - **Panduan versi 8:** foto HP langkah 4 dan gambar langkah Akun diganti; tombolnya kini Mulai.
 - **Video serah terima:** `docs/handoff/hartafolio-handoff.mp4` (57 detik, tanpa suara, 14 layar dengan teks: empat langkah Setup, persiapan, Beranda, Aset, Catat, Riwayat, Zakat, Laporan, Alat). Dibuat dari gambar aplikasi hasil alat pixel (data contoh) oleh `tools/video-handoff.py`.
 
+
+## 3 Des 2026 · Panduan: selalu terang, teks besar, tombol unduh PDF
+- **Panduan versi 9:** tema gelap dan mode ikut sistem dihapus; selalu terang. Teks dasar 18 px (sebelumnya 16), jarak baris 1,75, teks kecil naik ke 15 sampai 17 px, warna teks lebih gelap supaya kontras tinggi. Bisa dibaca nyaman oleh mata tua.
+- **Tombol "Unduh panduan (PDF)"** di bagian atas. Artifact tidak boleh membuka dialog cetak, jadi PDF dibuat lebih dulu (`docs/panduan/panduan-hartafolio.pdf`, 19 halaman A4, dari Chrome tanpa kepala) dan diterbitkan bersama halaman; tombol menyimpannya lewat kemampuan `downloads`. Setiap kali panduan berubah, PDF harus dibuat ulang (perintah ada di laporan sesi: Chrome `--headless=new --print-to-pdf`).

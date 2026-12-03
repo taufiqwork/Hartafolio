@@ -5,50 +5,49 @@
 <style>
 /* Tata letak: satu kolom bacaan, tiap langkah = judul bernomor, penjelasan pendek, gambar. Warna mengikuti aplikasi (hijau tua, emas). */
 :root {
-  --bg: #F5F6F2; --card: #FFFFFF; --ink: #17211C; --muted: #566159; --line: #DCE1DA; --brand: #0F6B4A; --brand-soft: #E1F0E8; --gold: #8A5A00; --gold-soft: #FBF0D6; --warn: #8C2F1B; --warn-soft: #FBE9E4;
+  --bg: #F6F7F3; --card: #FFFFFF; --ink: #0D1611; --muted: #36423A; --line: #BFC8BD; --brand: #0A5A3B; --brand-soft: #DDEEE4; --gold: #6E4600; --gold-soft: #FBEFCF; --warn: #7A2412; --warn-soft: #FADFD8;
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #101713; --card: #17211C; --ink: #EAF0EC; --muted: #A2AEA6; --line: #2A3730; --brand: #5CC49A; --brand-soft: #1B3A2D; --gold: #E8B659; --gold-soft: #33280F; --warn: #F3A28F; --warn-soft: #3A1F18; color-scheme: dark; } }
-:root[data-theme="dark"] { --bg: #101713; --card: #17211C; --ink: #EAF0EC; --muted: #A2AEA6; --line: #2A3730; --brand: #5CC49A; --brand-soft: #1B3A2D; --gold: #E8B659; --gold-soft: #33280F; --warn: #F3A28F; --warn-soft: #3A1F18; color-scheme: dark; }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.65; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
-main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
-h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin: 0; text-wrap: balance; font-weight: 800; }
-h2 { font-size: 22px; line-height: 1.3; margin: 0; text-wrap: balance; font-weight: 700; }
-h3 { font-size: 16px; margin: 0; font-weight: 700; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 18px; line-height: 1.75; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px; }
+main { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1 { font-size: clamp(30px, 6.5vw, 44px); line-height: 1.15; letter-spacing: -0.02em; margin: 0; text-wrap: balance; font-weight: 800; }
+h2 { font-size: 26px; line-height: 1.3; margin: 0; text-wrap: balance; font-weight: 700; }
+h3 { font-size: 20px; margin: 0; font-weight: 700; }
 p { margin: 0; }
 a { color: var(--brand); }
-.lead { color: var(--muted); font-size: 17px; max-width: 60ch; }
+.lead { color: var(--muted); font-size: 20px; max-width: 60ch; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.pill { background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+.pill { background: var(--brand-soft); color: var(--brand); font-size: 15px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
 .box { border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); background: var(--card); }
 .box.gold { background: var(--gold-soft); border-color: transparent; color: var(--ink); }
 .box.warn { background: var(--warn-soft); border-color: transparent; }
 .box.ok { background: var(--brand-soft); border-color: transparent; }
-.box ul, .box ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.box ul, .box ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
 .step { display: flex; flex-direction: column; gap: 16px; }
-.step > header { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
-.num { width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.step > header { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: start; }
+.num { width: 48px; height: 48px; border-radius: 12px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 22px; }
 .step > header p { color: var(--muted); }
-.sub { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
-.sub b.k { width: 28px; height: 28px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.sub { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; }
+.sub b.k { width: 32px; height: 32px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-size: 16px; font-weight: 700; }
 .steps { display: flex; flex-direction: column; gap: 12px; }
 kbd, .btn { font-family: inherit; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; font-size: 0.92em; white-space: nowrap; }
-.url { overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+.url { overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 16px; }
 figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-figcaption { color: var(--muted); font-size: 14px; }
+figcaption { color: var(--muted); font-size: 16px; }
 .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
 .phones figure { align-items: center; text-align: center; }
 .phones img { width: 100%; max-width: 200px; border-radius: 22px; border: 6px solid #1c211e; display: block; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
 .tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 th, td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 tr:last-child td { border-bottom: 0; }
-th { color: var(--muted); font-size: 13px; font-weight: 600; }
+th { color: var(--muted); font-size: 15px; font-weight: 700; }
 details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 12px 20px; }
-summary { font-weight: 600; cursor: pointer; }
-footer { color: var(--muted); font-size: 14px; }
+summary { font-weight: 700; cursor: pointer; }
+footer { color: var(--muted); font-size: 16px; }
 
 /* ===== Gambar tiruan tampilan Google (selalu terang, supaya mirip aslinya di tema gelap juga) ===== */
 .shot { background: #fff; color: #202124; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-family: Roboto, "Segoe UI", Arial, sans-serif; font-size: 13px; line-height: 1.4; text-align: left; position: relative; }
@@ -132,6 +131,21 @@ footer { color: var(--muted); font-size: 14px; }
 .gl { color: #1a73e8; }
 .gwarn { background: #fef7e0; border-radius: 8px; padding: 12px; color: #3c4043; font-size: 12px; display: flex; gap: 10px; }
 .hl2 { outline: 3px solid #d93025; outline-offset: 2px; border-radius: 4px; }
+
+.dl { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border: 0; border-radius: 12px; background: var(--brand); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.dl:hover { background: #07482F; }
+.dl:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.dl[disabled] { opacity: .7; cursor: progress; }
+.dlnote { color: var(--muted); font-size: 16px; min-height: 1.75em; }
+.dlbox { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 20px; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; padding: 0; font-size: 14px; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .dlbox { display: none !important; }
+  main { gap: 28px; max-width: none; }
+  .step, figure, .box, .tw, tr, .shot, .phones figure, .sub { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}
 </style>
 
 <main>
@@ -139,6 +153,7 @@ footer { color: var(--muted); font-size: 14px; }
   <h1>Memasang Hartafolio di Google Anda</h1>
   <p class="lead">Panduan langkah demi langkah dengan gambar. Setelah selesai, data keluarga Anda tersimpan di Google Sheet milik Anda sendiri, dan Hartafolio bisa dibuka dari HP seperti aplikasi.</p>
   <div class="meta"><span class="pill">Sekitar 15 menit</span><span class="pill">Paling mudah di komputer</span><span class="pill">Bisa dari HP dengan "Situs desktop"</span></div>
+  <div class="dlbox" id="dlbox" hidden><button class="dl" id="dl" type="button">Unduh panduan (PDF)</button><p class="dlnote" id="dlnote" role="status"></p></div>
 </header>
 
 <section class="box warn" aria-label="Penting: komputer atau Situs desktop">
@@ -520,3 +535,21 @@ footer { color: var(--muted); font-size: 14px; }
 
 <footer>Panduan Hartafolio · diperbarui 2 Des 2026 · gambar layar Google dibuat ulang mengikuti tampilan aslinya</footer>
 </main>
+<script>
+(function(){
+  var box=document.getElementById('dlbox'),btn=document.getElementById('dl'),note=document.getElementById('dlnote'),dls=null;
+  var label=btn.textContent;
+  var uses=window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null);
+  uses.then(function(d){dls=d;if(d)box.hidden=false;},function(){});
+  btn.addEventListener('click',function(){
+    if(!dls)return;
+    btn.disabled=true;btn.textContent='Menyiapkan PDF...';note.textContent='';
+    fetch('panduan-hartafolio.pdf').then(function(r){if(!r.ok)throw new Error('x');return r.blob();})
+    .then(function(b){return dls.save({filename:'Panduan Hartafolio.pdf',data:b});})
+    .then(function(){note.textContent='PDF tersimpan di perangkat Anda.';})
+    .catch(function(e){note.textContent=(e&&e.code==='declined')?'Unduhan dibatalkan.':'PDF belum bisa diunduh. Coba lagi sebentar lagi.';})
+    .then(function(){btn.disabled=false;btn.textContent=label;});
+  });
+})();
+</script>
+
