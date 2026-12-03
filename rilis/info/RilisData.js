@@ -1,1 +1,1 @@
-var RILIS = {"versi":7,"tanggal":"2026-12-02","catatan":["Menu Hartafolio di Sheet kini muncul lebih cepat"]};
+var RILIS = {"versi":8,"tanggal":"2026-12-03","catatan":["Langkah 4 Setup aktif: unduh template dan pilih file","Layar persiapan sesudah Setup","Menu Hartafolio diringkas, toast dirapikan, penanda merah di Catat"]};
