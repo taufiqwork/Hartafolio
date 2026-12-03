@@ -36,7 +36,7 @@
   function foot(inner) { return '<footer class="su-foot">' + inner + '</footer>'; }
 
   function akun() {
-    var items = [['Akun', 'Masuk dengan akun Google'], ['Anggota', 'Siapa saja yang dicatat'], ['Lokasi', 'Tempat aset disimpan'], ['Import', 'Pindahkan catatan Excel lama']];
+    var items = [['Akun', 'Sudah masuk dengan akun Google Anda'], ['Anggota', 'Siapa saja yang dicatat'], ['Lokasi', 'Tempat aset disimpan'], ['Import', 'Pindahkan catatan Excel lama']];
     return head(1, 'Akun', false) + '<main class="su-main su-main-tight hf-scroll">' +
       '<div class="su-hd su-welcome">' + logo(44, 'su-welcome-logo') + '<h1 class="title">Selamat datang di Hartafolio</h1>' +
       '<p class="su-lead">Catat emas, perak, crypto, saham, dan uang keluarga di satu tempat, dengan pengingat zakat.</p></div>' +
@@ -46,8 +46,8 @@
       }).join('') + '</div></section>' +
       '<div class="su-priv"><span>' + svg(['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z', 'm9 12 2 2 4-4'], 20) + '</span>' +
       '<span>Data tersimpan di Google Sheet milik Anda sendiri. Hartafolio tidak menyimpan salinan di server lain.</span></div></main>' +
-      foot('<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="next">' + svg(['m10 17 5-5-5-5', 'M15 12H3', 'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'], 20) + 'Masuk dengan akun Google</button>' +
-        '<span class="su-foot-note">Dipakai untuk membuat dan membuka Google Sheet Anda</span>');
+      foot('<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="next">' + svg(['M5 12h14', 'm12 5 7 7-7 7'], 20) + 'Mulai</button>' +
+        '<span class="su-foot-note">Memakai akun Google Anda yang sedang masuk</span>');
   }
 
   function emptyCard(icon, title, note, leave) {
@@ -82,7 +82,7 @@
     var list = n ? '<section class="hf-card su-list" aria-label="Lokasi">' + rows.map(function (l) {
       var ik = F.lokasiIkon(l.jenis), gold = F.GOLD.indexOf(ik) >= 0;
       return '<div class="hf-detail' + (hl === l.nama ? ' su-enter' : '') + '" style="grid-template-columns: 40px minmax(0, 1fr) auto;"><span class="su-tile' + (gold ? ' gold' : '') + '">' + svg(F.IC[ik], 20) + '</span>' +
-        '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(l.nama) + '</span><span class="hf-detail-meta">' + esc(l.jenis) + '</span></div>' +
+        '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(l.nama) + '</span><span class="hf-detail-meta">' + (waiting(l.lokasi_id) ? SPIN + esc(l.jenis) + ' · Menyimpan…' : esc(l.jenis)) + '</span></div>' + // sama dengan anggota: putaran kecil selama Google Sheet menyimpan
         '<span class="su-row-end">' + (hl === l.nama ? '<span class="hf-badge hf-badge-brand">Baru</span>' : '') + editBtn(l.nama, l.lokasi_id) + '</span></div>';
     }).join('') + '</section>' : '';
     var empty = (!n || d.leave) ? emptyCard(F.IC.vault, 'Belum ada lokasi', 'Pilih di Tambah cepat, atau ketuk Lokasi lain.', n > 0) : '';

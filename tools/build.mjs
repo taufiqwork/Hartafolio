@@ -63,9 +63,16 @@ console.log('dist/ siap:', readdirSync(out).join(', '));
   const daftarMenu = /var HF_MENU = (\[[\s\S]*?\n\]);/.exec(read('src/gas/Menu.js'));
   if (!daftarMenu) throw new Error('HF_MENU tidak ditemukan di src/gas/Menu.js');
   const menuKode = `var HF_MENU = ${daftarMenu[1]};
+function Menu_isi_(menu, butir) {
+  butir.forEach(function (b) {
+    if (!b) menu.addSeparator();
+    else if (typeof b[1] === 'string') menu.addItem(b[0], b[1]);
+    else { var sub = SpreadsheetApp.getUi().createMenu(b[0]); Menu_isi_(sub, b[1]); menu.addSubMenu(sub); }
+  });
+}
 function onOpen(e) {
   var menu = SpreadsheetApp.getUi().createMenu('Hartafolio');
-  HF_MENU.forEach(function (b) { if (b) menu.addItem(b[0], b[1]); else menu.addSeparator(); });
+  Menu_isi_(menu, HF_MENU);
   menu.addToUi();
 }`;
   const kode = `/* Hartafolio · salinan keluarga. Seluruh kode ada di pustaka ${S} (menu kiri Pustaka, versi yang dipilih).

@@ -11,7 +11,12 @@
 
   function chip(l, on, act, v) { return '<button class="hf-chip" type="button" aria-pressed="' + on + '" data-act="' + act + '" data-v="' + esc(v === undefined ? l : v) + '">' + esc(l) + '</button>'; }
   function add(act, label) { return '<button class="hf-chip hf-chip-add" type="button" data-act="' + act + '">' + PLUS + label + '</button>'; }
-  function group(label, inner, id) { return '<div class="ct-f"><span class="label ct-m"' + (id ? ' id="' + id + '"' : '') + '>' + esc(label) + '</span>' + inner + '</div>'; }
+  /* err = pesan bila bagian ini belum dipilih (setelah Simpan diketuk): label, garis luar pilihan, dan pesan merah, seperti kolom isian yang salah. */
+  function group(label, inner, id, err) {
+    if (!err) return '<div class="ct-f"><span class="label ct-m"' + (id ? ' id="' + id + '"' : '') + '>' + esc(label) + '</span>' + inner + '</div>';
+    return '<div class="ct-f" role="group" aria-invalid="true"><span class="label ct-m" style="color: var(--loss);"' + (id ? ' id="' + id + '"' : '') + '>' + esc(label) + '</span>' +
+      inner.replace('<div class="ct-wrap">', '<div class="ct-wrap" style="outline: 1.5px solid var(--loss); outline-offset: 4px; border-radius: 12px;">') + '<span class="caption" role="alert" style="color: var(--loss);">' + esc(err) + '</span></div>';
+  }
   function wrap(inner) { return '<div class="ct-wrap">' + inner + '</div>'; }
   function toggle(list, cols, act, cls) {
     return '<div class="hf-toggle ct-tg' + (cls || '') + '" role="group" style="grid-template-columns: repeat(' + cols + ', minmax(0, 1fr));">' + list.map(function (p) {
@@ -45,20 +50,20 @@
   function moveCards(vm) {
     var from = '<section class="hf-card ct-mv" aria-label="' + vm.fromTitle + '"><div class="ct-mv-h"><span class="hf-badge hf-badge-brand">' + vm.fromTitle + '</span><span class="caption ct-m ct-r">' + esc(vm.fromSum) + '</span></div>' +
       group(vm.ownerLabel, wrap(vm.anggota.map(function (n) { return chip(n, n === vm.fM, 'anggota'); }).join(''))) +
-      group('Aset', wrap(vm.aset.map(function (n) { return chip(n, n === vm.fA, 'aset'); }).join(''))) +
-      group('Lokasi asal', wrap(vm.lokasi.map(function (n) { return chip(n, n === vm.fL, 'lokasi'); }).join(''))) +
+      group('Aset', wrap(vm.aset.map(function (n) { return chip(n, n === vm.fA, 'aset'); }).join('')), null, vm.asetMiss ? 'Pilih aset dulu.' : '') +
+      group('Lokasi asal', wrap(vm.lokasi.map(function (n) { return chip(n, n === vm.fL, 'lokasi'); }).join('')), null, vm.lokMiss ? 'Pilih lokasi asal dulu.' : '') +
       '<span class="caption" style="color: ' + vm.balColor + ';">' + esc(vm.balTxt) + '</span></section>';
     var arrow = '<div class="ct-arrow"><span aria-hidden="true">' + svg(['M12 5v14', 'm19 12-7 7-7-7'], 20) + '</span></div>';
     var to = '<section class="hf-card ct-mv" aria-label="' + vm.toTitle + '"><div class="ct-mv-h"><span class="hf-badge hf-badge-gold">' + vm.toTitle + '</span><span class="caption ct-m ct-r">' + esc(vm.toSum) + '</span></div>' +
-      (vm.isMoveMem ? group('Anggota penerima', wrap(vm.keAnggota.map(function (n) { return chip(n, n === vm.fR, 'ke-anggota'); }).join(''))) : '') +
-      group(vm.keLokLabel, wrap(vm.keLokasi.map(function (n) { return chip(n, n === (vm.isMoveMem ? vm.fKa : vm.fK), 'ke-lokasi'); }).join('') + add('open-lok-to', 'Lokasi'))) + '</section>';
+      (vm.isMoveMem ? group('Anggota penerima', wrap(vm.keAnggota.map(function (n) { return chip(n, n === vm.fR, 'ke-anggota'); }).join('')), null, vm.rMiss ? 'Pilih anggota penerima dulu.' : '') : '') +
+      group(vm.keLokLabel, wrap(vm.keLokasi.map(function (n) { return chip(n, n === (vm.isMoveMem ? vm.fKa : vm.fK), 'ke-lokasi'); }).join('') + add('open-lok-to', 'Lokasi')), null, vm.krMiss ? 'Pilih lokasi tujuan dulu.' : '') + '</section>';
     return from + arrow + to;
   }
 
   function pick(vm) {
     return group('Anggota', wrap(vm.anggota.map(function (n) { return chip(n, n === vm.fM, 'anggota'); }).join(''))) +
-      group('Aset · milik ' + vm.fM, wrap(vm.aset.map(function (n) { return chip(n, n === vm.fA, 'aset'); }).join('') + (vm.showCari ? add('open-aset', 'Aset lain') : ''))) +
-      group('Lokasi', wrap(vm.lokasi.map(function (n) { return chip(n, n === vm.fL, 'lokasi'); }).join('') + (vm.showPlusLok ? add('open-lok-from', 'Lokasi') : '')));
+      group('Aset · milik ' + vm.fM, wrap(vm.aset.map(function (n) { return chip(n, n === vm.fA, 'aset'); }).join('') + (vm.showCari ? add('open-aset', 'Aset lain') : '')), null, vm.asetMiss ? 'Pilih aset dulu.' : '') +
+      group('Lokasi', wrap(vm.lokasi.map(function (n) { return chip(n, n === vm.fL, 'lokasi'); }).join('') + (vm.showPlusLok ? add('open-lok-from', 'Lokasi') : '')), null, vm.lokMiss ? 'Pilih lokasi dulu.' : '');
   }
 
   function tradeBlock(vm) {

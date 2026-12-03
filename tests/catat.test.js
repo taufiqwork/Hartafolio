@@ -147,6 +147,10 @@ test('Simpan ditekan saat belum lengkap: daftar yang kurang, garis merah, dan Si
   assert.deepEqual(JSON.parse(JSON.stringify(kosong.missing)), ['aset', 'jumlah', 'harga']); assert.equal(kosong.missTxt, 'Lengkapi dulu: aset, jumlah, harga.');
   const v = c.HF.catat.view({ tried: true, ext: PX, fA: 'PAXG', fL: 'Binance', qv: '0,5', pv: '4.425' }, ctx, { mulai: 'beli' });
   assert.deepEqual(JSON.parse(JSON.stringify(v.missing)), ['kurs']); assert.equal(v.kMiss, true); assert.equal(v.pMiss, false); assert.equal(v.incomplete, true);
+  assert.equal(kosong.asetMiss, true); // aset belum dipilih: bagian Aset ditandai merah (lokasi default terpilih)
+  const tanpaLok = c.HF.catat.view({ tried: true, ext: PX, fA: 'PAXG', fL: '' }, ctx, { mulai: 'beli' });
+  assert.equal(tanpaLok.asetMiss, false); assert.equal(tanpaLok.lokMiss, !tanpaLok.fL);
+  assert.equal(c.HF.catat.view({ ext: PX }, ctx, { mulai: 'beli' }).asetMiss, false); // belum diketuk Simpan: belum merah
   const belum = c.HF.catat.view({ ext: PX, fA: 'PAXG', fL: 'Binance' }, ctx, { mulai: 'beli' });
   assert.equal(belum.missOn, false); // pesan baru muncul sesudah Simpan diketuk
   const e = E(), demo = e.HF.catat.view({ tried: true, qv: '', pv: '' }, e.HF.demo.catat(), { mulai: 'beli' });

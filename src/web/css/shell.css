@@ -14,7 +14,9 @@ a { color: var(--brand); }
 @keyframes hfTunggu { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 @media (prefers-reduced-motion: reduce) { .hf-tunggu span { animation: none; width: 100%; opacity: .6; } .hf-btn[aria-busy="true"]::after { animation-duration: 2s; } }
 /* Tombol silang toast (toast.js). */
-.hf-toast-x { flex: none; width: 36px; height: 36px; margin: -4px 0 -4px 4px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: .8; cursor: pointer; }
+/* Teks di kiri; tombol aksi dan silang berhimpit di kanan dengan jarak kecil. */
+.hf-toast > :first-child { flex: 1; min-width: 0; }
+.hf-toast-x { flex: none; width: 36px; height: 36px; margin: -4px 0 -4px -4px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: .8; cursor: pointer; }
 .hf-toast-x:hover { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
 /* Tarik ke bawah di paling atas tidak memuat ulang halaman (perilaku Chrome HP): gulir tidak diteruskan ke halaman atau pembungkus Apps Script. */
 html, body { overscroll-behavior-y: none; }

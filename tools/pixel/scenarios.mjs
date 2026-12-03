@@ -210,7 +210,7 @@ export const gsheetFrames = [MF('17-Google-Sheet', 'gsheet', 'buka-export', KLIK
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '00-Splash-2a-Terputus', board: '00-Splash-2a-Terputus', query: 'putus' },
-  { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1 },
+  { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1, patch: [['Masuk dengan akun Google', 'Sudah masuk dengan akun Google Anda']], deviasi: [{ box: [0, 744, 390, 100], alasan: 'Tombol Mulai dan catatan kaki (copy langkah 1 diubah 3 Des: pengguna sudah masuk; board menunggu diperbarui)' }] },
   { id: '01-Setup-2a-Kosong', board: '01-Setup-2a-Kosong', seed: seed(), step: 2 },
   { id: '01-Setup', board: '01-Setup', seed: seed(TIGA), step: 2 },
   { id: '01-Setup-2b-Hubungan-Terbuka', board: '01-Setup-2b-Hubungan-Terbuka', seed: seed(TIGA), step: 2,
