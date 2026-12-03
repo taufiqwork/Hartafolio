@@ -65,6 +65,16 @@
       return base;
     }
 
+    function muat(ui, f) {
+      var ext = (String(f.name).split('.').pop() || '').toUpperCase(), size = (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
+      Object.assign(ui, { fileName: f.name, reading: true, gagal: null, hasil: null, lengkapi: {}, lewati: [], anggota: {}, lokasi: {}, nm: null, toast: '', stage: 1 }); scr();
+      H.xlsxBaca.baca(f).then(function (book) {
+        ui.book = book; ui.reading = false; periksa(ui);
+        if (ui.hasil.masalah) ui.gagal = H.impor.gagal(ui.hasil.masalah, { file: f.name, ext: ext, sheet: book.urutan });
+        scr();
+      }).catch(function () { ui.reading = false; ui.gagal = H.impor.gagal('tidak-terbaca', { file: f.name, ext: ext, meta: ext + ' · ' + size }); scr(); });
+    }
+
     var on = {
       template: function (ui) {
         ui.toast = 'Membuat template…'; scr();
@@ -72,18 +82,10 @@
       },
       pilih: function (ui) {
         var inp = root.document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.csv';
-        inp.onchange = function () {
-          var f = inp.files && inp.files[0]; if (!f) return;
-          var ext = (String(f.name).split('.').pop() || '').toUpperCase(), size = (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB';
-          Object.assign(ui, { fileName: f.name, reading: true, gagal: null, hasil: null, lengkapi: {}, lewati: [], anggota: {}, lokasi: {}, nm: null, toast: '', stage: 1 }); scr();
-          H.xlsxBaca.baca(f).then(function (book) {
-            ui.book = book; ui.reading = false; periksa(ui);
-            if (ui.hasil.masalah) ui.gagal = H.impor.gagal(ui.hasil.masalah, { file: f.name, ext: ext, sheet: book.urutan });
-            scr();
-          }).catch(function () { ui.reading = false; ui.gagal = H.impor.gagal('tidak-terbaca', { file: f.name, ext: ext, meta: ext + ' · ' + size }); scr(); });
-        };
+        inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) muat(ui, f); };
         inp.click();
       },
+      muat: function (ui, f) { muat(ui, f); }, // dipakai juga oleh Setup langkah 4: file yang dipilih di sana langsung dibaca di layar Import
       ganti: function (ui) { Object.assign(ui, { fileName: '', book: null, hasil: null, gagal: null, stage: 1, reading: false }); },
       periksa: function (ui) { if (ui.hasil) ui.stage = 2; },
       ulangPeriksa: function (ui) { if (ui.book) periksa(ui); },

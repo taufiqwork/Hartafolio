@@ -376,6 +376,13 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .su-splash-load { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom, 0px) + 24px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .su-splash-load .hf-track { width: 96px; }
 .su-splash-load small { font-size: 12px; line-height: 18px; color: var(--ink-muted); }
+.su-siap { position: absolute; left: 32px; right: 32px; bottom: calc(var(--safe-bottom, 0px) + 32px); margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.su-siap li { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.su-siap-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--line); box-sizing: border-box; }
+.su-siap-ic .su-spin { margin: 0; vertical-align: 0; }
+.su-siap-now { color: var(--ink); }
+.su-siap-now .su-siap-ic { border-color: transparent; color: var(--brand); }
+.su-siap-done .su-siap-ic { background: var(--brand); border-color: var(--brand); color: #fff; }
 .su-splash-putus { position: absolute; left: 16px; right: 16px; bottom: calc(var(--safe-bottom, 0px) + 24px); display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .su-splash-putus p { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); text-align: center; }
 /* hfForm: form bersama tambah/ubah anggota, lokasi, aset manual (bottom sheet) */
