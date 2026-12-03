@@ -52,11 +52,11 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <div style="display: flex; flex-direction: column; gap: 4px; margin-top: -6px;"><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">Tidak dihitung dalam total. Pulihkan untuk mengembalikan.</p></div>
 <sc-if value="{{ delEmpty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 32px 0; text-align: center; font-size: 14px; color: var(--ink-muted); line-height: 20px;">Tidak ada transaksi terhapus.</p></sc-if>
 <sc-if value="{{ hasDelRows }}" hint-placeholder-val="{{ true }}"><div class="hf-card" style="padding: 4px 16px; gap: 0;">
-<sc-for list="{{ delRows }}" as="r" hint-placeholder-count="2"><div class="hf-detail" style="grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center;">
+<sc-for list="{{ delRows }}" as="r" hint-placeholder-count="2"><div style="{{ r.sep }}padding-bottom: 8px;"><div class="hf-detail" style="grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; border: 0; padding-bottom: 0;">
 <span style="width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: {{ r.ibg }}; color: {{ r.ifg }};" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><sc-for list="{{ r.paths }}" as="pd" hint-placeholder-count="2"><path d="{{ pd }}"></path></sc-for></svg></span>
-<div class="hf-detail-main"><span class="hf-detail-name">{{ r.j }} · {{ r.a }}</span><span class="hf-detail-meta">{{ r.mem }} · {{ r.d }}</span></div>
-<button class="hf-btn hf-btn-ghost" type="button" onClick="{{ r.restore }}">Pulihkan</button>
-</div></sc-for>
+<div class="hf-detail-main"><span class="hf-detail-name">{{ r.j }} · {{ r.a }}</span><span class="hf-detail-meta">{{ r.o }}</span></div>
+<div class="hf-detail-figs"><span class="hf-detail-amount">{{ r.q }}</span><sc-if value="{{ r.hasV }}" hint-placeholder-val="{{ true }}"><span class="hf-share">{{ r.v }}</span></sc-if></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-left: 49px;"><span class="caption" style="color: var(--ink-muted);">{{ r.tg }}</span><button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" onClick="{{ r.restore }}">Pulihkan</button></div></div></sc-for>
 </div></sc-if>
 </sc-if>
 </main>
@@ -74,8 +74,8 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <div style="display: flex; flex-direction: column;"><sc-for list="{{ shDet }}" as="d" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px;"><span style="color: var(--ink-muted);">{{ d.k }}</span><sc-if value="{{ d.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ d.href }}" style="font-weight: 600; text-align: right; color: var(--brand); text-decoration: none; display: inline-flex; align-items: center; gap: 2px;">{{ d.v }}<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if><sc-if value="{{ d.notLink }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;">{{ d.v }}</span></sc-if></div></sc-for></div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"><a class="hf-btn hf-btn-primary hf-btn-block" href="04-Catat-2l-Ubah.dc.html" style="justify-content: center;">Ubah</a><button class="hf-btn hf-btn-block hf-btn-danger" type="button" onClick="{{ doDelete }}">Hapus</button></div>
 </section></sc-if>
-<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>{{ toastTxt }}</span><button class="hf-btn hf-btn-sm hf-btn-on-ink" type="button" onClick="{{ undo }}" style="flex: none;">Pulihkan</button></div></sc-if>
-<sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>{{ savedToast }}</span><sc-if value="{{ savedAct }}" hint-placeholder-val="{{ true }}"><a class="hf-btn hf-btn-sm hf-btn-on-ink" href="05-Riwayat-2b-Detail.dc.html" style="flex: none;">Lihat</a></sc-if></div></sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>{{ toastTxt }}</span><button class="hf-btn hf-btn-sm hf-btn-on-ink" type="button" onClick="{{ undo }}" style="flex: none;">Pulihkan</button><button class="hf-toast-x" type="button" aria-label="Tutup pemberitahuan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></sc-if>
+<sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>{{ savedToast }}</span><sc-if value="{{ savedAct }}" hint-placeholder-val="{{ true }}"><a class="hf-btn hf-btn-sm hf-btn-on-ink" href="05-Riwayat-2b-Detail.dc.html" style="flex: none;">Lihat</a></sc-if><button class="hf-toast-x" type="button" aria-label="Tutup pemberitahuan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","filter","detail","detail-zakat","detail-pinjam","detail-cicilan","detail-lunas","detail-pindah","terhapus","daftar-terhapus","kosong"],"default":"daftar-terhapus"},"$preview":{"width":390,"height":844}}'>
@@ -104,18 +104,18 @@ class Component extends DCLogic {
     const R = (j, a, q, o, v, imp) => { const [mem, ...rest] = o.split(' · '); return { id: ++nid, j, a, q, o, v, hasV: !!v, imp: !!imp, mem, loc: rest.join(' · ').replace(' → ', ' → '), paths: T[j][0], ibg: T[j][1], ifg: T[j][2] }; };
     const ZK = Object.assign(R('Zakat', 'Perak fisik', '−15,3 g', 'Azlan · Brankas', 'Rp 0,71 jt'), { id: 99 });
     const DAYS = [
-      { d: 'Hari ini · 9 Nov', full: '9 Nov 2026', mo: 'Nov 2026', rows: [ZK] },
-      { d: '4 Nov', full: '4 Nov 2026', mo: 'Nov 2026', rows: [R('Beli', 'PAXG', '+0,0225', 'Azlan · Binance', 'Rp 1,56 jt')] },
-      { d: '3 Nov', full: '3 Nov 2026', mo: 'Nov 2026', rows: [R('Pindah anggota', 'PAXG', '0,0225', 'Azlan → Al Ghafiqi · Binance', 'Rp 1,63 jt'), R('Cicilan diterima', 'Emas fisik', '+1 g', 'Azlan · Brankas · dari Pak Rahman', 'Rp 2,38 jt')] },
-      { d: '2 Nov', full: '2 Nov 2026', mo: 'Nov 2026', rows: [R('Beli', 'Emas fisik', '+1 g', 'Azlan · Brankas', 'Rp 2,24 jt'), R('Pindah lokasi', 'BTC', '0,002', 'Azlan · Binance → Bybit', 'Rp 2,69 jt')] },
-      { d: '28 Okt', full: '28 Okt 2026', mo: 'Okt 2026', rows: [R('Jual', 'BBCA', '−1 lot', 'Al Ghafiqi · Pluang', 'Rp 0,98 jt')] },
-      { d: '20 Okt', full: '20 Okt 2026', mo: 'Okt 2026', rows: [R('Cicilan diterima', 'Perak fisik', '+50 g', 'Azlan · Brankas · dari Bu Sari', 'Rp 2,33 jt')] },
-      { d: '3 Okt', full: '3 Okt 2026', mo: 'Okt 2026', rows: [Object.assign(R('Pinjamkan', 'Emas fisik', '−5 g', 'Azlan · Brankas · ke Pak Rahman', 'Rp 11,9 jt'), { id: 98 })] },
-      { d: '20 Sep', full: '20 Sep 2026', mo: 'Sep 2026', rows: [R('Pinjamkan', 'Perak fisik', '−100 g', 'Azlan · Brankas · ke Bu Sari', 'Rp 4,66 jt')] },
+      { d: 'Hari ini · 9 Nov 2026', full: '9 Nov 2026', mo: 'Nov 2026', rows: [ZK] },
+      { d: '4 Nov 2026', full: '4 Nov 2026', mo: 'Nov 2026', rows: [R('Beli', 'PAXG', '+0,0225', 'Azlan · Binance', 'Rp 1,56 jt')] },
+      { d: '3 Nov 2026', full: '3 Nov 2026', mo: 'Nov 2026', rows: [R('Pindah anggota', 'PAXG', '0,0225', 'Azlan → Al Ghafiqi · Binance', 'Rp 1,63 jt'), R('Cicilan diterima', 'Emas fisik', '+1 g', 'Azlan · Brankas · dari Pak Rahman', 'Rp 2,38 jt')] },
+      { d: '2 Nov 2026', full: '2 Nov 2026', mo: 'Nov 2026', rows: [R('Beli', 'Emas fisik', '+1 g', 'Azlan · Brankas', 'Rp 2,24 jt'), R('Pindah lokasi', 'BTC', '0,002', 'Azlan · Binance → Bybit', 'Rp 2,69 jt')] },
+      { d: '28 Okt 2026', full: '28 Okt 2026', mo: 'Okt 2026', rows: [R('Jual', 'BBCA', '−1 lot', 'Al Ghafiqi · Pluang', 'Rp 0,98 jt')] },
+      { d: '20 Okt 2026', full: '20 Okt 2026', mo: 'Okt 2026', rows: [R('Cicilan diterima', 'Perak fisik', '+50 g', 'Azlan · Brankas · dari Bu Sari', 'Rp 2,33 jt')] },
+      { d: '3 Okt 2026', full: '3 Okt 2026', mo: 'Okt 2026', rows: [Object.assign(R('Pinjamkan', 'Emas fisik', '−5 g', 'Azlan · Brankas · ke Pak Rahman', 'Rp 11,9 jt'), { id: 98 })] },
+      { d: '20 Sep 2026', full: '20 Sep 2026', mo: 'Sep 2026', rows: [R('Pinjamkan', 'Perak fisik', '−100 g', 'Azlan · Brankas · ke Bu Sari', 'Rp 4,66 jt')] },
       { d: '20 Mei 2026', full: '20 Mei 2026', mo: 'Mei 2026', rows: [R('Saldo awal', 'PAXG', '+0,1739', 'M. Yahya · Binance', 'Rp 16,9 jt · saldo awal', true), R('Saldo awal', 'BTC', '+0,0013', 'Yumna · Bybit', 'Rp 1,75 jt · saldo awal', true)] }
     ];
     const PL = Object.assign(R('Pelunasan diterima', 'USDT', '+50', 'Azlan · Binance · dari Mas Dedi', 'Rp 0,82 jt'), { id: 97 });
-    DAYS.splice(1, 0, { d: '6 Nov', full: '6 Nov 2026', mo: 'Nov 2026', rows: [PL] });
+    DAYS.splice(1, 0, { d: '6 Nov 2026', full: '6 Nov 2026', mo: 'Nov 2026', rows: [PL] });
     const kosong = mulai === 'kosong';
     const sel = Object.assign({}, st.sel || {});
     const fOpen = st.fOpen === undefined ? (mulai === 'filter' ? 'Jenis' : null) : st.fOpen;
@@ -136,7 +136,7 @@ class Component extends DCLogic {
       opts: OPT[name].map(l => ({ l, sel: String((sel[name] || 'Semua') === l), on: () => this.setState({ sel: Object.assign({}, sel, { [name]: l === 'Semua' ? null : l }), fOpen: null }) }))
     }));
     const delRow = flat.find(([r]) => r.id === toastId);
-    const base = { theme: this.props.theme ?? 'light', days, chips, kosong, hasAny: !kosong, noMatch: !kosong && days.length === 0, scrim: !!fOpen || !!cur, closeAll: () => this.setState({ fOpen: null, sheet: null }), listView: view === 'list', delView: view === 'del', hasDel: del.length > 0, delLabel: 'Terhapus (' + del.length + ')', openDel: () => this.setState({ view: 'del', toast: null, fOpen: null }), backList: () => this.setState({ view: 'list' }), delEmpty: del.length === 0, hasDelRows: del.length > 0, delRows: flat.filter(([r]) => del.includes(r.id)).map(([r, d]) => Object.assign({}, r, { d: 'dihapus hari ini', restore: () => this.setState({ del: del.filter(x => x !== r.id) }) })), sh: !!cur, toast: !!delRow && !cur && view === 'list', toastTxt: delRow ? 'Transaksi dihapus' : '', undo: () => this.setState({ del: del.filter(x => x !== toastId), toast: null }) };
+    const base = { theme: this.props.theme ?? 'light', days, chips, kosong, hasAny: !kosong, noMatch: !kosong && days.length === 0, scrim: !!fOpen || !!cur, closeAll: () => this.setState({ fOpen: null, sheet: null }), listView: view === 'list', delView: view === 'del', hasDel: del.length > 0, delLabel: 'Terhapus (' + del.length + ')', openDel: () => this.setState({ view: 'del', toast: null, fOpen: null }), backList: () => this.setState({ view: 'list' }), delEmpty: del.length === 0, hasDelRows: del.length > 0, delRows: flat.filter(([r]) => del.includes(r.id)).map(([r, d]) => Object.assign({}, r, { tg: r.id === 3 ? '3 Nov 2026 · 11.30' : '3 Nov 2026 · 09.12', sep: r.id === del[0] ? '' : 'border-top: 1px solid var(--line); ', restore: () => this.setState({ del: del.filter(x => x !== r.id) }) })), sh: !!cur, toast: !!delRow && !cur && view === 'list', toastTxt: delRow ? 'Transaksi dihapus' : '', undo: () => this.setState({ del: del.filter(x => x !== toastId), toast: null }) };
     if (cur) {
       const [r, d] = cur;
       Object.assign(base, { shTitle: r.j + ' · ' + r.a, shQ: r.q, shIbg: r.ibg, shIfg: r.ifg, shPaths: r.paths,
