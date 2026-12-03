@@ -1,7 +1,6 @@
 /* Pemberitahuan (.hf-toast) yang sering tidak hilang: tiap toast kini hilang sendiri (6 detik, 12 detik bila ada tombol aksi) dan punya
    tombol silang untuk menutup manual. Satu tempat untuk semua layar: toast disembunyikan di DOM, jadi layar yang menggambar ulang toast
-   dengan teks sama tidak memunculkannya lagi; begitu toast itu hilang dari layar, tandanya dilupakan dan toast berikutnya normal.
-   Tombol silang tidak dipasang di mode bingkai board (alat piksel): board belum memilikinya (menunggu pembaruan mockup). */
+   dengan teks sama tidak memunculkannya lagi; begitu toast itu hilang dari layar, tandanya dilupakan dan toast berikutnya normal. */
 (function (root) {
   'use strict';
   var doc = root.document, tutup = {}, lihat = {}, obs = null;
@@ -9,13 +8,12 @@
   function kunci(el) { return String(el.textContent || '').replace(/\s+/g, ' ').trim(); }
   function pasang() { if (obs && doc.body) { obs.observe(doc.body, { childList: true, subtree: true, characterData: true }); obs.observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] }); } }
   function proses() {
-    var ada = {}, polos = doc.documentElement.classList.contains('bingkai');
+    var ada = {};
     Array.prototype.forEach.call(doc.querySelectorAll('.hf-toast'), function (el) {
       var k = kunci(el); if (!k) return; ada[k] = 1;
       if (tutup[k]) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
       if (!lihat[k]) { lihat[k] = 1; var aksi = !!el.querySelector('a,button'); setTimeout(function () { tutup[k] = true; proses2(); }, aksi ? 12000 : 6000); }
-      if (polos) { var x0 = el.querySelector('.hf-toast-x'); if (x0) x0.parentNode.removeChild(x0); }
-      if (!polos && !el.querySelector('.hf-toast-x')) { var b = doc.createElement('button'); b.type = 'button'; b.className = 'hf-toast-x'; b.setAttribute('aria-label', 'Tutup pemberitahuan'); b.innerHTML = X; el.appendChild(b); }
+      if (!el.querySelector('.hf-toast-x')) { var b = doc.createElement('button'); b.type = 'button'; b.className = 'hf-toast-x'; b.setAttribute('aria-label', 'Tutup pemberitahuan'); b.innerHTML = X; el.appendChild(b); }
     });
     Object.keys(lihat).forEach(function (k) { if (!ada[k]) { delete lihat[k]; delete tutup[k]; } });
   }

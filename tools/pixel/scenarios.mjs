@@ -74,6 +74,7 @@ export const catatBukti = [['-2t-Foto-Pilih', 'foto-pilih', false], ['-2z-Foto-K
   .map(([id, mulai, gulir]) => CT(id, mulai, gulir ? { boardJs: SCROLL, js: SCROLL, deviasi: [] } : {}));
 // Toast foto di Beranda (boards Main-2s dan Main-2t, dibuat 25 Nov).
 export const berandaFoto = [{ id: 'Main-2s-Foto-Gagal', board: 'Main-2s-Foto-Gagal', query: 'demo=foto-gagal' }, { id: 'Main-2t-Foto-Terunggah', board: 'Main-2t-Foto-Terunggah', query: 'demo=foto-terunggah' }];
+export const catatBelumPilih = [CT('-3f-Saldo-Awal-Belum-Lengkap', 'awal', { js: `[...document.querySelectorAll('button')].find(b=>b.textContent.trim().startsWith('Simpan')).click();await new Promise(r=>setTimeout(r,120));` })];
 export const catatLengkap = [CT('-2y-Belum-Lengkap', 'belum-lengkap', { boardJs: `document.querySelector('.hf-scroll').scrollTop = 300;`, js: `document.querySelector('.hf-scroll').scrollTop = 300;` })];
 // Pajak dibuka: layar menggulir halus ke bawah (diukur setelah gulir selesai).
 const BUKA_PAJAK = KLIK('Pajak, catatan') + `await new Promise(r=>setTimeout(r,900));`;
@@ -94,7 +95,7 @@ export const riwayatFrames = [
   RWF('hapus', 'detail', '05-Riwayat-2b-Detail', `document.querySelector('.hf-btn-danger').click();`, [0, 150, 400]),
   RWF('pilih-filter', 'filter', '05-Riwayat-2a-Filter', `document.querySelectorAll('.hf-select-opt')[1].click();`, [0, 150, 400])
 ];
-export const riwayat = [RW('', 'default'), RW('-2a-Filter', 'filter'), RW('-2b-Detail', 'detail', UBAH), RW('-2c-Terhapus', 'terhapus'), RW('-2d-Kosong', 'kosong'), RW('-2e-Daftar-Terhapus', 'daftar-terhapus', { deviasi: [{ box: [16, 215, 360, 260], alasan: 'Kartu terhapus kini memuat jumlah, nilai, tanggal-jam, dan lokasi (permintaan Ticon 2 Des); board menunggu diperbarui' }] }),
+export const riwayat = [RW('', 'default'), RW('-2a-Filter', 'filter'), RW('-2b-Detail', 'detail', UBAH), RW('-2c-Terhapus', 'terhapus'), RW('-2d-Kosong', 'kosong'), RW('-2e-Daftar-Terhapus', 'daftar-terhapus'),
   RW('-2f-Tersimpan', 'tersimpan'), RW('-2g-Diubah', 'diubah'), RW('-2h-Detail-Zakat', 'detail-zakat', UBAH), RW('-2i-Detail-Pinjamkan', 'detail-pinjam', UBAH), RW('-2j-Detail-Cicilan', 'detail-cicilan', UBAH),
   RW('-2k-Detail-Pelunasan', 'detail-lunas', UBAH), RW('-2l-Detail-Pindah', 'detail-pindah', UBAH)];
 
@@ -196,7 +197,7 @@ export const impor = [['', 'belum'], ['-2k-Template', 'template'], ['-2a-File-Di
   ['-4g-File-Kosong', 'file-kosong'], ['-4h-Bukan-Template', 'bukan-template'], ['-4i-Tidak-Terbaca', 'tidak-terbaca'],
   ['-4j-Banyak-Dilengkapi', 'banyak'], ['-4k-Anggota-Tak-Dikenal', 'tentukan'], ['-4r-Gabungkan-Anggota', 'gabung'], ['-4s-Sudah-Digabung', 'digabung'], ['-4t-Tambah-Anggota', 'tambah-anggota'], ['-4u-Lokasi-Tak-Dikenal', 'tentukan-lokasi'],
   ['-4l-Baris-Dilewati', 'dilewati'], ['-4m-Rincian-Dilewati', 'rincian'], ['-4n-Tidak-Ada-Yang-Siap', 'tidak-siap'], ['-4o-Gagal-Simpan', 'gagal-simpan'], ['-4p-Konfirmasi-Keluar', 'keluar'], ['-4q-Sudah-Ada', 'sudah-ada']]
-  .map(([id, m]) => Object.assign({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }, id === '-4q-Sudah-Ada' ? { deviasi: [{ box: [16, 480, 360, 300], alasan: 'Teks kartu Sudah ada memuat pencocokan isi baris (bukan hanya No. referensi); board menunggu diperbarui' }] } : {}));
+  .map(([id, m]) => Object.assign({ id: '10-Import' + id, board: '10-Import' + id, query: 'demo=' + m, hash: '#/impor' }, {}));
 
 
 // Alat › Google Sheet (17-Google-Sheet*): satu board per keadaan `mulai`.
@@ -210,7 +211,7 @@ export const gsheetFrames = [MF('17-Google-Sheet', 'gsheet', 'buka-export', KLIK
 export const scenarios = [
   { id: '00-Splash', board: '00-Splash', hold: true },
   { id: '00-Splash-2a-Terputus', board: '00-Splash-2a-Terputus', query: 'putus' },
-  { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1, patch: [['Masuk dengan akun Google', 'Sudah masuk dengan akun Google Anda']], deviasi: [{ box: [0, 744, 390, 100], alasan: 'Tombol Mulai dan catatan kaki (copy langkah 1 diubah 3 Des: pengguna sudah masuk; board menunggu diperbarui)' }] },
+  { id: '01-Setup-1-Akun', board: '01-Setup-1-Akun', seed: seed(), step: 1, },
   { id: '01-Setup-2a-Kosong', board: '01-Setup-2a-Kosong', seed: seed(), step: 2 },
   { id: '01-Setup', board: '01-Setup', seed: seed(TIGA), step: 2 },
   { id: '01-Setup-2b-Hubungan-Terbuka', board: '01-Setup-2b-Hubungan-Terbuka', seed: seed(TIGA), step: 2,
@@ -236,8 +237,10 @@ export const scenarios = [
   { id: '19-Simpan-2c-Gagal-Tambah-Cepat', board: '19-Simpan-2c-Gagal-Tambah-Cepat', seed: seed(AZLAN, [L('Binance', 'Exchange crypto', 1), L('Brankas', 'Simpanan fisik', 2)]), step: 3,
     js: `${GAGAL('apiLokasiTambah')}q('[data-act=quick][data-nama=Pluang]').click();await sleep(200);` },
   { id: '19-Simpan-2d-Gagal-Lewati', board: '19-Simpan-2d-Gagal-Lewati', seed: seed(AZLAN, [L('Binance', 'Exchange crypto', 1)]), step: 4,
-    deviasi: [{ box: [72, 426, 288, 50], alasan: 'Template tabel dimatikan' }, { box: [72, 559, 288, 50], alasan: 'Pilih file template dimatikan' }],
     js: `${GAGAL('apiSetupSelesai')}q('.su-foot [data-act=next]').click();await sleep(300);` },
+  { id: '19-Simpan-2e-Lokasi-Menyimpan', board: '19-Simpan-2e-Lokasi-Menyimpan', seed: seed(AZLAN, BASE), step: 3,
+    js: `${TAHAN('apiLokasiTambah')}q('[data-act=quick][data-nama=Bank]').click();await sleep(200);` },
+  { id: '01-Setup-5-Persiapan', board: '01-Setup-5-Persiapan', query: 'siap=2' },
   // Beranda tahap A (data contoh src/demo; kosong memakai data nyata tanpa transaksi)
   { id: 'Main', board: 'Main', query: 'demo' },
   { id: 'Main-2a-Per-Aset', board: 'Main-2a-Per-Aset', query: 'demo', js: `q('[data-act=mode][data-mode=aset]').click();await sleep(80);` },
@@ -269,7 +272,7 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames, ...impor, ...gsheet, ...pembaruan, ...gsheetFrames
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatBelumPilih, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...kelola, ...kelolaFrames, ...kelolaAksi,...harga, ...hargaAksi, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames, ...impor, ...gsheet, ...pembaruan, ...gsheetFrames
 ];
 
 /** Tablet (1024) dan desktop (1440): board WT-* dan WD-* (ukuran sesuai board). Skenario lebar memakai `w`/`h`. */

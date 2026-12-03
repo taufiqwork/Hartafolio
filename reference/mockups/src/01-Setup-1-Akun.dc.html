@@ -49,8 +49,8 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 </div>
 </main>
 <footer style="padding: 12px 16px calc(var(--safe-bottom) + 12px); display: flex; flex-direction: column; gap: 8px; background: var(--surface); border-top: 1px solid var(--line);">
-<a class="hf-btn hf-btn-primary hf-btn-block" href="01-Setup-2a-Kosong.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg>Masuk dengan akun Google</a>
-<span style="font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: center;">Dipakai untuk membuat dan membuka Google Sheet Anda</span>
+<a class="hf-btn hf-btn-primary hf-btn-block" href="01-Setup-2a-Kosong.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>Mulai</a>
+<span style="font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: center;">Memakai akun Google Anda yang sedang masuk</span>
 </footer>
 </div>
 </x-dc>
@@ -58,7 +58,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 class Component extends DCLogic {
   renderVals() {
     const S = [
-      ['Akun', 'Masuk dengan akun Google'],
+      ['Akun', 'Sudah masuk dengan akun Google Anda'],
       ['Anggota', 'Siapa saja yang dicatat'],
       ['Lokasi', 'Tempat aset disimpan'],
       ['Import', 'Pindahkan catatan Excel lama']

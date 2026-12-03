@@ -330,3 +330,6 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 18.c · Nama ganda ("Nama sudah dipakai") | belum diekspor | `19-Simpan-2b-Nama-Ganda.dc.html` |
 | 18.d · Gagal, Tambah cepat lokasi (kartu notice di atas daftar) | belum diekspor | `19-Simpan-2c-Gagal-Tambah-Cepat.dc.html` |
 | 18.e · Gagal, "Lewati, mulai dari nol" (kartu notice di atas kartu import) | belum diekspor | `19-Simpan-2d-Gagal-Lewati.dc.html` |
+| 18.f · Simpan ke Sheet · Lokasi, menyimpan (baris "Menyimpan…" dengan putaran) | belum diekspor | `19-Simpan-2e-Lokasi-Menyimpan.dc.html` |
+| 01.w · Setup · Persiapan sebelum Beranda (4 baris: selesai, sedang, menunggu) | belum diekspor | `01-Setup-5-Persiapan.dc.html` |
+| 05.ag · Catat · Saldo awal, aset dan lokasi belum dipilih (garis merah) | belum diekspor | `04-Catat-3f-Saldo-Awal-Belum-Lengkap.dc.html` |

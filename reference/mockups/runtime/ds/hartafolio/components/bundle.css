@@ -180,6 +180,8 @@ button.hf-input { display: flex; align-items: center; justify-content: space-bet
 /* Toast: always 16 px above the bottom bar or the sticky footer (--toast-bottom is set by the screen). */
 .hf-toast { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--toast-bottom, calc(var(--safe-bottom, 0px) + 16px)); z-index: 30; box-sizing: border-box; min-height: 52px; display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-radius: var(--radius-md); background: var(--ink); color: var(--surface); font-size: 14px; line-height: 20px; }
 .hf-toast .hf-btn { flex: none; }
+.hf-toast > :first-child { flex: 1; min-width: 0; }
+.hf-toast-x { flex: none; width: 36px; height: 36px; margin: -4px 0 -4px -4px; display: grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: inherit; opacity: .8; cursor: pointer; }
 
 /* Dashed "add" chip: one size (32), plus icon, muted. */
 .hf-chip-add { background: transparent; border-style: dashed; border-color: var(--line-strong); color: var(--ink-muted); }
@@ -336,3 +338,8 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 /* Keterangan dengan akibat (mis. harga beli rata-rata kosong): ikon info 16px di kiri teks. Dipakai hanya untuk catatan yang berdampak, bukan semua keterangan. */
 .ct-note-i{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start}
 .ct-note-i svg{display:block}
+
+/* Garis proses (role=progressbar): bagian terisi meluncur ke kanan lalu masuk lagi dari kiri selama menunggu. */
+.hf-progress > span { animation: hfProgress 1.6s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes hfProgress { 0% { transform: translateX(0); } 45% { transform: translateX(170%); } 45.01% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce){.hf-progress > span{animation:none}}
