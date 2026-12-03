@@ -225,8 +225,7 @@ export const scenarios = [
     js: `q('[data-act=add]').click();await sleep(80);type('Tokopedia Emas');await pick('Emas digital');` },
   { id: '01-Setup-3e-Jenis-Terbuka', board: '01-Setup-3e-Jenis-Terbuka', seed: seed(AZLAN, BASE), step: 3,
     js: `document.querySelectorAll('.su-edit')[1].click();await sleep(80);await open();` },
-  { id: '01-Setup-4a-Belum-Pilih', board: '01-Setup-4a-Belum-Pilih', seed: seed(AZLAN, [L('Binance', 'Exchange crypto', 1)]), step: 4,
-    deviasi: [{ box: [72, 298, 288, 50], alasan: 'Template tabel dimatikan (Ticon 24 Nov, Import dibangun Tahap 8)' }, { box: [72, 431, 288, 50], alasan: 'Pilih file template dimatikan' }] },
+  { id: '01-Setup-4a-Belum-Pilih', board: '01-Setup-4a-Belum-Pilih', seed: seed(AZLAN, [L('Binance', 'Exchange crypto', 1)]), step: 4 },
   // Simpan ke Sheet (flow 18)
   { id: '19-Simpan', board: '19-Simpan', seed: seed(AZLAN), step: 2,
     js: `${TAHAN('apiAnggotaTambah')}q('[data-act=add]').click();await sleep(80);type('Yumna');await pick('Anak');q('[data-act=fm-save]').click();await sleep(120);` },

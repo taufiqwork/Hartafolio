@@ -17,6 +17,17 @@
       '<div class="su-splash-load"><div class="hf-track" aria-hidden="true"><span style="width: 100%; background: var(--brand);"></span></div><small>Menyiapkan data Anda</small></div></div>';
   }
 
+  /** Layar persiapan sesudah langkah 4: tiap baris menunggu pekerjaan sungguhan (app.js › siapkan). d = { langkah: [teks], selesai: n (baris selesai), gagal?: true }. */
+  function siap(d) {
+    var CEK = svg(['M20 6 9 17l-5-5'], 14, 2.5);
+    return '<div class="su-splash"><div class="su-splash-in">' + logo(96) +
+      '<div class="su-splash-name"><h1 class="title">Menyiapkan Hartafolio</h1><p>Data keluarga Anda sedang disiapkan.</p></div></div>' +
+      '<ul class="su-siap" role="status" aria-live="polite">' + d.langkah.map(function (t, i) {
+        var st = i < d.selesai ? 'done' : (i === d.selesai ? 'now' : 'wait');
+        return '<li class="su-siap-' + st + '"><span class="su-siap-ic" aria-hidden="true">' + (st === 'done' ? CEK : (st === 'now' ? SPIN : '')) + '</span><span>' + esc(t) + '</span></li>';
+      }).join('') + '</ul></div>';
+  }
+
   /** Board 00-Splash-2a-Terputus: data tidak bisa dimuat (internet, Google). Tombol data-act="coba-lagi" ditangani app.js. */
   function splashPutus() {
     return '<div class="su-splash"><div class="su-splash-in">' + logo(96) +
@@ -96,7 +107,7 @@
         : '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled>Tambah minimal 1 lokasi</button>');
   }
 
-  /* Langkah 4, tahap 1 "Pilih file". Unduh template dan Pilih file belum dibangun (Tahap 8): tombolnya mati. */
+  /* Langkah 4, tahap 1 "Pilih file". Unduh template membuat template dari anggota dan lokasi yang baru dibuat; Pilih file menutup Setup lalu membuka layar Import dengan file itu langsung dibaca. */
   function import4(d) {
     var dl = svg(['M12 15V3', 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5'], 18);
     var up = svg(['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm17 8-5-5-5 5', 'M12 3v12'], 18);
@@ -104,10 +115,10 @@
       '<p class="su-lead">Pindahkan sekaligus lewat template Hartafolio. Langkah ini opsional, boleh dilewati.</p></div>' + errCard(d) +
       '<section class="hf-card su-imp" aria-label="Import dengan template">' +
       '<div class="su-imp-row"><span class="su-imp-n">1</span><div class="su-imp-col"><div class="su-imp-txt"><b>Unduh template</b><span class="caption su-lbl">Anggota dan lokasi tadi sudah jadi pilihan.</span></div>' +
-      '<button class="hf-btn hf-btn-block" type="button" disabled>' + dl + 'Template tabel Hartafolio</button></div></div>' +
+      '<button class="hf-btn hf-btn-block" type="button" data-act="tpl"' + (d.tplBusy ? ' disabled' : '') + '>' + dl + (d.tplBusy ? 'Membuat template…' : 'Template tabel Hartafolio') + '</button>' + (d.tplInfo ? '<span class="caption su-lbl" role="status">' + esc(d.tplInfo) + '</span>' : '') + '</div></div>' +
       '<div class="su-imp-sep"></div>' +
       '<div class="su-imp-row"><span class="su-imp-n">2</span><div class="su-imp-col"><div class="su-imp-txt"><b>Isi, lalu unggah</b><span class="caption su-lbl">Cukup sheet Transaksi, simpan sebagai .xlsx.</span></div>' +
-      '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled>' + up + '<span>Pilih file template</span></button></div></div></section></main>' +
+      '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="pilih">' + up + '<span>Pilih file template</span></button></div></div></section></main>' +
       foot('<button class="hf-btn hf-btn-block" type="button" data-act="next">Lewati, mulai dari nol</button><span class="su-foot-note">Import juga bisa dilakukan nanti dari menu Alat</span>');
   }
 
@@ -198,9 +209,19 @@
           else oops(nama + ' belum tersimpan', SYNC + 'Ketuk ' + nama + ' di Tambah cepat untuk mencoba lagi.');
         });
     }
-    function finish() {
-      root.HF.api.call('apiSetupSelesai').catch(function () { if (opts.onFail) opts.onFail({ anggota: st.anggota, lokasi: st.lokasi }); });
-      if (opts.onDone) opts.onDone();
+    function finish(file) { // file (opsional): file template yang dipilih di langkah 4, dibaca di layar Import setelah Setup selesai
+      if (opts.onDone) opts.onDone(file, { anggota: st.anggota, lokasi: st.lokasi }); // app.js › siapkan: menyimpan penanda selesai dan menyiapkan data di balik layar persiapan
+    }
+    function unduhTemplate() {
+      if (st.tplBusy) return;
+      var H = root.HF; st.tplBusy = true; st.tplInfo = ''; st.err = null; paint();
+      H.api.call('apiState').then(function (s) { return H.berkasKlien.template(s); }).then(function (r) { H.unduh.simpan(r); st.tplBusy = false; st.tplInfo = 'Diunduh: ' + r.file + '. Isi sheet Transaksi, simpan sebagai .xlsx, lalu pilih file-nya.'; paint(); })
+        .catch(function () { st.tplBusy = false; oops('Template belum bisa dibuat', SYNC + 'Periksa koneksi internet, lalu ketuk Template tabel Hartafolio lagi.'); });
+    }
+    function pilihFile() {
+      var inp = root.document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx,.csv';
+      inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) finish(f); };
+      inp.click();
     }
 
     /* Pilihan di dalam form diperbarui di tempat, tanpa menggambar ulang sheet (animasi buka/tutup tetap jalan, ketikan tidak hilang). */
@@ -232,6 +253,8 @@
         var k = st.step === 2 ? 'anggota' : 'lokasi';
         openForm(k, 'ubah', st[k].filter(function (r) { return r[idKey(k)] === id; })[0]);
       } else if (act === 'quick') quick(t.getAttribute('data-nama'), t.getAttribute('data-jenis'));
+      else if (act === 'tpl') unduhTemplate();
+      else if (act === 'pilih') pilihFile();
       else if (act === 'fm-close') { st.fm = null; paint(); }
       else if (act === 'fm-save') save();
       else if (act === 'fm-sec') remove();
@@ -246,5 +269,5 @@
   }
 
   root.HF = root.HF || {};
-  root.HF.setup = { mount: mount, splash: splash, splashPutus: splashPutus };
+  root.HF.setup = { mount: mount, splash: splash, splashPutus: splashPutus, siap: siap };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

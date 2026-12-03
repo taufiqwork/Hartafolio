@@ -258,6 +258,7 @@
   }
 
   /* Alat › Import / Export: data contoh (?demo=keadaan) atau data nyata (HF.imporLayar: baca file, periksa, simpan, urungkan, export). */
+  var importAwal = null; // file template yang dipilih di Setup langkah 4
   function renderImpor() {
     var el = document.getElementById('app'), seq = ++loadSeq;
     document.title = 'Import / Export · Hartafolio';
@@ -265,7 +266,9 @@
     var ready = function (s) {
       appState = s;
       if (route() !== 'impor' || seq !== loadSeq) return;
-      HF.imporScreen.mount(el, HF.imporLayar.real(s, { ubah: function (s2) { appState = s2; } }));
+      var real = HF.imporLayar.real(s, { ubah: function (s2) { appState = s2; } });
+      HF.imporScreen.mount(el, real);
+      if (importAwal) { var f = importAwal; importAwal = null; real.on.muat(HF.imporScreen.state(), f); } // file dari Setup langkah 4 langsung dibaca dan diperiksa
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
@@ -455,12 +458,40 @@
   app.innerHTML = HF.setup.splash();
   /* Hanya mode dev (untuk perbandingan piksel): ?hold menahan splash, ?step=N memaksa langkah Setup. */
   var dev = HF.api.isDev, hold = dev && /[?&]hold\b/.test(location.search), forced = dev && /[?&]step=(\d)/.exec(location.search);
+  /* Setelah Setup: layar persiapan yang berjalan selama pekerjaan sungguhan (simpan penanda, muat data, ambil harga, riwayat harga),
+     lalu aplikasi dibuka dengan semuanya sudah siap: tidak ada layar yang berubah sendiri sesudahnya. Yang gagal selain penanda tidak menahan. */
+  function siapkan(file, now) {
+    var langkah = ['Menyimpan pengaturan keluarga', 'Memuat data Anda', 'Mengambil harga terkini', 'Menyiapkan riwayat harga'], selesai = 0, hasil = Promise.resolve();
+    function gambar() { app.innerHTML = HF.setup.siap({ langkah: langkah, selesai: selesai }); }
+    function tahap(kerja, wajib) { // tiap tahap tampil minimal 400 ms supaya centangnya terbaca
+      hasil = hasil.then(function () {
+        var mulai = Date.now();
+        return Promise.resolve().then(kerja).catch(function (e) { if (wajib) throw e; }).then(function () {
+          return new Promise(function (ok) { setTimeout(ok, Math.max(0, 400 - (Date.now() - mulai))); });
+        }).then(function () { selesai++; gambar(); });
+      });
+    }
+    HF.listen.reset(app); loadSeq++; gambar();
+    tahap(function () { return HF.api.call('apiSetupSelesai'); }, true);
+    tahap(function () { return HF.api.call('apiState').then(function (s) { appState = s; }); }, true);
+    tahap(function () {
+      if (HF.api.isDev) return;
+      return HF.api.call('apiHargaSegarkan').then(function (r) { if (r && r.diperbarui && r.harga && appState) appState = Object.assign({}, appState, { harga: r.harga }); });
+    }, false);
+    tahap(function () { return HF.api.call('apiHargaSeri').then(function (x) { hargaSeri = (x || {}).seri || {}; }); }, false);
+    hasil.then(function () {
+      importAwal = file || null;
+      if (file) history.replaceState(null, '', '#/impor'); // tanpa peristiwa hashchange: layar Import tidak digambar dua kali
+      startShell();
+    }).catch(function () { openSetup({ pengaturan: {}, anggota: (now || {}).anggota || [], lokasi: (now || {}).lokasi || [] }, 'lewati'); });
+  }
   function openSetup(s, err) {
     HF.listen.reset(app);
     loadSeq++; // batalkan gambar Beranda yang masih menunggu data
-    HF.setup.mount(app, s, { err: err, step: forced ? +forced[1] : 0, onDone: startShell, onFail: function (now) { openSetup({ pengaturan: s.pengaturan, anggota: now.anggota, lokasi: now.lokasi }, 'lewati'); } });
+    HF.setup.mount(app, s, { err: err, step: forced ? +forced[1] : 0, onDone: function (file, now) { siapkan(file, now); }, onFail: function (now) { openSetup({ pengaturan: s.pengaturan, anggota: now.anggota, lokasi: now.lokasi }, 'lewati'); } });
   }
   if (demoParam !== null) startShell(); // data contoh: langsung ke aplikasi
+  else if (dev && /[?&]siap=(\d)/.test(location.search)) app.innerHTML = HF.setup.siap({ langkah: ['Menyimpan pengaturan keluarga', 'Memuat data Anda', 'Mengambil harga terkini', 'Menyiapkan riwayat harga'], selesai: +/[?&]siap=(\d)/.exec(location.search)[1] }); // hanya mode dev: layar persiapan (untuk panduan dan perbandingan)
   else if (dev && /[?&]putus\b/.test(location.search)) app.innerHTML = HF.setup.splashPutus(); // hanya mode dev: board 00-Splash-2a-Terputus
   else if (!hold) mulaiBoot();
   function mulaiBoot() {
