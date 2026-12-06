@@ -91,7 +91,7 @@
 
   function empty() {
     return '<section class="hf-card br-empty" aria-label="Belum ada aset"><span class="su-empty-ico">' + LAYERS + '</span><span class="heading">Belum ada aset</span>' +
-      '<span class="su-empty-note">Catat aset yang Anda miliki sekarang, satu per satu.</span><a class="hf-btn hf-btn-primary hf-btn-block" aria-disabled="true">' + PLUS20 + 'Catat aset pertama</a></section>';
+      '<span class="su-empty-note">Catat aset yang Anda miliki sekarang, satu per satu.</span><a class="hf-btn hf-btn-primary hf-btn-block" href="#/saldo-awal">' + PLUS20 + 'Catat aset pertama</a></section>';
   }
 
   /** HTML kepala + isi. data = HF.demo.get(...) atau null (kosong). */

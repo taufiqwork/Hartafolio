@@ -597,3 +597,8 @@
 ## 3 Des 2026 · Panduan: selalu terang, teks besar, tombol unduh PDF
 - **Panduan versi 9:** tema gelap dan mode ikut sistem dihapus; selalu terang. Teks dasar 18 px (sebelumnya 16), jarak baris 1,75, teks kecil naik ke 15 sampai 17 px, warna teks lebih gelap supaya kontras tinggi. Bisa dibaca nyaman oleh mata tua.
 - **Tombol "Unduh panduan (PDF)"** di bagian atas. Artifact tidak boleh membuka dialog cetak, jadi PDF dibuat lebih dulu (`docs/panduan/panduan-hartafolio.pdf`, 19 halaman A4, dari Chrome tanpa kepala) dan diterbitkan bersama halaman; tombol menyimpannya lewat kemampuan `downloads`. Setiap kali panduan berubah, PDF harus dibuat ulang (perintah ada di laporan sesi: Chrome `--headless=new --print-to-pdf`).
+
+## 6 Des 2026 · Beranda kosong: tombol "Catat aset pertama" berfungsi
+- **Penyebab:** di Beranda yang belum punya aset, tombol itu hanya `aria-disabled="true"` tanpa tujuan, sehingga ketukan tidak melakukan apa-apa. Tombol yang sama di tab Aset sudah benar.
+- **Perbaikan:** tombol kini menuju `#/saldo-awal` (form Catat dalam mode Saldo awal), sama seperti di tab Aset. Berkas: `src/web/screens/beranda.js`.
+- **Bukti:** diuji di browser dengan data tanpa transaksi, ketukan membuka "Saldo awal" dengan anggota, aset, dan lokasi terisi. 190 uji lulus; board Main-2d-Kosong 0 piksel beda. Belum dicoba di Google sungguhan dan di HP.
