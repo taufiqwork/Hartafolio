@@ -38,6 +38,7 @@
     var cat = aset.map(function (a) { return [label(a), a.nama, a.kelas, a.satuan]; });
     return { demo: false, members: members.map(function (m) { return m.nama; }), lokasi: lokasi.map(function (l) { return l.nama; }), held: held, bal: bal, assets: assets, rates: {},
       payCur: aset.filter(function (a) { return a.kelas === 'Mata uang' || a.simbol === 'USDT'; }).map(label), catalog: cat, now: now, ids: ids, kas: kas ? label(kas) : null,
+      asetRows: state.aset || [], // semua baris Aset (termasuk yang disembunyikan): daftar populer di Tambah aset tidak menawarkan yang sudah ada
       awalBase: function (all) { return aset.map(function (a) { return [label(a), all]; }); } };
   }
 

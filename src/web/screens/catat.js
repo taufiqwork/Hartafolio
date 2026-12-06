@@ -64,9 +64,9 @@
       'open-bayar': function () { st = Object.assign({}, st, { sheet: 'bayar' }); },
       'pick-pay': function (v) { st = Object.assign({}, st, { pay: v, sheet: null, pv: undefined, kv: undefined }); },
       'reset-kv': function () { st = Object.assign({}, st, { kv: '' }); },
-      'open-aset': function () { seqCari++; st = Object.assign({}, st, { sheet: 'aset', nHasil: [], nMencari: false, nGagal: false, nErr: '', nBusy: '' }); },
+      'open-aset': function () { seqCari++; st = Object.assign({}, st, { sheet: 'aset', nHasil: [], nMencari: false, nGagal: false, nErr: '', nBusy: '' }); st.nPop = populer(); mintaUrut(); },
       'pick-net': function (v) { pickNet(v); },
-      cat: function (v) { st = Object.assign({}, st, { cat: v }); },
+      cat: function (v) { st = Object.assign({}, st, { cat: v }); st.nPop = populer(); },
       'pick-fam': function (v) { pickAset(v, vm.fam.filter(function (x) { return x.n === v; })[0]); },
       'pick-kat': function (v) { pickAset(v, null, vm.kat.filter(function (x) { return x[0] === v; })[0]); },
       'open-lok-from': function () { seedForm(); st = Object.assign({}, st, { sheet: 'lokasi', lt: 'from' }); },
@@ -132,7 +132,15 @@
     }
     /* Pencarian internet di lembar Tambah aset (hanya data nyata): crypto dari CoinGecko di browser, saham dan ETF lewat server; tertunda 350 ms,
        hasil lama dibuang bila ketikan berganti. Memilih hasil menambahkan aset ke daftar keluarga (server mengecek harga dulu), lalu memilihnya. */
-    var seqCari = 0, tCari = null;
+    var seqCari = 0, tCari = null, urut = null, urutMinta = false;
+    function populer() { // daftar awal saat kotak cari kosong (sama dengan Kelola aset), menurut chip yang dipilih
+      if (!o.net || !ctx.asetRows) return [];
+      return HF.populer.daftar(st.cat || 'Semua', ctx.asetRows, urut).reduce(function (a, s) { return a.concat(s.items); }, []);
+    }
+    function mintaUrut() { // urutan crypto menurut nilai pasar, sekali; gagal = urutan tetap
+      if (!o.net || !o.net.markets || urutMinta) return; urutMinta = true;
+      o.net.markets().then(function (ids) { if (!ids) return; urut = ids; if (st.sheet === 'aset') { st = Object.assign({}, st, { nPop: populer() }); draw(); } }, function () {});
+    }
     function cariJalan() {
       clearTimeout(tCari); var my = ++seqCari, q = String(st.sq || '').trim();
       st = Object.assign({}, st, { nHasil: [], nMencari: false, nGagal: false, nErr: '' });
@@ -150,12 +158,12 @@
       }, 350);
     }
     function pickNet(key) {
-      var it = (st.nHasil || []).filter(function (x) { return x.key === key; })[0];
+      var it = (st.nHasil || []).concat(st.nPop || []).filter(function (x) { return x.key === key; })[0];
       if (!it || st.nBusy || !o.onCari) return;
       st = Object.assign({}, st, { nBusy: key, nErr: '' });
       Promise.resolve(o.onCari({ key: it.key, n: it.n, f: it.f, c: it.c })).then(function (b) {
         var nm = HF.catatCtx.label(b);
-        ctx.ids.aset[nm] = b.aset_id;
+        ctx.ids.aset[nm] = b.aset_id; if (ctx.asetRows) ctx.asetRows = ctx.asetRows.concat([b]);
         ctx.assets[nm] = { unit: b.satuan, cat: b.kelas, quote: b.mata_uang_harga && b.mata_uang_harga !== 'IDR' ? b.mata_uang_harga : undefined, price: null };
         seqCari++; pickAset(nm, null, [nm, '', b.kelas, b.satuan]);
         st = Object.assign({}, st, { nBusy: '', nHasil: [], nMencari: false, nGagal: false }); draw();
