@@ -64,7 +64,7 @@
       'open-bayar': function () { st = Object.assign({}, st, { sheet: 'bayar' }); },
       'pick-pay': function (v) { st = Object.assign({}, st, { pay: v, sheet: null, pv: undefined, kv: undefined }); },
       'reset-kv': function () { st = Object.assign({}, st, { kv: '' }); },
-      'open-aset': function () { seqCari++; st = Object.assign({}, st, { sheet: 'aset', nHasil: [], nMencari: false, nGagal: false, nErr: '', nBusy: '' }); st.nPop = populer(); mintaUrut(); },
+      'open-aset': function () { seqCari++; st = Object.assign({}, st, { sheet: 'aset', nHasil: [], nMencari: false, nGagal: false, nErr: '', nBusy: '' }); st.nPop = populer(); mintaUrut(); if (String(st.sq || '').trim()) cariJalan(); }, // kata cari yang tertinggal dari sebelumnya: cari lagi, jangan tampil kosong
       'pick-net': function (v) { pickNet(v); },
       cat: function (v) { st = Object.assign({}, st, { cat: v }); st.nPop = populer(); },
       'pick-fam': function (v) { pickAset(v, vm.fam.filter(function (x) { return x.n === v; })[0]); },
