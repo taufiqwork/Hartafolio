@@ -12,7 +12,7 @@
   function aset(vm) {
     var fam = vm.fam.length ? '<span class="label ct-m ct-sec">Dipakai anggota lain</span>' + vm.fam.map(function (k) { return row(k.n, k.f, k.c, 'pick-fam', k.n); }).join('') : '';
     var kat = vm.kat.length ? '<span class="label ct-m ct-sec ct-sec2">Katalog harga otomatis</span>' + vm.kat.map(function (k) { return row(k[0], k[1], k[2], 'pick-kat', k[0]); }).join('') : '';
-    var net = vm.net.length ? '<span class="label ct-m ct-sec ct-sec2">Hasil pencarian · harga otomatis</span>' + vm.net.map(function (k) { return row(k.n, k.f, k.c, 'pick-net', k.key); }).join('') : '';
+    var net = vm.net.length ? '<span class="label ct-m ct-sec ct-sec2">' + esc(vm.netTitle) + '</span>' + vm.net.map(function (k) { return row(k.n, k.f, k.c, 'pick-net', k.key); }).join('') : '';
     var info = vm.netBusy ? '<span class="caption ct-m ct-sec">Mengambil harga dan menambahkan ke daftar...</span>' : vm.netErr ? '<span class="caption ct-m ct-sec" role="alert" style="color: var(--loss);">' + esc(vm.netErr) + '</span>'
       : vm.netMencari ? '<span class="caption ct-m ct-sec">Mencari di sumber harga...</span>' : vm.netGagal ? '<span class="caption ct-m ct-sec">Pencarian belum tersambung ke sumber harga. Periksa internet, lalu coba lagi.</span>' : '';
     return '<section class="hf-sheet" role="dialog" aria-label="Tambah aset"><span aria-hidden="true" class="hf-sheet-handle"></span><span class="heading">Tambah aset</span>' +
