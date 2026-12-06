@@ -148,3 +148,16 @@ test('Ubah token crypto: Jenis aset (Crypto, Emas, Perak), setara gram hanya unt
   const n = K.patch(d, 'ubah', { i: i, nama: 'BTC', otomatis: true, kelas: 'Emas', gram: '1' }, '2026-11-28'); assert.equal(n.A[i].kelas, 'Emas'); assert.equal(d.A[i].kelas, 'Crypto');
   const fisik = d.A.findIndex((x) => x.simbol === 'EMAS' || x.a === 'Emas fisik'); assert.deepEqual(K.sheet(d, { sheet: 'ubah', sel: fisik }).fields.map((f) => f.l), ['Nama', 'Jenis', 'Satuan']);
 });
+
+test('Pencarian Yahoo: ETF seperti SLV ikut, ETF luar bursa BEI/AS dan reksa dana tidak', () => {
+  const j = JSON.stringify({ quotes: [
+    { symbol: 'SLV', quoteType: 'ETF', exchange: 'PCX', longname: 'iShares Silver Trust' },
+    { symbol: 'SLVM', quoteType: 'EQUITY', exchange: 'NYQ', shortname: 'Sylvamo' },
+    { symbol: 'SLVU.TO', quoteType: 'ETF', exchange: 'TOR', shortname: 'Toronto ETF' },
+    { symbol: 'BBRIOXX', quoteType: 'MUTUALFUND', exchange: 'NAS', shortname: 'Dana' },
+    { symbol: 'XLK.JK', quoteType: 'ETF', exchange: 'JKT', shortname: 'ETF BEI' }] });
+  const r = globalThis.HF.populer.parse.yahooCari(j);
+  assert.deepEqual(r.map((x) => x.key), ['saham:SLV', 'saham:SLVM', 'saham:XLK.JK']);
+  assert.match(r[0].f, /ETF/);
+  assert.equal(r[0].c, 'Saham');
+});

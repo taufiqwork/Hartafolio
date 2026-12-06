@@ -12,10 +12,13 @@
   function aset(vm) {
     var fam = vm.fam.length ? '<span class="label ct-m ct-sec">Dipakai anggota lain</span>' + vm.fam.map(function (k) { return row(k.n, k.f, k.c, 'pick-fam', k.n); }).join('') : '';
     var kat = vm.kat.length ? '<span class="label ct-m ct-sec ct-sec2">Katalog harga otomatis</span>' + vm.kat.map(function (k) { return row(k[0], k[1], k[2], 'pick-kat', k[0]); }).join('') : '';
+    var net = vm.net.length ? '<span class="label ct-m ct-sec ct-sec2">Hasil pencarian · harga otomatis</span>' + vm.net.map(function (k) { return row(k.n, k.f, k.c, 'pick-net', k.key); }).join('') : '';
+    var info = vm.netBusy ? '<span class="caption ct-m ct-sec">Mengambil harga dan menambahkan ke daftar...</span>' : vm.netErr ? '<span class="caption ct-m ct-sec" role="alert" style="color: var(--loss);">' + esc(vm.netErr) + '</span>'
+      : vm.netMencari ? '<span class="caption ct-m ct-sec">Mencari di sumber harga...</span>' : vm.netGagal ? '<span class="caption ct-m ct-sec">Pencarian belum tersambung ke sumber harga. Periksa internet, lalu coba lagi.</span>' : '';
     return '<section class="hf-sheet" role="dialog" aria-label="Tambah aset"><span aria-hidden="true" class="hf-sheet-handle"></span><span class="heading">Tambah aset</span>' +
       '<label for="cariA" class="ct-search">' + svg(['m21 21-4.3-4.3'], 18).replace('</svg>', '<circle cx="11" cy="11" r="8"></circle></svg>') + '<input id="cariA" type="search" value="' + esc(vm.sq) + '" data-in="sq" placeholder="Nama atau kode aset"></label>' +
       '<div class="ct-cats">' + vm.catChips.map(function (l) { return V.chip(l, l === vm.cat, 'cat'); }).join('') + '</div>' +
-      '<div class="hf-scroll ct-sheet-list">' + fam + kat + '</div>' +
+      '<div class="hf-scroll ct-sheet-list">' + fam + kat + net + info + '</div>' +
       '<div class="ct-sheet-foot"><span class="caption ct-m">Tidak ada di daftar? Tambahkan dengan harga sendiri.</span><button class="hf-btn hf-btn-ghost" type="button" data-act="add-manual" style="align-self: flex-start;">' + V.PLUS + 'Tambah aset baru' + (vm.sq.trim() ? '<span> "' + esc(vm.sq.trim()) + '"</span>' : '') + '</button></div></section>';
   }
 
