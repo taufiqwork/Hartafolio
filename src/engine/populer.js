@@ -129,13 +129,13 @@
     },
     /** CoinGecko /coins/markets (urut nilai pasar): daftar id. */
     markets: function (t) { var j = json(t); return Array.isArray(j) ? j.filter(function (x) { return x && x.id; }).map(function (x) { return x.id; }) : null; },
-    /** Yahoo /v1/finance/search: saham BEI (.JK) dan bursa Amerika saja. */
+    /** Yahoo /v1/finance/search: saham dan ETF BEI (.JK) dan bursa Amerika saja (ETF seperti SLV dan GLD ikut; dicatat sebagai Saham). */
     yahooCari: function (t) {
       var j = json(t), q = j && j.quotes; if (!Array.isArray(q)) return null;
       var US = ['NMS', 'NYQ', 'NGM', 'NCM', 'ASE', 'PCX', 'BTS'];
-      return q.filter(function (x) { return x && x.quoteType === 'EQUITY' && x.symbol && (/\.JK$/.test(x.symbol) || US.indexOf(x.exchange) >= 0); }).map(function (x) {
+      return q.filter(function (x) { return x && (x.quoteType === 'EQUITY' || x.quoteType === 'ETF') && x.symbol && (/\.JK$/.test(x.symbol) || US.indexOf(x.exchange) >= 0); }).map(function (x) {
         var idx = /\.JK$/.test(x.symbol), kode = x.symbol.replace(/\.JK$/, '');
-        return item('saham:' + x.symbol, kode, (x.longname || x.shortname || kode) + ' · ' + (idx ? 'BEI · per lot' : 'bursa AS · per lembar · US$'), 'Saham');
+        return item('saham:' + x.symbol, kode, (x.longname || x.shortname || kode) + (x.quoteType === 'ETF' ? ' · ETF' : '') + ' · ' + (idx ? 'BEI · per lot' : 'bursa AS · per lembar · US$'), 'Saham');
       });
     }
   };

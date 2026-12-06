@@ -131,6 +131,8 @@
     var haveA = function (n) { return base.some(function (b) { return b[0] === n; }) || ext.some(function (e) { return e[0] === n; }); };
     var okq = function (t) { return t.toLowerCase().indexOf(sq.toLowerCase()) >= 0; }, okc = function (c) { return cat === 'Semua' || c === cat; };
     var kat = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
+    var seenN = {}; // hasil pencarian internet (diisi layar, hanya data nyata): bukan yang sudah ada di daftar, katalog, atau pemakaian anggota lain
+    var netItems = (st.nHasil || []).filter(function (i) { var dup = seenN[i.key] || haveA(i.n) || kat.some(function (k) { return k[0] === i.n; }); seenN[i.key] = 1; return !dup && okc(i.c); });
     var famMap = {};
     ctx.members.filter(function (m) { return m !== fM; }).forEach(function (m) { (FM[m] || []).forEach(function (x) { if (!haveA(x[0])) (famMap[x[0]] = famMap[x[0]] || []).push(m); }); });
     var fam = Object.keys(famMap).filter(function (n) { return bukanKas(n) && okq(n) && okc((AS[n] || {}).cat); }).map(function (n) { return { n: n, f: 'Dipakai ' + famMap[n].join(', '), c: (AS[n] || {}).cat, unit: unitOf(n) }; });
@@ -169,7 +171,7 @@
       showKurs: cur !== 'IDR', rate: rate, kursManualFlag: !!kvS || !hasAuto,
       dd: dd, dm: dm, dy: dy, hh: hh, mm: mm, isToday: isToday, tglTxt: tglTxt, tglAwal: tglTxt.replace(/ · .*/, ''), tglBtn: 'Pakai ' + (isToday ? 'hari ini' : dd + ' ' + BULAN[dm - 1] + (dy !== now.y ? ' ' + dy : '')) + ' · ' + p2(hh) + '.' + p2(mm),
       cal: cal, kTgl: kTgl,
-      sheet: sheet, sq: sq, cat: cat, kat: kat, fam: fam,
+      sheet: sheet, sq: sq, cat: cat, kat: kat, fam: fam, net: netItems, netBusy: st.nBusy || '', netErr: st.nErr || '', netMencari: !!st.nMencari && !netItems.length, netGagal: !!st.nGagal && !netItems.length,
       qErr: qErr, payErr: payErr, invalid: !!invalid, incomplete: !!incomplete, nErr: nErr, tried: !!st.tried, missing: miss, missOn: !!(st.tried && miss.length), missTxt: 'Lengkapi dulu: ' + miss.join(', ') + '.',
       asetMiss: !!(st.tried && !fA), lokMiss: !!(st.tried && !fL), krMiss: !!(st.tried && isMove && !fKr), rMiss: !!(st.tried && isMoveMem && !fR), // bagian pilihan yang belum dipilih ditandai merah setelah Simpan diketuk
       qMiss: !!(st.tried && !(num(q) > 0)), pMiss: !!(st.tried && isTrade && !String(pv).trim()), kMiss: !!(st.tried && isTrade && cur !== 'IDR' && !(rate > 0)), bal: balTxt0, balTxt: qErr ? 'Melebihi saldo ' + fM + ' di ' + fL + ': ' + balTxt0 + ' ' + unit + '.' : 'Saldo ' + fM + ' di ' + fL + ': ' + (balTxt0 || '—') + ' ' + unit,

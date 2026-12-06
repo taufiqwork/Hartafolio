@@ -64,7 +64,8 @@
       'open-bayar': function () { st = Object.assign({}, st, { sheet: 'bayar' }); },
       'pick-pay': function (v) { st = Object.assign({}, st, { pay: v, sheet: null, pv: undefined, kv: undefined }); },
       'reset-kv': function () { st = Object.assign({}, st, { kv: '' }); },
-      'open-aset': function () { st = Object.assign({}, st, { sheet: 'aset' }); },
+      'open-aset': function () { seqCari++; st = Object.assign({}, st, { sheet: 'aset', nHasil: [], nMencari: false, nGagal: false, nErr: '', nBusy: '' }); },
+      'pick-net': function (v) { pickNet(v); },
       cat: function (v) { st = Object.assign({}, st, { cat: v }); },
       'pick-fam': function (v) { pickAset(v, vm.fam.filter(function (x) { return x.n === v; })[0]); },
       'pick-kat': function (v) { pickAset(v, null, vm.kat.filter(function (x) { return x[0] === v; })[0]); },
@@ -129,6 +130,37 @@
       st = Object.assign({}, st, { ext: (st.ext || []).concat([[nama, '', v.jenis, sat]]), fA: nama, fL: null, qv: undefined, sheet: null, sq: '', cat: 'Semua' });
       if (o.onAset) wait.push(o.onAset({ nama: nama, kelas: v.jenis, satuan: sat, gram_per_unit: v.gram, harga: v.harga }).then(function (r) { if (r && r.aset_id) ctx.ids.aset[nama] = r.aset_id; }));
     }
+    /* Pencarian internet di lembar Tambah aset (hanya data nyata): crypto dari CoinGecko di browser, saham dan ETF lewat server; tertunda 350 ms,
+       hasil lama dibuang bila ketikan berganti. Memilih hasil menambahkan aset ke daftar keluarga (server mengecek harga dulu), lalu memilihnya. */
+    var seqCari = 0, tCari = null;
+    function cariJalan() {
+      clearTimeout(tCari); var my = ++seqCari, q = String(st.sq || '').trim();
+      st = Object.assign({}, st, { nHasil: [], nMencari: false, nGagal: false, nErr: '' });
+      if (!o.net || q.length < 2) return;
+      st = Object.assign({}, st, { nMencari: true });
+      tCari = setTimeout(function () {
+        var gagal = 0, sisa = 2;
+        function selesai(items) {
+          if (my !== seqCari) return;
+          var h = (st.nHasil || []).concat(items || []); if (!items) gagal++; sisa--;
+          st = Object.assign({}, st, { nHasil: h, nMencari: sisa > 0, nGagal: sisa === 0 && gagal > 0 && !h.length }); draw();
+        }
+        o.net.crypto(q).then(selesai, function () { selesai(null); });
+        o.net.saham(q).then(selesai, function () { selesai(null); });
+      }, 350);
+    }
+    function pickNet(key) {
+      var it = (st.nHasil || []).filter(function (x) { return x.key === key; })[0];
+      if (!it || st.nBusy || !o.onCari) return;
+      st = Object.assign({}, st, { nBusy: key, nErr: '' });
+      Promise.resolve(o.onCari({ key: it.key, n: it.n, f: it.f, c: it.c })).then(function (b) {
+        var nm = HF.catatCtx.label(b);
+        ctx.ids.aset[nm] = b.aset_id;
+        ctx.assets[nm] = { unit: b.satuan, cat: b.kelas, quote: b.mata_uang_harga && b.mata_uang_harga !== 'IDR' ? b.mata_uang_harga : undefined, price: null };
+        seqCari++; pickAset(nm, null, [nm, '', b.kelas, b.satuan]);
+        st = Object.assign({}, st, { nBusy: '', nHasil: [], nMencari: false, nGagal: false }); draw();
+      }, function (e) { st = Object.assign({}, st, { nBusy: '', nErr: (e && e.message) || 'Belum bisa ditambahkan. Coba lagi.' }); draw(); });
+    }
     function pickAset(name, fam, kat) {
       var cat = fam ? fam.c : kat[2], unit = fam ? fam.unit : kat[3];
       st = Object.assign({}, st, { ext: (st.ext || []).concat([[name, '', cat, unit]]), fA: name, fL: null, qv: undefined, sheet: null, sq: '', cat: 'Semua' });
@@ -173,7 +205,7 @@
         p.nRaw = r2;
         if ((st.nBlur || {})[k]) { var nb = Object.assign({}, st.nBlur); delete nb[k]; p.nBlur = nb; } // mengetik lagi: tanda ragu menunggu jeda lagi
       }
-      st = Object.assign({}, st, p); draw();
+      st = Object.assign({}, st, p); if (k === 'sq') cariJalan(); draw();
       /* Yang masih ragu (titik atau koma ambigu) dulu baru ditandai saat kolom ditinggalkan, jadi sering telat dilihat. Sekarang ditandai juga
          bila pengetikan berhenti 0,6 detik; selama masih mengetik tidak mengganggu ("0." menuju "0,5"). */
       if (ANGKA[k]) { clearTimeout(idle[k]); idle[k] = setTimeout(function () { if (!el.isConnected || !el.querySelector('.ct') || (st.nBlur || {})[k]) return; var b = Object.assign({}, st.nBlur || {}); b[k] = true; st = Object.assign({}, st, { nBlur: b }); draw(); }, 600); }
