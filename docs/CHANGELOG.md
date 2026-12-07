@@ -615,3 +615,6 @@
 - **Perubahan:** saat kotak cari kosong, lembar menampilkan "Populer · harga otomatis" dari `HF.populer.daftar` (sama dengan Kelola aset), mengikuti chip yang dipilih; urutan crypto dari nilai pasar CoinGecko, gagal = urutan tetap. Aset yang sudah ada di daftar keluarga tidak ditawarkan. Memilih = ditambahkan lewat `apiAsetCariTambah` lalu terpilih. Hanya data nyata.
 - **Beda dari mockup (disengaja, disetujui Ticon):** board 04-Catat-2h tidak menggambar daftar populer di lembar Catat. Board memakai data contoh, jadi skenario piksel tidak terpengaruh (11 skenario 0 piksel beda). 191 uji lulus. Di dev: Semua 20 item, Saham 18 item; memilih BMRI langsung terpilih.
 - **Perbaikan susulan:** lembar yang dibuka lagi dengan kata cari yang masih tertinggal (mis. "slv") tampil kosong, karena hasil lama dibuang tetapi pencarian tidak dijalankan ulang. Ditemukan saat mengecek URL uji. Sekarang pencarian dijalankan lagi saat lembar dibuka.
+
+## 7 Des 2026 · Catat: aset tidak muncul dobel di lembar Tambah aset
+- Aset yang sudah dipakai anggota lain (mis. Emas fisik, Perak fisik) tampil dua kali: di "Dipakai anggota lain" dan di "Katalog harga otomatis". Katalog sekarang melewati aset yang sudah ada di bagian anggota lain; hasil internet juga. Satu uji baru. Tampilan board tidak berubah.

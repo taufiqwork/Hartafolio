@@ -130,11 +130,11 @@
     var sq = st.sq || '', cat = st.cat || 'Semua';
     var haveA = function (n) { return base.some(function (b) { return b[0] === n; }) || ext.some(function (e) { return e[0] === n; }); };
     var okq = function (t) { return t.toLowerCase().indexOf(sq.toLowerCase()) >= 0; }, okc = function (c) { return cat === 'Semua' || c === cat; };
-    var kat = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
-    var seenN = {}; // hasil pencarian internet (diisi layar, hanya data nyata): bukan yang sudah ada di daftar, katalog, atau pemakaian anggota lain
-    var netItems = (sq.trim() ? (st.nHasil || []) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || haveA(i.n) || kat.some(function (k) { return k[0] === i.n; }); seenN[i.key] = 1; return !dup && okc(i.c); });
     var famMap = {};
     ctx.members.filter(function (m) { return m !== fM; }).forEach(function (m) { (FM[m] || []).forEach(function (x) { if (!haveA(x[0])) (famMap[x[0]] = famMap[x[0]] || []).push(m); }); });
+    var kat = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
+    var seenN = {}; // hasil pencarian internet (diisi layar, hanya data nyata): bukan yang sudah ada di daftar, katalog, atau pemakaian anggota lain
+    var netItems = (sq.trim() ? (st.nHasil || []) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || haveA(i.n) || famMap[i.n] || kat.some(function (k) { return k[0] === i.n; }); seenN[i.key] = 1; return !dup && okc(i.c); });
     var fam = Object.keys(famMap).filter(function (n) { return bukanKas(n) && okq(n) && okc((AS[n] || {}).cat); }).map(function (n) { return { n: n, f: 'Dipakai ' + famMap[n].join(', '), c: (AS[n] || {}).cat, unit: unitOf(n) }; });
     var cal = calendar(st, ctx, { d: dd, m: dm, y: dy });
     var payNote;
