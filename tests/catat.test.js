@@ -259,3 +259,12 @@ test('Rupiah sebagai kas: Saldo awal dan Masuk bisa, Beli/Jual tidak menawarkan 
   assert.equal(bal[b.c.HF.ledger.key('PM-001', 'AS-IDR', 'LK-002')], 10000000 - 4760000);
   assert.equal(bal[b.c.HF.ledger.key('PM-001', 'AS-EMAS', 'LK-002')], 2);
 });
+
+test('Aset yang dipakai anggota lain tidak muncul lagi di katalog harga otomatis', () => {
+  const trx = [{ trx_id: 'TX-1', tanggal: '2026-11-20', jenis: 'Saldo awal', anggota_id: 'PM-002', aset_id: 'AS-EMAS', lokasi_id: 'LK-002', jumlah: 5, status: 'aktif' }];
+  const { c, ctx } = real(trx);
+  const v = c.HF.catat.view({ sheet: 'aset' }, ctx, { mulai: 'beli' });
+  const f = v.fam.map((x) => x.n);
+  assert.ok(f.length > 0, 'ada aset milik anggota lain');
+  f.forEach((n) => assert.ok(!v.kat.some((k) => k[0] === n), n + ' dobel di katalog'));
+});
