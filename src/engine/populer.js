@@ -42,6 +42,16 @@
   var LOGAM = [['coingecko:matrixdock-gold', 'XAUM', 'Matrixdock Gold', 'Emas', 'token emas · 1 token = 31,1 gram'], ['coingecko:kinesis-gold', 'KAU', 'Kinesis Gold', 'Emas', 'token emas · 1 token = 1 gram'],
     ['coingecko:kinesis-silver', 'KAG', 'Kinesis Silver', 'Perak', 'token perak · 1 token = 31,1 gram']];
 
+  /**
+   * ETF bursa AS berisi emas/perak fisik (daftar tetap): kode Yahoo -> [kelas, gram per lembar, nama].
+   * Gram per lembar = ons logam di trust / lembar beredar x 31,1035, dari data penerbit (GLD: NAV per basket 25 Nov 2026 / LBMA PM;
+   * IAU: 8 Des 2026; SLV: 18 Nov 2026). Turun sekitar 0,4% per tahun karena biaya trust; perbarui sesekali lewat rilis.
+   */
+  var ETF_LOGAM = { GLD: ['Emas', 2.849, 'SPDR Gold Shares'], IAU: ['Emas', 0.5844, 'iShares Gold Trust'], SLV: ['Perak', 28.076, 'iShares Silver Trust'] };
+  function gramTeks(g) { return String(Math.round(g * 100) / 100).replace('.', ','); }
+  function itemEtf(k) { var t = ETF_LOGAM[k]; return item('saham:' + k, k, t[2] + ' · ETF ' + t[0].toLowerCase() + ' · 1 lembar = ' + gramTeks(t[1]) + ' gram · US$', t[0]); }
+  function etfPopuler(ada) { return Object.keys(ETF_LOGAM).map(itemEtf).filter(function (i) { return !sudah(ada, i.key); }); }
+
   var KELAS_CHIP = ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'];
 
   function item(key, n, f, c) { return { key: key, n: n, f: f, c: c }; }
@@ -97,8 +107,11 @@
     if (kelas === 'Crypto') return cr.length ? [{ t: 'Crypto populer', items: cr }] : [];
     if (kelas === 'Saham') return sa.length ? [{ t: 'Saham populer', items: sa }] : [];
     if (kelas === 'Mata uang') return ku.length ? [{ t: 'Mata uang populer', items: ku }] : [];
+    var et = etfPopuler(ada);
+    em = em.concat(et.filter(function (i) { return i.c === 'Emas'; })); var pe2 = pe.concat(et.filter(function (i) { return i.c === 'Perak'; }));
     if (kelas === 'Emas') return em.length ? [{ t: 'Emas', items: em }] : [];
-    if (kelas === 'Perak') return pe.length ? [{ t: 'Perak', items: pe }] : [];
+    if (kelas === 'Perak') return pe2.length ? [{ t: 'Perak', items: pe2 }] : [];
+    em = em.filter(function (i) { return !ETF_LOGAM[i.n]; }); // campuran Semua tetap seperti semula
     var mix = [], src = [cr, sa, ku, em, pe], i = 0;
     while (mix.length < 20 && src.some(function (s) { return s.length > i; })) { src.forEach(function (s) { if (s[i] && mix.length < 20) mix.push(s[i]); }); i++; }
     return mix.length ? [{ t: 'Populer · harga otomatis', items: mix }] : [];
@@ -112,6 +125,7 @@
     if (!kelas || kelas === 'Semua' || kelas === 'Saham') SAHAM.forEach(function (x) { if (cocok(x[0], x[1])) out.push(itemSaham(x[0], x[1], x[2])); });
     if (!kelas || kelas === 'Semua' || kelas === 'Mata uang') MATA_UANG.forEach(function (x) { if (cocok(x[0], x[1])) out.push(item('kurs:' + x[0], x[0], x[1] + ' · kurs ke Rupiah', 'Mata uang')); });
     if (!kelas || kelas === 'Semua' || kelas === 'Emas' || kelas === 'Perak') LOGAM.forEach(function (x) { if (cocok(x[1], x[2]) && (!kelas || kelas === 'Semua' || kelas === x[3])) out.push(item(x[0], x[1], x[2] + ' · ' + x[4], x[3])); });
+    Object.keys(ETF_LOGAM).forEach(function (k) { var t = ETF_LOGAM[k]; if (cocok(k, t[2]) && (!kelas || kelas === 'Semua' || kelas === t[0])) out.push(itemEtf(k)); });
     return out.filter(function (i) { return !sudah(ada, i.key); });
   }
 
@@ -129,12 +143,13 @@
     },
     /** CoinGecko /coins/markets (urut nilai pasar): daftar id. */
     markets: function (t) { var j = json(t); return Array.isArray(j) ? j.filter(function (x) { return x && x.id; }).map(function (x) { return x.id; }) : null; },
-    /** Yahoo /v1/finance/search: saham dan ETF BEI (.JK) dan bursa Amerika saja (ETF seperti SLV dan GLD ikut; dicatat sebagai Saham). */
+    /** Yahoo /v1/finance/search: saham dan ETF BEI (.JK) dan bursa Amerika saja (ETF ikut; ETF logam di ETF_LOGAM masuk Emas/Perak, lainnya Saham). */
     yahooCari: function (t) {
       var j = json(t), q = j && j.quotes; if (!Array.isArray(q)) return null;
       var US = ['NMS', 'NYQ', 'NGM', 'NCM', 'ASE', 'PCX', 'BTS'];
       return q.filter(function (x) { return x && (x.quoteType === 'EQUITY' || x.quoteType === 'ETF') && x.symbol && (/\.JK$/.test(x.symbol) || US.indexOf(x.exchange) >= 0); }).map(function (x) {
         var idx = /\.JK$/.test(x.symbol), kode = x.symbol.replace(/\.JK$/, '');
+        if (!idx && ETF_LOGAM[x.symbol]) return itemEtf(x.symbol);
         return item('saham:' + x.symbol, kode, (x.longname || x.shortname || kode) + (x.quoteType === 'ETF' ? ' · ETF' : '') + ' · ' + (idx ? 'BEI · per lot' : 'bursa AS · per lembar · US$'), 'Saham');
       });
     }
@@ -161,6 +176,8 @@
     }
     if (tipe === 'saham') {
       var idx = /\.JK$/.test(kode);
+      var etf = !idx && ETF_LOGAM[kode];
+      if (etf) return Object.assign(a, { nama: etf[2], kelas: etf[0], bentuk: 'Digital', satuan: 'lembar', gram_per_unit: etf[1], mata_uang_harga: 'USD', sumber_harga: 'saham', kode_sumber: kode, kategori_zakat: C.zakatKategori({ kelas: etf[0] }) });
       return Object.assign(a, { kelas: 'Saham', bentuk: 'Digital', satuan: idx ? 'lot' : 'lembar', gram_per_unit: null, mata_uang_harga: idx ? 'IDR' : 'USD', sumber_harga: 'saham', kode_sumber: kode.replace(/\.JK$/, ''), kategori_zakat: '' });
     }
     if (tipe === 'kurs') {
@@ -170,7 +187,7 @@
     return null;
   }
 
-  var api = { TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, daftar: daftar,
+  var api = { TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, ETF_LOGAM: ETF_LOGAM, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, daftar: daftar,
     cariTetap: cariTetap, cryptoPopuler: cryptoPopuler, jadiAset: jadiAset, kunci: kunci };
   root.HF = root.HF || {};
   root.HF.populer = api;

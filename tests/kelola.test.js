@@ -125,7 +125,7 @@ test('picker Tambah aset (data nyata): populer per jenis tanpa yang sudah ada; p
   // pencarian: daftar tetap dan hasil jaringan digabung; PAXG sudah ada dan disebut di catatan
   const hasil = [{ key: 'coingecko:kinesis-gold', n: 'KAU', f: 'Kinesis Gold · peringkat 120', c: 'Emas' }, { key: 'coingecko:pax-gold', n: 'PAXG', f: 'PAX Gold', c: 'Emas' }, { key: 'coingecko:goldfish-gold', n: 'GGBR', f: 'Goldfish Gold', c: 'Crypto' }];
   const p = K.picker(d, { q: 'gold', pk: 'Semua', hasil: hasil }); assert.equal(p.sections[0].t, 'Hasil pencarian · harga otomatis');
-  assert.deepEqual(p.sections[0].items.map((i) => i.n).sort(), ['GGBR', 'KAU', 'XAUM']); // PAXG disembunyikan: sudah ada; XAUM dari daftar tetap, KAU dari jaringan
+  assert.deepEqual(p.sections[0].items.map((i) => i.n).sort(), ['GGBR', 'GLD', 'IAU', 'KAU', 'XAUM']); // PAXG disembunyikan: sudah ada; XAUM, GLD, IAU dari daftar tetap, KAU dari jaringan
   assert.match(p.note, /sudah ada di daftar/);
   assert.deepEqual(K.picker(d, { q: 'gold', pk: 'Crypto', hasil: hasil }).sections[0].items.map((i) => i.n), ['GGBR']);
   const g = K.picker(d, { q: 'pepe', pk: 'Crypto', cariGagal: true }); assert.equal(g.sections.length, 0); assert.match(g.notice.t, /belum tersambung/); assert.equal(g.notice.act, 'Coba lagi');
@@ -159,5 +159,23 @@ test('Pencarian Yahoo: ETF seperti SLV ikut, ETF luar bursa BEI/AS dan reksa dan
   const r = globalThis.HF.populer.parse.yahooCari(j);
   assert.deepEqual(r.map((x) => x.key), ['saham:SLV', 'saham:SLVM', 'saham:XLK.JK']);
   assert.match(r[0].f, /ETF/);
-  assert.equal(r[0].c, 'Saham');
+  assert.equal(r[0].c, 'Perak'); // ETF perak fisik: masuk Perak (zakat), bukan Saham
+  assert.equal(r[1].c, 'Saham');
+});
+
+test('ETF emas/perak (GLD, IAU, SLV): kelas Emas/Perak dengan gram per lembar, tampil di chip Emas/Perak, campuran Semua tidak berubah', () => {
+  const P = globalThis.HF.populer;
+  const slv = P.jadiAset({ key: 'saham:SLV', n: 'SLV', f: 'iShares Silver Trust · ETF' });
+  assert.deepEqual([slv.kelas, slv.satuan, slv.gram_per_unit, slv.kategori_zakat, slv.sumber_harga, slv.kode_sumber, slv.mata_uang_harga], ['Perak', 'lembar', 28.076, 'perak', 'saham', 'SLV', 'USD']);
+  const gld = P.jadiAset({ key: 'saham:GLD', n: 'GLD', f: 'x' });
+  assert.deepEqual([gld.kelas, gld.gram_per_unit, gld.kategori_zakat, gld.nama], ['Emas', 2.849, 'emas', 'SPDR Gold Shares']);
+  assert.equal(P.jadiAset({ key: 'saham:AAPL', n: 'AAPL', f: 'Apple' }).kelas, 'Saham');
+  const emas = P.daftar('Emas', [], null)[0].items.map((i) => i.n), perak = P.daftar('Perak', [], null)[0].items.map((i) => i.n);
+  assert.ok(emas.includes('GLD') && emas.includes('IAU') && !emas.includes('SLV'));
+  assert.ok(perak.includes('SLV'));
+  assert.match(P.daftar('Perak', [], null)[0].items.find((i) => i.n === 'SLV').f, /1 lembar = 28,08 gram/);
+  assert.ok(!P.daftar('Semua', [], null)[0].items.some((i) => P.ETF_LOGAM[i.n]));
+  assert.deepEqual(P.cariTetap('gold', 'Emas', []).map((i) => i.n).filter((n) => P.ETF_LOGAM[n]), ['GLD', 'IAU']);
+  // sudah ada di daftar keluarga: tidak ditawarkan lagi
+  assert.ok(!P.daftar('Perak', [Object.assign({ aset_id: 'AS-020', status: 'aktif' }, slv)], null).some((s) => s.items.some((i) => i.n === 'SLV')));
 });
