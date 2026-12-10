@@ -16,9 +16,14 @@
       ['GFI', 'Saham', 'per lembar · US$', 0, saved ? 'US$ 33,10' : 'Perlu diisi', saved ? 'diisi 10 Nov' : 'harga kemarin US$ 32,92'],
       ['Reksa dana Bibit', 'Saham', 'per unit', 0, 'Rp 1.450', 'diisi 2 Nov'], ['IDR', 'Mata uang', 'Rupiah', 1, ''], ['USD', 'Mata uang', 'Dolar AS', 1, 'Rp 16.250'], ['SGD', 'Mata uang', 'Dolar Singapura', 1, 'Rp 12.180']];
   }
+  /* Kurs contoh board 14: Rp 16.250 per dolar. Sama dengan HF.hargaTerkini.dolar: 0 desimal dari $ 100, 2 dari $ 1, 4 di bawahnya. */
+  function usdB(b) {
+    var m = /^Rp ([\d.]+)$/.exec(b || ''); if (!m) return '';
+    var d = +m[1].replace(/\./g, '') / 16250; return root.HF.format.usd(d, d >= 100 ? 0 : d >= 1 ? 2 : 4);
+  }
   function mk(x, shown) {
     var gfi = x[0] === 'GFI', kosong = x[4] === 'Perlu diisi';
-    return { id: 'AS-' + x[0], a: x[0], kelas: x[1], per: x[2], auto: !!x[3], canAuto: !!x[3] && x[0] !== 'IDR', tetap: x[0] === 'IDR', b: x[4], diisi: x[3] ? '' : (x[5] || ''),
+    return { id: 'AS-' + x[0], a: x[0], kelas: x[1], per: x[2], auto: !!x[3], canAuto: !!x[3] && x[0] !== 'IDR', tetap: x[0] === 'IDR', b: x[4], u: x[0] === 'USD' ? '' : usdB(x[4]), diisi: x[3] ? '' : (x[5] || ''),
       own: OWN.indexOf(x[0]) >= 0, sold: OWN.indexOf(x[0]) >= 0 ? '' : (SOLD[x[0]] || (x[0] === 'DOGE' && shown ? 'terjual habis Jun 2026' : '')), perlu: kosong, n: x[0] === 'ETH' ? 7 : (x[0] === 'PAXG' ? 12 : (OWN.indexOf(x[0]) >= 0 ? 4 : (x[0] === 'DOGE' ? 4 : 0))),
       unit: x[2].replace('per ', ''), saldo: x[0] === 'PAXG' ? '0,74 token · 4 anggota' : '', upd: '14.32', mataMan: gfi ? 'USD' : 'IDR', punyaHarga: !kosong,
       jenisBisa: ['PAXG', 'BTC', 'ETH', 'USDT', 'SOL', 'DGLD'].indexOf(x[0]) >= 0, kelasAset: x[1], gramTeks: x[0] === 'PAXG' ? '31,1035' : (x[0] === 'DGLD' ? '1' : ''),

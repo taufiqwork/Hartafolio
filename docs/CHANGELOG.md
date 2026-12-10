@@ -654,3 +654,9 @@
 - Beranda: sebelum ada 2 bulan nilai, kartu total menampilkan garis putus-putus dan "Grafik mulai 1 <bulan depan>".
 - Frame lebih dulu: board baru 14-Aset-2w-Cari-Token dan 14-Aset-2x-Cari-Chip-Lain, 23 board 14-Aset dan Main-2u/2v/2w diperbarui (lokal, artifact online tidak diubah). Piksel 63/65; 2 bingkai animasi (14-Aset@ke-hapus@120ms, @pilih-manual@150ms) juga gagal di main sebelum perubahan ini.
 - Catat: pill dan kotak chip lain belum punya board, jadi BELUM TERVERIFIKASI piksel, minta Ticon cek.
+
+## 10 Des 2026 · Harga dolar di Aset dan Kelola aset
+- Aset: tiap posisi dan tiap header kelas menampilkan nilai dolar di bawah nilai Rupiah ("$ 4.361"), pakai kurs terakhir. Tanpa kurs: tidak ada teks dolar. `HF.aset` (`usdJt`, `kurs`), `.hf-detail-usd`, `.hf-gv-usd`.
+- Kelola aset: harga per satuan tampil dua baris di kanan: Rupiah (14 px, tebal, warna teks utama) lalu dolar (12 px, abu). Font Rupiah dinaikkan dari 12 px abu supaya jadi angka utama. Baris "Perlu diisi", Dolar AS dan harga manual berdolar tidak berubah. `.hf-kp*`.
+- Board 03-Aset* (5) dan 14-Aset* (25) diperbarui; perbandingan piksel 37/39 lulus (dua bingkai animasi gagal sama seperti sebelum perubahan ini). Artifact desain online tidak diubah.
+- BELUM TERVERIFIKASI di Google: tampilan di HP sungguhan, lebar sempit untuk Rupiah miliaran.

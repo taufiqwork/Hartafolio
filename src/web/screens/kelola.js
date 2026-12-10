@@ -24,7 +24,7 @@
     var bcls = r.bad ? 'hf-badge hf-badge-loss' : 'hf-share';
     return '<div style="border-top: ' + (first ? 'none' : '1px solid var(--line)') + ';"><button type="button" class="hf-detail" data-act="' + (r.hid ? 'hid-buka' : 'buka') + '" data-v="' + r.i + '" style="font: inherit; color: var(--ink); background: transparent; text-align: left; cursor: pointer; width: 100%; align-items: center; grid-template-columns: minmax(0, 1fr) auto 16px; min-height: 56px; box-sizing: border-box; border: 0;">' +
       '<span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink);">' + esc(r.a) + '</span><span class="caption" style="' + LBL + '">' + esc(r.sub) + '</span></span>' +
-      '<span class="' + bcls + '">' + esc(r.b) + '</span>' + CHEV + '</button></div>';
+      (r.u && r.b ? '<span class="hf-kp"><span class="hf-kp-idr">' + esc(r.b) + '</span><span class="hf-kp-usd">' + esc(r.u) + '</span></span>' : '<span class="' + bcls + '">' + esc(r.b) + '</span>') + CHEV + '</button></div>';
   }
 
   function main(L) {

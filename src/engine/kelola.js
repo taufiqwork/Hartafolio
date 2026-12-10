@@ -83,7 +83,7 @@
       var man = harga[a.aset_id] && harga[a.aset_id].status === 'manual' ? harga[a.aset_id] : null;
       var perlu = a.sumber_harga !== 'tetap' && h === null && !!held[a.aset_id]; // hanya aset yang dimiliki butuh harga; yang belum dimiliki cukup kosong
       return { id: a.aset_id, a: lab(a), nama: a.nama, kelas: a.kelas, per: perLabel(a), unit: a.satuan, auto: auto, canAuto: canAuto(a) && a.sumber_harga !== 'tetap', tetap: a.sumber_harga === 'tetap',
-        b: perlu ? 'Perlu diisi' : hargaTeks(a, p, hp.kurs, auto), diisi: !auto && man ? 'diisi ' + tglPendek(man.waktu) : '', own: !!held[a.aset_id],
+        b: perlu ? 'Perlu diisi' : hargaTeks(a, p, hp.kurs, auto), u: !perlu && h > 0 && !(!auto && p && p.mata_uang === 'USD') && root.HF.hargaTerkini ? root.HF.hargaTerkini.dolar(a, h, hp.kurs) : '', diisi: !auto && man ? 'diisi ' + tglPendek(man.waktu) : '', own: !!held[a.aset_id],
         sold: !held[a.aset_id] && last[a.aset_id] ? 'terjual habis ' + blnTahun(last[a.aset_id]) : '', perlu: perlu, n: jml[a.aset_id] || 0, simbol: a.simbol,
         saldo: held[a.aset_id] ? (qty[a.aset_id] ? F().number(Math.round(qty[a.aset_id] * 1e8) / 1e8) + ' ' + a.satuan + ' · ' + Object.keys(mem[a.aset_id] || {}).length + ' anggota' : 'masih ada') : '',
         upd: p && p.waktu && p.status !== 'manual' ? String(p.waktu).slice(11, 16).replace(':', '.') : '',
@@ -118,7 +118,7 @@
     if (d.order) order = d.order;
     var groups = order.map(function (k) {
       return { t: k, rows: rows.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return o.r.kelas === k; }).map(function (o) {
-        return { a: o.r.a, sub: sub(o.r), b: o.r.b, bad: o.r.b === 'Perlu diisi', i: o.i }; }) };
+        return { a: o.r.a, sub: sub(o.r), b: o.r.b, u: o.r.u || '', bad: o.r.b === 'Perlu diisi', i: o.i }; }) };
     });
     groups.push({ t: 'Lainnya', rows: [{ a: 'Aset tersembunyi', sub: 'Tidak muncul di daftar dan pilihan Catat', b: String(d.HID.length), bad: false, i: -1, hid: true }] });
     return { title: 'Kelola aset', intro: 'Aset keluarga dan sumber harganya: otomatis dari pasar, atau diisi sendiri.', need: need.length, needName: need.length ? need[0].a : '', groups: groups };

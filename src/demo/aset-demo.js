@@ -13,7 +13,7 @@
 
   function get(mulai) {
     var kosong = mulai === 'kosong';
-    return { data: { MEM: ['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'], LOK: ['Binance', 'Bybit', 'Pluang', 'Brankas'], AR: kosong ? [] : AR, tanpaHarga: kosong ? 0 : 1 },
+    return { data: { MEM: ['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'], LOK: ['Binance', 'Bybit', 'Pluang', 'Brankas'], AR: kosong ? [] : AR, kurs: 16420, tanpaHarga: kosong ? 0 : 1 },
       ui: { aM: mulai === 'satu' ? 'Azlan' : null, aL: null, lokOpen: mulai === 'lokasi' }, saved: mulai === 'tersimpan' ? { text: 'Beli PAXG 0,0225 tersimpan', act: 'Lihat' } : null };
   }
   root.HF = root.HF || {};
