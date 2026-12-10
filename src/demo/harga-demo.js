@@ -19,7 +19,7 @@
   ];
   function get(mulai, dari) {
     var H = root.HF.hargaTerkini, off = mulai === 'offline';
-    var rows = D.map(function (d) { var c = H.chText(d[3]); return { id: d[0], n: d[0], s: d[1], p: d[2], ch: c.t, k: c.k, pts: d[6], own: d[5], grp: d[4] }; });
+    var rows = D.map(function (d) { var c = H.chText(d[3]); var rp = +d[2].replace(/[^0-9]/g, ''); return { id: d[0], n: d[0], s: d[1], p: d[2], u: d[0] === 'USD' ? '' : H.dolar({}, rp, 16420), ch: c.t, k: c.k, pts: d[6], own: d[5], grp: d[4] }; });
     return { data: { rows: rows, live: !off, jam: off ? '14.10' : '14.32.08', sejak: '14.10', chips: H.CHIPS, kosong: false },
       ui: { grp: mulai === 'crypto' ? 'Crypto' : 'Semua', own: mulai === 'dimiliki' }, dari: dari || 'alat' };
   }

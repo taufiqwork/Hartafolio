@@ -639,3 +639,9 @@
 - Sebelumnya grafik kecil kartu total dan "+x% dari <bulan>" hanya ada di data contoh; data nyata tidak pernah menampilkannya. Sekarang `HF.beranda.tren` memakai nilai per bulan yang sama dengan Laporan (`HF.laporan.titik`: nilai bulanan tercatat, riwayat import, bulan berjalan), paling banyak 6 bulan terakhir.
 - Tampil bila ada minimal 2 bulan bernilai. Sumbu bawah mengikuti data ("Okt · 3 bln · Des"), bukan tulisan tetap "Jun · 6 bln · Nov". Persen dibanding bulan sebelumnya; turun memakai "↓ −x%" berwarna rugi, tidak berubah "0%" abu-abu (mockup hanya menggambar naik).
 - Garis datar (semua bulan sama) digambar di tengah, bukan dibagi nol. Satu uji baru (naik, turun, kurang dari 2 bulan). Piksel 8 board Beranda tetap 0.
+
+## 10 Des 2026 · Harga dolar di bawah Rupiah (pilihan B)
+- Permintaan klien: Harga terkini dan kartu Harga terkini di Beranda menampilkan harga dolar di baris kedua, sebelum perubahan: "$ 90.274 · +1,8%". Dolar abu-abu, perubahan tetap berwarna (`.hf-hsub`).
+- Semua aset ikut, termasuk yang harganya Rupiah (emas per gram, saham BEI), dihitung dengan kurs USD/IDR terakhir. Dolar AS sendiri tanpa dolar. Tanpa kurs: tidak ada teks dolar. Desimal: 0 dari $ 100, 2 dari $ 1, 4 di bawah $ 1.
+- Desain diperbarui dulu: design-system.md, bundle.css, dan board lokal `reference/mockups/src` (25 board Main*, 6 board 11-Harga*). Artifact mockup online tidak diubah (aturan 9), Ticon perlu memperbaruinya di sesi desain.
+- Satu uji baru. Piksel 30 board Beranda dan Harga terkini 0 px beda.
