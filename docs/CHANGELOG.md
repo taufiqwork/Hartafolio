@@ -660,3 +660,4 @@
 - Kelola aset: harga per satuan tampil dua baris di kanan: Rupiah (14 px, tebal, warna teks utama) lalu dolar (12 px, abu). Font Rupiah dinaikkan dari 12 px abu supaya jadi angka utama. Baris "Perlu diisi", Dolar AS dan harga manual berdolar tidak berubah. `.hf-kp*`.
 - Board 03-Aset* (5) dan 14-Aset* (25) diperbarui; perbandingan piksel 37/39 lulus (dua bingkai animasi gagal sama seperti sebelum perubahan ini). Artifact desain online tidak diubah.
 - BELUM TERVERIFIKASI di Google: tampilan di HP sungguhan, lebar sempit untuk Rupiah miliaran.
+- Aset: total di atas daftar ("9 posisi · Rp 174,2 jt") juga punya baris dolar di bawahnya (`.hf-tot`, `.hf-tot-usd`). Board 03-Aset* diperbarui, piksel 8/8 lulus. Menu Lokasi tidak diubah.

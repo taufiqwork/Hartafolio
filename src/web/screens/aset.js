@@ -34,7 +34,7 @@
 
   function main(v) {
     var h = '<main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px;">';
-    h += '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span class="label" style="color: var(--ink-muted);">' + v.count + ' posisi · ' + esc(v.total) + '</span>' +
+    h += '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span class="hf-tot"><span class="label" style="color: var(--ink-muted);">' + v.count + ' posisi · ' + esc(v.total) + '</span>' + (v.totalU ? '<span class="hf-tot-usd">' + esc(v.totalU) + '</span>' : '') + '</span>' +
       '<div class="hf-select" style="position: relative; z-index: 30; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="' + v.lokOpen + '" data-act="lok">Lokasi: <span class="sc-interp">' + esc(v.lokLabel) + '</span>' + CHEV + '</button>' +
       (v.lokOpen ? '<ul class="hf-select-menu" role="listbox" aria-label="Lokasi" style="left: auto; right: 0; min-width: 230px; box-sizing: content-box;">' + v.lokOpts.map(function (o) {
         return '<li><button class="hf-select-opt" type="button" role="option" aria-selected="' + o.sel + '" data-act="opt" data-v="' + esc(o.val || '') + '"><span><span class="sc-interp">' + esc(o.l) + '</span></span><span class="hf-sub"><span class="sc-interp">' + esc(o.v) + '</span></span></button></li>'; }).join('') + '</ul>' : '') + '</div></div>';

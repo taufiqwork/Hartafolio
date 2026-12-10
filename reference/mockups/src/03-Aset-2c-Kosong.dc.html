@@ -27,7 +27,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px;">
 
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-<span class="label" style="color: var(--ink-muted);">{{ count }} posisi · {{ total }}</span>
+<span class="hf-tot"><span class="label" style="color: var(--ink-muted);">{{ count }} posisi · {{ total }}</span><span class="hf-tot-usd">{{ totalU }}</span></span>
 <div class="hf-select" style="position: relative; z-index: 30; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="{{ lokOpenStr }}" onClick="{{ toggleLok }}">Lokasi: {{ lokLabel }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ lokOpen }}" hint-placeholder-val="{{ false }}"><ul class="hf-select-menu" role="listbox" aria-label="Lokasi" style="left: auto; right: 0; min-width: 230px;"><sc-for list="{{ lokOpts }}" as="o" hint-placeholder-count="5"><li><button class="hf-select-opt" type="button" role="option" aria-selected="{{ o.sel }}" onClick="{{ o.on }}"><span>{{ o.l }}</span><span class="hf-sub">{{ o.v }}</span></button></li></sc-for></ul></sc-if></div>
 </div>
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
@@ -104,7 +104,7 @@ class Component extends DCLogic {
     groups.forEach(g => g.rows.sort((x, y) => y.num - x.num));
     groups.forEach(g => { g.share = Math.round(g.gv / all * 100) + '%'; });
     const lokOpts = [null, ...LOK].map(l => ({ l: l || 'Semua', v: jt(l ? lokTot(l) : sum(AR.filter(r => !aM || r[3] === aM).map(r => r[5]))), sel: String(aL === l), on: () => this.setState({ aL: l, lokOpen: false }) }));
-    return { theme: this.props.theme ?? 'light', hasRows: !empty, pills, groups, count, total: jt(all), empty, lokOpen, lokOpenStr: String(lokOpen), lokLabel: aL || 'Semua', lokOpts, toggleLok: () => this.setState({ lokOpen: !lokOpen }), closeLok: () => this.setState({ lokOpen: false }) };
+    return { theme: this.props.theme ?? 'light', hasRows: !empty, pills, groups, count, total: jt(all), totalU: USD(all), empty, lokOpen, lokOpenStr: String(lokOpen), lokLabel: aL || 'Semua', lokOpts, toggleLok: () => this.setState({ lokOpen: !lokOpen }), closeLok: () => this.setState({ lokOpen: false }) };
   }
 }
 </script>
