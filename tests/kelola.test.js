@@ -180,7 +180,7 @@ test('ETF emas/perak (GLD, IAU, SLV): kelas Emas/Perak dengan gram per lembar, t
   assert.ok(!P.daftar('Perak', [Object.assign({ aset_id: 'AS-020', status: 'aktif' }, slv)], null).some((s) => s.items.some((i) => i.n === 'SLV')));
 });
 
-test('Pencarian CoinGecko: token saham/ETF (Dinari, Ondo, xStock, Robinhood) tetap Crypto tetapi berlabel bukan yang asli', () => {
+test('Pencarian CoinGecko: token saham/ETF (Dinari, Ondo, xStock, Robinhood) tetap Crypto, diberi pill dan diurutkan ke bawah', () => {
   const j = JSON.stringify({ coins: [
     { id: 'ishares-silver-trust-dinari-tokenized-etf', symbol: 'slv', name: 'iShares Silver Trust (Dinari Tokenized ETF)', market_cap_rank: 10155 },
     { id: 'ishares-silver-trust-xstock', symbol: 'slvx', name: 'iShares Silver Trust xStock' },
@@ -188,7 +188,21 @@ test('Pencarian CoinGecko: token saham/ETF (Dinari, Ondo, xStock, Robinhood) tet
     { id: 'pax-gold', symbol: 'paxg', name: 'PAX Gold' },
     { id: 'bitcoin', symbol: 'btc', name: 'Bitcoin' }] });
   const r = globalThis.HF.populer.parse.coingeckoCari(j);
-  assert.deepEqual(r.map((x) => x.c), ['Crypto', 'Crypto', 'Crypto', 'Emas', 'Crypto']);
-  r.slice(0, 3).forEach((x) => assert.match(x.f, /token saham\/ETF, bukan yang asli$/));
-  assert.doesNotMatch(r[3].f, /bukan yang asli/); assert.doesNotMatch(r[4].f, /bukan yang asli/);
+  assert.deepEqual(r.map((x) => x.n), ['PAXG', 'BTC', 'SLV', 'SLVX', 'SLV']); // crypto biasa dulu, token tiruan di bawah (urutan aslinya tetap)
+  assert.deepEqual(r.map((x) => x.c), ['Emas', 'Crypto', 'Crypto', 'Crypto', 'Crypto']);
+  assert.deepEqual(r.map((x) => x.w || ''), ['', '', 'Bukan saham/ETF asli', 'Bukan saham/ETF asli', 'Bukan saham/ETF asli']);
+  r.forEach((x) => assert.doesNotMatch(x.f, /bukan yang asli/)); // keterangan tidak lagi memuat label; pill di baris sendiri
+});
+
+test('Tambah aset: hasil di chip lain ditunjukkan ("Tidak ada di Saham. ... ditemukan di Emas · Perak")', () => {
+  const K = globalThis.HF.kelola, P = globalThis.HF.populer;
+  const d = K.fromState(state());
+  const v = K.picker(d, { q: 'kinesis', pk: 'Saham', hasil: [] });
+  assert.equal(v.sections.length, 0);
+  assert.deepEqual(JSON.parse(JSON.stringify(v.lain)), { t: 'Tidak ada di Saham. “kinesis” ditemukan di', chips: [{ l: 'Emas', n: 1 }, { l: 'Perak', n: 1 }] });
+  const e = K.picker(d, { q: 'kinesis', pk: 'Emas', hasil: [] });
+  assert.equal(e.lain.t, '“kinesis” juga ditemukan di'); assert.deepEqual(e.lain.chips.map((c) => c.l), ['Perak']);
+  assert.equal(K.picker(d, { q: 'kinesis', pk: 'Semua', hasil: [] }).lain, null);
+  assert.equal(K.picker(d, { q: 'kinesis', pk: 'Saham', hasil: [], mencari: true }).lain, null); // masih mencari: belum disimpulkan
+  assert.equal(P.lainChip('x', 'Saham', []), null);
 });

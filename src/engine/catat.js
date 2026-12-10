@@ -134,7 +134,10 @@
     ctx.members.filter(function (m) { return m !== fM; }).forEach(function (m) { (FM[m] || []).forEach(function (x) { if (!haveA(x[0])) (famMap[x[0]] = famMap[x[0]] || []).push(m); }); });
     var kat = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
     var seenN = {}; // hasil pencarian internet (diisi layar, hanya data nyata): bukan yang sudah ada di daftar, katalog, atau pemakaian anggota lain
-    var netItems = (sq.trim() ? (st.nHasil || []) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || haveA(i.n) || famMap[i.n] || kat.some(function (k) { return k[0] === i.n; }); seenN[i.key] = 1; return !dup && okc(i.c); });
+    var netAll = (sq.trim() ? (st.nHasil || []) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || haveA(i.n) || famMap[i.n] || kat.some(function (k) { return k[0] === i.n; }); seenN[i.key] = 1; return !dup; });
+    var Pop = root.HF && root.HF.populer, netItems = netAll.filter(function (i) { return okc(i.c); }); if (Pop) netItems = Pop.urutTiruan(netItems); // token saham tiruan di bawah
+    var CHIPS = ['Semua', 'Crypto', 'Saham', 'Emas', 'Mata uang'], katLain = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]); }).map(function (c) { return { c: c[2] }; });
+    var lain = Pop && sq.trim() && !st.nMencari ? Pop.lainChip(sq.trim(), cat, netAll.concat(katLain), CHIPS) : null; // hasil di chip lain (sama dengan Kelola aset)
     var fam = Object.keys(famMap).filter(function (n) { return bukanKas(n) && okq(n) && okc((AS[n] || {}).cat); }).map(function (n) { return { n: n, f: 'Dipakai ' + famMap[n].join(', '), c: (AS[n] || {}).cat, unit: unitOf(n) }; });
     var cal = calendar(st, ctx, { d: dd, m: dm, y: dy });
     var payNote;
@@ -171,7 +174,7 @@
       showKurs: cur !== 'IDR', rate: rate, kursManualFlag: !!kvS || !hasAuto,
       dd: dd, dm: dm, dy: dy, hh: hh, mm: mm, isToday: isToday, tglTxt: tglTxt, tglAwal: tglTxt.replace(/ · .*/, ''), tglBtn: 'Pakai ' + (isToday ? 'hari ini' : dd + ' ' + BULAN[dm - 1] + (dy !== now.y ? ' ' + dy : '')) + ' · ' + p2(hh) + '.' + p2(mm),
       cal: cal, kTgl: kTgl,
-      sheet: sheet, sq: sq, cat: cat, kat: kat, fam: fam, net: netItems, netTitle: sq.trim() ? 'Hasil pencarian · harga otomatis' : 'Populer · harga otomatis', netBusy: st.nBusy || '', netErr: st.nErr || '', netMencari: !!st.nMencari && !netItems.length, netGagal: !!st.nGagal && !netItems.length,
+      sheet: sheet, sq: sq, cat: cat, kat: kat, fam: fam, net: netItems, lain: lain, netTitle: sq.trim() ? 'Hasil pencarian · harga otomatis' : 'Populer · harga otomatis', netBusy: st.nBusy || '', netErr: st.nErr || '', netMencari: !!st.nMencari && !netItems.length, netGagal: !!st.nGagal && !netItems.length,
       qErr: qErr, payErr: payErr, invalid: !!invalid, incomplete: !!incomplete, nErr: nErr, tried: !!st.tried, missing: miss, missOn: !!(st.tried && miss.length), missTxt: 'Lengkapi dulu: ' + miss.join(', ') + '.',
       asetMiss: !!(st.tried && !fA), lokMiss: !!(st.tried && !fL), krMiss: !!(st.tried && isMove && !fKr), rMiss: !!(st.tried && isMoveMem && !fR), // bagian pilihan yang belum dipilih ditandai merah setelah Simpan diketuk
       qMiss: !!(st.tried && !(num(q) > 0)), pMiss: !!(st.tried && isTrade && !String(pv).trim()), kMiss: !!(st.tried && isTrade && cur !== 'IDR' && !(rate > 0)), bal: balTxt0, balTxt: qErr ? 'Melebihi saldo ' + fM + ' di ' + fL + ': ' + balTxt0 + ' ' + unit + '.' : 'Saldo ' + fM + ' di ' + fL + ': ' + (balTxt0 || '—') + ' ' + unit,
@@ -194,7 +197,7 @@
       foto: st.foto || null, nota: st.nota || '', pajakOn: !!st.pajakOn, pajakV: st.pajakV || '', catatanV: st.catatanV || '', showRecorded: mulai === 'awal-lanjut' || !!(st.rec && st.rec.length), rec: st.rec || null, isKas: !!(ctx.kas && fA === ctx.kas), avg: st.avg || '',
       anggota: ctx.members, aset: fAs.map(function (x) { return x[0]; }), lokasi: fLs, keLokasi: isMoveMem ? ALL_LOC : toL, keAnggota: others,
       balColor: qErr ? 'var(--loss)' : 'var(--ink-muted)',
-      catChips: ['Semua', 'Crypto', 'Saham', 'Emas', 'Mata uang'], byGroups: [
+      catChips: CHIPS, byGroups: [
         { t: 'Mata uang di lokasi lain', note: 'Bila uangnya dipindah dulu, catat Pindah agar biaya transfer tercatat.', items: own.filter(function (x) { return has(CURA, x[0]); }).reduce(function (a, x) { return a.concat(x[1].filter(function (l) { return l !== fL && BAL[fM + '|' + x[0] + '|' + l]; }).map(function (l) { return { n: x[0] + ' · ' + l, s: 'Mata uang', b: fmt(BAL[fM + '|' + x[0] + '|' + l], 8) + ' ' + x[0], pay: x[0] + '@' + l }; })); }, []) },
         { t: 'Aset lain di ' + fL, note: 'Seperti tukar aset: aset pembayar dianggap dijual seharga pasar.', items: own.filter(function (x) { return !has(CURA, x[0]) && x[0] !== fA && has(x[1], fL) && BAL[fM + '|' + x[0] + '|' + fL]; }).map(function (x) { return { n: x[0] + ' · ' + fL, s: (AS[x[0]] || {}).cat || 'Aset', b: fmt(BAL[fM + '|' + x[0] + '|' + fL], 8) + ' ' + ((AS[x[0]] || {}).unit || ''), pay: x[0] + '@' + fL }; }) }
       ].filter(function (g) { return g.items.length; }),

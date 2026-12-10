@@ -5,10 +5,14 @@
   'use strict';
   var run = root.google && root.google.script && root.google.script.run;
 
+  /* Panggilan yang hanya MEMBACA diberi batas waktu (detik): kalau Google tidak menjawab, janji ditolak dengan pesan, jadi layar tidak
+     menunggu selamanya. Panggilan yang MENULIS tidak diberi batas: jawabannya bisa datang terlambat padahal datanya sudah tersimpan. */
+  var BATAS = { apiAsetCari: 25, apiHargaSeri: 40, apiHargaSegarkan: 60, apiPembaruanCek: 40, apiSheetInfo: 30 };
   function remote(name, args) {
     return new Promise(function (resolve, reject) {
-      run.withSuccessHandler(resolve)
-        .withFailureHandler(function (e) { reject(new Error(String((e && e.message) || e).replace(/^Error:\s*/, ''))); })[name].apply(run, JSON.parse(JSON.stringify(args || []))); // buang nilai undefined: google.script.run menolaknya
+      var t = BATAS[name] ? setTimeout(function () { reject(new Error('Server Google tidak menjawab. Coba lagi sebentar lagi.')); }, BATAS[name] * 1000) : null;
+      run.withSuccessHandler(function (r) { clearTimeout(t); resolve(r); })
+        .withFailureHandler(function (e) { clearTimeout(t); reject(new Error(String((e && e.message) || e).replace(/^Error:\s*/, ''))); })[name].apply(run, JSON.parse(JSON.stringify(args || []))); // buang nilai undefined: google.script.run menolaknya
     });
   }
 

@@ -71,3 +71,11 @@ test('Beranda nyata: grafik kecil dan "dari bulan lalu" dari nilai bulanan Lapor
   const dt = H.beranda.fromState(turun, { hariIni: '2026-12-09' });
   assert.equal(dt.delta, '−33,3% dari Nov'); assert.equal(dt.deltaArah, 'down');
 });
+
+test('Beranda nyata: grafik belum ada (semua transaksi bulan ini) menampilkan "Grafik mulai 1 <bulan depan>"', () => {
+  const H = E(), s = state(H, { transaksi: [T('TX-1', '2026-12-02', 'AS-EMAS', 5)] });
+  const d = H.beranda.fromState(s, { hariIni: '2026-12-09' });
+  assert.equal(d.spark, undefined); assert.equal(d.sparkMulai, 'Grafik mulai 1 Jan');
+  // ada transaksi bulan lalu: Snapshot November segera dicatat, jadi tidak ada janji tanggal
+  assert.equal(H.beranda.fromState(state(H, { transaksi: [T('TX-1', '2026-11-20', 'AS-EMAS', 5)] }), { hariIni: '2026-12-09' }).sparkMulai, undefined);
+});

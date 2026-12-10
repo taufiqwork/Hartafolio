@@ -49,6 +49,21 @@
    */
   var ETF_LOGAM = { GLD: ['Emas', 2.849, 'SPDR Gold Shares'], IAU: ['Emas', 0.5844, 'iShares Gold Trust'], SLV: ['Perak', 28.076, 'iShares Silver Trust'] };
   /** Token kripto yang meniru saham/ETF (Dinari, Ondo, xStock, Robinhood, dll.): tetap Crypto, tetapi diberi label supaya tidak tertukar dengan aslinya. */
+  var TIRUAN = 'Bukan saham/ETF asli';
+  /** Urutan stabil: token saham tiruan (w) ke bawah, setelah crypto biasa. */
+  function tiruanAkhir(a, b) { return (a.w ? 1 : 0) - (b.w ? 1 : 0); }
+  function urutTiruan(list) { return list.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return tiruanAkhir(a[0], b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
+  /**
+   * Hasil pencarian yang ada di chip lain (chip terpilih bukan Semua): { t, chips: [{ l, n }] } atau null.
+   * Supaya pengguna tidak mengira aset tidak ada lalu menambah manual, padahal muncul di Crypto, Emas, atau Perak.
+   */
+  function lainChip(q, kelas, semua, daftarChip) {
+    if (!q || kelas === 'Semua') return null;
+    var n = {}, sini = false; (semua || []).forEach(function (i) { if (i.c === kelas) sini = true; else n[i.c] = (n[i.c] || 0) + 1; });
+    var chips = (daftarChip || KELAS_CHIP).filter(function (l) { return n[l]; }).map(function (l) { return { l: l, n: n[l] }; });
+    if (!chips.length) return null;
+    return { t: (sini ? '' : 'Tidak ada di ' + kelas + '. ') + '“' + q + '” ' + (sini ? 'juga ' : '') + 'ditemukan di', chips: chips };
+  }
   var TOKEN_SAHAM = /tokeni[sz]ed|xstock|\bastock\b|\brstock\b|robinhood token|dinari|backed[- ]finance/i;
   function gramTeks(g) { return String(Math.round(g * 100) / 100).replace('.', ','); }
   function itemEtf(k) { var t = ETF_LOGAM[k]; return item('saham:' + k, k, t[2] + ' · ETF ' + t[0].toLowerCase() + ' · 1 lembar = ' + gramTeks(t[1]) + ' gram · US$', t[0]); }
@@ -140,9 +155,10 @@
       return c.filter(function (x) { return x && x.id && x.symbol; }).map(function (x) {
         var tk = TOKEN_LOGAM[x.id], rank = x.market_cap_rank ? ' · peringkat ' + x.market_cap_rank : '';
         var ket = tk ? ' · 1 token = ' + (tk[1] === 1 ? '1 gram' : '31,1 gram') : '';
-        if (!tk && TOKEN_SAHAM.test((x.name || '') + ' ' + x.id)) ket = ' · token saham/ETF, bukan yang asli';
-        return item('coingecko:' + x.id, String(x.symbol).toUpperCase(), (x.name || x.id) + rank + ket, tk ? tk[0] : 'Crypto');
-      });
+        var it = item('coingecko:' + x.id, String(x.symbol).toUpperCase(), (x.name || x.id) + rank + ket, tk ? tk[0] : 'Crypto');
+        if (!tk && TOKEN_SAHAM.test((x.name || '') + ' ' + x.id)) it.w = TIRUAN; // token yang meniru harga saham/ETF: pill di baris sendiri
+        return it;
+      }).sort(tiruanAkhir);
     },
     /** CoinGecko /coins/markets (urut nilai pasar): daftar id. */
     markets: function (t) { var j = json(t); return Array.isArray(j) ? j.filter(function (x) { return x && x.id; }).map(function (x) { return x.id; }) : null; },
@@ -190,7 +206,7 @@
     return null;
   }
 
-  var api = { TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, ETF_LOGAM: ETF_LOGAM, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, daftar: daftar,
+  var api = { TIRUAN: TIRUAN, urutTiruan: urutTiruan, lainChip: lainChip, TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, ETF_LOGAM: ETF_LOGAM, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, daftar: daftar,
     cariTetap: cariTetap, cryptoPopuler: cryptoPopuler, jadiAset: jadiAset, kunci: kunci };
   root.HF = root.HF || {};
   root.HF.populer = api;

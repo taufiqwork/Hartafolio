@@ -137,14 +137,15 @@
    * ui.fix = model beku (hanya untuk perbandingan board). Tanpa d.aset (data contoh lama) hanya katalog.
    */
   function picker(d, ui) {
-    if (ui.fix) return ui.fix;
-    var P = root.HF.populer, kelas = ui.pk || 'Semua', q = String(ui.q || '').trim(), secs = [], notice = null, note = d.aset ? 'Ketik nama atau kode untuk mencari semua aset di sumber harga. Tidak ada? Tambahkan dengan harga sendiri.' : 'Tidak ada di daftar? Tambahkan dengan harga sendiri.'; // tanpa d.aset = data contoh board 2e
+    if (ui.fix) return ui.fix.lainDari ? Object.assign({}, ui.fix, { lain: root.HF.populer.lainChip(ui.fix.q, ui.fix.cat, ui.fix.lainDari) }) : ui.fix;
+    var P = root.HF.populer, kelas = ui.pk || 'Semua', q = String(ui.q || '').trim(), secs = [], notice = null, lain = null, note = d.aset ? 'Ketik nama atau kode untuk mencari semua aset di sumber harga. Tidak ada? Tambahkan dengan harga sendiri.' : 'Tidak ada di daftar? Tambahkan dengan harga sendiri.'; // tanpa d.aset = data contoh board 2e
     var seen = {};
     function uniq(items) { return items.filter(function (i) { var k = i.key || i.id; if (seen[k]) return false; seen[k] = 1; return true; }); }
     if (q) {
-      var ada = d.aset ? P.fromAset(d.aset) : {}, items = (ui.hasil || []).concat(P.cariTetap(q, kelas, d.aset || [])).filter(function (i) { // hasil jaringan (dengan peringkat) menang atas daftar tetap yang sama
-        var p = i.key.split(':'); return (kelas === 'Semua' || i.c === kelas) && !(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); });
-      items = uniq(items);
+      var ada = d.aset ? P.fromAset(d.aset) : {}, baru = function (i) { var p = i.key.split(':'); return !(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); };
+      var semua = {}, all = (ui.hasil || []).concat(P.cariTetap(q, 'Semua', d.aset || [])).filter(function (i) { if (!baru(i) || semua[i.key]) return false; semua[i.key] = 1; return true; }); // hasil jaringan (dengan peringkat) menang atas daftar tetap yang sama
+      var items = uniq(P.urutTiruan(all.filter(function (i) { return kelas === 'Semua' || i.c === kelas; }))); // token saham tiruan di bawah
+      lain = ui.mencari ? null : P.lainChip(q, kelas, all);
       if (items.length) secs.push({ t: 'Hasil pencarian · harga otomatis', items: items });
       if (ui.mencari && !items.length) notice = { t: 'Mencari di sumber harga...' };
       else if (ui.cariGagal && !items.length) notice = { t: 'Pencarian belum tersambung ke sumber harga. Periksa internet, lalu coba lagi.', act: 'Coba lagi' };
@@ -156,7 +157,7 @@
       if (kat.length) secs.push({ t: 'Katalog harga otomatis', items: kat });
       if (d.aset) P.daftar(kelas, d.aset, ui.urut).forEach(function (s) { var it = uniq(s.items); if (it.length) secs.push({ t: s.t, items: it }); });
     }
-    return { ph: 'Nama atau kode aset', q: ui.q || '', chips: P.KELAS_CHIP, cat: kelas, sections: secs, notice: notice, note: note, link: 'Tambah aset baru' };
+    return { ph: 'Nama atau kode aset', q: ui.q || '', chips: P.KELAS_CHIP, cat: kelas, sections: secs, notice: notice, lain: lain, note: note, link: 'Tambah aset baru' };
   }
 
   function katalog(d, q, kelas) {

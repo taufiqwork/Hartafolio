@@ -343,3 +343,12 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .hf-progress > span { animation: hfProgress 1.6s cubic-bezier(.4, 0, .2, 1) infinite; }
 @keyframes hfProgress { 0% { transform: translateX(0); } 45% { transform: translateX(170%); } 45.01% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
 @media (prefers-reduced-motion: reduce){.hf-progress > span{animation:none}}
+/* Peringatan kecil di baris hasil pencarian (token saham tiruan): baris sendiri di bawah keterangan, kuning lembut, tidak mencolok. */
+.hf-badge-warn { align-self: flex-start; gap: 4px; }
+.hf-badge-warn svg { flex: none; }
+/* Pencarian: hasil ada di chip lain. Satu kotak abu-abu di bawah hasil (atau di tempat hasil bila chip ini kosong), chip untuk pindah. */
+.hf-cari-lain { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-radius: 12px; background: var(--surface-sunken); font-size: 14px; line-height: 20px; color: var(--ink); }
+.hf-cari-lain-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Kartu total sebelum ada 2 bulan nilai: garis putus-putus di tempat grafik, dengan tanggal grafik mulai. */
+.hf-spark-tunggu line { stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+.hf-spark-tunggu .hf-spark-axis { justify-content: flex-end; }

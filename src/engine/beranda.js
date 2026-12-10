@@ -234,6 +234,10 @@
       piutang: nilai.piutang > 0 ? jt(nilai.piutang / 1e6) : null, noPrice: [], zkList: [], pkList: [], zk: 'none', pk: 'none' };
     var tr = tren(state, hariIni);
     if (tr) { d.spark = tr.spark; d.sparkAxis = tr.axis; d.delta = tr.delta; d.deltaArah = tr.arah; }
+    else { // belum ada 2 bulan: semua transaksi di bulan ini, nilai bulan ini dicatat tanggal 1 bulan depan (Snapshot), lalu grafik tampil
+      var bln = hariIni.slice(0, 7), lama = trx.some(function (t) { return String(t.tanggal).slice(0, 7) < bln; });
+      if (!lama) d.sparkMulai = 'Grafik mulai 1 ' + ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][+hariIni.slice(5, 7) % 12];
+    }
 
     nilai.tanpaHarga.forEach(function (id) { if (A[id]) d.noPrice.push(lab(A[id])); });
     d.estimasi = estimasi.filter(function (id) { return A[id] && A[id].sumber_harga !== 'tetap' && A[id].sumber_harga !== 'kurs' && nilai.tanpaHarga.indexOf(id) < 0; }).map(function (id) { return lab(A[id]); });

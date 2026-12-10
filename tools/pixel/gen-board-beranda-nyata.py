@@ -31,6 +31,9 @@ b = rep(b, '<span class="hf-total-sub">$ 9.979 · <span class="hf-delta hf-delta
         '<span class="hf-total-sub">{{ usdStr }}<sc-if value="{{ showDelta }}" hint-placeholder-val="{{ true }}"> · <span class="hf-delta hf-delta-up">↑ +2,4% dari Okt</span></sc-if></span>')
 b = rep(b, '<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><a class="hf-total-link"', '<sc-if value="{{ showPiutang }}" hint-placeholder-val="{{ true }}"><a class="hf-total-link"')
 b = rep(b, '<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><a class="hf-spark"', '<sc-if value="{{ showSpark }}" hint-placeholder-val="{{ true }}"><a class="hf-spark"')
+# grafik belum ada (data nyata bulan pertama): garis putus-putus + tanggal grafik mulai, di tempat grafik
+i = b.index('<sc-if value="{{ showSpark }}"'); j = b.index('</sc-if>', i) + len('</sc-if>')
+b = b[:j] + '<sc-if value="{{ sparkWait }}" hint-placeholder-val="{{ false }}"><span class="hf-spark hf-spark-tunggu" role="img" aria-label="{{ sparkWaitT }}"><span class="br-spark-wrap"><svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="40" x2="98" y2="40"></line></svg></span><span class="hf-spark-axis" aria-hidden="true"><span>{{ sparkWaitT }}</span></span></span></sc-if>' + b[j:]
 b = rep(b, '<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><section class="hf-card" aria-label="Harga terkini"', '<sc-if value="{{ showHarga }}" hint-placeholder-val="{{ true }}"><section class="hf-card" aria-label="Harga terkini"')
 # --- logika ---
 b = rep(b, "const mulai = this.props.mulai ?? 'default';", "const mulai = this.props.mulai ?? 'default';\n    const REAL = " + json.dumps(REAL, ensure_ascii=False) + "[mulai] || null, real = !!REAL;")
@@ -44,7 +47,7 @@ b = rep(b, "jt(i === null ? 174.2 : totFor(i))", "jt(i === null ? (real ? grandR
 b = rep(b, "const notes = mulai === 'kosong' ||", "const notes = real ? REAL.NOTES.map(n => mk(n.t, n.d, '14-Aset-2i-Isi-Harga-Dari-Beranda.dc.html', n.ic, n.tcls)) : mulai === 'kosong' ||")
 b = rep(b, "(mulai === 'perhatian' || mulai === 'perhatian-kosong' || mulai === 'perhatian-zakat-piutang')", "(mulai === 'perhatian' || mulai === 'perhatian-kosong' || mulai === 'perhatian-zakat-piutang' || mulai === 'data-nyata-lonceng')")
 b = rep(b, "heroMod: mulai === 'kosong' ? '' : 'hf-total-with-link'", "heroMod: mulai === 'kosong' || real ? '' : 'hf-total-with-link'")
-b = rep(b, "totalStr: mulai === 'kosong' ? 'Rp 0' : 'Rp 174,2 jt'", "totalStr: mulai === 'kosong' ? 'Rp 0' : (real ? jt(grandR) : 'Rp 174,2 jt'), usdStr: real ? REAL.usd : '$ 9.979', showDelta: !real, showPiutang: !real && mulai !== 'kosong', showSpark: !real && mulai !== 'kosong', showHarga: !real && mulai !== 'kosong'")
+b = rep(b, "totalStr: mulai === 'kosong' ? 'Rp 0' : 'Rp 174,2 jt'", "totalStr: mulai === 'kosong' ? 'Rp 0' : (real ? jt(grandR) : 'Rp 174,2 jt'), usdStr: real ? REAL.usd : '$ 9.979', showDelta: !real, showPiutang: !real && mulai !== 'kosong', showSpark: !real && mulai !== 'kosong', sparkWait: real, sparkWaitT: 'Grafik mulai 1 Des', showHarga: !real && mulai !== 'kosong'")
 b = rep(b, "totalInt: mulai === 'kosong' ? 0 : 174, totalDec: mulai === 'kosong' ? '' : ',2 jt'", "totalInt: mulai === 'kosong' ? 0 : (real ? Math.floor(grandR + 1e-9) : 174), totalDec: mulai === 'kosong' ? '' : (real ? ',' + Math.round((grandR - Math.floor(grandR + 1e-9)) * 10) + ' jt' : ',2 jt')")
 # --- props: tambah pilihan dan bawaan ---
 pm = re.search(r'data-props="(.*?)"', b, re.S); props = json.loads(html.unescape(pm.group(1)))
