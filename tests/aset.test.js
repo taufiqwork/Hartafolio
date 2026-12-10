@@ -34,3 +34,11 @@ test('fromState: saldo x harga (harga transaksi terakhir sebagai perkiraan), sat
   assert.equal(v.groups.find((g) => g.k === 'Mata uang').rows[0].q, 'tunai · ');
   assert.equal(v.perluHarga, 1);
 });
+
+test('nilai dolar: baris dan header kelas memakai kurs; tanpa kurs tidak ada teks dolar', () => {
+  const v = A.view(D.get('default').data, {});
+  const emas = v.groups.find((g) => g.k === 'Emas'); assert.match(emas.u, /^\$ [\d.]+$/); assert.match(emas.rows[0].u, /^\$ [\d.]+$/);
+  assert.equal(v.groups.find((g) => g.k === 'Emas').rows.find((r) => r.a === 'PAXG').u, '$ 4.361'); // 71,6 jt (4 anggota digabung) / 16.420
+  const tanpa = A.view(Object.assign({}, D.get('default').data, { kurs: undefined }), {});
+  assert.equal(tanpa.groups[0].u, ''); assert.equal(tanpa.groups[0].rows[0].u, '');
+});

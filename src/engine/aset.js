@@ -17,6 +17,11 @@
   function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
   function jt(v) { return root.HF.beranda.jt(v); } // sama dengan Beranda: "Rp 174,2 jt", mulai 1.000 jt "Rp 1,2 M"
   function lab(a) { return a.sumber_harga === 'manual' ? a.nama : (a.bentuk === 'Fisik' ? a.nama + ' fisik' : a.simbol); }
+  /** Nilai dalam juta Rupiah jadi dolar: "$ 10.887" (dua desimal di bawah $ 100). Tanpa kurs: kosong. */
+  function usdJt(v, kurs) {
+    if (!(kurs > 0)) return '';
+    var d = v * 1e6 / kurs; return root.HF.format.usd(d, d >= 100 ? 0 : 2);
+  }
   function numStr(n) { return root.HF.format.number(Math.round(n * 1e8) / 1e8); }
 
   /** Posisi dari data Sheet. Aset tanpa harga tidak punya nilai: dihitung di `tanpaHarga` (titik merah di tombol Kelola). */
@@ -36,7 +41,7 @@
       var q = a.aset_id === 'AS-IDR' ? 'tunai' : numStr(bal[k]) + (UNIT[a.satuan] || '');
       AR.push([lab(a), a.kelas, Lk[p.lokasi_id], M[p.anggota_id], q, bal[k] * h / 1e6, a.sumber_harga === 'manual']);
     });
-    return { real: true, MEM: anggota.map(function (m) { return m.nama; }), AR: AR, tanpaHarga: tanpa.length };
+    return { real: true, MEM: anggota.map(function (m) { return m.nama; }), AR: AR, tanpaHarga: tanpa.length, kurs: hp.kurs };
   }
 
   /**
@@ -59,8 +64,8 @@
       }
       count += rows.length; var gv = sum(rows.map(function (r) { return r[5]; })); all += gv;
       var gold = k === 'Emas' || k === 'Perak';
-      return { k: k, gv: gv, n: rows.length, paths: ICON[k], tint: gold ? 'var(--gold-soft)' : 'var(--brand-soft)', ink: gold ? 'var(--gold)' : 'var(--brand)', v: jt(gv),
-        rows: rows.map(function (r) { return { a: r[0], l: r[2], q: aM ? r[4] : (r[4] ? r[4] + ' · ' : ''), p: aM ? '' : r[3], v: jt(r[5]), num: r[5], manual: !!r[6] }; }) };
+      return { k: k, gv: gv, n: rows.length, paths: ICON[k], tint: gold ? 'var(--gold-soft)' : 'var(--brand-soft)', ink: gold ? 'var(--gold)' : 'var(--brand)', v: jt(gv), u: usdJt(gv, d.kurs),
+        rows: rows.map(function (r) { return { a: r[0], l: r[2], q: aM ? r[4] : (r[4] ? r[4] + ' · ' : ''), p: aM ? '' : r[3], v: jt(r[5]), u: usdJt(r[5], d.kurs), num: r[5], manual: !!r[6] }; }) };
     }).filter(function (g) { return g.rows.length; }).sort(function (x, y) { return y.gv - x.gv; });
     groups.forEach(function (g) { g.rows.sort(function (x, y) { return y.num - x.num; }); g.share = Math.round(g.gv / all * 100) + '%'; });
     var lokOpts = [null].concat(LOK).map(function (l) { return { l: l || 'Semua', v: jt(l ? lokTot(l) : sum(AR.filter(function (r) { return !aM || r[3] === aM; }).map(function (r) { return r[5]; }))), sel: String(aL === l), val: l }; });

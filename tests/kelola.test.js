@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'populer', 'ledger', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'populer', 'ledger', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola', 'harga-terkini'].forEach((f) => require('../src/engine/' + f + '.js'));
 const K = globalThis.HF.kelola, C = globalThis.HF.catalog;
 
 const T = (o) => Object.assign({ status: 'aktif', anggota_id: 'PM-001', lokasi_id: 'LK-001', jam: '09:00', sumber: 'manual' }, o);
@@ -205,4 +205,14 @@ test('Tambah aset: hasil di chip lain ditunjukkan ("Tidak ada di Saham. ... dite
   assert.equal(K.picker(d, { q: 'kinesis', pk: 'Semua', hasil: [] }).lain, null);
   assert.equal(K.picker(d, { q: 'kinesis', pk: 'Saham', hasil: [], mencari: true }).lain, null); // masih mencari: belum disimpulkan
   assert.equal(P.lainChip('x', 'Saham', []), null);
+});
+
+test('Daftar aset: harga dolar di bawah harga Rupiah (kurs terakhir), kosong untuk Dolar AS dan baris tanpa harga', () => {
+  const d = K.fromState(state());
+  assert.equal(by(d, 'AS-PAXG').u, '$ 3.650'); // 59.312.500 / 16.250
+  assert.equal(by(d, 'AS-X1').u, '$ 117'); // harga manual Rupiah ikut
+  assert.equal(by(d, 'AS-USD').u, ''); // Dolar AS sendiri
+  assert.equal(by(d, 'AS-BTC').u, ''); // belum ada harga
+  const rows = [].concat(...K.list(d).groups.map((g) => g.rows));
+  assert.equal(rows.find((r) => r.a === 'PAXG').u, '$ 3.650');
 });
