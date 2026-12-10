@@ -20,7 +20,7 @@
       '</span><span class="caption hf-trunc" style="color: var(--ink-muted);">' + esc(r.s) + '</span></span>' +
       '<svg viewBox="0 0 52 20" width="44" height="20" aria-hidden="true" style="justify-self: center;"><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>' +
       '<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right;"><span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 22px;">' + esc(r.p) + '</span>' +
-      '<span class="hf-delta ' + (r.k < 0 ? 'hf-delta-down' : (r.k > 0 ? 'hf-delta-up' : 'hf-delta-flat')) + '">' + esc(r.ch) + '</span></span></div>';
+      '<span class="hf-hsub"><span class="hf-delta hf-delta-flat">' + (r.u ? esc(r.u) + ' ·' : '') + '</span><span class="hf-delta ' + (r.k < 0 ? 'hf-delta-down' : (r.k > 0 ? 'hf-delta-up' : 'hf-delta-flat')) + '">' + esc(r.ch) + '</span></span></span></div>';
   }
 
   function html() {

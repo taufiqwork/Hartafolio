@@ -58,6 +58,12 @@
    * Kartu "Harga terkini" di Beranda (board Main): sampai 4 aset yang dimiliki, bergantian per kelompok (crypto, emas & perak, saham, kurs)
    * supaya tidak seragam. Baris: [nama, ket, ikon, nada, harga, perubahan, arah, 7 titik]. Tanpa aset dimiliki = {} (kartu disembunyikan).
    */
+  /** Harga dalam dolar di bawah Rupiah ("$ 90.274", "$ 144,95", "$ 0,2509"), untuk semua aset kecuali Dolar AS sendiri; tanpa kurs: kosong. */
+  function dolar(a, h, kurs) {
+    if (!(kurs > 0) || (a.sumber_harga === 'kurs' && (a.kode_sumber || a.simbol) === 'USD')) return '';
+    var v = h / kurs; return root.HF.format.usd(v, v >= 100 ? 0 : v >= 1 ? 2 : 4);
+  }
+
   function kartu(state, seri) {
     var d = fromState(state, seri), F = root.HF.format, B = root.HF.beranda, per = {}, pilih = [], i;
     d.rows.forEach(function (r) { if (r.own) (per[r.grp] = per[r.grp] || []).push(r); });
@@ -69,7 +75,7 @@
     if (!pilih.length) return {};
     var harga = pilih.map(function (r) {
       var arah = r.k > 0 ? 'up' : (r.k < 0 ? 'down' : 'flat'), pts = r.pts.slice(1).map(function (v) { return 10 - v; });
-      return [r.n, r.s, r.ik, r.tn, r.h >= 1e9 ? F.rupiahShort(r.h) : r.p, (r.k > 0 ? '↑ ' : (r.k < 0 ? '↓ ' : '')) + r.ch, arah, pts];
+      return [r.n, r.s, r.ik, r.tn, r.h >= 1e9 ? F.rupiahShort(r.h) : r.p, (r.k > 0 ? '↑ ' : (r.k < 0 ? '↓ ' : '')) + r.ch, arah, pts, r.u];
     });
     return { harga: harga, live: d.jam, hargaStale: !d.live };
   }
@@ -100,7 +106,7 @@
       if (!(h > 0)) return;
       if (p && p.sumber !== 'manual' && p.waktu > ok) ok = p.waktu;
       var s = a.sumber_harga === 'kurs' && (a.kode_sumber || 'USD') === 'USD' ? kursSeri : (seri[a.aset_id] || []), t = tren(s, now), c = chText(t.ch);
-      var lb = label(a); rows.push({ h: h, ik: ikon(a), tn: a.kelas === 'Emas' || a.kelas === 'Perak' ? 'gold' : 'brand', id: a.aset_id, n: lb[0], s: lb[1], p: F.rupiah(h), ch: c.t, k: c.k, pts: t.pts, own: !!dimiliki[a.aset_id], grp: kelompok(a) });
+      var lb = label(a); rows.push({ h: h, ik: ikon(a), tn: a.kelas === 'Emas' || a.kelas === 'Perak' ? 'gold' : 'brand', id: a.aset_id, n: lb[0], s: lb[1], p: F.rupiah(h), u: dolar(a, h, hp.kurs), ch: c.t, k: c.k, pts: t.pts, own: !!dimiliki[a.aset_id], grp: kelompok(a) });
     });
     var urut = CHIPS.slice(1); rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return urut.indexOf(a[0].grp) - urut.indexOf(b[0].grp) || a[1] - b[1]; }).map(function (x) { return x[0]; }); // kelompok berurutan seperti chip, di dalamnya urutan katalog
     var log = String((state.pengaturan || {}).harga_terakhir || ''), m = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})/.exec(log), run = m ? m[1] : '', gagalTotal = /GAGAL/.test(log);
@@ -120,7 +126,7 @@
     };
   }
 
-  var api = { kartu: kartu, fromState: fromState, view: view, tren: tren, chText: chText, kelompok: kelompok, CHIPS: CHIPS, jam: jam };
+  var api = { kartu: kartu, dolar: dolar, fromState: fromState, view: view, tren: tren, chText: chText, kelompok: kelompok, CHIPS: CHIPS, jam: jam };
   root.HF = root.HF || {};
   root.HF.hargaTerkini = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -64,3 +64,13 @@ test('Pembaruan aplikasi: versi terbaru, ada versi baru (langkah dan tautan edit
   assert.equal(baru.cta.href, 'https://script.google.com/home/projects/X/edit'); assert.equal(baru.groups[1].t, 'Yang baru di versi 4');
   assert.equal(P.vals(P.cfg({ sekarang: S, gagal: true })).cta.l, 'Coba lagi');
 });
+
+test('Harga terkini: harga dolar di bawah Rupiah untuk semua aset kecuali Dolar AS; tanpa kurs kosong', () => {
+  const s = state(), d = H.fromState(s, {}), by = {}; d.rows.forEach((r) => { by[r.id] = r; });
+  assert.equal(by['AS-BTC'].u, '$ 60.000'); // harga USD asli
+  assert.equal(by['AS-BBCA'].u, '$ 36,92'); // saham Rupiah dihitung dengan kurs 16.250
+  const usd = d.rows.find((r) => r.grp === 'Kurs' && /USD|Dolar/.test(r.n + r.s)); if (usd) assert.equal(usd.u, '');
+  assert.equal(H.dolar({}, 4120, 16420), '$ 0,2509'); assert.equal(H.dolar({}, 4120, 0), '');
+  const k = H.kartu(Object.assign(s, { transaksi: [{ trx_id: 'T1', tanggal: '2026-11-01', jenis: 'Saldo awal', anggota_id: 'PM-001', aset_id: 'AS-BTC', lokasi_id: 'LK-001', jumlah: 1, status: 'aktif' }] }), {});
+  assert.equal(k.harga[0][8], '$ 60.000');
+});
