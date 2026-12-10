@@ -179,3 +179,16 @@ test('ETF emas/perak (GLD, IAU, SLV): kelas Emas/Perak dengan gram per lembar, t
   // sudah ada di daftar keluarga: tidak ditawarkan lagi
   assert.ok(!P.daftar('Perak', [Object.assign({ aset_id: 'AS-020', status: 'aktif' }, slv)], null).some((s) => s.items.some((i) => i.n === 'SLV')));
 });
+
+test('Pencarian CoinGecko: token saham/ETF (Dinari, Ondo, xStock, Robinhood) tetap Crypto tetapi berlabel bukan yang asli', () => {
+  const j = JSON.stringify({ coins: [
+    { id: 'ishares-silver-trust-dinari-tokenized-etf', symbol: 'slv', name: 'iShares Silver Trust (Dinari Tokenized ETF)', market_cap_rank: 10155 },
+    { id: 'ishares-silver-trust-xstock', symbol: 'slvx', name: 'iShares Silver Trust xStock' },
+    { id: 'ishares-silver-trust-robinhood-tokenized-stock', symbol: 'slv', name: 'iShares Silver Trust • Robinhood Token' },
+    { id: 'pax-gold', symbol: 'paxg', name: 'PAX Gold' },
+    { id: 'bitcoin', symbol: 'btc', name: 'Bitcoin' }] });
+  const r = globalThis.HF.populer.parse.coingeckoCari(j);
+  assert.deepEqual(r.map((x) => x.c), ['Crypto', 'Crypto', 'Crypto', 'Emas', 'Crypto']);
+  r.slice(0, 3).forEach((x) => assert.match(x.f, /token saham\/ETF, bukan yang asli$/));
+  assert.doesNotMatch(r[3].f, /bukan yang asli/); assert.doesNotMatch(r[4].f, /bukan yang asli/);
+});

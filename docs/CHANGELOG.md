@@ -629,3 +629,8 @@
 
 ## 10 Des 2026 · Harga terkini: nama aset panjang tidak menabrak harga
 - Nama seperti "iShares Silver Trust (Dinari Tokenized ETF)" tidak pernah dipotong (`white-space: nowrap` tanpa batas), jadi menembus kolom harga di HP. Sekarang nama dan keterangan di baris Harga terkini dipotong "…" (kelas baru `.hf-trunc` di bundle.css), nama lengkap tetap di tooltip. Baris harga kartu Beranda (`.br-hname`) ikut satu baris dengan "…". Dicatat di design-system.md.
+
+## 10 Des 2026 · Toast: silang di kanan; Kelola aset segar setelah tambah dari Catat; label token saham
+- **Toast:** toast berteks polos (mis. "Harga GFI disimpan", "Hanif ditambahkan") membuat tombol silang jadi anak elemen pertama, lalu aturan `.hf-toast > :first-child { flex: 1 }` melebarkannya sehingga ikon silang di tengah. Aturan baru di shell.css menahan silang tetap kecil dan di kanan. Board 14-Aset-2d, 14-Aset-2n, 12-Anggota-2e turun dari 104 piksel beda ke 0.
+- **Kelola aset:** aset yang ditambah dari lembar Tambah aset di Catat tidak muncul di Kelola aset sampai halaman dimuat ulang, karena data layar (appState) tidak dibuang. Sekarang dibuang seperti saat menambah dari Kelola.
+- **Pencarian CoinGecko:** token yang meniru saham/ETF (Dinari, Ondo, xStock, Robinhood, dll.) tetap Crypto tetapi berlabel "token saham/ETF, bukan yang asli", supaya tidak tertukar dengan SLV/GLD asli. Satu uji baru.
