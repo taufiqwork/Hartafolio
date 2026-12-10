@@ -626,3 +626,6 @@
 - Campuran "Semua" tidak berubah (ETF hanya di chip Emas/Perak dan pencarian), supaya board Tambah aset tetap sama.
 - **Belum otomatis:** ETF yang sudah tercatat sebagai Saham sebelum perubahan ini tetap Saham. Ubah jenisnya lewat Kelola aset › Ubah bila tersedia untuk aset itu, atau hapus lalu tambah ulang dari pencarian.
 - Uji: 2 uji baru (kelas dan gram ETF; zakat SLV 30 lembar = 842,28 g perak digital, haul berjalan), 2 uji lama disesuaikan.
+
+## 10 Des 2026 · Harga terkini: nama aset panjang tidak menabrak harga
+- Nama seperti "iShares Silver Trust (Dinari Tokenized ETF)" tidak pernah dipotong (`white-space: nowrap` tanpa batas), jadi menembus kolom harga di HP. Sekarang nama dan keterangan di baris Harga terkini dipotong "…" (kelas baru `.hf-trunc` di bundle.css), nama lengkap tetap di tooltip. Baris harga kartu Beranda (`.br-hname`) ikut satu baris dengan "…". Dicatat di design-system.md.

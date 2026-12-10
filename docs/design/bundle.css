@@ -443,8 +443,10 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .br-hrow { display: grid; grid-template-columns: 36px minmax(0, 1fr) 44px 136px; gap: 12px; align-items: center; padding: 10px 0; }
 .br-hic { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; font-size: 14px; font-weight: 600; line-height: 20px; }
 .br-htx { display: flex; flex-direction: column; min-width: 0; }
-.br-hname { font-size: 15px; line-height: 22px; font-weight: 600; }
+.br-hname { font-size: 15px; line-height: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .br-hspark { display: block; }
+/* Teks satu baris yang dipotong "…" bila tidak muat (nama aset panjang di baris harga). Induknya flex/grid dengan min-width: 0. */
+.hf-trunc { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .br-hfig { display: flex; flex-direction: column; align-items: flex-end; min-width: 0; }
 .br-hprice { font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .br-live { color: var(--ink-muted); display: inline-flex; align-items: center; gap: 8px; }
