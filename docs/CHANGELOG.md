@@ -634,3 +634,8 @@
 - **Toast:** toast berteks polos (mis. "Harga GFI disimpan", "Hanif ditambahkan") membuat tombol silang jadi anak elemen pertama, lalu aturan `.hf-toast > :first-child { flex: 1 }` melebarkannya sehingga ikon silang di tengah. Aturan baru di shell.css menahan silang tetap kecil dan di kanan. Board 14-Aset-2d, 14-Aset-2n, 12-Anggota-2e turun dari 104 piksel beda ke 0.
 - **Kelola aset:** aset yang ditambah dari lembar Tambah aset di Catat tidak muncul di Kelola aset sampai halaman dimuat ulang, karena data layar (appState) tidak dibuang. Sekarang dibuang seperti saat menambah dari Kelola.
 - **Pencarian CoinGecko:** token yang meniru saham/ETF (Dinari, Ondo, xStock, Robinhood, dll.) tetap Crypto tetapi berlabel "token saham/ETF, bukan yang asli", supaya tidak tertukar dengan SLV/GLD asli. Satu uji baru.
+
+## 10 Des 2026 · Beranda: grafik kecil dan "dari bulan lalu" dari data nyata
+- Sebelumnya grafik kecil kartu total dan "+x% dari <bulan>" hanya ada di data contoh; data nyata tidak pernah menampilkannya. Sekarang `HF.beranda.tren` memakai nilai per bulan yang sama dengan Laporan (`HF.laporan.titik`: nilai bulanan tercatat, riwayat import, bulan berjalan), paling banyak 6 bulan terakhir.
+- Tampil bila ada minimal 2 bulan bernilai. Sumbu bawah mengikuti data ("Okt · 3 bln · Des"), bukan tulisan tetap "Jun · 6 bln · Nov". Persen dibanding bulan sebelumnya; turun memakai "↓ −x%" berwarna rugi, tidak berubah "0%" abu-abu (mockup hanya menggambar naik).
+- Garis datar (semua bulan sama) digambar di tengah, bukan dibagi nol. Satu uji baru (naik, turun, kurang dari 2 bulan). Piksel 8 board Beranda tetap 0.
