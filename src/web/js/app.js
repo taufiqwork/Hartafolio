@@ -123,7 +123,7 @@
         onLokasi: ctx.demo ? null : function (nama, jenis) { return HF.api.call('apiLokasiTambah', { nama: nama, jenis: jenis }); },
         onAset: ctx.demo ? null : function (d) { return HF.api.call('apiAsetTambah', d); },
         net: ctx.demo ? null : HF.cariNet,
-        onCari: ctx.demo ? null : function (p) { return HF.api.call('apiAsetCariTambah', p); },
+        onCari: ctx.demo ? null : function (p) { appState = null; return HF.api.call('apiAsetCariTambah', p); }, // aset baru: layar lain (Kelola aset, Aset) memuat ulang daftar
         onSave: ubah && !ctx.demo ? simpanUbah : simpanBaru(ctx),
         onHapus: ubah ? (ctx.demo ? function () { location.hash = '#/riwayat'; } : hapusDariUbah) : null });
     }

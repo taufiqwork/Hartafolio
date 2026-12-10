@@ -48,6 +48,8 @@
    * IAU: 8 Des 2026; SLV: 18 Nov 2026). Turun sekitar 0,4% per tahun karena biaya trust; perbarui sesekali lewat rilis.
    */
   var ETF_LOGAM = { GLD: ['Emas', 2.849, 'SPDR Gold Shares'], IAU: ['Emas', 0.5844, 'iShares Gold Trust'], SLV: ['Perak', 28.076, 'iShares Silver Trust'] };
+  /** Token kripto yang meniru saham/ETF (Dinari, Ondo, xStock, Robinhood, dll.): tetap Crypto, tetapi diberi label supaya tidak tertukar dengan aslinya. */
+  var TOKEN_SAHAM = /tokeni[sz]ed|xstock|\bastock\b|\brstock\b|robinhood token|dinari|backed[- ]finance/i;
   function gramTeks(g) { return String(Math.round(g * 100) / 100).replace('.', ','); }
   function itemEtf(k) { var t = ETF_LOGAM[k]; return item('saham:' + k, k, t[2] + ' · ETF ' + t[0].toLowerCase() + ' · 1 lembar = ' + gramTeks(t[1]) + ' gram · US$', t[0]); }
   function etfPopuler(ada) { return Object.keys(ETF_LOGAM).map(itemEtf).filter(function (i) { return !sudah(ada, i.key); }); }
@@ -138,6 +140,7 @@
       return c.filter(function (x) { return x && x.id && x.symbol; }).map(function (x) {
         var tk = TOKEN_LOGAM[x.id], rank = x.market_cap_rank ? ' · peringkat ' + x.market_cap_rank : '';
         var ket = tk ? ' · 1 token = ' + (tk[1] === 1 ? '1 gram' : '31,1 gram') : '';
+        if (!tk && TOKEN_SAHAM.test((x.name || '') + ' ' + x.id)) ket = ' · token saham/ETF, bukan yang asli';
         return item('coingecko:' + x.id, String(x.symbol).toUpperCase(), (x.name || x.id) + rank + ket, tk ? tk[0] : 'Crypto');
       });
     },
