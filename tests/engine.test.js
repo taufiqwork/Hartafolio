@@ -189,6 +189,14 @@ test('zakat: emas dipinjamkan tidak dihitung dan haul bisa terputus; kembali dih
   assert.equal(emas(Z.hitung(zIn(kembali))).mulai_haul, '2026-09-01');
 });
 
+test('zakat: ETF perak SLV dari pencarian dihitung per gram sebagai perak digital', () => {
+  const P = require('../src/engine/populer.js');
+  const slv = Object.assign({ aset_id: 'AS-020' }, P.jadiAset({ key: 'saham:SLV', n: 'SLV', f: 'iShares Silver Trust' }));
+  const r = Z.hitung(zIn([T({ jenis: 'Saldo awal', aset_id: 'AS-020', jumlah: 30, tanggal: '2026-05-01' })], { aset: aset.concat([slv]) })).find((x) => x.logam === 'perak');
+  assert.equal(Math.round(r.gram_digital * 100) / 100, 842.28);
+  assert.equal(r.status_haul, 'berjalan');
+});
+
 test('zakat: perak dan emas terpisah, per anggota', () => {
   const r = Z.hitung(zIn([T({ jenis: 'Saldo awal', aset_id: 'AS-PERAK', jumlah: 600, tanggal: '2026-02-01' }), T({ jenis: 'Saldo awal', jumlah: 10, anggota_id: 'PM-2' })], { anggota }));
   assert.equal(r.length, 4);

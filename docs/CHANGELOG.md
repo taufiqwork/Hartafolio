@@ -618,3 +618,11 @@
 
 ## 7 Des 2026 · Catat: aset tidak muncul dobel di lembar Tambah aset
 - Aset yang sudah dipakai anggota lain (mis. Emas fisik, Perak fisik) tampil dua kali: di "Dipakai anggota lain" dan di "Katalog harga otomatis". Katalog sekarang melewati aset yang sudah ada di bagian anggota lain; hasil internet juga. Satu uji baru. Tampilan board tidak berubah.
+
+## 10 Des 2026 · ETF emas dan perak masuk Emas/Perak dan dihitung zakat
+- **Kenapa:** design-system.md "Zakat" menghitung ETF emas/perak (GLD, SLV), tetapi pencarian menambahkannya sebagai Saham, jadi tidak dihitung. Diminta Ticon.
+- **Perubahan:** `HF.populer.ETF_LOGAM` (GLD, IAU = Emas; SLV = Perak) dengan gram per lembar: GLD 2,849 g, IAU 0,5844 g, SLV 28,076 g. Dihitung dari data penerbit (ons di trust / lembar beredar × 31,1035; GLD dari NAV per basket 25 Nov 2026 dibagi LBMA PM). Angka ini turun sekitar 0,4% per tahun karena biaya trust; perbarui sesekali lewat rilis.
+- Pencarian internet, daftar chip Emas/Perak, dan pencarian daftar tetap menampilkan ETF ini sebagai Emas/Perak ("SPDR Gold Shares · ETF emas · 1 lembar = 2,85 gram · US$"). Menambahkannya membuat aset kelas Emas/Perak, satuan lembar, harga dari sumber saham (US$), kategori zakat terisi. Rumus zakat tidak berubah: ia sudah menghitung semua kelas Emas/Perak per gram (perak digital).
+- Campuran "Semua" tidak berubah (ETF hanya di chip Emas/Perak dan pencarian), supaya board Tambah aset tetap sama.
+- **Belum otomatis:** ETF yang sudah tercatat sebagai Saham sebelum perubahan ini tetap Saham. Ubah jenisnya lewat Kelola aset › Ubah bila tersedia untuk aset itu, atau hapus lalu tambah ulang dari pencarian.
+- Uji: 2 uji baru (kelas dan gram ETF; zakat SLV 30 lembar = 842,28 g perak digital, haul berjalan), 2 uji lama disesuaikan.
