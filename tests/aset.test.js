@@ -42,3 +42,8 @@ test('nilai dolar: baris dan header kelas memakai kurs; tanpa kurs tidak ada tek
   const tanpa = A.view(Object.assign({}, D.get('default').data, { kurs: undefined }), {});
   assert.equal(tanpa.groups[0].u, ''); assert.equal(tanpa.groups[0].rows[0].u, '');
 });
+
+test('total di atas daftar punya baris dolar', () => {
+  assert.equal(A.view(D.get('default').data, {}).totalU, '$ 10.609'); // 174,2 jt / 16.420
+  assert.equal(A.view(D.get('kosong').data, {}).totalU, '$ 0,00');
+});

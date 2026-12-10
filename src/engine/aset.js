@@ -69,7 +69,7 @@
     }).filter(function (g) { return g.rows.length; }).sort(function (x, y) { return y.gv - x.gv; });
     groups.forEach(function (g) { g.rows.sort(function (x, y) { return y.num - x.num; }); g.share = Math.round(g.gv / all * 100) + '%'; });
     var lokOpts = [null].concat(LOK).map(function (l) { return { l: l || 'Semua', v: jt(l ? lokTot(l) : sum(AR.filter(function (r) { return !aM || r[3] === aM; }).map(function (r) { return r[5]; }))), sel: String(aL === l), val: l }; });
-    return { hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0 };
+    return { hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: usdJt(all, d.kurs), lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0 };
   }
 
   var api = { fromState: fromState, view: view, CLS: CLS };
