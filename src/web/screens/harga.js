@@ -15,9 +15,9 @@
     var col = stale ? 'var(--ink-muted)' : (r.k < 0 ? 'var(--loss)' : (r.k > 0 ? 'var(--gain)' : 'var(--ink-muted)'));
     var pts = r.pts.map(function (v, i) { return (i * 52 / 7).toFixed(1) + ',' + (v * 2 + 1); }).join(' ');
     return '<div style="display: grid; grid-template-columns: minmax(0, 1fr) 44px 136px; gap: 8px; align-items: center; min-height: 60px; padding: 8px 0; box-sizing: content-box;' + (i ? ' border-top: 1px solid var(--line);' : '') + '" class="pr">' +
-      '<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span style="display: flex; align-items: center; gap: 8px; min-width: 0;"><span style="font-size: 15px; font-weight: 600; white-space: nowrap; line-height: 22px;">' + esc(r.n) + '</span>' +
+      '<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span style="display: flex; align-items: center; gap: 8px; min-width: 0;"><span class="hf-trunc" title="' + esc(r.n) + '" style="font-size: 15px; font-weight: 600; line-height: 22px;">' + esc(r.n) + '</span>' +
       (r.own ? '<span role="img" aria-label="Dimiliki" title="Dimiliki" style="flex: none; width: 18px; height: 18px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);">' + CEK + '</span>' : '') +
-      '</span><span class="caption" style="color: var(--ink-muted); white-space: nowrap;">' + esc(r.s) + '</span></span>' +
+      '</span><span class="caption hf-trunc" style="color: var(--ink-muted);">' + esc(r.s) + '</span></span>' +
       '<svg viewBox="0 0 52 20" width="44" height="20" aria-hidden="true" style="justify-self: center;"><polyline points="' + pts + '" fill="none" stroke="' + col + '" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>' +
       '<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right;"><span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 22px;">' + esc(r.p) + '</span>' +
       '<span class="hf-delta ' + (r.k < 0 ? 'hf-delta-down' : (r.k > 0 ? 'hf-delta-up' : 'hf-delta-flat')) + '">' + esc(r.ch) + '</span></span></div>';
