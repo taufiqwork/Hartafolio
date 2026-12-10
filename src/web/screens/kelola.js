@@ -9,6 +9,7 @@
   var BACK = '<svg ' + SV + ' width="20" height="20"><path d="m15 18-6-6 6-6"></path></svg>';
   var CHEV = '<svg ' + SV + ' width="16" height="16" style="color: var(--ink-muted);"><path d="m9 18 6-6-6-6"></path></svg>';
   var PLUS = '<svg ' + SV + '><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>';
+  var ALERT = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>';
   var SEARCH = '<svg ' + SV + ' width="18" height="18"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>';
   var LBL = 'color: var(--ink-muted);', MUTED = 'font-size: 13px; line-height: 20px; color: var(--ink-muted);';
   var M, ui, fm = null, history = null, elRef = null, toastT = null;
@@ -60,6 +61,11 @@
       }).join('') + '</div>';
   }
 
+  /* Hasil di chip lain: chip memakai data-act="cat" yang sama dengan baris chip, jadi mengetuknya pindah chip. */
+  function lainHtml(L) {
+    return L ? '<div class="hf-cari-lain" role="status"><span>' + esc(L.t) + '</span><div class="hf-cari-lain-chips">' + L.chips.map(function (c) { return '<button class="hf-chip" type="button" data-act="cat" data-v="' + esc(c.l) + '">' + esc(c.l) + ' · ' + c.n + '</button>'; }).join('') + '</div></div>' : '';
+  }
+
   function picker(P) {
     return '<label class="hf-search" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--surface-sunken); color: var(--ink-muted); flex: none;">' + SEARCH +
       '<input type="search" value="' + esc(P.q) + '" placeholder="' + esc(P.ph) + '" aria-label="' + esc(P.ph) + '" data-in="q" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); line-height: 24px;"></label>' +
@@ -68,8 +74,8 @@
       (P.notice ? '<div role="status" style="font-size: 14px; line-height: 20px; padding: 12px 16px; border-radius: 12px; background: var(--gold-soft); color: var(--ink); display: flex; flex-direction: column; gap: 8px; align-items: flex-start;"><span>' + esc(P.notice.t) + '</span>' + (P.notice.act ? '<button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" data-act="cari-ulang" style="color: var(--brand); padding-left: 0;">' + esc(P.notice.act) + '</button>' : '') + '</div>' : '') +
       '<div style="display: flex; flex-direction: column;">' + P.sections.map(function (sc) { return sc.items.length ? '<span class="label" style="color: var(--ink-muted); padding: 8px 0 4px;">' + esc(sc.t) + '</span>' + sc.items.map(function (k) {
         return '<button type="button" data-act="pick-kat" data-v="' + esc(k.key || k.id) + '" style="font: inherit; color: var(--ink); text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer;">' +
-          '<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">' + esc(k.n) + '</span><span class="caption" style="' + LBL + '">' + esc(k.f) + '</span></span><span class="hf-badge">' + esc(k.c) + '</span></button>';
-      }).join('') : ''; }).join('') + '</div>';
+          '<span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">' + esc(k.n) + '</span><span class="caption" style="' + LBL + '">' + esc(k.f) + '</span>' + (k.w ? '<span class="hf-badge hf-badge-gold hf-badge-warn">' + ALERT + esc(k.w) + '</span>' : '') + '</span><span class="hf-badge">' + esc(k.c) + '</span></button>';
+      }).join('') : ''; }).join('') + '</div>' + lainHtml(P.lain);
   }
 
   function lines(ls) {

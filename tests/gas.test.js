@@ -745,3 +745,14 @@ test('cadangan: disalin langsung ke folder lewat Drive v3 (berkas buatan aplikas
   const lama = JSON.parse(JSON.stringify(g.run('cadanganSekarang()')));
   assert.equal(lama.catatan[0], 'Cadangan tersimpan di Drive Saya, bukan di folder "Hartafolio Cadangan".');
 });
+
+test('Cari saham di server: hasil disimpan di cache 6 jam, query1 gagal pindah ke query2', () => {
+  const Y = JSON.stringify({ quotes: [{ symbol: 'GLD', shortname: 'SPDR Gold Shares', exchange: 'PCX', quoteType: 'ETF' }] });
+  const url = [], { g } = bootCari(SEMUA, (u) => { url.push(u); return /query1/.test(u) ? null : Y; });
+  const store = {}; g.ctx.CacheService = { getScriptCache: () => ({ get: (k) => store[k] || null, put: (k, v, t) => { store[k] = v; assert.equal(t, 21600); } }) };
+  const a = JSON.parse(JSON.stringify(g.run(`apiAsetCari('saham', 'GLD')`)));
+  assert.deepEqual(a.map((x) => x.key), ['saham:GLD']);
+  assert.equal(url.length, 2); assert.match(url[1], /query2\.finance/);
+  const b = JSON.parse(JSON.stringify(g.run(`apiAsetCari('saham', 'gld')`))); // huruf beda, kunci cache sama: tidak ke Yahoo lagi
+  assert.deepEqual(b, a); assert.equal(url.length, 2);
+});

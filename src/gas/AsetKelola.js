@@ -109,10 +109,18 @@ function apiAsetCari(tipe, q) {
   var s = Master_clean_(q);
   if (tipe !== 'saham') throw new Error('Pencarian ini belum tersedia.');
   if (s.length < 2) return [];
-  var res = UrlFetchApp.fetch(HF.populer.URL.cariSaham(s), { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' } });
-  if (res.getResponseCode() !== 200) throw new Error('Pencarian belum tersambung ke sumber harga.');
-  var hasil = HF.populer.parse.yahooCari(res.getContentText());
-  if (hasil === null) throw new Error('Pencarian belum tersambung ke sumber harga.');
+  // Hasil per kata kunci disimpan 6 jam di cache skrip: pencarian ulang tidak ke Yahoo lagi (Yahoo dari server Google kadang lambat).
+  var cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null, kc = 'cariSaham:' + s.toLowerCase().slice(0, 200), hasil = null, isi = cache && cache.get(kc);
+  if (isi) { try { hasil = JSON.parse(isi); } catch (e) { hasil = null; } }
+  if (!hasil) {
+    var url = HF.populer.URL.cariSaham(s), opt = { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' } };
+    var res = UrlFetchApp.fetch(url, opt);
+    if (res.getResponseCode() !== 200) res = UrlFetchApp.fetch(url.replace('//query1.', '//query2.'), opt); // server cadangan Yahoo
+    if (res.getResponseCode() !== 200) throw new Error('Pencarian belum tersambung ke sumber harga.');
+    hasil = HF.populer.parse.yahooCari(res.getContentText());
+    if (hasil === null) throw new Error('Pencarian belum tersambung ke sumber harga.');
+    if (cache) try { cache.put(kc, JSON.stringify(hasil), 21600); } catch (e) { /* cache penuh: lewati */ }
+  }
   var ada = HF.populer.fromAset(Repo_read_('Aset'));
   return hasil.filter(function (i) { var p = i.key.split(':'); return !(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); });
 }

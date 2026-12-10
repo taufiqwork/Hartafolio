@@ -645,3 +645,12 @@
 - Semua aset ikut, termasuk yang harganya Rupiah (emas per gram, saham BEI), dihitung dengan kurs USD/IDR terakhir. Dolar AS sendiri tanpa dolar. Tanpa kurs: tidak ada teks dolar. Desimal: 0 dari $ 100, 2 dari $ 1, 4 di bawah $ 1.
 - Desain diperbarui dulu: design-system.md, bundle.css, dan board lokal `reference/mockups/src` (25 board Main*, 6 board 11-Harga*). Artifact mockup online tidak diubah (aturan 9), Ticon perlu memperbaruinya di sesi desain.
 - Satu uji baru. Piksel 30 board Beranda dan Harga terkini 0 px beda.
+
+## 10 Des 2026 · Pencarian dan garis sibuk
+- Garis hijau di atas layar dilepas paling lama 30 detik. Panggilan yang hanya membaca (cari saham, riwayat harga, segarkan harga, cek pembaruan) diberi batas waktu dan berakhir dengan pesan "Server Google tidak menjawab". Panggilan yang menulis tidak diberi batas, karena jawabannya bisa terlambat padahal data sudah tersimpan.
+- Cari saham di server: hasil per kata kunci disimpan 6 jam di cache skrip, dan bila query1 Yahoo gagal dicoba query2. Satu uji baru.
+- Token saham tiruan (Ondo, xStock, Robinhood, Dinari) diurutkan ke bawah hasil Crypto, dengan pill kuning "Bukan saham/ETF asli" di baris sendiri. Berlaku di Kelola aset dan Catat.
+- Hasil di chip lain: "“slv” juga ditemukan di Perak · 1, Saham · 1", atau "Tidak ada di Saham. ... ditemukan di" bila chip terpilih kosong. Mengetuk chip pindah ke sana. Berlaku di Kelola aset dan Catat.
+- Beranda: sebelum ada 2 bulan nilai, kartu total menampilkan garis putus-putus dan "Grafik mulai 1 <bulan depan>".
+- Frame lebih dulu: board baru 14-Aset-2w-Cari-Token dan 14-Aset-2x-Cari-Chip-Lain, 23 board 14-Aset dan Main-2u/2v/2w diperbarui (lokal, artifact online tidak diubah). Piksel 63/65; 2 bingkai animasi (14-Aset@ke-hapus@120ms, @pilih-manual@150ms) juga gagal di main sebelum perubahan ini.
+- Catat: pill dan kotak chip lain belum punya board, jadi BELUM TERVERIFIKASI piksel, minta Ticon cek.

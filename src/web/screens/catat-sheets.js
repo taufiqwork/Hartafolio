@@ -5,20 +5,26 @@
   var S = root.HF.setupForm, esc = S.esc, svg = S.svg, V = root.HF.catatView;
   var WD = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
 
-  function row(name, sub, badge, act, v) {
-    return '<button type="button" class="ct-sr" data-act="' + act + '" data-v="' + esc(v) + '"><span class="ct-sr-t"><span class="ct-sr-n">' + esc(name) + '</span><span class="caption ct-m">' + esc(sub) + '</span></span><span class="hf-badge">' + esc(badge) + '</span></button>';
+  var ALERT = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>';
+  /* w = peringatan di baris sendiri (token saham tiruan: "Bukan saham/ETF asli"), sama dengan Kelola aset. */
+  function row(name, sub, badge, act, v, w) {
+    return '<button type="button" class="ct-sr" data-act="' + act + '" data-v="' + esc(v) + '"><span class="ct-sr-t"><span class="ct-sr-n">' + esc(name) + '</span><span class="caption ct-m">' + esc(sub) + '</span>' + (w ? '<span class="hf-badge hf-badge-gold hf-badge-warn">' + ALERT + esc(w) + '</span>' : '') + '</span><span class="hf-badge">' + esc(badge) + '</span></button>';
+  }
+  /* Hasil di chip lain: chip memakai data-act="cat" yang sama dengan baris chip di atas. */
+  function lainHtml(L) {
+    return L ? '<div class="hf-cari-lain" role="status" style="margin-top: 12px;"><span>' + esc(L.t) + '</span><div class="hf-cari-lain-chips">' + L.chips.map(function (c) { return V.chip(c.l + ' · ' + c.n, false, 'cat', c.l); }).join('') + '</div></div>' : '';
   }
 
   function aset(vm) {
     var fam = vm.fam.length ? '<span class="label ct-m ct-sec">Dipakai anggota lain</span>' + vm.fam.map(function (k) { return row(k.n, k.f, k.c, 'pick-fam', k.n); }).join('') : '';
     var kat = vm.kat.length ? '<span class="label ct-m ct-sec ct-sec2">Katalog harga otomatis</span>' + vm.kat.map(function (k) { return row(k[0], k[1], k[2], 'pick-kat', k[0]); }).join('') : '';
-    var net = vm.net.length ? '<span class="label ct-m ct-sec ct-sec2">' + esc(vm.netTitle) + '</span>' + vm.net.map(function (k) { return row(k.n, k.f, k.c, 'pick-net', k.key); }).join('') : '';
+    var net = vm.net.length ? '<span class="label ct-m ct-sec ct-sec2">' + esc(vm.netTitle) + '</span>' + vm.net.map(function (k) { return row(k.n, k.f, k.c, 'pick-net', k.key, k.w); }).join('') : '';
     var info = vm.netBusy ? '<span class="caption ct-m ct-sec">Mengambil harga dan menambahkan ke daftar...</span>' : vm.netErr ? '<span class="caption ct-m ct-sec" role="alert" style="color: var(--loss);">' + esc(vm.netErr) + '</span>'
       : vm.netMencari ? '<span class="caption ct-m ct-sec">Mencari di sumber harga...</span>' : vm.netGagal ? '<span class="caption ct-m ct-sec">Pencarian belum tersambung ke sumber harga. Periksa internet, lalu coba lagi.</span>' : '';
     return '<section class="hf-sheet" role="dialog" aria-label="Tambah aset"><span aria-hidden="true" class="hf-sheet-handle"></span><span class="heading">Tambah aset</span>' +
       '<label for="cariA" class="ct-search">' + svg(['m21 21-4.3-4.3'], 18).replace('</svg>', '<circle cx="11" cy="11" r="8"></circle></svg>') + '<input id="cariA" type="search" value="' + esc(vm.sq) + '" data-in="sq" placeholder="Nama atau kode aset"></label>' +
       '<div class="ct-cats">' + vm.catChips.map(function (l) { return V.chip(l, l === vm.cat, 'cat'); }).join('') + '</div>' +
-      '<div class="hf-scroll ct-sheet-list">' + fam + kat + net + info + '</div>' +
+      '<div class="hf-scroll ct-sheet-list">' + fam + kat + net + info + lainHtml(vm.lain) + '</div>' +
       '<div class="ct-sheet-foot"><span class="caption ct-m">Tidak ada di daftar? Tambahkan dengan harga sendiri.</span><button class="hf-btn hf-btn-ghost" type="button" data-act="add-manual" style="align-self: flex-start;">' + V.PLUS + 'Tambah aset baru' + (vm.sq.trim() ? '<span> "' + esc(vm.sq.trim()) + '"</span>' : '') + '</button></div></section>';
   }
 

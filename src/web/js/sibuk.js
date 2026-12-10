@@ -1,11 +1,11 @@
 /* Umpan balik saat menunggu server (Apps Script + Google Sheet butuh 1 sampai beberapa detik per panggilan, itu bawaan platformnya).
    1. Tombol atau tautan yang memicu panggilan tampil "sibuk" (redup + putaran kecil) sampai jawaban datang.
    2. Ketukan ulang pada tombol yang sama selama menunggu ditelan, jadi tidak ada transaksi ganda atau panggilan berlipat.
-   3. Garis tipis di tepi atas layar muncul bila menunggu lebih dari 0,2 detik.
+   3. Garis tipis di tepi atas layar muncul bila menunggu lebih dari 0,2 detik, paling lama 30 detik (lalu dilepas walau belum dijawab).
    Dipasang oleh HF.api.call (bungkus). Tombol yang digambar ulang saat menunggu ditandai lagi lewat MutationObserver. */
 (function (root) {
   'use strict';
-  var doc = root.document, pending = {}, total = 0, last = { key: null, t: 0 }, barT = null, bar = null, obs = null, ras = false;
+  var MAKS = 30, doc = root.document, pending = {}, total = 0, last = { key: null, t: 0 }, barT = null, bar = null, obs = null, ras = false;
 
   function kunci(el) {
     var t = el && el.closest && el.closest('[data-act],a[href],button'); if (!t) return null;
@@ -27,9 +27,11 @@
   }
   /** Bungkus janji panggilan server; kunci = tombol yang baru diketuk (dalam 0,6 detik terakhir). */
   function bungkus(p) {
-    var k = last.key && Date.now() - last.t < 600 ? last.key : null;
+    var k = last.key && Date.now() - last.t < 600 ? last.key : null, sudah = false;
     total++; garis(true); if (k) { pending[k] = (pending[k] || 0) + 1; tandai(); }
-    var beres = function () { total--; if (!total) garis(false); if (k) { pending[k]--; tandai(); } };
+    var beres = function () { if (sudah) return; sudah = true; clearTimeout(lepas); total--; if (!total) garis(false); if (k) { pending[k]--; tandai(); } };
+    // Panggilan menulis tidak punya batas waktu (api.js), jadi setelah 30 detik garis dan tanda sibuk dilepas saja: garis tidak bergerak selamanya.
+    var lepas = setTimeout(beres, MAKS * 1000);
     p.then(beres, beres);
     return p;
   }
