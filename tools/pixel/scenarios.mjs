@@ -122,13 +122,15 @@ export const kelola = [KE('', 'default'), KE('-2a-Ubah-Otomatis', 'ubah-otomatis
   KE('-2j-Hapus-Ditolak', 'hapus-ditolak'), KE('-2k-Hapus-Konfirmasi', 'hapus-konfirmasi'), KE('-2l-Sembunyikan', 'hapus-sembunyikan'), KE('-2m-Aset-Tersembunyi', 'tersembunyi'),
   KE('-2n-Ditampilkan-Lagi', 'ditampilkan'), KE('-2o-Tambah-Emas-Digital', 'tambah-digital'), KE('-2p-Saldo-Tersimpan', 'saldo-tersimpan'),
   KE('-2q-Tambah-Teratas', 'tambah-teratas'), KE('-2r-Cari-Crypto', 'cari-crypto'), KE('-2s-Cari-Saham', 'cari-saham'), KE('-2t-Cari-Gagal', 'cari-gagal'), KE('-2u-Ubah-Jenis-Token', 'ubah-jenis'), KE('-2v-Mencari', 'cari-mencari'), KE('-2w-Cari-Token', 'cari-token'), KE('-2x-Cari-Chip-Lain', 'cari-lain')];
+/** Lembar sudah terbuka dan klik hanya mengganti isinya: animasi buka lembar yang sudah selesai tidak diputar ulang (lihat run.mjs). */
+const lanjut = (s) => Object.assign(s, { frames: Object.assign(s.frames, { lanjut: true }) });
 const KEF = (id, act, at, mulai, board) => ({ id: '14-Aset@' + id, board: board || '14-Aset', query: 'demo=' + (mulai || 'default'), hash: '#/kelola', frames: { act, at } });
 // Hasil Simpan harga = board 2d (harga tersimpan); board 2c sendiri tidak menggambar hasil klik (daftarnya tidak berubah).
 export const kelolaAksi = [{ id: '14-Aset@simpan-harga-hasil', board: '14-Aset-2d-Harga-Tersimpan', query: 'demo=isi-harga', hash: '#/kelola', js: KLIK('Simpan harga') + `await new Promise(r=>setTimeout(r,700));` }];
 export const kelolaFrames = [
   KEF('buka-ubah', KLIKI('per BTC'), [0, 100, 250, 450]), KEF('buka-tambah', KLIK('Tambah aset'), [0, 100, 250, 450]),
-  KEF('ke-hapus', KLIK('Hapus aset'), [0, 120, 300], 'ubah-otomatis', '14-Aset-2a-Ubah-Otomatis'),
-  KEF('pilih-manual', KLIKI('Anda isi sendiri'), [0, 150, 400], 'ubah-otomatis', '14-Aset-2a-Ubah-Otomatis'),
+  lanjut(KEF('ke-hapus', KLIK('Hapus aset'), [0, 120, 300], 'ubah-otomatis', '14-Aset-2a-Ubah-Otomatis')),
+  lanjut(KEF('pilih-manual', KLIKI('Anda isi sendiri'), [0, 150, 400], 'ubah-otomatis', '14-Aset-2a-Ubah-Otomatis')),
   KEF('nanti-saja', KLIK('Nanti saja'), [0, 100, 300, 600], 'tanya-saldo', '14-Aset-2g-Tanya-Saldo-Awal')];
 // Harga terkini dan Alat (boards 11-Harga*, 09-Lainnya). Boards 2a sampai 2c menggambar menu bawah, bertentangan dengan 11-Harga, 2d, 2e dan design-system (layar tumpuk tanpa menu): menunggu keputusan Ticon, areanya dikecualikan.
 const HG = (id, mulai, extra) => Object.assign({ id: '11-Harga' + id, board: '11-Harga' + id, query: 'demo=' + mulai, hash: '#/harga' }, extra || {});

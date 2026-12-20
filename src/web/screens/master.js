@@ -17,7 +17,7 @@
 
   /** Lembar kecil Hapus (board hapus-ditolak, hapus-konfirmasi). */
   function hapusHtml(h) {
-    return '<div class="hf-scrim" data-act="tutup"></div><section class="hf-sheet hf-sheet-flush" role="dialog" aria-label="' + esc(h.title) + '"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span>' +
+    return '<div class="hf-scrim" data-act="tutup" data-k="hapus"></div><section class="hf-sheet hf-sheet-flush" role="dialog" data-k="hapus" aria-label="' + esc(h.title) + '"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span>' +
       '<div class="su-fm-body"><div class="su-fm-head"><span class="heading">' + esc(h.title) + '</span><span class="su-fm-desc">' + esc(h.desc) + '</span></div></div>' +
       '<div class="su-fm-foot"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="' + (h.ditolak ? 'tutup' : 'hapus-ya') + '"' + (h.ditolak ? '' : ' style="background: var(--loss); border-color: var(--loss); color: var(--surface);"') + '>' + esc(h.primary) + '</button>' +
       (h.batal ? '<button class="hf-btn hf-btn-ghost hf-btn-block" type="button" data-act="tutup" style="color: var(--brand);">' + esc(h.batal) + '</button>' : '') + '</div></section>';

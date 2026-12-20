@@ -166,14 +166,14 @@ test('Pencarian Yahoo: ETF seperti SLV ikut, ETF luar bursa BEI/AS dan reksa dan
 test('ETF emas/perak (GLD, IAU, SLV): kelas Emas/Perak dengan gram per lembar, tampil di chip Emas/Perak, campuran Semua tidak berubah', () => {
   const P = globalThis.HF.populer;
   const slv = P.jadiAset({ key: 'saham:SLV', n: 'SLV', f: 'iShares Silver Trust · ETF' });
-  assert.deepEqual([slv.kelas, slv.satuan, slv.gram_per_unit, slv.kategori_zakat, slv.sumber_harga, slv.kode_sumber, slv.mata_uang_harga], ['Perak', 'lembar', 28.076, 'perak', 'saham', 'SLV', 'USD']);
+  assert.deepEqual([slv.kelas, slv.satuan, slv.gram_per_unit, slv.kategori_zakat, slv.sumber_harga, slv.kode_sumber, slv.mata_uang_harga], ['Perak', 'lembar', globalThis.HF.catalog.gramEtf('SLV'), 'perak', 'saham', 'SLV', 'USD']);
   const gld = P.jadiAset({ key: 'saham:GLD', n: 'GLD', f: 'x' });
-  assert.deepEqual([gld.kelas, gld.gram_per_unit, gld.kategori_zakat, gld.nama], ['Emas', 2.849, 'emas', 'SPDR Gold Shares']);
+  assert.deepEqual([gld.kelas, gld.gram_per_unit, gld.kategori_zakat, gld.nama], ['Emas', globalThis.HF.catalog.gramEtf('GLD'), 'emas', 'SPDR Gold Shares']);
   assert.equal(P.jadiAset({ key: 'saham:AAPL', n: 'AAPL', f: 'Apple' }).kelas, 'Saham');
   const emas = P.daftar('Emas', [], null)[0].items.map((i) => i.n), perak = P.daftar('Perak', [], null)[0].items.map((i) => i.n);
   assert.ok(emas.includes('GLD') && emas.includes('IAU') && !emas.includes('SLV'));
   assert.ok(perak.includes('SLV'));
-  assert.match(P.daftar('Perak', [], null)[0].items.find((i) => i.n === 'SLV').f, /1 lembar = 28,08 gram/);
+  assert.match(P.daftar('Perak', [], null)[0].items.find((i) => i.n === 'SLV').f, new RegExp('1 lembar = ' + String(Math.round(globalThis.HF.catalog.gramEtf('SLV') * 100) / 100).replace('.', ',') + ' gram'));
   assert.ok(!P.daftar('Semua', [], null)[0].items.some((i) => P.ETF_LOGAM[i.n]));
   assert.deepEqual(P.cariTetap('gold', 'Emas', []).map((i) => i.n).filter((n) => P.ETF_LOGAM[n]), ['GLD', 'IAU']);
   // sudah ada di daftar keluarga: tidak ditawarkan lagi
@@ -227,4 +227,16 @@ test('populer: Majoris masuk daftar Semua dan pencarian, jadi aset Reksa dana ha
   assert.deepEqual([a.kelas, a.satuan, a.mata_uang_harga, a.sumber_harga, a.kategori_zakat, a.nama], ['Reksa dana', 'unit', 'IDR', 'reksa', '', 'Majoris Pasar Uang Syariah Indonesia']);
   assert.equal(P.kunci(a), semua[0].key);
   assert.equal(P.daftar('Semua', [a], null)[0].items.some((i) => i.c === 'Reksa dana'), false); // sudah ada: tidak ditawarkan lagi
+});
+
+test('ETF logam: gram per lembar dikoreksi otomatis sesuai biaya trust, dipakai zakat lewat gramPerUnit', () => {
+  const C = globalThis.HF.catalog, acuan = Date.UTC(2026, 10, 25), tahun = 365.25 * 864e5;
+  assert.equal(C.gramEtf('SLV', acuan), 28.076);
+  assert.equal(C.gramEtf('SLV', acuan + tahun), 27.9356); // 28,076 × (1 − 0,5%)
+  assert.equal(C.gramEtf('GLD', acuan + tahun), 2.8376);
+  assert.equal(C.gramEtf('IAU', acuan + tahun), 0.5829);
+  assert.equal(C.gramEtf('AAPL'), null);
+  const slv = { kelas: 'Perak', satuan: 'lembar', gram_per_unit: 28.076, sumber_harga: 'saham', kode_sumber: 'SLV', mata_uang_harga: 'USD' };
+  assert.equal(C.gramPerUnit(slv), C.gramEtf('SLV')); // nilai lama di Sheet tidak dipakai
+  assert.equal(C.gramPerUnit(Object.assign({}, slv, { kode_sumber: 'XYZ', gram_per_unit: 5 })), 5);
 });

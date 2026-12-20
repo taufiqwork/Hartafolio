@@ -47,7 +47,8 @@
    * Gram per lembar = ons logam di trust / lembar beredar x 31,1035, dari data penerbit (GLD: NAV per basket 25 Nov 2026 / LBMA PM;
    * IAU: 8 Des 2026; SLV: 18 Nov 2026). Turun sekitar 0,4% per tahun karena biaya trust; perbarui sesekali lewat rilis.
    */
-  var ETF_LOGAM = { GLD: ['Emas', 2.849, 'SPDR Gold Shares'], IAU: ['Emas', 0.5844, 'iShares Gold Trust'], SLV: ['Perak', 28.076, 'iShares Silver Trust'] };
+  /** ETF logam dari katalog: [kelas, gram per lembar hari ini, nama]. Gram dihitung ulang otomatis (HF.catalog.gramEtf). */
+  var ETF_LOGAM = {}; Object.keys(C.ETF).forEach(function (k) { Object.defineProperty(ETF_LOGAM, k, { enumerable: true, get: function () { var e = C.ETF[k]; return [e[0], C.gramEtf(k), e[3]]; } }); });
   /** Token kripto yang meniru saham/ETF (Dinari, Ondo, xStock, Robinhood, dll.): tetap Crypto, tetapi diberi label supaya tidak tertukar dengan aslinya. */
   var TIRUAN = 'Bukan saham/ETF asli';
   /** Urutan stabil: token saham tiruan (w) ke bawah, setelah crypto biasa. */

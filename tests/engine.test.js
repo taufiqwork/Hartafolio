@@ -193,7 +193,7 @@ test('zakat: ETF perak SLV dari pencarian dihitung per gram sebagai perak digita
   const P = require('../src/engine/populer.js');
   const slv = Object.assign({ aset_id: 'AS-020' }, P.jadiAset({ key: 'saham:SLV', n: 'SLV', f: 'iShares Silver Trust' }));
   const r = Z.hitung(zIn([T({ jenis: 'Saldo awal', aset_id: 'AS-020', jumlah: 30, tanggal: '2026-05-01' })], { aset: aset.concat([slv]) })).find((x) => x.logam === 'perak');
-  assert.equal(Math.round(r.gram_digital * 100) / 100, 842.28);
+  assert.equal(Math.round(r.gram_digital * 100) / 100, Math.round(30 * require('../src/engine/catalog.js').gramEtf('SLV') * 100) / 100); // 30 lembar × gram per lembar hari ini (842,28 pada 25 Nov 2026)
   assert.equal(r.status_haul, 'berjalan');
 });
 
