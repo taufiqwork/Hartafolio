@@ -90,6 +90,8 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 04.u · Kelola aset · Pencarian tidak tersambung | `src/14-Aset-2t-Cari-Gagal.dc.html` (belum ada PNG) | `src/14-Aset-2t-Cari-Gagal.dc.html` |
 | 04.v · Kelola aset · Ubah jenis token (Crypto ke Emas) | `src/14-Aset-2u-Ubah-Jenis-Token.dc.html` (belum ada PNG) | `src/14-Aset-2u-Ubah-Jenis-Token.dc.html` |
 | 04.w · Kelola aset · Mencari di sumber harga | `src/14-Aset-2v-Mencari.dc.html` (belum ada PNG) | `src/14-Aset-2v-Mencari.dc.html` |
+| 04.x · Kelola aset · Cari token saham tiruan | `src/14-Aset-2w-Cari-Token.dc.html` (belum ada PNG) | `src/14-Aset-2w-Cari-Token.dc.html` |
+| 04.y · Kelola aset · Hasil ditemukan di chip lain | `src/14-Aset-2x-Cari-Chip-Lain.dc.html` (belum ada PNG) | `src/14-Aset-2x-Cari-Chip-Lain.dc.html` |
 | 05.a · Catat · Beli, dibayar USDT | `png/04-Catat.png` | `src/04-Catat.dc.html` |
 | 05.b · Catat · Beli, dibayar dari luar Hartafolio | `png/04-Catat-2m-Beli-Dari-Luar.png` | `src/04-Catat-2m-Beli-Dari-Luar.dc.html` |
 | 05.c · Catat · Pilih alat bayar lain (sheet) | `png/04-Catat-2o-Pilih-Alat-Bayar.png` | `src/04-Catat-2o-Pilih-Alat-Bayar.dc.html` |
@@ -333,3 +335,5 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 18.f · Simpan ke Sheet · Lokasi, menyimpan (baris "Menyimpan…" dengan putaran) | belum diekspor | `19-Simpan-2e-Lokasi-Menyimpan.dc.html` |
 | 01.w · Setup · Persiapan sebelum Beranda (4 baris: selesai, sedang, menunggu) | belum diekspor | `01-Setup-5-Persiapan.dc.html` |
 | 05.ag · Catat · Saldo awal, aset dan lokasi belum dipilih (garis merah) | belum diekspor | `04-Catat-3f-Saldo-Awal-Belum-Lengkap.dc.html` |
+| 05.ah · Catat · Cari token saham tiruan | belum diekspor | `04-Catat-3g-Cari-Token.dc.html` |
+| 05.ai · Catat · Hasil ditemukan di chip lain | belum diekspor | `04-Catat-3h-Cari-Chip-Lain.dc.html` |

@@ -24,7 +24,7 @@
   function mk(x, shown) {
     var gfi = x[0] === 'GFI', kosong = x[4] === 'Perlu diisi';
     return { id: 'AS-' + x[0], a: x[0], kelas: x[1], per: x[2], auto: !!x[3], canAuto: !!x[3] && x[0] !== 'IDR', tetap: x[0] === 'IDR', b: x[4], u: x[0] === 'USD' ? '' : usdB(x[4]), diisi: x[3] ? '' : (x[5] || ''),
-      own: OWN.indexOf(x[0]) >= 0, sold: OWN.indexOf(x[0]) >= 0 ? '' : (SOLD[x[0]] || (x[0] === 'DOGE' && shown ? 'terjual habis Jun 2026' : '')), perlu: kosong, n: x[0] === 'ETH' ? 7 : (x[0] === 'PAXG' ? 12 : (OWN.indexOf(x[0]) >= 0 ? 4 : (x[0] === 'DOGE' ? 4 : 0))),
+      own: OWN.indexOf(x[0]) >= 0, sold: OWN.indexOf(x[0]) >= 0 ? '' : (SOLD[x[0]] || (x[0] === 'DOGE' && shown ? 'terjual habis Jun 2026' : '')), perlu: kosong, n: x[0] === 'ETH' ? 7 : (x[0] === 'PAXG' ? 12 : (x[0] === 'DOGE' ? 4 : 0)),
       unit: x[2].replace('per ', ''), saldo: x[0] === 'PAXG' ? '0,74 token · 4 anggota' : '', upd: '14.32', mataMan: gfi ? 'USD' : 'IDR', punyaHarga: !kosong,
       jenisBisa: ['PAXG', 'BTC', 'ETH', 'USDT', 'SOL', 'DGLD'].indexOf(x[0]) >= 0, kelasAset: x[1], gramTeks: x[0] === 'PAXG' ? '31,1035' : (x[0] === 'DGLD' ? '1' : ''),
       hargaIsi: gfi ? (x[4] === 'US$ 33,10' ? '33,10' : '32,92') : x[4].replace('Rp ', ''), perluNote: gfi ? 'Harga otomatis GFI gagal diambil. Isi harga hari ini.' : '' };

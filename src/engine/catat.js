@@ -134,7 +134,8 @@
     ctx.members.filter(function (m) { return m !== fM; }).forEach(function (m) { (FM[m] || []).forEach(function (x) { if (!haveA(x[0])) (famMap[x[0]] = famMap[x[0]] || []).push(m); }); });
     var kat = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
     var seenN = {}; // hasil pencarian internet (diisi layar, hanya data nyata): bukan yang sudah ada di daftar, katalog, atau pemakaian anggota lain
-    var netAll = (sq.trim() ? (st.nHasil || []) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || haveA(i.n) || famMap[i.n] || kat.some(function (k) { return k[0] === i.n; }); seenN[i.key] = 1; return !dup; });
+    var Pop0 = root.HF && root.HF.populer, tetap = sq.trim() && Pop0 && ctx.asetRows ? Pop0.cariTetap(sq.trim(), 'Semua', ctx.asetRows) : []; // daftar tetap (mis. reksa dana) ikut, seperti Kelola aset
+    var netAll = (sq.trim() ? (st.nHasil || []).concat(tetap) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || haveA(i.n) || famMap[i.n] || kat.some(function (k) { return k[0] === i.n; }); seenN[i.key] = 1; return !dup; });
     var Pop = root.HF && root.HF.populer, netItems = netAll.filter(function (i) { return okc(i.c); }); if (Pop) netItems = Pop.urutTiruan(netItems); // token saham tiruan di bawah
     var CHIPS = ['Semua', 'Crypto', 'Saham', 'Emas', 'Mata uang'], katLain = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]); }).map(function (c) { return { c: c[2] }; });
     var lain = Pop && sq.trim() && !st.nMencari ? Pop.lainChip(sq.trim(), cat, netAll.concat(katLain), CHIPS) : null; // hasil di chip lain (sama dengan Kelola aset)

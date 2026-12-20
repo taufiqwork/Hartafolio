@@ -15,7 +15,7 @@
     for (i = 0; i < bc.length; i++) {
       var x = ac[i], y = bc[i];
       if (!x) { a.appendChild(y.cloneNode(true)); continue; }
-      if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName) { a.replaceChild(y.cloneNode(true), x); continue; }
+      if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || (x.nodeType === 1 && (x.getAttribute('data-k') || '') !== (y.getAttribute('data-k') || ''))) { a.replaceChild(y.cloneNode(true), x); continue; } // data-k beda = elemen baru (animasi masuk diputar, seperti board)
       if (x.nodeType === 3) { if (x.data !== y.data) x.data = y.data; continue; }
       if (x.nodeType !== 1) continue;
       attrs(x, y); sync(x, y);
