@@ -661,3 +661,12 @@
 - Board 03-Aset* (5) dan 14-Aset* (25) diperbarui; perbandingan piksel 37/39 lulus (dua bingkai animasi gagal sama seperti sebelum perubahan ini). Artifact desain online tidak diubah.
 - BELUM TERVERIFIKASI di Google: tampilan di HP sungguhan, lebar sempit untuk Rupiah miliaran.
 - Aset: total di atas daftar ("9 posisi · Rp 174,2 jt") juga punya baris dolar di bawahnya (`.hf-tot`, `.hf-tot-usd`). Board 03-Aset* diperbarui, piksel 8/8 lulus. Menu Lokasi tidak diubah.
+
+## 20 Des 2026 · Menu Lokasi tanpa nominal, board Catat baru, Majoris otomatis
+- Aset: menu Lokasi tidak lagi menampilkan angka Rupiah per lokasi (`lokOpts` tanpa `v`). Keadaan kosong tidak menampilkan "$ 0,00" (`totalU` kosong bila total 0). Board 03-Aset (5) diperbarui; piksel 8/8 lulus. Menu Beranda anggota (Main-*) tidak diubah. Artifact desain online masih memuat angka Lokasi: Ticon perlu memperbaikinya di sesi desain.
+- Catat: dua board baru yang tidak ada di artifact, 04-Catat-3g-Cari-Token (pill "Bukan saham/ETF asli") dan 04-Catat-3h-Cari-Chip-Lain (kotak "juga ditemukan di"). Hanya lokal, bukan dari artifact. Piksel 3/3 lulus, 0 piksel beda. Demo `?mulai=cari-token` dan `cari-lain`.
+- Majoris Pasar Uang Syariah Indonesia: aset Reksa dana (satuan unit, Rupiah, tanpa zakat) dengan harga otomatis `sumber_harga = reksa`. NAB dibaca dari halaman Cermati Invest (`seit-fund-detail-nav-today-value`); tidak ada layanan data resmi. Muncul di Tambah aset (chip Semua dan pencarian "majoris"). `src/engine/harga-fetch.js` (`parse.reksa`), `src/gas/Harga.js`, `populer.js`, `kelola.js`, `schema.js`. Tanpa kolom Sheet baru, jadi tidak perlu migrasi.
+- Risiko Majoris: bila Cermati mengubah halamannya atau memblokir, harga berstatus "gagal" dan harga terakhir yang baik tetap dipakai (atau isi manual di Kelola aset). Syarat penggunaan situs belum dibaca tuntas. Tidak tampil di Harga terkini (kelompok reksa belum digambar mockup).
+- ETF gram (GLD 2,849 g, IAU 0,5844 g, SLV 28,076 g) tidak diubah: nilai 10 Des, selisih sekitar 0,4% per tahun karena biaya trust, jadi sekitar 0,01% dalam 10 hari.
+- Bukti: `npm test` 205 lulus (2 uji baru). NAB asli terbaca 1.513,83 dari halaman Cermati 20 Des. BELUM TERVERIFIKASI di Google sungguhan: UrlFetchApp ke Cermati dari server Google (bisa diblokir), tampilan Tambah aset di HP.
+- Piksel akhir 03-Aset, 04-Catat, 14-Aset: 130/132 lulus; 2 bingkai animasi lama (14-Aset@ke-hapus@120ms, @pilih-manual@150ms) gagal sama seperti sebelum putaran ini.

@@ -18,8 +18,8 @@ test('demo satu anggota dan filter lokasi: jumlah tampil, total mengikuti, pilih
   assert.equal(v.groups[0].rows[0].q, '0,52 token'); assert.equal(v.groups[0].rows[0].p, '');
   const bin = A.view(g.data, { aM: 'Azlan', aL: 'Binance' });
   assert.deepEqual(bin.groups.map((x) => x.k), ['Emas', 'Crypto']); assert.equal(bin.lokLabel, 'Binance');
-  assert.equal(v.lokOpts.find((o) => o.l === 'Brankas').v, A.view(g.data, { aM: 'Azlan' }).lokOpts[4].v);
-  assert.equal(A.view(D.get('kosong').data, {}).empty, true);
+  assert.ok(v.lokOpts.every((o) => !('v' in o)), 'menu Lokasi tanpa angka nominal');
+  assert.equal(A.view(D.get('kosong').data, {}).empty, true); assert.equal(A.view(D.get('kosong').data, {}).totalU, '', 'kosong: tanpa $ 0,00');
 });
 
 test('fromState: saldo x harga (harga transaksi terakhir sebagai perkiraan), satuan, aset tanpa harga dihitung terpisah', () => {
@@ -45,5 +45,5 @@ test('nilai dolar: baris dan header kelas memakai kurs; tanpa kurs tidak ada tek
 
 test('total di atas daftar punya baris dolar', () => {
   assert.equal(A.view(D.get('default').data, {}).totalU, '$ 10.609'); // 174,2 jt / 16.420
-  assert.equal(A.view(D.get('kosong').data, {}).totalU, '$ 0,00');
+  assert.equal(A.view(D.get('kosong').data, {}).totalU, '');
 });

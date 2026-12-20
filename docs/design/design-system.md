@@ -565,3 +565,9 @@ Setup (screens 00 and 01-2/3) is built with classes `su-*` at the end of `bundle
 - Segarkan on 11 Harga is an outline button (`hf-btn hf-btn-outline hf-btn-sm`): transparent fill, 1px brand border, brand text. Visible, quieter than a primary action, no white fill (Ticon, 30 Nov 2026). "Coba lagi" in the stale state uses the same button.
 - Aset and Kelola aset also show dollars (10 Dec 2026). Aset: muted 12 px dollar line under each position value and each class header total (`.hf-detail-usd`, `.hf-gv-usd`). Kelola aset: the price column becomes two lines, Rupiah 14 px semibold in ink, dollars 12 px muted (`.hf-kp`, `.hf-kp-idr`, `.hf-kp-usd`); the old 12 px muted Rupiah style is kept only for rows without a dollar line ("Perlu diisi", Dolar AS, USD-priced manual assets). Same rounding as the price rows: 0 decimals from $ 100, 2 from $ 1, 4 below. No rate = no dollar text.
 - Aset: the total line above the list also gets a muted 12 px dollar line under it (`.hf-tot`, `.hf-tot-usd`). The Lokasi menu keeps Rupiah only.
+
+
+## Update 20 Des 2026
+- Menu Lokasi di Aset: hanya nama lokasi, tanpa nominal Rupiah. Total dolar di keadaan kosong disembunyikan.
+- Catat › Tambah aset: board lokal 04-Catat-3g-Cari-Token (pill "Bukan saham/ETF asli") dan 04-Catat-3h-Cari-Chip-Lain (kotak "juga ditemukan di"), belum ada di artifact online.
+- Reksa dana dengan NAB harian (Majoris) tampil sebagai baris biasa di Tambah aset, kelas "Reksa dana", tanpa chip sendiri.
