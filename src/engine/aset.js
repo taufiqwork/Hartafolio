@@ -53,7 +53,6 @@
     var aM = ui.aM || null, aL = ui.aL || null, AR = d.AR || [], empty = AR.length === 0, all = 0, count = 0;
     var LOK = []; AR.forEach(function (r) { if (LOK.indexOf(r[2]) < 0) LOK.push(r[2]); });
     if (d.LOK) LOK = d.LOK;
-    function lokTot(l) { return sum(AR.filter(function (r) { return r[2] === l && (!aM || r[3] === aM); }).map(function (r) { return r[5]; })); }
     var pills = [null].concat(d.MEM).map(function (m) { return { l: m || 'Semua', pressed: String(aM === m), v: m }; });
     var groups = CLS.map(function (k) {
       var rows = AR.filter(function (r) { return r[1] === k && (!aM || r[3] === aM) && (!aL || r[2] === aL); });
@@ -68,8 +67,8 @@
         rows: rows.map(function (r) { return { a: r[0], l: r[2], q: aM ? r[4] : (r[4] ? r[4] + ' · ' : ''), p: aM ? '' : r[3], v: jt(r[5]), u: usdJt(r[5], d.kurs), num: r[5], manual: !!r[6] }; }) };
     }).filter(function (g) { return g.rows.length; }).sort(function (x, y) { return y.gv - x.gv; });
     groups.forEach(function (g) { g.rows.sort(function (x, y) { return y.num - x.num; }); g.share = Math.round(g.gv / all * 100) + '%'; });
-    var lokOpts = [null].concat(LOK).map(function (l) { return { l: l || 'Semua', v: jt(l ? lokTot(l) : sum(AR.filter(function (r) { return !aM || r[3] === aM; }).map(function (r) { return r[5]; }))), sel: String(aL === l), val: l }; });
-    return { hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: usdJt(all, d.kurs), lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0 };
+    var lokOpts = [null].concat(LOK).map(function (l) { return { l: l || 'Semua', sel: String(aL === l), val: l }; });
+    return { hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: all > 0 ? usdJt(all, d.kurs) : '', lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0 };
   }
 
   var api = { fromState: fromState, view: view, CLS: CLS };

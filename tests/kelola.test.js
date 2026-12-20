@@ -216,3 +216,15 @@ test('Daftar aset: harga dolar di bawah harga Rupiah (kurs terakhir), kosong unt
   const rows = [].concat(...K.list(d).groups.map((g) => g.rows));
   assert.equal(rows.find((r) => r.a === 'PAXG').u, '$ 3.650');
 });
+
+test('populer: Majoris masuk daftar Semua dan pencarian, jadi aset Reksa dana harga otomatis', () => {
+  const P = globalThis.HF.populer;
+  const semua = P.daftar('Semua', [], null)[0].items.filter((i) => i.c === 'Reksa dana');
+  assert.equal(semua.length, 1); assert.equal(semua[0].n, 'Majoris Pasar Uang Syariah Indonesia');
+  assert.equal(P.cariTetap('majoris', 'Semua', []).length, 1);
+  assert.equal(P.cariTetap('majoris', 'Saham', []).length, 0);
+  const a = P.jadiAset(semua[0]);
+  assert.deepEqual([a.kelas, a.satuan, a.mata_uang_harga, a.sumber_harga, a.kategori_zakat, a.nama], ['Reksa dana', 'unit', 'IDR', 'reksa', '', 'Majoris Pasar Uang Syariah Indonesia']);
+  assert.equal(P.kunci(a), semua[0].key);
+  assert.equal(P.daftar('Semua', [a], null)[0].items.some((i) => i.c === 'Reksa dana'), false); // sudah ada: tidak ditawarkan lagi
+});

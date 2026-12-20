@@ -17,7 +17,7 @@
     kelas: ['Emas', 'Perak', 'Crypto', 'Saham', 'Reksa dana', 'Mata uang', 'Properti', 'Lainnya'],
     bentuk: ['Fisik', 'Token', 'Digital'],
     satuan: ['gram', 'oz', 'koin', 'token', 'lot', 'lembar', 'unit', 'nominal', 'm2'],
-    sumberHarga: ['coingecko', 'logam', 'saham', 'kurs', 'tetap', 'manual'],
+    sumberHarga: ['coingecko', 'logam', 'saham', 'reksa', 'kurs', 'tetap', 'manual'],
     statusAset: ['aktif', 'tersembunyi', 'dihapus'],
     jenisTrx: ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah', 'Saldo awal', 'Zakat', 'Pinjamkan',
       'Cicilan diterima', 'Pelunasan diterima', 'Penyesuaian'],

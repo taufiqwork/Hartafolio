@@ -12,6 +12,9 @@
     if (ctx.demo && ANGKA_DEMO[mulai]) st = ANGKA_DEMO[mulai];
     if (ctx.demo && mulai === 'belum-lengkap') st = { tried: true, qv: '', pv: '' };
     if (ctx.demo && mulai === 'foto-kamera') st = { kamera: true };
+    /* Contoh hasil pencarian internet (hanya mode contoh): token saham tiruan, dan hasil di chip lain. Board 04-Catat-3g dan 3h. */
+    if (ctx.demo && mulai === 'cari-token') st = { sq: 'slv', cat: 'Crypto', nHasil: [{ key: 'saham:SLVP', n: 'SLVP', f: 'iShares MSCI Global Silver and Metals Miners ETF · bursa AS · per lembar · US$', c: 'Saham' }, { key: 'coingecko:ondo-slv', n: 'SLVON', f: 'iShares Silver Trust (Ondo Tokenized Stock) · peringkat 672', c: 'Crypto', w: 'Bukan saham/ETF asli' }, { key: 'coingecko:slvx', n: 'SLVX', f: 'iShares Silver Trust xStock · peringkat 2182', c: 'Crypto', w: 'Bukan saham/ETF asli' }] };
+    if (ctx.demo && mulai === 'cari-lain') st = { sq: 'kinesis', cat: 'Saham', nHasil: [{ key: 'coingecko:kinesis-gold', n: 'KAU', f: 'Kinesis Gold · token emas', c: 'Emas' }, { key: 'coingecko:kinesis-velocity-token', n: 'KVT', f: 'Kinesis Velocity Token', c: 'Crypto' }] };
     if (ctx.demo && mulai === 'foto-terlampir') st = { foto: { ok: true, nama: 'nota-binance.jpg', kb: 184 } };
     if (ctx.demo && mulai === 'foto-gagal') st = { foto: { ok: false } };
     if (ctx.demo && (mulai === 'pajak-catatan' || mulai === 'pajak-terisi')) st = mulai === 'pajak-terisi' ? { pajakOn: true, pajakV: '0,05', catatanV: 'Beli saat harga turun, sesuai rencana bulanan.' } : { pajakOn: true };

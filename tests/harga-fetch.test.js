@@ -96,3 +96,17 @@ test('saring: gagal dan harga sama (hari sama) tidak ditulis; hari baru tetap di
   const r = H.padatkan(rows, '2026-11-21 00:00');
   assert.equal(r.buang, 2); assert.deepEqual(r.simpan.map((x) => x.waktu + x.aset_id), ['2026-10-01 07:00A', '2026-10-01 07:00B', '2026-11-27 07:00A']);
 });
+
+test('reksa dana: NAB dibaca dari halaman Cermati, ikut rencana, susun, dan gagal bila bentuk berubah', () => {
+  const html = '<div data-test-id="seit-fund-detail-nav-today-value">Rp 1.513,83</div><div data-test-id="seit-fund-detail-timestamp">18 Des 2026</div>';
+  assert.equal(H.parse.reksa(html), 1513.83);
+  assert.equal(H.parse.reksa('<div>tidak ada</div>'), null);
+  const kode = 'pasar-uang/reksa-dana-syariah-majoris-pasar-uang-syariah-indonesia-mjr02mmsrmpusi00';
+  const a = { aset_id: 'AS-MAJ', simbol: 'Majoris', nama: 'Majoris', kelas: 'Reksa dana', bentuk: 'Digital', satuan: 'unit', gram_per_unit: null, mata_uang_harga: 'IDR', sumber_harga: 'reksa', kode_sumber: kode, kunci_manual: false, status: 'aktif' };
+  const p = H.rencana([a]); assert.deepEqual(p.reksa, [kode]); assert.equal(p.kurs, false);
+  assert.equal(H.urls(p).reksa[0].url, 'https://invest.cermati.com/reksadana/' + kode);
+  const ok = H.susun([a], { reksa: { [kode]: 1513.83 }, kurs: null }, W);
+  assert.deepEqual([ok[0].harga, ok[0].mata_uang, ok[0].sumber, ok[0].status], [1513.83, 'IDR', 'reksa', 'ok']);
+  const gagal = H.susun([a], { reksa: {}, kurs: null }, W); assert.equal(gagal[0].status, 'gagal');
+  assert.equal(H.susun([Object.assign({}, a, { kunci_manual: true })], { reksa: { [kode]: 1 }, kurs: null }, W).length, 0); // dikunci manual: tidak diambil
+});

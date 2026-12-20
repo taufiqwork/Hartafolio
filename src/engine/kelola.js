@@ -18,7 +18,7 @@
     var u = a.kelas === 'Crypto' && a.satuan === 'koin' ? a.simbol : (a.satuan === 'koin' ? 'token' : a.satuan); // token emas/perak yang tadinya Crypto memakai 'token'
     return 'per ' + u + (a.mata_uang_harga === 'USD' && a.sumber_harga !== 'coingecko' ? ' · US$' : '');
   }
-  function canAuto(a) { return ['coingecko', 'logam', 'saham', 'kurs', 'tetap'].indexOf(a.sumber_harga) >= 0; }
+  function canAuto(a) { return ['coingecko', 'logam', 'saham', 'reksa', 'kurs', 'tetap'].indexOf(a.sumber_harga) >= 0; }
   function isKunci(a) { return a.kunci_manual === true || a.kunci_manual === 'TRUE' || a.kunci_manual === 'true'; }
 
   /** Teks harga untuk daftar: Rp penuh; aset berharga USD yang diisi manual tampil "US$ 33,10". */

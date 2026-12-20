@@ -27,7 +27,7 @@ export const catatScenarios = [
   CT('-2n-Pilih-Tanggal', 'pilih-tanggal', { patch: TOMBOL_40 }),
   // putaran B dan C
   CT('-2c-Pindah', 'pindah'), CT('-2e-Pindah-Anggota', 'pindah-anggota'), CT('-2f-Pindah-Anggota-Beda-Lokasi', 'pindah-anggota-lokasi'),
-  CT('-2d-Saldo-Awal', 'awal'), CT('-2g-Saldo-Awal-Lanjut', 'awal-lanjut'), CT('-2h-Cari-Aset', 'cari-aset'), CT('-2i-Lokasi-Baru', 'lokasi-baru'), CT('-2j-Aset-Manual', 'aset-manual'), CT('-2l-Ubah', 'ubah')
+  CT('-2d-Saldo-Awal', 'awal'), CT('-2g-Saldo-Awal-Lanjut', 'awal-lanjut'), CT('-2h-Cari-Aset', 'cari-aset'), CT('-3g-Cari-Token', 'cari-token'), CT('-3h-Cari-Chip-Lain', 'cari-lain'), CT('-2i-Lokasi-Baru', 'lokasi-baru'), CT('-2j-Aset-Manual', 'aset-manual'), CT('-2l-Ubah', 'ubah')
 ];
 
 // Animasi Catat: klik di board dan di aplikasi, bekukan pada T ms. Selektor berdasarkan teks tombol (sama di keduanya).

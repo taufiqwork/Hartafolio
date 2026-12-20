@@ -69,6 +69,10 @@
   function itemEtf(k) { var t = ETF_LOGAM[k]; return item('saham:' + k, k, t[2] + ' · ETF ' + t[0].toLowerCase() + ' · 1 lembar = ' + gramTeks(t[1]) + ' gram · US$', t[0]); }
   function etfPopuler(ada) { return Object.keys(ETF_LOGAM).map(itemEtf).filter(function (i) { return !sudah(ada, i.key); }); }
 
+  /** Reksa dana dengan NAB harian otomatis: [kode_sumber (jalur Cermati), nama, keterangan]. Tampil di Semua dan hasil pencarian (tanpa chip sendiri, sesuai mockup). */
+  var REKSA = [['pasar-uang/reksa-dana-syariah-majoris-pasar-uang-syariah-indonesia-mjr02mmsrmpusi00', 'Majoris Pasar Uang Syariah Indonesia', 'reksa dana pasar uang syariah · per unit · NAB harian']];
+  function itemReksa(r) { return item('reksa:' + r[0], r[1], r[2], 'Reksa dana'); }
+
   var KELAS_CHIP = ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'];
 
   function item(key, n, f, c) { return { key: key, n: n, f: f, c: c }; }
@@ -80,13 +84,14 @@
    * Sudah ada di daftar keluarga (bukan dihapus)? ada = { coingecko:{id:1}, saham:{ticker:1}, kurs:{kode:1}, logam:{kode:1} } dari fromAset.
    */
   function fromAset(aset) {
-    var o = { coingecko: {}, saham: {}, kurs: {}, logam: {} };
+    var o = { coingecko: {}, saham: {}, kurs: {}, logam: {}, reksa: {} };
     (aset || []).forEach(function (a) {
       if (a.status === 'dihapus') return;
       if (a.sumber_harga === 'coingecko') o.coingecko[a.kode_sumber] = 1;
       else if (a.sumber_harga === 'saham') o.saham[String(a.kode_sumber) + (a.mata_uang_harga === 'IDR' ? '.JK' : '')] = 1;
       else if (a.sumber_harga === 'kurs' || a.sumber_harga === 'tetap') o.kurs[a.kode_sumber || a.simbol] = 1;
       else if (a.sumber_harga === 'logam') o.logam[a.kode_sumber] = 1;
+      else if (a.sumber_harga === 'reksa') o.reksa[a.kode_sumber] = 1;
     });
     return o;
   }
@@ -96,6 +101,7 @@
     if (a.sumber_harga === 'saham') return 'saham:' + a.kode_sumber + (a.mata_uang_harga === 'IDR' ? '.JK' : '');
     if (a.sumber_harga === 'kurs' || a.sumber_harga === 'tetap') return 'kurs:' + (a.kode_sumber || a.simbol);
     if (a.sumber_harga === 'logam') return 'logam:' + a.kode_sumber;
+    if (a.sumber_harga === 'reksa') return 'reksa:' + a.kode_sumber;
     return '';
   }
   function sudah(ada, key) { var p = key.split(':'); return !!(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); }
@@ -119,7 +125,7 @@
    * Mengembalikan [{ t, items }] (bagian dengan judul).
    */
   function daftar(kelas, aset, idUrut) {
-    var ada = fromAset(aset), cr = cryptoPopuler(ada, idUrut, 20), sa = sahamPopuler(ada, 20), ku = kursPopuler(ada, 20), lo = logamPopuler(ada);
+    var ada = fromAset(aset), cr = cryptoPopuler(ada, idUrut, 20), sa = sahamPopuler(ada, 20), ku = kursPopuler(ada, 20), lo = logamPopuler(ada), rk = REKSA.map(itemReksa).filter(function (i) { return !sudah(ada, i.key); });
     var em = lo.filter(function (i) { return i.c === 'Emas'; }), pe = lo.filter(function (i) { return i.c === 'Perak'; });
     if (kelas === 'Crypto') return cr.length ? [{ t: 'Crypto populer', items: cr }] : [];
     if (kelas === 'Saham') return sa.length ? [{ t: 'Saham populer', items: sa }] : [];
@@ -129,7 +135,7 @@
     if (kelas === 'Emas') return em.length ? [{ t: 'Emas', items: em }] : [];
     if (kelas === 'Perak') return pe2.length ? [{ t: 'Perak', items: pe2 }] : [];
     em = em.filter(function (i) { return !ETF_LOGAM[i.n]; }); // campuran Semua tetap seperti semula
-    var mix = [], src = [cr, sa, ku, em, pe], i = 0;
+    var mix = [], src = [cr, sa, ku, em, pe, rk], i = 0;
     while (mix.length < 20 && src.some(function (s) { return s.length > i; })) { src.forEach(function (s) { if (s[i] && mix.length < 20) mix.push(s[i]); }); i++; }
     return mix.length ? [{ t: 'Populer · harga otomatis', items: mix }] : [];
   }
@@ -142,6 +148,7 @@
     if (!kelas || kelas === 'Semua' || kelas === 'Saham') SAHAM.forEach(function (x) { if (cocok(x[0], x[1])) out.push(itemSaham(x[0], x[1], x[2])); });
     if (!kelas || kelas === 'Semua' || kelas === 'Mata uang') MATA_UANG.forEach(function (x) { if (cocok(x[0], x[1])) out.push(item('kurs:' + x[0], x[0], x[1] + ' · kurs ke Rupiah', 'Mata uang')); });
     if (!kelas || kelas === 'Semua' || kelas === 'Emas' || kelas === 'Perak') LOGAM.forEach(function (x) { if (cocok(x[1], x[2]) && (!kelas || kelas === 'Semua' || kelas === x[3])) out.push(item(x[0], x[1], x[2] + ' · ' + x[4], x[3])); });
+    if (!kelas || kelas === 'Semua' || kelas === 'Reksa dana') REKSA.forEach(function (r) { if (cocok(r[1], 'majoris reksa dana ' + r[2])) out.push(itemReksa(r)); });
     Object.keys(ETF_LOGAM).forEach(function (k) { var t = ETF_LOGAM[k]; if (cocok(k, t[2]) && (!kelas || kelas === 'Semua' || kelas === t[0])) out.push(itemEtf(k)); });
     return out.filter(function (i) { return !sudah(ada, i.key); });
   }
@@ -199,6 +206,7 @@
       if (etf) return Object.assign(a, { nama: etf[2], kelas: etf[0], bentuk: 'Digital', satuan: 'lembar', gram_per_unit: etf[1], mata_uang_harga: 'USD', sumber_harga: 'saham', kode_sumber: kode, kategori_zakat: C.zakatKategori({ kelas: etf[0] }) });
       return Object.assign(a, { kelas: 'Saham', bentuk: 'Digital', satuan: idx ? 'lot' : 'lembar', gram_per_unit: null, mata_uang_harga: idx ? 'IDR' : 'USD', sumber_harga: 'saham', kode_sumber: kode.replace(/\.JK$/, ''), kategori_zakat: '' });
     }
+    if (tipe === 'reksa') { var rk = REKSA.filter(function (x) { return x[0] === kode; })[0]; return Object.assign(a, { simbol: rk ? rk[1] : n, nama: rk ? rk[1] : nama, kelas: 'Reksa dana', bentuk: 'Digital', satuan: 'unit', gram_per_unit: null, mata_uang_harga: 'IDR', sumber_harga: 'reksa', kode_sumber: kode, kategori_zakat: '' }); }
     if (tipe === 'kurs') {
       var m = MATA_UANG.filter(function (x) { return x[0] === kode; })[0];
       return Object.assign(a, { simbol: kode, nama: m ? m[1] : nama, kelas: 'Mata uang', bentuk: 'Digital', satuan: 'nominal', gram_per_unit: null, mata_uang_harga: 'IDR', sumber_harga: 'kurs', kode_sumber: kode, kategori_zakat: '' });
@@ -206,7 +214,7 @@
     return null;
   }
 
-  var api = { TIRUAN: TIRUAN, urutTiruan: urutTiruan, lainChip: lainChip, TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, ETF_LOGAM: ETF_LOGAM, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, daftar: daftar,
+  var api = { TIRUAN: TIRUAN, urutTiruan: urutTiruan, lainChip: lainChip, TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, ETF_LOGAM: ETF_LOGAM, REKSA: REKSA, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, daftar: daftar,
     cariTetap: cariTetap, cryptoPopuler: cryptoPopuler, jadiAset: jadiAset, kunci: kunci };
   root.HF = root.HF || {};
   root.HF.populer = api;

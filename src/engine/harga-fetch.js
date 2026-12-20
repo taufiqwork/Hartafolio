@@ -5,6 +5,7 @@
  *   logam      emas dan perak spot dari gold-api.com (USD per oz) dikali kurs, per gram. Ini harga spot dunia, bukan harga jual toko emas.
  *   saham      Yahoo Finance chart: saham IDX (kode.JK, per lembar, dikali 100 untuk satuan lot) dan saham luar (USD)
  *   llama      cadangan crypto bila CoinGecko gagal: coins.llama.fi, memakai id CoinGecko yang sama (harga USD per koin)
+ *   reksa      NAB harian reksa dana dari halaman Cermati Invest (bukan layanan data resmi: bisa rusak bila situsnya berubah; gagal = harga terakhir tetap dipakai atau isi manual)
  *   kurs       open.er-api.com, Rupiah per 1 USD; disimpan sebagai baris USDIDR
  * Dolar AS: bila aset Dolar AS dikunci manual, kurs manual itu yang dipakai dan baris USDIDR tidak diambil/ditulis (kursKunci).
  * Aset berstatus bukan aktif, bertanda kunci_manual, atau bersumber manual/tetap tidak diambil. Yang gagal ditulis berstatus "gagal"
@@ -17,7 +18,7 @@
 
   function otomatis(a) {
     return a.status === 'aktif' && !(a.kunci_manual === true || a.kunci_manual === 'TRUE' || a.kunci_manual === 'true') &&
-      ['coingecko', 'logam', 'saham', 'kurs'].indexOf(a.sumber_harga) >= 0;
+      ['coingecko', 'logam', 'saham', 'reksa', 'kurs'].indexOf(a.sumber_harga) >= 0;
   }
 
   function tickerYahoo(a) { return String(a.kode_sumber) + (a.mata_uang_harga === 'IDR' ? '.JK' : ''); }
@@ -28,10 +29,11 @@
 
   /** Apa yang harus diambil: { coingecko:[id], logam:[kode], saham:[{aset_id,ticker}], kurs:bool, kursKunci:bool }. Kurs dibutuhkan bila ada kebutuhan USD; kursKunci = Dolar AS dikunci manual. */
   function rencana(aset) {
-    var p = { coingecko: [], logam: [], saham: [], kurs: false, kursKunci: aset.some(function (a) { return a.status === 'aktif' && a.sumber_harga === 'kurs' && isUsd(a) && kunciManual(a); }) };
+    var p = { coingecko: [], logam: [], saham: [], reksa: [], kurs: false, kursKunci: aset.some(function (a) { return a.status === 'aktif' && a.sumber_harga === 'kurs' && isUsd(a) && kunciManual(a); }) };
     aset.filter(otomatis).forEach(function (a) {
       if (a.sumber_harga === 'coingecko') { if (p.coingecko.indexOf(a.kode_sumber) < 0) p.coingecko.push(a.kode_sumber); p.kurs = true; }
       if (a.sumber_harga === 'logam') { if (p.logam.indexOf(a.kode_sumber) < 0) p.logam.push(a.kode_sumber); p.kurs = true; }
+      if (a.sumber_harga === 'reksa') { if (p.reksa.indexOf(a.kode_sumber) < 0) p.reksa.push(a.kode_sumber); }
       if (a.sumber_harga === 'saham') p.saham.push({ aset_id: a.aset_id, ticker: tickerYahoo(a) });
       if (a.sumber_harga === 'kurs') p.kurs = true;
       if (a.mata_uang_harga === 'USD') p.kurs = true;
@@ -45,6 +47,7 @@
       llama: p.coingecko.length ? 'https://coins.llama.fi/prices/current/' + p.coingecko.map(function (k) { return 'coingecko:' + k; }).join(',') : null,
       logam: p.logam.map(function (k) { return { kode: k, url: 'https://api.gold-api.com/price/' + k }; }),
       saham: p.saham.map(function (s) { return { ticker: s.ticker, url: 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(s.ticker) + '?range=1d&interval=1d' }; }),
+      reksa: p.reksa.map(function (k) { return { kode: k, url: 'https://invest.cermati.com/reksadana/' + k }; }),
       kurs: p.kurs && !p.kursKunci ? 'https://open.er-api.com/v6/latest/USD' : null
     };
   }
@@ -65,6 +68,11 @@
     kurs: function (t) { var j = json(t); return j && j.result === 'success' && j.rates ? num(j.rates.IDR) : null; },
     /** Semua kurs dari USD (mata uang per 1 USD), untuk mata uang selain Dolar AS. */
     rates: function (t) { var j = json(t); return j && j.result === 'success' && j.rates && typeof j.rates === 'object' ? j.rates : null; },
+    /** NAB per unit dari halaman reksa dana Cermati ("Rp 1.513,83" di elemen seit-fund-detail-nav-today-value). null bila tidak ketemu. */
+    reksa: function (t) {
+      var m = /seit-fund-detail-nav-today-value[^>]*>\s*Rp\s*([0-9.]+(?:,[0-9]+)?)\s*</.exec(String(t || ''));
+      return m ? num(parseFloat(m[1].replace(/\./g, '').replace(',', '.'))) : null;
+    },
     saham: function (t) {
       var j = json(t), m = j && j.chart && j.chart.result && j.chart.result[0] && j.chart.result[0].meta;
       return m && num(m.regularMarketPrice) ? { harga: m.regularMarketPrice, mata_uang: m.currency || 'IDR' } : null;
@@ -100,6 +108,11 @@
         var perGram = oz && kurs ? oz * kurs / C.OZ : null;
         var gpu = C.gramPerUnit(a);
         if (perGram && gpu > 0) ok(a.aset_id, perGram * gpu, 'IDR', 'logam'); else gagal(a.aset_id, 'IDR', 'logam');
+        return;
+      }
+      if (s === 'reksa') {
+        var nab = hasil.reksa && num(hasil.reksa[a.kode_sumber]);
+        if (nab) ok(a.aset_id, nab, 'IDR', 'reksa'); else gagal(a.aset_id, 'IDR', 'reksa');
         return;
       }
       if (s === 'saham') {

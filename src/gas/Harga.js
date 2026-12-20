@@ -14,7 +14,7 @@ var HARGA_PADAT_HARI = 7; // baris lebih tua dari ini dipadatkan jadi satu per a
 /** Mengembalikan [{ teks, kode }] searah reqs; teks null bila kode bukan 200 (kode 0 = tidak terjangkau). */
 function Harga_ambil_(reqs) {
   if (!reqs.length) return [];
-  return UrlFetchApp.fetchAll(reqs.map(function (r) { return { url: r.url, muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' } }; }))
+  return UrlFetchApp.fetchAll(reqs.map(function (r) { return { url: r.url, muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': r.html ? 'text/html' : 'application/json' } }; }))
     .map(function (res) { var k = res.getResponseCode(); return { kode: k, teks: k === 200 ? res.getContentText() : null }; });
 }
 
@@ -26,7 +26,8 @@ function Harga_hitung_(aset, terakhir) {
   if (u.kurs) { reqs.push({ url: u.kurs }); tag.push(['kurs']); }
   u.logam.forEach(function (l) { reqs.push({ url: l.url }); tag.push(['logam', l.kode]); });
   u.saham.forEach(function (s) { reqs.push({ url: s.url }); tag.push(['saham', s.ticker]); });
-  var jawab = Harga_ambil_(reqs), hasil = { coingecko: null, llama: null, logam: {}, saham: {}, kurs: null }, catatan = [];
+  u.reksa.forEach(function (r) { reqs.push({ url: r.url, html: true }); tag.push(['reksa', r.kode]); });
+  var jawab = Harga_ambil_(reqs), hasil = { coingecko: null, llama: null, logam: {}, saham: {}, reksa: {}, kurs: null }, catatan = [];
   tag.forEach(function (t, i) {
     var x = jawab[i].teks, nama = t[0] + (t[1] ? ' ' + t[1] : '');
     if (x === null) { catatan.push(nama + ': HTTP ' + jawab[i].kode); return; }
@@ -35,6 +36,7 @@ function Harga_hitung_(aset, terakhir) {
     else if (t[0] === 'llama') ok = !!(hasil.llama = F.parse.llama(x));
     else if (t[0] === 'kurs') { ok = !!(hasil.kurs = F.parse.kurs(x)); hasil.rates = F.parse.rates(x); }
     else if (t[0] === 'logam') ok = !!(hasil.logam[t[1]] = F.parse.logam(x));
+    else if (t[0] === 'reksa') ok = !!(hasil.reksa[t[1]] = F.parse.reksa(x));
     else if (t[0] === 'saham') { var s = F.parse.saham(x); if (s) hasil.saham[t[1]] = s; else ok = false; }
     if (!ok) catatan.push(nama + ': jawaban tidak dikenal');
   });
