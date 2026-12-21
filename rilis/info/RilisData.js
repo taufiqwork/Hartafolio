@@ -1,1 +1,1 @@
-var RILIS = {"versi":8,"tanggal":"2026-12-03","catatan":["Langkah 4 Setup aktif: unduh template dan pilih file","Layar persiapan sesudah Setup","Menu Hartafolio diringkas, toast dirapikan, penanda merah di Catat"]};
+var RILIS = {"versi":9,"tanggal":"2026-12-21","catatan":["Cari aset di Catat: saham, ETF, crypto, dan reksa dana Majoris","ETF emas dan perak masuk hitungan zakat, gram per saham diperbarui otomatis","Harga dolar tampil di bawah Rupiah, grafik Beranda dari data nyata","Menu Lokasi tanpa nominal, animasi lembar lebih halus"]};

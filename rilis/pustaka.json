@@ -1,12 +1,13 @@
 {
   "simbol": "HartafolioInti",
   "libraryId": "17oOQ1_N2B_IFQyRAO9nEdD1WiHf4t4HGCdE8TjGRxzUcf15hALhrfv2S",
-  "version": 8,
-  "tanggal": "2026-12-03",
+  "version": 9,
+  "tanggal": "2026-12-21",
   "catatan": [
-    "Langkah 4 Setup aktif: unduh template dan pilih file",
-    "Layar persiapan sesudah Setup",
-    "Menu Hartafolio diringkas, toast dirapikan, penanda merah di Catat"
+    "Cari aset di Catat: saham, ETF, crypto, dan reksa dana Majoris",
+    "ETF emas dan perak masuk hitungan zakat, gram per saham diperbarui otomatis",
+    "Harga dolar tampil di bawah Rupiah, grafik Beranda dari data nyata",
+    "Menu Lokasi tanpa nominal, animasi lembar lebih halus"
   ],
   "infoUrl": "https://script.google.com/macros/s/AKfycbw0SJjrPxNclwxpleUp1P8r-v4QDeCGEdGdkY3CCSawD4Hgo-_Yrf_TcWGvTxBTImbe/exec",
   "infoScriptId": "1BfMAO1zGVzt5jgIlU_XQNrD28XYtAkF4_yit4VNYlMVLGK2H2aIytKnW",
