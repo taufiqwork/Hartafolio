@@ -1,6 +1,6 @@
 # Hartafolio — panduan untuk Claude Code
 
-> **Mulai dari `docs/STATUS.md`** (apa yang sudah selesai, keputusan, langkah berikutnya). Tahap 0–3 selesai; lanjutkan dari Tahap 4.
+> **Mulai dari `docs/STATUS.md`** (apa yang sudah selesai, keputusan, langkah berikutnya). Aplikasi HP selesai dan sudah dirilis; garansi bug 22 Des 2026 sampai 21 Jan 2027.
 > **Baca bersama:** `docs/ARCHITECTURE.md` (fitur ada di berkas mana) dan `docs/REGRESSION.md` (yang tidak boleh rusak; jalankan sebelum bilang "selesai").
 
 Kamu membangun **Hartafolio**: pelacak portofolio multi-aset untuk keluarga, UI berbahasa Indonesia. Klien: Irfan. Developer/desainer: Ticon (Rahmat Taufiqurrahman). **Selalu balas Ticon dalam bahasa Indonesia, dengan bahasa chat yang sederhana dan mudah dipahami orang awam.** Hindari istilah teknis; kalau terpaksa, jelaskan dengan satu kalimat. Langkah yang harus Ticon jalankan diberikan satu per satu. Desain sudah selesai dan disetujui klien; tugasmu membangun kode yang **identik dengan mockup dan prototype**.
@@ -13,7 +13,7 @@ Kamu membangun **Hartafolio**: pelacak portofolio multi-aset untuk keluarga, UI 
 - Database: Google Sheet di Drive pengguna, satu tab per tabel, tab penting dikunci. **Transaksi adalah satu-satunya sumber kebenaran**; saldo, nilai, snapshot, zakat dihitung engine.
 - Harga: trigger terjadwal beberapa kali sehari, disimpan dengan sumber dan waktu; bisa ditimpa manual. Snapshot: trigger bulanan (draf otomatis, dikunci setelah diperiksa).
 - Offline: transaksi dicatat di perangkat (antrean), dikirim dengan `trx_id` yang sama saat online, tidak boleh dobel.
-- Target jadwal: 24 hari kerja, 3 Nov–4 Des 2026. Garansi bug 30 hari. Serah terima: master template, akses kode, panduan setup, video singkat.
+- Target jadwal: 24 hari kerja, 3 Nov–4 Des 2026. Garansi bug 30 hari (22 Des 2026 sampai 21 Jan 2027). Serah terima: master template, akses kode, panduan setup, video singkat.
 
 ## Struktur kode yang disarankan
 ```
