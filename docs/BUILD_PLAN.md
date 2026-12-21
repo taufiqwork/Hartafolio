@@ -1,5 +1,5 @@
 # Urutan build (disepakati dengan Ticon, mulai dari nol)
-**Status: tahap 0–3 selesai (24 Nov 2026), lanjut tahap 4. Lihat `docs/STATUS.md`.**
+**Rencana awal. Aplikasi HP sudah selesai dan dirilis; keadaan terkini di `docs/STATUS.md`.**
 
 0. **Repo dan kerangka**: struktur folder, `clasp` terhubung ke Sheet uji, skrip uji Node, `CHANGELOG.md`.
 1. **Fondasi**: token + komponen CSS dari `docs/design/bundle.css`; shell aplikasi (bottom bar 5 tab, tombol tambah), halaman uji komponen untuk dibandingkan dengan Design System.
