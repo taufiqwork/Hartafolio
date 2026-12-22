@@ -3,11 +3,10 @@
 Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/REGRESSION.md`. Rincian tiap putaran ada di `docs/CHANGELOG.md`; versi lama dokumen ini ada di riwayat git.
 
 ## Ringkas
-- **Aplikasi HP selesai dan dipakai klien.** Rilis 10 (22 Des 2026): perbaikan aset berkode sama (SLV), nama lengkap dan sumber harga di semua daftar aset. Klien masih perlu memperbarui salinannya ke versi 10.
+- **Aplikasi HP selesai dan dipakai klien.** Rilis 11 (22 Des 2026): 22 ETF emas/perak fisik (15 bursa AS, 7 BEI) masuk Emas/Perak dan dihitung zakat; hasil pencarian tidak lagi memakai baris buatan versi lama; baris dari daftar tetap bisa dipilih di Catat. Klien masih perlu memperbarui salinannya ke versi 11.
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
-- **Menunggu Ticon:** lihat tampilan tiga baris di HP (belum terverifikasi di Google sungguhan). Pesan cara memperbarui ke versi 10 untuk klien sudah dibuat (22 Des).
+- **Menunggu Ticon:** pindahkan template induk ke versi 11 (`npm run template`), kirim pesan pembaruan dan pesan cek SLV lama ke klien. Tampilan tiga baris sudah dicek Ticon di web app uji (22 Des).
 - **SLV lama klien (token):** saldonya dibuat nol lewat transaksi Jual lalu disembunyikan; menurut Ticon tidak akan dikembalikan. Yang masih perlu ditanyakan ke klien: hasil Jual itu masuk ke aset tercatat (mis. USDT atau Rupiah) atau "luar". Bila masuk ke aset tercatat padahal bukan penjualan sungguhan, saldo aset itu terlalu besar.
-- **Sudah di kode, menunggu rilis 11 (22 Des):** 22 ETF emas/perak fisik (15 bursa AS, 7 BEI) masuk Emas/Perak dan dihitung zakat; hasil pencarian saham tidak lagi memakai baris buatan versi lama; baris dari daftar tetap bisa dipilih di Catat.
 - **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
 - **Ditunda Ticon 22 Des: pilihan desain grafik Beranda** (halaman "Pilihan Beranda" di artifact) dan **tata letak tablet dan PC** (belum dimulai; lihat di bawah).
@@ -15,9 +14,9 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 ## Yang terpasang
 | Bagian | Keadaan |
 |---|---|
-| Pustaka HartafolioInti | Versi 10 |
-| Web app Hartafolio Rilis | Menjawab versi 10 (diperiksa 22 Des) |
-| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 10 (dijalankan Ticon 22 Des) |
+| Pustaka HartafolioInti | Versi 11 |
+| Web app Hartafolio Rilis | Menjawab versi 11 (diperiksa 22 Des) |
+| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 10; belum dipindah ke 11 |
 | Proyek uji "Hartafolio Uji" | Web app @102. Memakai pustaka mode pengembangan (HEAD), jadi selalu menjalankan kode terbaru; ini BUKAN perilaku salinan keluarga |
 | Skema Sheet | Versi 3 |
 
