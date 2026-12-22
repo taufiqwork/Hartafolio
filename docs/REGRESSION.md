@@ -126,6 +126,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 ## Aset (tab)
 - [ ] `npm run pixel`: 03-Aset (5 state) dan 03-Aset@buka-lokasi, @pilih-anggota, @pilih-lokasi lulus.
 - [ ] `npm test` (`aset.test.js`): demo = board (9 posisi, Rp 174,2 jt, urutan kelas), filter, data nyata (saldo x harga, satuan, tanpa harga).
+- [ ] Semua jenis di skema (termasuk Reksa dana, Properti, Lainnya) tampil di Aset dan masuk totalnya. Uji: `aset.test.js` "semua jenis di skema".
 - [ ] Tanpa `?demo`: total Aset = total Beranda untuk aset yang punya harga; aset tanpa harga tidak ditampilkan dan memberi titik merah di Kelola.
 - [ ] Toast "tersimpan" setelah Catat dari tab Aset tampil di Aset. BELUM TERVERIFIKASI di Google sungguhan.
 
