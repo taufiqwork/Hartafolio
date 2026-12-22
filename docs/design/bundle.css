@@ -112,7 +112,8 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface); col
 .hf-nav a[aria-current="page"] .hf-ico-fill { fill: var(--brand-soft); }
 .hf-nav a[aria-current="page"] .hf-ico-cut { stroke: currentColor; }
 .hf-nav a[aria-current="page"] { color: var(--brand); font-weight: 700; }
-.hf-nav .hf-add { box-sizing: border-box; padding: 0; width: 52px; height: 52px; flex: none; border-radius: var(--radius-pill); background: var(--brand); color: var(--on-brand); display: grid; place-items: center; justify-self: center; margin-top: -18px; box-shadow: 0 6px 16px color-mix(in srgb, var(--brand) 38%, transparent), 0 2px 4px color-mix(in srgb, var(--brand) 24%, transparent); }
+/* Tombol Catat: lingkaran 48 px menonjol 13 px di atas menu, label "Catat" segaris dengan label tab lain. */
+.hf-nav .hf-add { box-sizing: border-box; width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--brand); color: var(--on-brand); display: grid; place-items: center; margin: -26px 0 2px; box-shadow: 0 6px 16px color-mix(in srgb, var(--brand) 38%, transparent), 0 2px 4px color-mix(in srgb, var(--brand) 24%, transparent); }
 .hf-nav .hf-add svg { width: 24px; height: 24px; }
 
 /* Native select with a Lucide chevron */
@@ -135,7 +136,7 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface); col
 
 /* Motion and finish (12 Nov 2026). Short, calm, never bouncy. All of it switches off under reduced motion. */
 .hf-btn, .hf-chip, .hf-toggle button, .hf-select-btn, .hf-select-opt, .hf-nav a { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .12s ease; }
-.hf-btn:active, .hf-chip:active, .hf-select-opt:active, .hf-nav .hf-add:active { transform: scale(.97); }
+.hf-btn:active, .hf-chip:active, .hf-select-opt:active, .hf-nav a:active .hf-add { transform: scale(.97); }
 .hf-btn-primary:not([disabled]) { background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 86%, #fff) 0%, var(--brand) 100%); }
 .hf-nav .hf-add { background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 78%, #fff) 0%, var(--brand) 70%); }
 .hf-attn-item.is-urgent { background: linear-gradient(90deg, var(--gold-soft) 0%, color-mix(in srgb, var(--gold-soft) 45%, var(--surface-raised)) 100%); }
@@ -504,7 +505,7 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .br-notif-tx { display: flex; flex-direction: column; min-width: 0; }
 .br-notif-go { color: var(--ink-muted); }
 .br-allok { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 24px 16px 16px; }
-.br-toast { --toast-bottom: calc(var(--safe-bottom) + 83px); }
+.br-toast { --toast-bottom: calc(var(--safe-bottom) + 96px); }
 .br-toast-act { flex: none; }
 
 /* ===== Catat transaksi (ct-*): layar penuh, form, lembar. Dipindah dari board 04-Catat*.dc.html ===== */
@@ -649,7 +650,7 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 .rw-det b, .rw-det a { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .rw-det a { color: var(--brand); text-decoration: none; display: inline-flex; align-items: center; gap: 2px; font-variant-numeric: normal; }
 .rw-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.rw-toast { --toast-bottom: calc(var(--safe-bottom) + 83px); }
+.rw-toast { --toast-bottom: calc(var(--safe-bottom) + 96px); }
 .rw-slot { display: contents; }
 .rw-chips .hf-select-menu { min-width: 190px; max-height: none; overflow-y: visible; } /* menu Jenis (9 pilihan) tampil penuh seperti board */
 

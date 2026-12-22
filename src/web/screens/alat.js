@@ -37,8 +37,8 @@
   function page() {
     var d = sheetDef();
     return html(M.data) + navHtml + (d ? root.HF.lembar.html(d, { opt: ui.opt }) : '') +
-      (ui.toast ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);">' + esc(ui.toast) + '</div>'
-        : (saved ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>' + esc(saved.text) + '</span>' + (saved.act ? '<a class="hf-btn hf-btn-sm hf-btn-on-ink" href="#/riwayat" style="flex: none;">' + esc(saved.act) + '</a>' : '') + '</div>' : ''));
+      (ui.toast ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 96px);">' + esc(ui.toast) + '</div>'
+        : (saved ? '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 96px);"><span>' + esc(saved.text) + '</span>' + (saved.act ? '<a class="hf-btn hf-btn-sm hf-btn-on-ink" href="#/riwayat" style="flex: none;">' + esc(saved.act) + '</a>' : '') + '</div>' : ''));
   }
   function paint() { if (!root.HF.listen.mine(elRef, tok)) return; root.HF.morph(elRef, page()); }
   function say(t) { ui.toast = t; clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = ''; if (elRef) paint(); }, 4000); }

@@ -42,7 +42,7 @@ Anda perlu satu akun Google dan komputer untuk langkah 1 sampai 4. Sesudah itu, 
 
 ## Bagian 2. Dipakai sehari-hari
 
-- **Catat transaksi:** ketuk tombol **+** di tengah. Pilih jenis (Beli, Jual, Masuk, Keluar, Pindah), isi jumlah dan harga, lalu **Simpan transaksi**.
+- **Catat transaksi:** ketuk tombol **Catat** di tengah menu bawah (sampai rilis 11 bergambar **+**). Pilih jenis (Beli, Jual, Masuk, Keluar, Pindah), isi jumlah dan harga, lalu **Simpan transaksi**.
 - **Riwayat:** semua transaksi per hari. Ketuk satu baris untuk melihat rincian, **Ubah**, atau **Hapus**.
 - **Salah catat?** Ubah angkanya, atau Hapus. Yang dihapus tidak hilang: buka **Terhapus** di atas daftar lalu ketuk **Pulihkan**.
 - **Aturan saldo:** Hartafolio menolak ubahan atau hapus yang membuat transaksi sesudahnya kekurangan saldo. Contoh: Anda membeli 1 gram lalu menjualnya. Menghapus pembelian itu ditolak, karena penjualan tadi jadi tidak punya barang. Hapus atau ubah penjualannya dulu.

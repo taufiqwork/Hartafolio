@@ -49,7 +49,7 @@
   /* Dua slot tetap (scrim, toast) supaya animasi masuk toast jalan: HF.morph tidak mengubah satu elemen jadi elemen lain. */
   function overlays(v) {
     var scrim = v.lokOpen ? '<div class="hf-scrim" data-act="close"></div>' : '', ts = '';
-    if (saved) ts = '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>' + esc(saved.text) + '</span>' + (saved.act ? '<a class="hf-btn hf-btn-sm hf-btn-on-ink" href="#/riwayat" style="flex: none;">' + esc(saved.act) + '</a>' : '') + '</div>';
+    if (saved) ts = '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 96px);"><span>' + esc(saved.text) + '</span>' + (saved.act ? '<a class="hf-btn hf-btn-sm hf-btn-on-ink" href="#/riwayat" style="flex: none;">' + esc(saved.act) + '</a>' : '') + '</div>';
     return '<div class="rw-slot">' + scrim + '</div><div class="rw-slot">' + ts + '</div>';
   }
 

@@ -733,3 +733,11 @@
 - **Perbaikan:** kedelapan jenis tampil, urut dari nilai terbesar. Ikon Reksa dana, Properti, dan Lainnya sama dengan form Aset manual. Satuan "unit" dan "m²" kini tertulis di baris.
 - Skema Sheet, `ledger.js`, `zakat.js` tidak berubah.
 - Bukti: `npm test` 221 lulus (1 uji baru: daftar jenis = skema, total Aset = total Beranda; gagal sebelum perbaikan). Piksel 03-Aset 8/8. Tampilan delapan jenis dilihat di aplikasi dengan data tiruan. BELUM TERVERIFIKASI di Google sungguhan.
+
+## 23 Des 2026 · Tombol tengah menu bawah menjadi "Catat" (belum dirilis)
+- **Permintaan Ticon:** ikon "+" diganti ikon yang mencerminkan pencatatan, dengan tulisan "Catat" di bawahnya.
+- Ikon Lucide `notebook-pen` (buku catatan dan pena). `square-pen` dan `pencil-line` tidak dipilih karena terbaca sebagai "ubah".
+- Lingkaran 52 px menjadi 48 px dan menonjol 13 px di atas menu, supaya label segaris dengan tab lain dan tinggi menu tetap 67 px.
+- Toast di empat tab naik dari 83 ke 96 px supaya tetap berjarak 16 px dari tombol (aturan Design System).
+- Board: 50 board HP dan CSS komponennya, serta teks "tombol +" di tiga board Alur. Board PC dan tablet belum diubah: tombolnya sudah bertulisan "Catat transaksi" (PC) atau digambar ulang di putaran PC dan tablet.
+- Bukti: `npm test` 221 lulus. Piksel semua layar HP 349/350 skenario (tetap 12-Anggota@ke-hapus@120ms). Diukur di aplikasi: label kelima tab segaris di lebar 390 dan 360; ketukan membuka Catat; tema gelap dilihat. BELUM TERVERIFIKASI di Google sungguhan dan di HP.
