@@ -92,8 +92,8 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 04.w · Kelola aset · Mencari di sumber harga | `src/14-Aset-2v-Mencari.dc.html` (belum ada PNG) | `src/14-Aset-2v-Mencari.dc.html` |
 | 04.x · Kelola aset · Cari token saham tiruan | `src/14-Aset-2w-Cari-Token.dc.html` (belum ada PNG) | `src/14-Aset-2w-Cari-Token.dc.html` |
 | 04.y · Kelola aset · Hasil ditemukan di chip lain | `src/14-Aset-2x-Cari-Chip-Lain.dc.html` (belum ada PNG) | `src/14-Aset-2x-Cari-Chip-Lain.dc.html` |
-| 04.z · Kelola aset · Usulan nama lengkap 3 baris (USULAN, belum disetujui) | belum diekspor | `src/14-Aset-2y-Nama-Lengkap.dc.html` |
-| 04.aa · Kelola aset · Usulan nama lengkap di Ubah (USULAN, belum disetujui) | belum diekspor | `src/14-Aset-2z-Ubah-Nama-Lengkap.dc.html` |
+| 04.z · Kelola aset · Cari SLV, nama lengkap dan aset tersembunyi | belum diekspor | `src/14-Aset-2y-Nama-Lengkap.dc.html` |
+| 04.aa · Kelola aset · Ubah, nama lengkap ETF | belum diekspor | `src/14-Aset-2z-Ubah-Nama-Lengkap.dc.html` |
 | 05.a · Catat · Beli, dibayar USDT | `png/04-Catat.png` | `src/04-Catat.dc.html` |
 | 05.b · Catat · Beli, dibayar dari luar Hartafolio | `png/04-Catat-2m-Beli-Dari-Luar.png` | `src/04-Catat-2m-Beli-Dari-Luar.dc.html` |
 | 05.c · Catat · Pilih alat bayar lain (sheet) | `png/04-Catat-2o-Pilih-Alat-Bayar.png` | `src/04-Catat-2o-Pilih-Alat-Bayar.dc.html` |
@@ -339,4 +339,4 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 05.ag · Catat · Saldo awal, aset dan lokasi belum dipilih (garis merah) | belum diekspor | `04-Catat-3f-Saldo-Awal-Belum-Lengkap.dc.html` |
 | 05.ah · Catat · Cari token saham tiruan | belum diekspor | `04-Catat-3g-Cari-Token.dc.html` |
 | 05.ai · Catat · Hasil ditemukan di chip lain | belum diekspor | `04-Catat-3h-Cari-Chip-Lain.dc.html` |
-| 05.aj · Catat · Usulan nama lengkap 3 baris (USULAN, belum disetujui) | belum diekspor | `04-Catat-3i-Nama-Lengkap.dc.html` |
+| 05.aj · Catat · Cari SLV, nama lengkap dan aset tersembunyi | belum diekspor | `04-Catat-3i-Nama-Lengkap.dc.html` |

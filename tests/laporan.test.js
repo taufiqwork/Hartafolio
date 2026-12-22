@@ -9,7 +9,7 @@ const src = (p) => fs.readFileSync(path.join(__dirname, '..', 'src', p), 'utf8')
 function E() {
   const ctx = vm.createContext({ console, Math, Date, Object, Array, String, Number, JSON, Intl, RegExp });
   ctx.globalThis = ctx;
-  ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js',
+  ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js',
     'engine/beranda.js', 'engine/snapshot.js', 'engine/laporan.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
   return ctx.HF;
 }

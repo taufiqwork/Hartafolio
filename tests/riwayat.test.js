@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'ledger', 'riwayat'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'aset-info', 'ledger', 'riwayat'].forEach((f) => require('../src/engine/' + f + '.js'));
 require('../src/demo/riwayat-demo.js');
 const R = globalThis.HF.riwayat, Dm = globalThis.HF.riwayatDemo;
 

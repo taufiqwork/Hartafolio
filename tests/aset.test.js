@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'ledger', 'valuation', 'piutang', 'zakat', 'beranda', 'aset'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'aset-info', 'ledger', 'valuation', 'piutang', 'zakat', 'beranda', 'aset'].forEach((f) => require('../src/engine/' + f + '.js'));
 require('../src/demo/aset-demo.js');
 const A = globalThis.HF.aset, D = globalThis.HF.asetDemo;
 

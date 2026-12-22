@@ -76,6 +76,8 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 | Harga terkini: model (perubahan 24 jam, garis tren 7 hari, Live, kelompok) | `src/engine/harga-terkini.js` | `HF.hargaTerkini.fromState(state, seri)`, `view`, `tren`; data contoh `src/demo/harga-demo.js` (`?demo=default\|crypto\|dimiliki\|offline&dari=alat\|beranda\|zakat#/harga`) |
 | Harga terkini: riwayat harga dan Segarkan (server) | `src/gas/Harga.js` | `apiHargaSeri()` (hanya baca, 8 hari, 60 titik per aset), `apiHargaSegarkan(paksa)` (paksa: jeda 2 menit; dibuka biasa: 30 menit) |
 | Kelola aset: penulisan ke Sheet | `src/gas/AsetKelola.js` | `apiAsetUbah`, `apiAsetStatus`, `apiAsetKatalogTambah`, `apiAsetCari` (Yahoo), `apiAsetCariTambah`, jenis token di `apiAsetUbah` (area sensitif: penulisan Repo) |
+| Nama lengkap dan sumber harga tiap aset (murni; dimuat sebelum `populer.js`) | `src/engine/aset-info.js` | `HF.asetInfo.dariAset(aset, label)` → `{ nm, f, fM }`, `sumber`, `rapi`, `beda`; data contoh `src/demo/info-demo.js` (dijaga sama oleh `tests/aset-info.test.js`) |
+| Satu baris pilihan aset (dipakai Catat dan Kelola aset) | `src/web/screens/aset-baris.js` | `HF.asetBaris(k, act, v)` |
 | Pencarian aset: daftar populer, pencarian, pengurai, kunci pilihan, baris Aset dari pilihan (murni) | `src/engine/populer.js` | `HF.populer.daftar/cariTetap/parse/jadiAset/kunci`; `sudah` (sudah ada menurut sumber harga), `kodeBeda` (kode unik, mis. "SLV (Perak)") |
 | Pencarian aset lewat jaringan di browser (CoinGecko) dan server (Yahoo) | `src/web/js/cari-net.js` | `HF.cariNet.crypto/markets/saham` |
 | Harga otomatis: rencana, pengurai, penyusun baris Harga (murni) | `src/engine/harga-fetch.js` | `HF.hargaFetch.rencana/urls/parse/susun/saring/padatkan` |

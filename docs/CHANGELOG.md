@@ -691,6 +691,15 @@
 - **Catat dan Kelola aset:** "sudah ada" dilihat dari sumber harga (`HF.populer.sudah`), bukan kode. Aset tersembunyi muncul lagi di pencarian; memilihnya menghidupkan baris lama, bukan membuat ganda.
 - **Chip Perak** di Catat › Tambah aset, juga di kotak "ditemukan di". 35 board 05 · Catat diperbarui (lokal dan artifact).
 - **Ikut diperbaiki:** Ubah tanpa mengganti nama tidak lagi menimpa nama lengkap dengan kode ("Kinesis Gold" menjadi "KAU"). Aset manual tidak bisa memakai kode yang sudah dipakai aset lain (dua aset berkode sama membuat transaksi bisa tercatat ke aset yang salah).
-- **Usulan (belum di kode):** board 05.aj, 04.z, 04.aa berisi nama lengkap tiga baris dan tanda "Tersembunyi", menunggu persetujuan Ticon.
+- **Usulan (belum di kode):** board 05.aj, 04.z, 04.aa berisi nama lengkap tiga baris dan tanda "Tersembunyi", menunggu persetujuan Ticon. (Disetujui 22 Des, lihat putaran berikutnya.)
 - Alat: `PIXEL_BAGIAN=1/4 npm run pixel` menjalankan satu bagian; empat bagian bisa jalan bersamaan.
 - Bukti: `npm test` 209 lulus (3 uji baru). Piksel 336/337; yang gagal tetap 12-Anggota@ke-hapus@120ms (diketahui, dibiarkan). Alur klien dijalankan di aplikasi (data tiruan) untuk SLV lama aktif dan tersembunyi: SLV asli ditemukan lewat chip Perak dan tersimpan sebagai "SLV (Perak)". BELUM TERVERIFIKASI di Google sungguhan. Belum dirilis ke keluarga (masih versi 9).
+
+## 22 Des 2026 · Nama lengkap dan sumber harga aset (rilis 10)
+- **Kenapa:** klien tidak bisa membedakan SLV asli dan token SLV karena daftar hanya menampilkan kode dan keterangan campuran. Ticon menyetujui usulan tiga baris dan meminta semua board di halaman Phone ikut sama.
+- **Baris pilihan aset sekarang tiga baris di semua daftar** (Catat dan Kelola aset): kode, nama lengkap, jenis dan sumber harga. Aset tersembunyi diberi pill "Tersembunyi". Satu komponen (`src/web/screens/aset-baris.js`) dan satu sumber teks (`src/engine/aset-info.js`) dipakai kedua layar.
+- **Lembar Ubah** menampilkan nama lengkap dan sumber harga untuk semua aset.
+- **Mengganti nama tidak lagi menghapus nama lengkap:** untuk aset berharga otomatis hanya kodenya yang berganti (`HF.kelola.namaPatch`). Nama yang pernah tertimpa kode oleh versi lama dicari lagi dari daftar tetap; bila tidak ada di daftar itu, baris nama lengkap tidak tampil.
+- **Nama token disimpan utuh** ("iShares Silver Trust · Robinhood Token"); sebelumnya bisa terpotong di tanda titik tengah.
+- **Board:** 63 board diperbarui di repo dan artifact (36 Catat, 27 Kelola aset). Judul 05.aj, 04.z, 04.aa tidak lagi "Usulan". 208 board Phone lainnya diperiksa: isi di repo sama persis dengan artifact dan tidak memuat daftar pilihan ini. Board Desktop dan Tablet (WD-, WT-) belum disamakan; tetap ditunda. USDT di data contoh Catat disamakan menjadi Crypto (sebelumnya Mata uang, berbeda dengan katalog).
+- Bukti: `npm test` 213 lulus (4 uji baru). Piksel 341/342 (5 skenario baru); yang gagal tetap 12-Anggota@ke-hapus@120ms. Alur klien (SLV lama aktif dan tersembunyi) dijalankan lagi di aplikasi dengan data tiruan: SLV asli tersimpan sebagai "SLV (Perak)". BELUM TERVERIFIKASI di Google sungguhan: tampilan tiga baris di HP.

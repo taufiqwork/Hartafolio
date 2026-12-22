@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['catalog', 'harga-fetch'].forEach((f) => require('../src/engine/' + f + '.js'));
+['catalog', 'aset-info', 'harga-fetch'].forEach((f) => require('../src/engine/' + f + '.js'));
 const H = globalThis.HF.hargaFetch, C = globalThis.HF.catalog;
 const W = '2026-11-28 10:00';
 const ASET = C.all();

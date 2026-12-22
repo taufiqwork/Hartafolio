@@ -50,7 +50,7 @@ function boot() {
   });
   ctx.globalThis = ctx;
   const root = path.join(__dirname, '..', 'src');
-  ['beranda', 'catalog', 'dates', 'format', 'harga-fetch', 'kelola', 'kurs', 'ledger', 'piutang', 'populer', 'queue', 'schema', 'valuation', 'zakat', 'zakat-bayar', 'piutang-catat', 'impor'].forEach(m =>
+  ['beranda', 'catalog', 'aset-info', 'dates', 'format', 'harga-fetch', 'kelola', 'kurs', 'ledger', 'piutang', 'populer', 'queue', 'schema', 'valuation', 'zakat', 'zakat-bayar', 'piutang-catat', 'impor'].forEach(m =>
     vm.runInContext(fs.readFileSync(path.join(root, 'engine', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
   ['Repo', 'Setup', 'Master', 'Bukti', 'Berkas', 'Cadangan', 'Harga', 'AsetKelola', 'Zakat', 'Piutang'].forEach(m => vm.runInContext(fs.readFileSync(path.join(root, 'gas', m + '.js'), 'utf8'), ctx, { filename: m + '.js' }));
   return { ctx, sheets, run: code => vm.runInContext(code, ctx) };

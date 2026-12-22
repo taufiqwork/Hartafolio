@@ -7,6 +7,7 @@
 
   /** Nama tampilan sebuah aset di pilihan: fisik bawaan = "Emas fisik", buatan sendiri = namanya, selain itu simbol (PAXG, BTC, GFI). */
   function label(a) { return a.sumber_harga === 'manual' ? a.nama : (a.bentuk === 'Fisik' ? a.nama + ' fisik' : a.simbol); }
+  function info(a) { return root.HF.asetInfo.dariAset(a, label(a)); }
   function aktif(r) { return r.aktif !== false && r.aktif !== 'tidak'; }
 
   /** state = hasil apiState (anggota, lokasi, aset, transaksi). now = { y, m, d, hh, mm }. */
@@ -32,10 +33,10 @@
       var h = last[a.aset_id], price = null; // harga IDR per satuan dari tab Harga (aset manual atau harga otomatis kelak); kosong = belum ada
       if (a.sumber_harga === 'tetap') price = 1; // Rupiah (kas): nilainya selalu 1
       else if (h && h.mata_uang === 'IDR') price = h.harga; else if (h && h.mata_uang === 'USD' && usdidr) price = h.harga * usdidr;
-      assets[label(a)] = { unit: a.satuan, cat: a.kelas, quote: a.mata_uang_harga && a.mata_uang_harga !== 'IDR' ? a.mata_uang_harga : undefined, price: price };
+      assets[label(a)] = { unit: a.satuan, cat: a.kelas, quote: a.mata_uang_harga && a.mata_uang_harga !== 'IDR' ? a.mata_uang_harga : undefined, price: price, nm: info(a).nm, f: info(a).f };
     });
     var kas = aset.filter(function (a) { return a.aset_id === 'AS-IDR'; })[0]; // Rupiah sebagai kas: Saldo awal, Masuk, Keluar, Pindah, dan alat bayar; bukan aset yang dibeli atau dijual
-    var cat = aset.map(function (a) { return [label(a), a.nama, a.kelas, a.satuan]; });
+    var cat = aset.map(function (a) { return [label(a), a.nama, a.kelas, a.satuan, info(a).nm, info(a).f]; }); // [4], [5] = nama lengkap dan sumber harga yang ditampilkan
     return { demo: false, members: members.map(function (m) { return m.nama; }), lokasi: lokasi.map(function (l) { return l.nama; }), held: held, bal: bal, assets: assets, rates: {},
       payCur: aset.filter(function (a) { return a.kelas === 'Mata uang' || a.simbol === 'USDT'; }).map(label), catalog: cat, now: now, ids: ids, kas: kas ? label(kas) : null,
       asetRows: state.aset || [], // semua baris Aset (termasuk yang disembunyikan): daftar populer di Tambah aset tidak menawarkan yang sudah ada

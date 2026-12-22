@@ -576,4 +576,11 @@ Setup (screens 00 and 01-2/3) is built with classes `su-*` at the end of `bundle
 - Catat › Tambah aset: chip jenis sama dengan Kelola aset: Semua, Crypto, Saham, Emas, Perak, Mata uang (sebelumnya Perak tidak ada). 35 board 05 · Catat disamakan.
 - Kode aset harus unik. Aset baru yang kodenya sudah dipakai aset lain (sumber harga berbeda, termasuk aset tersembunyi) diberi jenisnya di belakang: "SLV (Perak)", lalu "SLV (Perak 2)".
 - Hasil pencarian "sudah ada" dilihat dari sumber harga, bukan dari kode. Aset tersembunyi ikut muncul; memilihnya menampilkan aset itu lagi.
-- USULAN, menunggu Ticon (board 05.aj, 04.z, 04.aa): hasil pencarian tiga baris (kode; nama lengkap 13/20 ink; jenis, penerbit, dan sumber harga caption muted), pill abu "Tersembunyi" sebaris dengan pill emas, dan nama lengkap di bawah judul lembar Ubah.
+- **Baris pilihan aset: tiga baris, sama di semua daftar** (disetujui Ticon 22 Des 2026; Catat › Tambah aset dan Kelola aset › Tambah aset: katalog, populer, dipakai anggota lain, hasil pencarian). Komponen `.ct-sr`:
+  1. Kode, 15/22 semibold (`.ct-sr-n`).
+  2. Nama lengkap, 13/20 ink (`.ct-sr-nm`). Tidak ditampilkan bila sama dengan kode (BNB, XRP, reksa dana).
+  3. Jenis · bursa bila ada · sumber harga, caption muted. Contoh: "ETF BlackRock · bursa AS · harga Yahoo Finance", "Saham · BEI · harga Yahoo Finance", "Token emas · harga CoinGecko", "Token crypto · harga CoinGecko", "Crypto · harga CoinGecko", "Logam fisik · harga Gold-API", "Mata uang · kurs ExchangeRate-API", "Reksa dana · harga Cermati Invest". Di "Dipakai anggota lain" ditambah "· dipakai Yumna".
+  4. Pill, hanya bila ada (`.ct-sr-p`, jarak 4/8): emas "Bukan saham/ETF asli", lalu abu "Tersembunyi" (aset itu sudah ada dan sedang disembunyikan).
+  Peringkat pasar, gram per token, dan satuan tidak ditulis lagi di baris ini.
+- **Lembar Ubah aset:** di bawah judul ada nama lengkap, lalu jenis dan sumber harga (13/20 muted), untuk semua aset. Sumber ikut pilihan Otomatis/Manual ("harga manual").
+- Mengganti nama aset berharga otomatis hanya mengganti kode yang tampil; nama lengkapnya tetap.

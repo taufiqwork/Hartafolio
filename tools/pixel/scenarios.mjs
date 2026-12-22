@@ -27,7 +27,7 @@ export const catatScenarios = [
   CT('-2n-Pilih-Tanggal', 'pilih-tanggal', { patch: TOMBOL_40 }),
   // putaran B dan C
   CT('-2c-Pindah', 'pindah'), CT('-2e-Pindah-Anggota', 'pindah-anggota'), CT('-2f-Pindah-Anggota-Beda-Lokasi', 'pindah-anggota-lokasi'),
-  CT('-2d-Saldo-Awal', 'awal'), CT('-2g-Saldo-Awal-Lanjut', 'awal-lanjut'), CT('-2h-Cari-Aset', 'cari-aset'), CT('-3g-Cari-Token', 'cari-token'), CT('-3h-Cari-Chip-Lain', 'cari-lain'), CT('-2i-Lokasi-Baru', 'lokasi-baru'), CT('-2j-Aset-Manual', 'aset-manual'), CT('-2l-Ubah', 'ubah')
+  CT('-2d-Saldo-Awal', 'awal'), CT('-2g-Saldo-Awal-Lanjut', 'awal-lanjut'), CT('-2h-Cari-Aset', 'cari-aset'), CT('-3g-Cari-Token', 'cari-token'), CT('-3h-Cari-Chip-Lain', 'cari-lain'), CT('-3i-Nama-Lengkap', 'nama-lengkap'), CT('-2i-Lokasi-Baru', 'lokasi-baru'), CT('-2j-Aset-Manual', 'aset-manual'), CT('-2l-Ubah', 'ubah')
 ];
 
 // Animasi Catat: klik di board dan di aplikasi, bekukan pada T ms. Selektor berdasarkan teks tombol (sama di keduanya).
@@ -59,6 +59,8 @@ export const catatActions = [
   ACT('@x-cari-bri', '04-Catat-2h-Cari-Aset', 'cari-aset', SET('#cariA', 'bri')),
   ACT('@x-cari-filter-saham', '04-Catat-2h-Cari-Aset', 'cari-aset', KLIK('Saham')),
   ACT('@x-cari-pilih-eth', '04-Catat-2h-Cari-Aset', 'cari-aset', KLIKI('Ethereum')),
+  ACT('@x-cari-dipakai-anggota', '04-Catat-2h-Cari-Aset', 'cari-aset', KLIKT('Yumna')),
+  ACT('@x-cari-slv-saham', '04-Catat-3i-Nama-Lengkap', 'nama-lengkap', KLIKT('Saham')),
   ACT('@x-cari-keluarga', '04-Catat-2h-Cari-Aset', 'cari-aset', KLIKT('Mata uang')),
   ACT('@x-lokasi-jenis-terbuka', '04-Catat-2i-Lokasi-Baru', 'lokasi-baru', `document.querySelector('.hf-select-btn').click();await new Promise(r=>setTimeout(r,120));`),
   ACT('@x-manual-jenis-crypto', '04-Catat-2j-Aset-Manual', 'aset-manual', `document.querySelector('.hf-select-btn').click();await new Promise(r=>setTimeout(r,80));[...document.querySelectorAll('[role=option]')].find(b=>b.textContent.includes('Crypto')).click();await new Promise(r=>setTimeout(r,120));`),
@@ -121,7 +123,7 @@ export const kelola = [KE('', 'default'), KE('-2a-Ubah-Otomatis', 'ubah-otomatis
   KE('-2e-Tambah-Aset', 'tambah'), KE('-2f-Tambah-Manual', 'tambah-manual'), KE('-2g-Tanya-Saldo-Awal', 'tanya-saldo'), KE('-2h-Dari-Lainnya', 'dari-lainnya'), KE('-2i-Isi-Harga-Dari-Beranda', 'isi-harga-beranda'),
   KE('-2j-Hapus-Ditolak', 'hapus-ditolak'), KE('-2k-Hapus-Konfirmasi', 'hapus-konfirmasi'), KE('-2l-Sembunyikan', 'hapus-sembunyikan'), KE('-2m-Aset-Tersembunyi', 'tersembunyi'),
   KE('-2n-Ditampilkan-Lagi', 'ditampilkan'), KE('-2o-Tambah-Emas-Digital', 'tambah-digital'), KE('-2p-Saldo-Tersimpan', 'saldo-tersimpan'),
-  KE('-2q-Tambah-Teratas', 'tambah-teratas'), KE('-2r-Cari-Crypto', 'cari-crypto'), KE('-2s-Cari-Saham', 'cari-saham'), KE('-2t-Cari-Gagal', 'cari-gagal'), KE('-2u-Ubah-Jenis-Token', 'ubah-jenis'), KE('-2v-Mencari', 'cari-mencari'), KE('-2w-Cari-Token', 'cari-token'), KE('-2x-Cari-Chip-Lain', 'cari-lain')];
+  KE('-2q-Tambah-Teratas', 'tambah-teratas'), KE('-2r-Cari-Crypto', 'cari-crypto'), KE('-2s-Cari-Saham', 'cari-saham'), KE('-2t-Cari-Gagal', 'cari-gagal'), KE('-2u-Ubah-Jenis-Token', 'ubah-jenis'), KE('-2v-Mencari', 'cari-mencari'), KE('-2w-Cari-Token', 'cari-token'), KE('-2x-Cari-Chip-Lain', 'cari-lain'), KE('-2y-Nama-Lengkap', 'nama-lengkap'), KE('-2z-Ubah-Nama-Lengkap', 'ubah-nama')];
 /** Lembar sudah terbuka dan klik hanya mengganti isinya: animasi buka lembar yang sudah selesai tidak diputar ulang (lihat run.mjs). */
 const lanjut = (s) => Object.assign(s, { frames: Object.assign(s.frames, { lanjut: true }) });
 const KEF = (id, act, at, mulai, board) => ({ id: '14-Aset@' + id, board: board || '14-Aset', query: 'demo=' + (mulai || 'default'), hash: '#/kelola', frames: { act, at } });
