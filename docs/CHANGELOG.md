@@ -684,3 +684,13 @@
 - **Garansi bug** dihitung mulai 22 Des 2026 (keputusan Ticon), berakhir 21 Jan 2027.
 - **Template induk** dipindah ke pustaka versi 9 lewat `npm run template` (21 Des); Ticon mengecek versinya di editor. Klien berhasil memperbarui salinannya (laporan Ticon).
 - **STATUS.md ditulis ulang**: isinya berhenti di 30 Nov dan masih menyebut hal yang sudah selesai atau ditutup sebagai terbuka. Akibatnya Claude salah melaporkan "Ganti sheet / Keluar / Terputus" dan teks Pengingat sebagai belum diputuskan, padahal keduanya selesai 1 Des. `CLAUDE.md`, `BUILD_PLAN.md`, dan `rilis/README.md` ikut disamakan. Tidak ada kode aplikasi yang berubah.
+
+## 22 Des 2026 · Aset dengan kode sama (laporan klien: SLV)
+- **Masalah:** klien mencatat token crypto "SLV" (tiruan iShares Silver Trust), lalu tidak bisa menambah SLV asli: ditolak "Sudah ada aset bernama", SLV lama tidak bisa dihapus karena punya riwayat, dan menyembunyikannya tidak membebaskan kodenya. Di Catat, SLV asli malah hilang dari hasil pencarian. Chip Perak juga tidak ada di Catat (tertinggal saat ETF dipindah ke Emas/Perak 10 Des; board 05 · Catat pun belum memuatnya).
+- **Kode sama boleh, sumber sama tetap ditolak.** `HF.populer.kodeBeda` memberi kode pembeda ("SLV (Perak)") karena Catat, Riwayat, dan impor mengenali aset dari kodenya. Dipakai `apiAsetCariTambah` dan `apiAsetKatalogTambah`. Harga tetap diambil lewat `kode_sumber`, jadi tidak terpengaruh.
+- **Catat dan Kelola aset:** "sudah ada" dilihat dari sumber harga (`HF.populer.sudah`), bukan kode. Aset tersembunyi muncul lagi di pencarian; memilihnya menghidupkan baris lama, bukan membuat ganda.
+- **Chip Perak** di Catat › Tambah aset, juga di kotak "ditemukan di". 35 board 05 · Catat diperbarui (lokal dan artifact).
+- **Ikut diperbaiki:** Ubah tanpa mengganti nama tidak lagi menimpa nama lengkap dengan kode ("Kinesis Gold" menjadi "KAU"). Aset manual tidak bisa memakai kode yang sudah dipakai aset lain (dua aset berkode sama membuat transaksi bisa tercatat ke aset yang salah).
+- **Usulan (belum di kode):** board 05.aj, 04.z, 04.aa berisi nama lengkap tiga baris dan tanda "Tersembunyi", menunggu persetujuan Ticon.
+- Alat: `PIXEL_BAGIAN=1/4 npm run pixel` menjalankan satu bagian; empat bagian bisa jalan bersamaan.
+- Bukti: `npm test` 209 lulus (3 uji baru). Piksel 336/337; yang gagal tetap 12-Anggota@ke-hapus@120ms (diketahui, dibiarkan). Alur klien dijalankan di aplikasi (data tiruan) untuk SLV lama aktif dan tersembunyi: SLV asli ditemukan lewat chip Perak dan tersimpan sebagai "SLV (Perak)". BELUM TERVERIFIKASI di Google sungguhan. Belum dirilis ke keluarga (masih versi 9).

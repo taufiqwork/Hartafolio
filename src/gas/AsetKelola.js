@@ -93,9 +93,10 @@ function apiAsetKatalogTambah(id) {
   var hasil = Master_dalamKunci_(function () {
     var c = HF.catalog.katalog().filter(function (x) { return x.aset_id === id; })[0];
     if (!c) throw new Error('Aset tidak ada di katalog.');
-    var ada = Repo_read_('Aset').filter(function (x) { return x.aset_id === id; })[0];
+    var semua = Repo_read_('Aset'), ada = semua.filter(function (x) { return x.aset_id === id; })[0];
     if (ada && ada.status === 'aktif') throw new Error(c.simbol + ' sudah ada di daftar.');
     if (ada) { Repo_update_('Aset', id, { status: 'aktif', kunci_manual: false }); return AsetKelola_cari_(id); }
+    c.simbol = HF.populer.kodeBeda(c, semua);
     c.dibuat_pada = Master_now_();
     Repo_append_('Aset', [c]);
     return c;
@@ -121,32 +122,32 @@ function apiAsetCari(tipe, q) {
     if (hasil === null) throw new Error('Pencarian belum tersambung ke sumber harga.');
     if (cache) try { cache.put(kc, JSON.stringify(hasil), 21600); } catch (e) { /* cache penuh: lewati */ }
   }
-  var ada = HF.populer.fromAset(Repo_read_('Aset'));
-  return hasil.filter(function (i) { var p = i.key.split(':'); return !(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); });
+  var ada = HF.populer.fromAset(Repo_read_('Aset'), true);
+  return hasil.filter(function (i) { return !HF.populer.sudah(ada, i.key); });
 }
 
 /**
  * Tambah aset dari daftar populer atau hasil pencarian (pilih = { key, n, f }). Baris lama dengan sumber yang sama (disembunyikan atau dihapus)
- * dihidupkan lagi, bukan dibuat ganda. Aset baru ditambahkan hanya bila hargamu bisa diambil dari sumbernya sekarang; kalau tidak, ditolak.
+ * dihidupkan lagi, bukan dibuat ganda. Kode yang sama dari sumber lain boleh; aset baru diberi kode pembeda (HF.populer.kodeBeda). Aset baru ditambahkan hanya bila hargamu bisa diambil dari sumbernya sekarang; kalau tidak, ditolak.
  */
 function apiAsetCariTambah(pilih) {
   var P = HF.populer, kunciBaru = String(pilih && pilih.key || '');
   var semua = Repo_read_('Aset'), ada = semua.filter(function (x) { return kunciBaru && P.kunci(x) === kunciBaru; })[0];
   if (ada && ada.status === 'aktif') throw new Error(ada.simbol + ' sudah ada di daftar.');
   if (ada) {
-    var hasilLama = Master_dalamKunci_(function () { Repo_update_('Aset', ada.aset_id, { status: 'aktif', kunci_manual: false }); return AsetKelola_cari_(ada.aset_id); });
+    var hasilLama = Master_dalamKunci_(function () { Repo_update_('Aset', ada.aset_id, { status: 'aktif', kunci_manual: false, simbol: P.kodeBeda(ada, semua) }); return AsetKelola_cari_(ada.aset_id); });
     AsetKelola_segarkanHarga_();
     return hasilLama;
   }
   var baris = P.jadiAset(pilih);
   if (!baris) throw new Error('Aset tidak dikenal.');
-  if (semua.some(function (x) { return x.status !== 'dihapus' && (Master_sama_(x.simbol, baris.simbol) || Master_sama_(x.nama, baris.nama)); })) throw new Error('Sudah ada aset bernama "' + baris.nama + '".');
   var kat = HF.catalog.katalog().filter(function (c) { return P.kunci(c) === kunciBaru; })[0]; // mis. BNB: memakai id katalognya
   var id = kat ? kat.aset_id : HF.schema.nextId('AS', semua.map(function (x) { return x.aset_id; }));
   baris.aset_id = id;
   var coba = Harga_hitung_([baris], Repo_prices_().terakhir), ok = coba.semua.filter(function (r) { return r.aset_id === id && r.status === 'ok'; });
   if (!ok.length) throw new Error('Harga ' + baris.simbol + ' belum bisa diambil dari sumbernya, jadi belum ditambahkan. Coba lagi nanti.');
   return Master_dalamKunci_(function () {
+    baris.simbol = P.kodeBeda(baris, Repo_read_('Aset'));
     baris.dibuat_pada = Master_now_();
     Repo_append_('Aset', [baris]);
     Repo_append_('Harga', ok);

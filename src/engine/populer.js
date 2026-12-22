@@ -83,11 +83,12 @@
 
   /**
    * Sudah ada di daftar keluarga (bukan dihapus)? ada = { coingecko:{id:1}, saham:{ticker:1}, kurs:{kode:1}, logam:{kode:1} } dari fromAset.
+   * cari = true (hasil pencarian): aset tersembunyi dianggap belum ada, supaya bisa ditemukan; memilihnya menampilkan aset itu lagi.
    */
-  function fromAset(aset) {
+  function fromAset(aset, cari) {
     var o = { coingecko: {}, saham: {}, kurs: {}, logam: {}, reksa: {} };
     (aset || []).forEach(function (a) {
-      if (a.status === 'dihapus') return;
+      if (a.status === 'dihapus' || (cari && a.status === 'tersembunyi')) return;
       if (a.sumber_harga === 'coingecko') o.coingecko[a.kode_sumber] = 1;
       else if (a.sumber_harga === 'saham') o.saham[String(a.kode_sumber) + (a.mata_uang_harga === 'IDR' ? '.JK' : '')] = 1;
       else if (a.sumber_harga === 'kurs' || a.sumber_harga === 'tetap') o.kurs[a.kode_sumber || a.simbol] = 1;
@@ -104,6 +105,17 @@
     if (a.sumber_harga === 'logam') return 'logam:' + a.kode_sumber;
     if (a.sumber_harga === 'reksa') return 'reksa:' + a.kode_sumber;
     return '';
+  }
+  function label(a) { return a.sumber_harga === 'manual' ? a.nama : (a.bentuk === 'Fisik' ? a.nama + ' fisik' : a.simbol); }
+  /**
+   * Kode pembeda bila aset lain (sumber berbeda) sudah memakai kode yang sama: "SLV (Perak)", lalu "SLV (Perak 2)". Kode harus unik karena
+   * Catat, Riwayat, dan impor mengenali aset dari kodenya. Aset tersembunyi ikut dihitung (bisa ditampilkan lagi kapan saja).
+   */
+  function kodeBeda(baris, aset) {
+    var low = function (x) { return String(x || '').trim().toLowerCase(); }, pakai = {};
+    (aset || []).forEach(function (x) { if (x.status !== 'dihapus' && x.aset_id !== baris.aset_id) [label(x), x.simbol, x.nama].forEach(function (n) { pakai[low(n)] = 1; }); });
+    if (!pakai[low(baris.simbol)]) return baris.simbol;
+    for (var i = 1; ; i++) { var k = baris.simbol + ' (' + baris.kelas + (i > 1 ? ' ' + i : '') + ')'; if (!pakai[low(k)]) return k; }
   }
   function sudah(ada, key) { var p = key.split(':'); return !!(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); }
 
@@ -143,7 +155,7 @@
 
   /** Cari di daftar tetap (saham, mata uang, logam) menurut kode atau nama. */
   function cariTetap(q, kelas, aset) {
-    var s = String(q || '').trim().toLowerCase(), ada = fromAset(aset), out = [];
+    var s = String(q || '').trim().toLowerCase(), ada = fromAset(aset, true), out = [];
     if (!s) return out;
     function cocok(a, b) { return (a + ' ' + b).toLowerCase().indexOf(s) >= 0; }
     if (!kelas || kelas === 'Semua' || kelas === 'Saham') SAHAM.forEach(function (x) { if (cocok(x[0], x[1])) out.push(itemSaham(x[0], x[1], x[2])); });
@@ -215,7 +227,7 @@
     return null;
   }
 
-  var api = { TIRUAN: TIRUAN, urutTiruan: urutTiruan, lainChip: lainChip, TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, ETF_LOGAM: ETF_LOGAM, REKSA: REKSA, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, daftar: daftar,
+  var api = { TIRUAN: TIRUAN, urutTiruan: urutTiruan, lainChip: lainChip, TANGGAL: TANGGAL, CRYPTO: CRYPTO, TOKEN_LOGAM: TOKEN_LOGAM, ETF_LOGAM: ETF_LOGAM, REKSA: REKSA, SAHAM: SAHAM, MATA_UANG: MATA_UANG, LOGAM: LOGAM, KELAS_CHIP: KELAS_CHIP, URL: URL, parse: parse, fromAset: fromAset, sudah: sudah, kodeBeda: kodeBeda, daftar: daftar,
     cariTetap: cariTetap, cryptoPopuler: cryptoPopuler, jadiAset: jadiAset, kunci: kunci };
   root.HF = root.HF || {};
   root.HF.populer = api;

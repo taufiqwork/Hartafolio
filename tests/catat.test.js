@@ -268,3 +268,19 @@ test('Aset yang dipakai anggota lain tidak muncul lagi di katalog harga otomatis
   assert.ok(f.length > 0, 'ada aset milik anggota lain');
   f.forEach((n) => assert.ok(!v.kat.some((k) => k[0] === n), n + ' dobel di katalog'));
 });
+
+test('Tambah aset di Catat: chip Perak ada; SLV asli (Perak) tetap muncul walau token SLV sudah dipakai atau tersembunyi; dipilih = kode pembeda', () => {
+  const c = load(['engine/schema.js', 'engine/catalog.js', 'engine/ledger.js', 'engine/queue.js', 'engine/angka.js', 'engine/populer.js', 'engine/catat.js', 'engine/catat-ctx.js']);
+  const P = c.HF.populer, tok = Object.assign(P.jadiAset({ key: 'coingecko:slv-robinhood', n: 'SLV', f: 'iShares Silver Trust • Robinhood Token' }), { aset_id: 'AS-101' });
+  const hasil = [{ key: 'coingecko:slv-robinhood', n: 'SLV', f: 'x', c: 'Crypto', w: P.TIRUAN }, { key: 'coingecko:slv-dinari', n: 'SLV', f: 'x', c: 'Crypto', w: P.TIRUAN }];
+  const trx = [{ trx_id: 'TX-1', tanggal: '2026-11-20', jenis: 'Saldo awal', anggota_id: 'PM-001', aset_id: 'AS-101', lokasi_id: 'LK-001', jumlah: 10, status: 'aktif' }];
+  const lihat = (aset, t, cat) => { const s = JSON.parse(JSON.stringify(STATE)); s.aset = c.HF.catalog.all().concat(aset); s.transaksi = t;
+    return c.HF.catat.view({ sq: 'slv', cat, nHasil: hasil }, c.HF.catatCtx.fromState(s, { y: 2026, m: 11, d: 25, hh: 9, mm: 5 }), { mulai: 'beli' }); };
+  const kunci = (v) => JSON.parse(JSON.stringify(v.net.map((i) => i.key)));
+  assert.deepEqual(JSON.parse(JSON.stringify(lihat([], [], 'Semua').catChips)), ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang']);
+  assert.deepEqual(JSON.parse(JSON.stringify(lihat([], [], 'Saham').lain.chips)), [{ l: 'Crypto', n: 2 }, { l: 'Perak', n: 1 }]);
+  assert.deepEqual(kunci(lihat([], [], 'Perak')), ['saham:SLV']);
+  assert.deepEqual(kunci(lihat([tok], trx, 'Semua')), ['saham:SLV', 'coingecko:slv-dinari']); // token yang dipakai tidak ditawarkan lagi, ETF asli tetap ada
+  assert.deepEqual(kunci(lihat([Object.assign({}, tok, { status: 'tersembunyi' })], [], 'Semua')), ['saham:SLV', 'coingecko:slv-robinhood', 'coingecko:slv-dinari']); // yang tersembunyi bisa ditemukan lagi
+  assert.equal(P.kodeBeda(P.jadiAset({ key: 'saham:SLV', n: 'SLV', f: 'x' }), [tok]), 'SLV (Perak)');
+});

@@ -8,9 +8,11 @@ import path from 'node:path';
 import { scenarios as dasar, lebar } from './scenarios.mjs';
 // Skenario lebar (tablet/desktop) hanya dijalankan bila disebut namanya atau PIXEL_LEBAR=1: layar lebar dibangun bertahap.
 const scenarios = dasar.concat(process.argv.length > 2 || process.env.PIXEL_LEBAR ? lebar : []);
+// PIXEL_BAGIAN=2/4: hanya bagian ke-2 dari 4 (tiap bagian punya folder, profil, dan port Chrome sendiri, jadi keempatnya bisa jalan bersamaan).
+const [BAG, DARI] = (process.env.PIXEL_BAGIAN || '1/1').split('/').map(Number), SUF = DARI > 1 ? '-' + BAG : '', PORT = 9332 + BAG;
 
 const root = path.resolve(import.meta.dirname, '../..');
-const OUT = path.join(root, '.pixel/out'), FARM = path.join(root, '.pixel/farm'), PROFILE = path.join(root, '.pixel/profile');
+const OUT = path.join(root, '.pixel/out'), FARM = path.join(root, '.pixel/farm' + SUF), PROFILE = path.join(root, '.pixel/profile' + SUF);
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const MAX_RASIO = Number(process.env.PIXEL_MAX || 0.003); // 0,3% piksel beda = batas lulus
 
@@ -37,12 +39,12 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
-const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9333', `--user-data-dir=${PROFILE}`, '--no-first-run', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + PORT, `--user-data-dir=${PROFILE}`, '--no-first-run', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-for (let i = 0; i < 50; i++) { try { await fetch('http://127.0.0.1:9333/json/version'); break; } catch { await sleep(200); } }
+for (let i = 0; i < 50; i++) { try { await fetch(`http://127.0.0.1:${PORT}/json/version`); break; } catch { await sleep(200); } }
 
 async function newPage(W = 390, H = 844) {
-  const t = await (await fetch('http://127.0.0.1:9333/json/new?about:blank', { method: 'PUT' })).json();
+  const t = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json();
   const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
   let id = 0; const pend = new Map();
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); } };
@@ -57,7 +59,7 @@ async function newPage(W = 390, H = 844) {
     return r.result.value;
   };
   const go = async (url) => { await send('Page.navigate', { url }); for (let i = 0; i < 60; i++) { if ((await ev('document.readyState')) === 'complete') break; await sleep(100); } };
-  const close = async () => { ws.close(); await fetch(`http://127.0.0.1:9333/json/close/${t.id}`).catch(() => {}); };
+  const close = async () => { ws.close(); await fetch(`http://127.0.0.1:${PORT}/json/close/${t.id}`).catch(() => {}); };
   return { send, ev, go, close };
 }
 
@@ -78,7 +80,7 @@ const open=async()=>{q('[data-act=sel]').click();await sleep(60)};
 const orig=HF.api.call;`;
 
 const want = process.argv.slice(2);
-const list = want.length ? scenarios.filter((s) => want.includes(s.id)) : scenarios;
+const list = (want.length ? scenarios.filter((s) => want.includes(s.id)) : scenarios).filter((s, i) => i % DARI === BAG - 1);
 const statis = list.filter((s) => !s.frames);
 let gagal = 0; const rows = [];
 for (const sc of statis) {
@@ -127,7 +129,7 @@ for (const sc of list.filter((x) => x.frames)) {
     console.log(`${ok ? 'LULUS ' : 'GAGAL '} ${id.padEnd(34)} ${out.error ? out.error : (out.rasio * 100).toFixed(3) + '% beda (' + out.beda_px + ' px)' + (out.wilayah && out.wilayah[0] && !ok ? '  terbesar: x' + out.wilayah[0].x + ' y' + out.wilayah[0].y + ' ' + out.wilayah[0].w + 'x' + out.wilayah[0].h : '')}`);
   }
 }
-fs.writeFileSync(path.join(root, '.pixel/ringkasan.json'), JSON.stringify(rows, null, 1));
+fs.writeFileSync(path.join(root, '.pixel/ringkasan' + SUF + '.json'), JSON.stringify(rows, null, 1));
 chrome.kill(); server.close();
 console.log(`\n${list.length - gagal}/${list.length} lulus (batas ${(MAX_RASIO * 100).toFixed(1)}% piksel beda). Gambar: .pixel/out/`);
 process.exit(gagal ? 1 : 0);

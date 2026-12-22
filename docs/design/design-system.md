@@ -571,3 +571,9 @@ Setup (screens 00 and 01-2/3) is built with classes `su-*` at the end of `bundle
 - Menu Lokasi di Aset: hanya nama lokasi, tanpa nominal Rupiah. Total dolar di keadaan kosong disembunyikan.
 - Catat › Tambah aset: board lokal 04-Catat-3g-Cari-Token (pill "Bukan saham/ETF asli") dan 04-Catat-3h-Cari-Chip-Lain (kotak "juga ditemukan di"), belum ada di artifact online.
 - Reksa dana dengan NAB harian (Majoris) tampil sebagai baris biasa di Tambah aset, kelas "Reksa dana", tanpa chip sendiri.
+
+## Update 22 Des 2026
+- Catat › Tambah aset: chip jenis sama dengan Kelola aset: Semua, Crypto, Saham, Emas, Perak, Mata uang (sebelumnya Perak tidak ada). 35 board 05 · Catat disamakan.
+- Kode aset harus unik. Aset baru yang kodenya sudah dipakai aset lain (sumber harga berbeda, termasuk aset tersembunyi) diberi jenisnya di belakang: "SLV (Perak)", lalu "SLV (Perak 2)".
+- Hasil pencarian "sudah ada" dilihat dari sumber harga, bukan dari kode. Aset tersembunyi ikut muncul; memilihnya menampilkan aset itu lagi.
+- USULAN, menunggu Ticon (board 05.aj, 04.z, 04.aa): hasil pencarian tiga baris (kode; nama lengkap 13/20 ink; jenis, penerbit, dan sumber harga caption muted), pill abu "Tersembunyi" sebaris dengan pill emas, dan nama lengkap di bawah judul lembar Ubah.
