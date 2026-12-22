@@ -5,7 +5,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 ## Ringkas
 - **Aplikasi HP selesai dan dipakai klien.** Rilis 11 (22 Des 2026): 22 ETF emas/perak fisik (15 bursa AS, 7 BEI) masuk Emas/Perak dan dihitung zakat; hasil pencarian tidak lagi memakai baris buatan versi lama; baris dari daftar tetap bisa dipilih di Catat. Klien masih perlu memperbarui salinannya ke versi 11.
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
-- **Menunggu Ticon:** pindahkan template induk ke versi 11 (`npm run template`), kirim pesan pembaruan dan pesan cek SLV lama ke klien. Tampilan tiga baris sudah dicek Ticon di web app uji (22 Des).
+- **Menunggu Ticon:** kirim pesan pembaruan dan pesan cek SLV lama ke klien. Tampilan tiga baris sudah dicek Ticon di web app uji (22 Des).
 - **SLV lama klien (token):** saldonya dibuat nol lewat transaksi Jual lalu disembunyikan; menurut Ticon tidak akan dikembalikan. Yang masih perlu ditanyakan ke klien: hasil Jual itu masuk ke aset tercatat (mis. USDT atau Rupiah) atau "luar". Bila masuk ke aset tercatat padahal bukan penjualan sungguhan, saldo aset itu terlalu besar.
 - **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
@@ -16,7 +16,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 |---|---|
 | Pustaka HartafolioInti | Versi 11 |
 | Web app Hartafolio Rilis | Menjawab versi 11 (diperiksa 22 Des) |
-| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 10; belum dipindah ke 11 |
+| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 11 (dijalankan Ticon 22 Des) |
 | Proyek uji "Hartafolio Uji" | Web app @102. Memakai pustaka mode pengembangan (HEAD), jadi selalu menjalankan kode terbaru; ini BUKAN perilaku salinan keluarga |
 | Skema Sheet | Versi 3 |
 

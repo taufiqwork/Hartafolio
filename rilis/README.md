@@ -13,7 +13,7 @@ Dibangun 1 Des 2026 (keputusan Ticon: library + langkah terpandu).
 ## Merilis versi baru
 1. Uji di proyek uji: `npm run push`, buka aplikasi uji.
 2. `npm run rilis -- "Catatan singkat 1" "Catatan singkat 2"`. Catatan tampil di layar Pembaruan aplikasi tiap keluarga ("Yang baru di versi N"); tulis dalam bahasa keluarga, bukan bahasa teknis.
-3. Template induk (Sheet "Hartafolio" yang disalin keluarga baru): `npm run template -- <ID Skrip>`. ID Skrip ada di editor skrip Sheet itu › Setelan proyek. Memasang salinan tipis dengan pustaka versi N (terakhir dijalankan 22 Des 2026, versi 10).
+3. Template induk (Sheet "Hartafolio" yang disalin keluarga baru): `npm run template -- <ID Skrip>`. ID Skrip ada di editor skrip Sheet itu › Setelan proyek. Memasang salinan tipis dengan pustaka versi N (terakhir dijalankan 22 Des 2026, versi 11).
 4. Commit `rilis/pustaka.json` dan `rilis/info/RilisData.js`.
 
 ## Sekali saja sebelum keluarga pertama memakai
