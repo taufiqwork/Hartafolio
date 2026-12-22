@@ -5,7 +5,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 ## Ringkas
 - **Aplikasi HP selesai dan dipakai klien.** Rilis 10 (22 Des 2026): perbaikan aset berkode sama (SLV), nama lengkap dan sumber harga di semua daftar aset. Klien masih perlu memperbarui salinannya ke versi 10.
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
-- **Menunggu Ticon:** (1) lihat tampilan tiga baris di HP (belum terverifikasi di Google sungguhan), (2) pindahkan template induk ke versi 10 (perintah di `rilis/README.md` langkah 3).
+- **Menunggu Ticon:** lihat tampilan tiga baris di HP (belum terverifikasi di Google sungguhan).
 - **Ditunda Ticon 22 Des: pilihan desain grafik Beranda** (halaman "Pilihan Beranda" di artifact) dan **tata letak tablet dan PC** (belum dimulai; lihat di bawah).
 
 ## Yang terpasang
@@ -13,7 +13,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 |---|---|
 | Pustaka HartafolioInti | Versi 10 |
 | Web app Hartafolio Rilis | Menjawab versi 10 (diperiksa 22 Des) |
-| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 9; BELUM dipindah ke versi 10 |
+| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 10 (dijalankan Ticon 22 Des) |
 | Proyek uji "Hartafolio Uji" | Web app @102. Memakai pustaka mode pengembangan (HEAD), jadi selalu menjalankan kode terbaru; ini BUKAN perilaku salinan keluarga |
 | Skema Sheet | Versi 3 |
 
