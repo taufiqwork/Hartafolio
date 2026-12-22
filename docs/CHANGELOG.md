@@ -716,4 +716,4 @@
 - **Ikut diperbaiki:** di Catat, baris yang hanya berasal dari daftar tetap tampil tetapi tidak bereaksi saat diketuk (`pickNet`). Harga terkini tidak menulis "per oz" untuk ETF per lembar (YSAG).
 - Skema Sheet, `zakat.js`, dan board tidak berubah.
 - Bukti: `npm test` 218 lulus (5 uji baru). Piksel semua layar 341/342 (tetap 12-Anggota@ke-hapus@120ms); 140 skenario Catat, Kelola aset, Harga terkini diulang pada kode akhir: 140/140. Harga 22 ETF berhasil diambil dari Yahoo. Alur di aplikasi (data tiruan): cari "xmes", pilih, tersimpan Emas, lot, 0,03 g. BELUM TERVERIFIKASI di Google sungguhan.
-- **Rilis 11 (22 Des 2026):** dirilis setelah Ticon mengecek tiga baris di web app uji. Pustaka HartafolioInti versi 11; web app Hartafolio Rilis menjawab versi 11. Template induk belum dipindah.
+- **Rilis 11 (22 Des 2026):** dirilis setelah Ticon mengecek tiga baris di web app uji. Pustaka HartafolioInti versi 11; web app Hartafolio Rilis menjawab versi 11. Template induk dipindah ke versi 11 oleh Ticon lewat `npm run template`.
