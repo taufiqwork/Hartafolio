@@ -375,7 +375,7 @@ class Component extends DCLogic {
     const netRows = netAllB.filter(i => okc(i.c)).map(i => ({ n: i.n, f: i.f, c: i.c, hasW: !!i.w, w: i.w || '', on: () => {} }));
     const lainCnt = {}; netAllB.forEach(i => { if (i.c !== cat) lainCnt[i.c] = (lainCnt[i.c] || 0) + 1; });
     const lainHere = netAllB.some(i => i.c === cat);
-    const lainL = ['Semua', 'Crypto', 'Saham', 'Emas', 'Mata uang'].filter(l => lainCnt[l]);
+    const lainL = ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'].filter(l => lainCnt[l]);
     const lainProps = { hasNet: netRows.length > 0, netRows, hasLain: cat !== 'Semua' && lainL.length > 0, lainT: (lainHere ? '' : 'Tidak ada di ' + cat + '. ') + '\u201c' + sq.trim() + '\u201d ' + (lainHere ? 'juga ' : '') + 'ditemukan di', lainChips: lainL.map(l => ({ l: l + ' \u00b7 ' + lainCnt[l], on: () => this.setState({ cat: l }) })) };
     const lokOK = ln.trim() && jt;
     const am = mulai === 'aset-manual';
@@ -487,7 +487,7 @@ class Component extends DCLogic {
       sq, onSq: e => this.setState({ sq: e.target.value }),
       katalog: kat.map(c => ({ n: c[0], f: c[1], c: c[2], on: () => this.setState({ ext: [...ext, c], fA: c[0], fL: null, qv: undefined, sheet: null, sq: '', cat: 'Semua' }) })),
       hasKat: kat.length > 0, hasFam: fam.length > 0, fam, ...lainProps,
-      catChips: ['Semua', 'Crypto', 'Saham', 'Emas', 'Mata uang'].map(l => pill(l, cat === l, () => this.setState({ cat: l }))),
+      catChips: ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'].map(l => pill(l, cat === l, () => this.setState({ cat: l }))),
       manualHint: sq.trim() ? ' "' + sq.trim() + '"' : '',
       addManual: () => this.setState({ sheet: 'manual', mn: sq.trim() }),
       mn, onMn: e => this.setState({ mn: e.target.value }), mu, mp, onMp: e => this.setState({ mp: e.target.value }),

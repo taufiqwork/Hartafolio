@@ -5,7 +5,8 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 ## Ringkas
 - **Aplikasi HP selesai dan dipakai klien.** Rilis 9 (21 Des 2026). Ticon mengecek web app uji @102 di HP, dan klien berhasil memperbarui salinannya (dilaporkan Ticon 22 Des).
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
-- **Pekerjaan berikutnya: tata letak tablet dan PC** (diminta Ticon 22 Des 2026). Belum dimulai; lihat di bawah.
+- **Sedang berjalan: perbaikan garansi aset berkode sama (SLV), untuk rilis 10.** Kode selesai 22 Des, belum dirilis. Menunggu Ticon: (1) cek di aplikasi uji, (2) setuju atau tidak dengan usulan nama lengkap tiga baris (board 05.aj, 04.z, 04.aa).
+- **Ditunda Ticon 22 Des: pilihan desain grafik Beranda** (halaman "Pilihan Beranda" di artifact) dan **tata letak tablet dan PC** (belum dimulai; lihat di bawah).
 
 ## Yang terpasang
 | Bagian | Keadaan |
@@ -23,7 +24,7 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 - Import: Gabungkan / Tambah anggota dan lokasi, Dilewati, Gagal simpan, konfirmasi keluar, Urungkan (1 Des).
 - Harga otomatis, ETF emas/perak dengan gram otomatis, reksa dana Majoris, cadangan mingguan, antrean offline.
 - Serah terima: template induk, panduan (`docs/PANDUAN_KLIEN.md` dan artifact), video (`docs/handoff/hartafolio-handoff.mp4`).
-- Uji: `npm test` 206 lulus (21 Des). Piksel semua layar HP 336/337 lulus (21 Des).
+- Uji: `npm test` 209 lulus (22 Des). Piksel semua layar HP 336/337 lulus (22 Des).
 
 ## Sedang diminta: tablet dan PC
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).

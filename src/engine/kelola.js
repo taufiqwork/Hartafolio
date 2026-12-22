@@ -142,7 +142,7 @@
     var seen = {};
     function uniq(items) { return items.filter(function (i) { var k = i.key || i.id; if (seen[k]) return false; seen[k] = 1; return true; }); }
     if (q) {
-      var ada = d.aset ? P.fromAset(d.aset) : {}, baru = function (i) { var p = i.key.split(':'); return !(ada[p[0]] && ada[p[0]][p.slice(1).join(':')]); };
+      var ada = d.aset ? P.fromAset(d.aset, true) : {}, baru = function (i) { return !P.sudah(ada, i.key); };
       var semua = {}, all = (ui.hasil || []).concat(P.cariTetap(q, 'Semua', d.aset || [])).filter(function (i) { if (!baru(i) || semua[i.key]) return false; semua[i.key] = 1; return true; }); // hasil jaringan (dengan peringkat) menang atas daftar tetap yang sama
       var items = uniq(P.urutTiruan(all.filter(function (i) { return kelas === 'Semua' || i.c === kelas; }))); // token saham tiruan di bawah
       lain = ui.mencari ? null : P.lainChip(q, kelas, all);
@@ -168,6 +168,7 @@
   /** Nama baru dari isian: aset fisik menyimpan nama tanpa akhiran " fisik" (daftar menambahkannya sendiri). */
   function namaSimpan(r, isi) {
     var n = String(isi || '').replace(/\s+/g, ' ').trim();
+    if (r.id && n === r.a && r.a !== r.nama) return r.nama; // isian tidak diubah: nama lengkap ("iShares Silver Trust") tidak tertimpa kodenya ("SLV")
     return r.id && /fisik$/i.test(r.a) && r.a !== r.nama ? n.replace(/\s+fisik$/i, '') : n;
   }
 

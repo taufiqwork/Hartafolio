@@ -182,7 +182,7 @@
         }).then(function (x) {
           seqCari++; if (!elRef) return; var d = x[1], r = d && d.A.filter(function (y) { return y.id === (x[0] && x[0].aset_id); })[0];
           if (d) M.data = d;
-          ui = Object.assign({}, ui, { sheet: 'saldo', q: '', pk: 'Semua', hasil: [], cariGagal: false, busy: '', toast: '', added: { n: pilih.n, harga: 'Otomatis · ' + (r && r.b ? r.b + ' ' + r.per : 'harga menyusul'), c: pilih.c } });
+          ui = Object.assign({}, ui, { sheet: 'saldo', q: '', pk: 'Semua', hasil: [], cariGagal: false, busy: '', toast: '', added: { n: (r && r.a) || pilih.n, harga: 'Otomatis · ' + (r && r.b ? r.b + ' ' + r.per : 'harga menyusul'), c: pilih.c } });
           paint();
         }).catch(function (e) { ui.busy = ''; say((e && e.message) || 'Tidak tersimpan. Coba lagi.'); if (elRef) paint(); });
         return;

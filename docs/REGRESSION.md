@@ -133,6 +133,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Tanpa `?demo`: Ubah ke Manual lalu Simpan menaruh baris Harga berstatus manual dan mengunci aset; Ubah kembali ke Otomatis mematikan kunci.
 - [ ] Aset yang dimiliki tidak bisa dihapus atau disembunyikan; yang terjual habis hanya bisa disembunyikan; yang tidak punya riwayat bisa dihapus. Hapus tidak menghilangkan baris di Sheet.
 - [ ] Tampilkan lagi memunculkan aset di daftar, Catat, dan Aset. Tambah dari katalog dua kali ditolak; menambah ulang aset yang dihapus tidak membuat baris ganda.
+- [ ] Kode sama dari sumber berbeda (token SLV dan ETF SLV): keduanya bisa ditambah, yang baru berkode "SLV (Perak)", juga saat yang lama tersembunyi; sumber yang sama tetap ditolak. Uji: `gas.test.js` "Kode sama dari sumber berbeda", `catat.test.js` "chip Perak".
 - [ ] Penolakan server mengembalikan daftar ke keadaan sebelumnya dengan pesan.
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: semua tulis ke Sheet dari layar ini.
 

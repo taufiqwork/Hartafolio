@@ -568,6 +568,40 @@ test('Tambah dari pencarian: token emas dikenali (Emas, gram, zakat), harga dice
   assert.throws(() => g.run(`apiAsetCariTambah({ key: 'bukan:dikenal', n: 'X', f: 'X' })`), /tidak dikenal/);
 });
 
+test('Kode sama dari sumber berbeda (SLV token dan SLV ETF): keduanya bisa ada, yang baru diberi kode pembeda, juga saat yang lama tersembunyi', () => {
+  const TOK = `{ key: 'coingecko:ishares-silver-trust-robinhood-tokenized-stock', n: 'SLV', f: 'iShares Silver Trust • Robinhood Token · peringkat 2195' }`, ASLI = `{ key: 'saham:SLV', n: 'SLV', f: 'iShares Silver Trust · ETF perak' }`;
+  const J = (u) => /llama/.test(u) ? JSON.stringify({ coins: { 'coingecko:ishares-silver-trust-robinhood-tokenized-stock': { price: 37.9 }, 'coingecko:slv-dinari': { price: 37.9 } } }) : /\/SLV/.test(u) ? JSON.stringify({ chart: { result: [{ meta: { currency: 'USD', regularMarketPrice: 37.9 } }] } }) : SEMUA(u);
+  const Y = JSON.stringify({ quotes: [{ symbol: 'SLV', longname: 'iShares Silver Trust', exchange: 'PCX', quoteType: 'ETF' }] });
+  for (const tersembunyi of [false, true]) {
+    const { g } = bootCari(J, () => Y), id = g.run(`apiAsetCariTambah(${TOK})`).aset_id;
+    if (tersembunyi) g.run(`apiAsetStatus('${id}', 'sembunyikan')`);
+    assert.deepEqual(JSON.parse(JSON.stringify(g.run(`apiAsetCari('saham', 'slv')`))).map((x) => x.key), ['saham:SLV']); // ETF asli tetap ditemukan
+    const b = JSON.parse(JSON.stringify(g.run(`apiAsetCariTambah(${ASLI})`)));
+    assert.deepEqual([b.simbol, b.nama, b.kelas, b.kode_sumber, b.kategori_zakat], ['SLV (Perak)', 'iShares Silver Trust', 'Perak', 'SLV', 'perak']);
+    assert.equal(ST(g).harga.terakhir[b.aset_id].harga, 37.9); // harga dari kode sumber, bukan kode pembeda
+    assert.equal(ST(g).aset.find((a) => a.aset_id === id).simbol, 'SLV'); // aset lama tidak disentuh
+    assert.throws(() => g.run(`apiAsetCariTambah(${ASLI})`), /sudah ada di daftar/); // sumber yang sama tetap ditolak
+    assert.equal(g.run(`apiAsetCariTambah({ key: 'coingecko:slv-dinari', n: 'SLV', f: 'iShares Silver Trust (Dinari Tokenized ETF)' })`).simbol, 'SLV (Crypto)');
+    if (tersembunyi) { // token yang sama dicari lagi: baris lama tampil lagi, bukan ganda
+      assert.equal(g.run(`apiAsetCariTambah(${TOK})`).aset_id, id);
+      assert.deepEqual([ST(g).aset.filter((a) => a.aset_id === id).length, ST(g).aset.find((a) => a.aset_id === id).status], [1, 'aktif']);
+    }
+    const lab = JSON.parse(g.run(`JSON.stringify(apiState().aset.filter(function (a) { return a.status === 'aktif'; }).map(HF.kelola.lab))`));
+    assert.equal(new Set(lab).size, lab.length); // kode unik: Catat, Riwayat, dan impor mengenali aset dari kodenya
+    assert.throws(() => g.run(`apiAsetTambah({ nama: 'slv (perak)', kelas: 'Crypto', satuan: 'koin' })`), /Sudah ada aset bernama/);
+  }
+});
+
+test('Aset yang dihapus lalu ditambah lagi saat kodenya sudah dipakai aset lain: diberi kode pembeda; Ubah tanpa ganti nama tidak menimpa nama lengkap', () => {
+  const { g } = bootCari(SEMUA);
+  const kau = g.run(`apiAsetCariTambah({ key: 'coingecko:kinesis-gold', n: 'KAU', f: 'Kinesis Gold' })`).aset_id;
+  g.run(`apiAsetUbah('${kau}', { nama: 'KAU', otomatis: true })`);
+  assert.deepEqual([ST(g).aset.find((a) => a.aset_id === kau).simbol, ST(g).aset.find((a) => a.aset_id === kau).nama], ['KAU', 'Kinesis Gold']);
+  g.run(`apiAsetStatus('${kau}', 'hapus')`);
+  g.run(`apiAsetTambah({ nama: 'KAU', kelas: 'Crypto', satuan: 'koin', harga: '1.000' })`);
+  assert.equal(g.run(`apiAsetCariTambah({ key: 'coingecko:kinesis-gold', n: 'KAU', f: 'Kinesis Gold' })`).simbol, 'KAU (Emas)');
+});
+
 test('Tambah mata uang: kurs Rupiah per unit dihitung dari kurs USD dan kurs mata uang itu; Dolar AS tetap satu kurs aplikasi', () => {
   const { g } = bootCari(SEMUA);
   const sgd = JSON.parse(JSON.stringify(g.run(`apiAsetCariTambah({ key: 'kurs:SGD', n: 'SGD', f: 'Dolar Singapura' })`)));

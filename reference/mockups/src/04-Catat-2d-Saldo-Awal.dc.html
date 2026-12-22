@@ -476,7 +476,7 @@ class Component extends DCLogic {
       sq, onSq: e => this.setState({ sq: e.target.value }),
       katalog: kat.map(c => ({ n: c[0], f: c[1], c: c[2], on: () => this.setState({ ext: [...ext, c], fA: c[0], fL: null, qv: undefined, sheet: null, sq: '', cat: 'Semua' }) })),
       hasKat: kat.length > 0, hasFam: fam.length > 0, fam,
-      catChips: ['Semua', 'Crypto', 'Saham', 'Emas', 'Mata uang'].map(l => pill(l, cat === l, () => this.setState({ cat: l }))),
+      catChips: ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'].map(l => pill(l, cat === l, () => this.setState({ cat: l }))),
       manualHint: sq.trim() ? ' "' + sq.trim() + '"' : '',
       addManual: () => this.setState({ sheet: 'manual', mn: sq.trim() }),
       mn, onMn: e => this.setState({ mn: e.target.value }), mu, mp, onMp: e => this.setState({ mp: e.target.value }),

@@ -239,11 +239,10 @@
       var c = dev.asetCari('-'), s = c.s, P = root.HF.populer, k = String(pilih && pilih.key || '');
       var ada = s.aset.filter(function (x) { return k && P.kunci(x) === k; })[0];
       if (ada && ada.status === 'aktif') return fail(ada.simbol + ' sudah ada di daftar.');
-      if (ada) { ada.status = 'aktif'; ada.kunci_manual = false; save(); return Promise.resolve(ada); }
+      if (ada) { ada.status = 'aktif'; ada.kunci_manual = false; ada.simbol = P.kodeBeda(ada, s.aset); save(); return Promise.resolve(ada); }
       var b = P.jadiAset(pilih); if (!b) return fail('Aset tidak dikenal.');
-      if (s.aset.some(function (x) { return x.status !== 'dihapus' && (x.simbol.toLowerCase() === b.simbol.toLowerCase() || x.nama.toLowerCase() === b.nama.toLowerCase()); })) return fail('Sudah ada aset bernama "' + b.nama + '".');
       var kat = root.HF.catalog.katalog().filter(function (x) { return P.kunci(x) === k; })[0];
-      b.aset_id = kat ? kat.aset_id : id('AS', s.aset, 'aset_id'); b.dibuat_pada = dev.stamp(); s.aset.push(b); save(); return Promise.resolve(b);
+      b.aset_id = kat ? kat.aset_id : id('AS', s.aset, 'aset_id'); b.simbol = P.kodeBeda(b, s.aset); b.dibuat_pada = dev.stamp(); s.aset.push(b); save(); return Promise.resolve(b);
     },
     stamp: function () { var n = new Date(), p2 = function (x) { return ('0' + x).slice(-2); }; return n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate()) + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes()); },
     apiBuktiUnggah: function (trxId) { return Promise.resolve({ url: 'https://drive.google.com/file/d/dev-' + trxId + '/view' }); },
