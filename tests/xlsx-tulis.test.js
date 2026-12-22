@@ -9,7 +9,7 @@ function E() {
   const ctx = vm.createContext({ console, Math, Date, Object, Array, String, Number, JSON, Intl, RegExp, TextEncoder, TextDecoder, Uint8Array, Uint32Array, DataView, Promise, Blob, Response, CompressionStream, DecompressionStream });
   ctx.globalThis = ctx;
   ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/populer.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js', 'engine/angka.js',
-    'engine/beranda.js', 'engine/pengaturan.js', 'engine/snapshot.js', 'engine/laporan.js', 'engine/berkas.js', 'engine/impor.js', 'web/js/xlsx-baca.js', 'web/js/xlsx-tulis.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
+    'engine/tren-garis.js', 'engine/beranda.js', 'engine/pengaturan.js', 'engine/snapshot.js', 'engine/laporan.js', 'engine/berkas.js', 'engine/impor.js', 'web/js/xlsx-baca.js', 'web/js/xlsx-tulis.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
   return ctx.HF;
 }
 const teks = (u) => new TextDecoder().decode(u);

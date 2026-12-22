@@ -10,7 +10,7 @@ function E() {
   const ctx = vm.createContext({ console, Math, Date, Object, Array, String, Number, JSON, Intl, RegExp });
   ctx.globalThis = ctx;
   ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js',
-    'engine/beranda.js', 'engine/snapshot.js', 'engine/laporan.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
+    'engine/tren-garis.js', 'engine/beranda.js', 'engine/snapshot.js', 'engine/laporan.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
   return ctx.HF;
 }
 const T = (id, tgl, aset, q, ag) => ({ trx_id: id, tanggal: tgl, jenis: 'Saldo awal', anggota_id: ag || 'PM-001', aset_id: aset, lokasi_id: 'LK-001', jumlah: q, status: 'aktif' });
@@ -58,14 +58,14 @@ test('Laporan: bulan dari import tampil "import" dan rinciannya tanpa per anggot
 test('Beranda nyata: grafik kecil dan "dari bulan lalu" dari nilai bulanan Laporan; kurang dari 2 bulan tidak tampil', () => {
   const H = E(), s0 = state(H);
   const satu = H.beranda.fromState(s0, { hariIni: '2026-12-09' }); // hanya bulan berjalan
-  assert.equal(satu.spark, undefined); assert.equal(H.beranda.view(satu, { mode: 'anggota', sel: null }).spark, null);
+  assert.equal(satu.spark, undefined); assert.equal(H.beranda.view(satu, { mode: 'anggota', sel: null }).tren, null);
   const okt = H.snapshot.buat(s0, '2026-10', '2026-11-01 01:00'), nov = H.snapshot.buat(s0, '2026-11', '2026-12-01 01:00');
   const d = H.beranda.fromState(state(H, { snapshot: okt.concat(nov) }), { hariIni: '2026-12-09' });
   assert.deepEqual(J(d.spark), [20, 30, 40]); // Okt 10 g, Nov 15 g, Des 20 g x Rp 2 jt
-  assert.deepEqual(J(d.sparkAxis), ['Okt', '3 bln', 'Des']);
+  assert.deepEqual(J(d.sparkPeriode), ['2026-10', '2026-11', '2026-12']);
   assert.equal(d.delta, '+33,3% dari Nov'); assert.equal(d.deltaArah, 'up');
   const v = H.beranda.view(d, { mode: 'anggota', sel: null });
-  assert.deepEqual(J(v.spark.axis), ['Okt', '3 bln', 'Des']); assert.equal(v.spark.dy, '12.5%');
+  assert.deepEqual(J(v.tren.titik.map((p) => p.bulan + ' ' + p.tag)), ['Okt Rp 20,0 jt', 'Nov Rp 30,0 jt', 'Des +Rp 10,0 jt']); assert.deepEqual(J(v.tren.garis.y), [86, 49, 12]);
   // turun: Desember lebih kecil dari November
   const turun = state(H, { snapshot: okt.concat(nov), transaksi: state(H).transaksi.concat([{ trx_id: 'TX-9', tanggal: '2026-12-05', jenis: 'Keluar', anggota_id: 'PM-001', aset_id: 'AS-EMAS', lokasi_id: 'LK-001', jumlah: 10, status: 'aktif' }]) });
   const dt = H.beranda.fromState(turun, { hariIni: '2026-12-09' });

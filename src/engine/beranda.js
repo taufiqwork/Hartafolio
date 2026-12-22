@@ -2,7 +2,7 @@
  * Beranda: view-model kartu "Pembagian harta" (donut, daftar, pilihan) dari data ringkas.
  * JS murni. Logika disalin dari board Main.dc.html (mockup menang): urutan terbesar dulu, 4 teratas + "Sisanya"
  * bila lebih dari 5, segmen kecil diberi panjang minimum, baris yang disorot.
- * data = { MEM:[nama], CLS:[jenis], MX:[[juta Rp per jenis] per anggota], AR:[[aset,jenis,lokasi,anggota]], GM:{}, GC:{}, spark:[6 angka] }
+ * data = { MEM:[nama], CLS:[jenis], MX:[[juta Rp per jenis] per anggota], AR:[[aset,jenis,lokasi,anggota]], GM:{}, GC:{}, spark:[nilai tiap bulan, juta Rp], sparkPeriode:['2026-06', ...] }
  */
 (function (root) {
   'use strict';
@@ -22,6 +22,8 @@
     var str = jt(v), m = /^Rp (\d+)(,\d+)? (\S+)$/.exec(str);
     return m ? { str: str, int: +m[1], dec: (m[2] || '') + ' ' + m[3] } : { str: str, int: 0, dec: '' };
   }
+  var BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  function bulanPendek(p) { return BULAN[+p.slice(5, 7) - 1]; }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
   /** ui = { mode:'anggota'|'aset', sel:null|indeks, hi:null|indeks sorotan, k:penghitung animasi } */
@@ -42,18 +44,19 @@
     var hs = ui.hi == null || ui.hi >= items.length ? null : ui.hi;
     var isG = function (k) { return !!grp && k === 4; };
 
-    var raw = items.map(function (x) { return x[1] / total * C; }), MINL = 26;
+    var raw = items.map(function (x) { return x[1] / total * C; }), MINL = 40;
     var small = raw.map(function (l) { return items.length > 1 && l < MINL; });
     var fixedL = small.reduce(function (a, sm) { return a + (sm ? MINL : 0); }, 0);
     var restL = raw.reduce(function (a, l, i) { return a + (small[i] ? 0 : l); }, 0);
     var Ls = raw.map(function (l, i) { return small[i] ? MINL : l * (C - fixedL) / restL; });
     var acc = 0;
     var segs = items.map(function (x, k) {
-      var L = Ls[k], dash = items.length === 1 ? C : Math.max(L - 6 - 14, 0.01);
-      var o = { cls: isG(k) ? 's6' : 's' + (k + 1), da: dash.toFixed(1) + ' ' + (C - dash).toFixed(1), off: (-acc).toFixed(1), op: hs === null || hs === k ? 1 : 0.22, sw: hs === k ? 20 : 14 };
+      var L = Ls[k], dash = items.length === 1 ? C : Math.max(L - 8 - 24, 0.01);
+      var o = { cls: isG(k) ? 's6' : 's' + (k + 1), da: dash.toFixed(1) + ' ' + (C - dash).toFixed(1), off: (-acc).toFixed(1), op: hs === null || hs === k ? 1 : 0.22, sw: hs === k ? 28 : 24 };
       acc += L; return o;
     });
 
+    var share = function (v) { return (Math.round(v / total * 100) || '< 1') + '%'; };
     var rows = items.map(function (it, k) {
       var n = it[0], v = it[1], g0 = isG(k), isMem, sub;
       isMem = g0 ? (m === 'aset' || (m === 'anggota' && s === null)) : MEM.indexOf(n) >= 0;
@@ -66,7 +69,7 @@
       var g = (d.GM && d.GM[n]) || (d.GC && d.GC[n]) || '0%', up = g.charAt(0) === '+', down = g.charAt(0) === '−';
       var open = g0 && hs === k;
       return { i: k, pressed: hs === k, op: hs === null || hs === k ? 1 : 0.45, bt: k ? '1px solid var(--line)' : '0', n: g0 ? 'Sisanya (' + grp.length + ')' : n,
-        c: g0 ? 'var(--chart-more)' : 'var(--chart-' + (k + 1) + ')', vs: jt(v), sub: sub, g: (up ? '↑ ' : down ? '↓ ' : '') + g,
+        c: g0 ? 'var(--chart-more)' : 'var(--chart-' + (k + 1) + ')', vs: jt(v), sub: share(v) + ' · ' + sub, g: (up ? '↑ ' : down ? '↓ ' : '') + g,
         dcls: 'hf-delta ' + (up ? 'hf-delta-up' : down ? 'hf-delta-down' : 'hf-delta-flat'), open: open,
         subs: open ? grp.map(function (x) { return { n: x[0], v: jt(x[1]) }; }) : [] };
     });
@@ -77,21 +80,27 @@
       return { i: i, l: i === null ? allLabel : list[i], v: jt(i === null ? grand : totFor(i)), sel: s === i };
     });
 
-    var vals = d.spark, lo, hi, pts = '', spark = null; // tanpa d.spark (data nyata dengan kurang dari 2 bulan di Laporan): tidak ada grafik kecil
-    if (vals && vals.length >= 2) {
-      lo = Math.min.apply(null, vals); hi = Math.max.apply(null, vals);
-      var yOf = function (v) { return hi > lo ? 42 - (v - lo) / (hi - lo) * 36 : 24; }; // datar: garis di tengah
-      pts = vals.map(function (v, i) { return (2 + i * 96 / (vals.length - 1)).toFixed(1) + ',' + yOf(v).toFixed(1); }).join(' ');
-      spark = { pts: pts, area: '2,48 ' + pts + ' 98,48', dy: (yOf(vals[vals.length - 1]) / 48 * 100).toFixed(1) + '%', axis: d.sparkAxis || ['Jun', '6 bln', 'Nov'] };
-    }
     return {
       title: title, segs: segs, rows: rows, opts: opts, selLabel: s === null ? allLabel : list[s], mode: m, sel: s,
-      cName: hs === null ? short : items[hs][0], cHasCtx: hs !== null, cCtx: s === null ? (m === 'anggota' ? 'Total harta' : 'Total') : short,
-      cValue: jt(hs === null ? total : items[hs][1]), cHasShare: hs !== null, cShare: hs === null ? '' : Math.round(items[hs][1] / total * 100) + '%',
+      ring: !items.length ? { a: short, b: jt(0), p: '', c: '' } // semua aset belum punya harga
+        : hs === null ? { a: 'Paling besar', b: items[0][0], p: share(items[0][1]), c: 'Ketuk baris untuk menyorot' }
+        : { a: items[hs][0], b: jt(items[hs][1]), p: '', c: share(items[hs][1]) + ' dari ' + (s === null ? 'total harta' : short) },
       swCls: 'sw' + ((ui.k || 0) % 2), rwCls: 'rw' + ((ui.k || 0) % 2),
       hero: heroParts(grand),
-      spark: spark
+      tren: trenView(d)
     };
+  }
+
+  /** Grafik kartu total: garis (HF.trenGaris) dan teks tiap bulan. Bulan terakhir berlabel perubahan dari bulan sebelumnya, bulan lain nilainya. */
+  function trenView(d) {
+    var v = d.spark, P = d.sparkPeriode, n = v ? v.length - 1 : 0;
+    if (n < 1) return null; // kurang dari 2 bulan di Laporan: tidak ada grafik
+    var dif = v[n] - v[n - 1], nol = Math.round(dif * 1e6) === 0, ubah = nol ? 'Rp 0' : (dif < 0 ? '−' : '+') + jt(Math.abs(dif));
+    return { garis: lib('trenGaris', './tren-garis.js').buat(v), titik: v.map(function (x, i) {
+      var teks = bulanPendek(P[i]) + ' ' + P[i].slice(0, 4) + ', ' + jt(x);
+      return { bulan: bulanPendek(P[i]), teks: teks, tag: i === n ? ubah : jt(x),
+        label: (i < n ? teks : nol ? 'Sama dengan ' + bulanPendek(P[n - 1]) : (dif < 0 ? 'Turun ' : 'Naik ') + jt(Math.abs(dif)) + ' dari ' + bulanPendek(P[n - 1])) + ', lihat laporan bulanan' };
+    }) };
   }
 
   /** Sparkline mini untuk kartu Harga terkini (7 titik, kotak 48x18). */
@@ -184,10 +193,8 @@
     try { t = Lp.titik(state, hariIni); } catch (e) { return null; }
     t = (t || []).filter(function (x) { return x.total > 0; }).slice(-6);
     if (t.length < 2) return null;
-    var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], bl = function (p) { return MN[+p.slice(5, 7) - 1]; };
-    var a = t[0].p, z = t[t.length - 1].p, n = (+z.slice(0, 4) - +a.slice(0, 4)) * 12 + (+z.slice(5, 7) - +a.slice(5, 7)) + 1;
     var lalu = t[t.length - 2], g = (t[t.length - 1].total - lalu.total) / lalu.total * 100, r = Math.round(g * 10) / 10;
-    return { spark: t.map(function (x) { return x.total / 1e6; }), axis: [bl(a), n + ' bln', bl(z)], delta: pct(g) + ' dari ' + bl(lalu.p), arah: r > 0 ? 'up' : r < 0 ? 'down' : 'flat' };
+    return { spark: t.map(function (x) { return x.total / 1e6; }), periode: t.map(function (x) { return x.p; }), delta: pct(g) + ' dari ' + bulanPendek(lalu.p), arah: r > 0 ? 'up' : r < 0 ? 'down' : 'flat' };
   }
 
   function fromState(state, o) {
@@ -233,10 +240,10 @@
       usd: kurs > 0 ? '$ ' + Math.round(nilai.salinan / kurs).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '$ —',
       piutang: nilai.piutang > 0 ? jt(nilai.piutang / 1e6) : null, noPrice: [], zkList: [], pkList: [], zk: 'none', pk: 'none' };
     var tr = tren(state, hariIni);
-    if (tr) { d.spark = tr.spark; d.sparkAxis = tr.axis; d.delta = tr.delta; d.deltaArah = tr.arah; }
+    if (tr) { d.spark = tr.spark; d.sparkPeriode = tr.periode; d.delta = tr.delta; d.deltaArah = tr.arah; }
     else { // belum ada 2 bulan: semua transaksi di bulan ini, nilai bulan ini dicatat tanggal 1 bulan depan (Snapshot), lalu grafik tampil
       var bln = hariIni.slice(0, 7), lama = trx.some(function (t) { return String(t.tanggal).slice(0, 7) < bln; });
-      if (!lama) d.sparkMulai = 'Grafik mulai 1 ' + ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][+hariIni.slice(5, 7) % 12];
+      if (!lama) d.sparkMulai = 'Grafik mulai 1 ' + BULAN[+hariIni.slice(5, 7) % 12];
     }
 
     nilai.tanpaHarga.forEach(function (id) { if (A[id]) d.noPrice.push(lab(A[id])); });
