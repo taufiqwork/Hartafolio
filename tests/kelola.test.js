@@ -127,7 +127,7 @@ test('picker Tambah aset (data nyata): populer per jenis tanpa yang sudah ada; p
   // pencarian: daftar tetap dan hasil jaringan digabung; PAXG sudah ada dan disebut di catatan
   const hasil = [{ key: 'coingecko:kinesis-gold', n: 'KAU', f: 'Kinesis Gold · peringkat 120', c: 'Emas' }, { key: 'coingecko:pax-gold', n: 'PAXG', f: 'PAX Gold', c: 'Emas' }, { key: 'coingecko:goldfish-gold', n: 'GGBR', f: 'Goldfish Gold', c: 'Crypto' }];
   const p = K.picker(d, { q: 'gold', pk: 'Semua', hasil: hasil }); assert.equal(p.sections[0].t, 'Hasil pencarian · harga otomatis');
-  assert.deepEqual(p.sections[0].items.map((i) => i.n).sort(), ['GGBR', 'GLD', 'IAU', 'KAU', 'XAUM']); // PAXG disembunyikan: sudah ada; XAUM, GLD, IAU dari daftar tetap, KAU dari jaringan
+  assert.deepEqual(p.sections[0].items.filter((i) => !P.ETF_LOGAM[i.key.slice(6)] || /^(GLD|IAU)$/.test(i.n)).map((i) => i.n).sort(), ['GGBR', 'GLD', 'IAU', 'KAU', 'XAUM']); // PAXG disembunyikan: sudah ada; XAUM, GLD, IAU dari daftar tetap, KAU dari jaringan
   assert.match(p.note, /sudah ada di daftar/);
   assert.deepEqual(K.picker(d, { q: 'gold', pk: 'Crypto', hasil: hasil }).sections[0].items.map((i) => i.n), ['GGBR']);
   const g = K.picker(d, { q: 'pepe', pk: 'Crypto', cariGagal: true }); assert.equal(g.sections.length, 0); assert.match(g.notice.t, /belum tersambung/); assert.equal(g.notice.act, 'Coba lagi');
@@ -176,8 +176,8 @@ test('ETF emas/perak (GLD, IAU, SLV): kelas Emas/Perak dengan gram per lembar, t
   assert.ok(emas.includes('GLD') && emas.includes('IAU') && !emas.includes('SLV'));
   assert.ok(perak.includes('SLV'));
   const bSlv = P.daftar('Perak', [], null)[0].items.find((i) => i.n === 'SLV'); assert.deepEqual([bSlv.nm, bSlv.f], ['iShares Silver Trust', 'ETF BlackRock · bursa AS · harga Yahoo Finance']);
-  assert.ok(!P.daftar('Semua', [], null)[0].items.some((i) => P.ETF_LOGAM[i.n]));
-  assert.deepEqual(P.cariTetap('gold', 'Emas', []).map((i) => i.n).filter((n) => P.ETF_LOGAM[n]), ['GLD', 'IAU']);
+  assert.ok(!P.daftar('Semua', [], null)[0].items.some((i) => P.ETF_LOGAM[i.key.replace('saham:', '')]));
+  assert.deepEqual(P.cariTetap('gold', 'Emas', []).map((i) => i.n).filter((n) => P.ETF_LOGAM[n]).slice(0, 2), ['GLD', 'IAU']);
   // sudah ada di daftar keluarga: tidak ditawarkan lagi
   assert.ok(!P.daftar('Perak', [Object.assign({ aset_id: 'AS-020', status: 'aktif' }, slv)], null).some((s) => s.items.some((i) => i.n === 'SLV')));
 });
@@ -241,4 +241,35 @@ test('ETF logam: gram per lembar dikoreksi otomatis sesuai biaya trust, dipakai 
   const slv = { kelas: 'Perak', satuan: 'lembar', gram_per_unit: 28.076, sumber_harga: 'saham', kode_sumber: 'SLV', mata_uang_harga: 'USD' };
   assert.equal(C.gramPerUnit(slv), C.gramEtf('SLV')); // nilai lama di Sheet tidak dipakai
   assert.equal(C.gramPerUnit(Object.assign({}, slv, { kode_sumber: 'XYZ', gram_per_unit: 5 })), 5);
+});
+
+test('Semua ETF emas/perak fisik (bursa AS dan BEI) masuk Emas/Perak dengan gram; dana tambang, opsi, dan campuran tetap Saham', () => {
+  const C = globalThis.HF.catalog, P = globalThis.HF.populer, acuan = Date.UTC(2026, 10, 25);
+  const emas = ['GLD', 'IAU', 'GLDM', 'IAUM', 'SGOL', 'AAAU', 'BAR', 'OUNZ', 'FGDL', 'PHYS', 'YSAU', 'XGLD.JK', 'XTRA.JK', 'XMES.JK', 'XDES.JK', 'XSGO.JK', 'XBGS.JK', 'XKGS.JK'], perak = ['SLV', 'SIVR', 'PSLV', 'YSAG'];
+  assert.deepEqual(Object.keys(C.ETF).sort(), emas.concat(perak).sort());
+  const cari = (sym, tipe) => P.parse.yahooCari(JSON.stringify({ quotes: [{ symbol: sym, quoteType: tipe || 'ETF', exchange: /JK$/.test(sym) ? 'JKT' : 'PCX', longname: 'Nama Yahoo' }] }))[0];
+  emas.concat(perak).forEach((k) => {
+    const kelas = perak.includes(k) ? 'Perak' : 'Emas', bei = /\.JK$/.test(k), i = cari(k, /^P/.test(k) ? 'EQUITY' : 'ETF'), a = P.jadiAset(i); // PHYS dan PSLV ditulis Yahoo sebagai saham
+    assert.deepEqual([i.n, i.c, i.nm], [k.replace('.JK', ''), kelas, C.ETF[k][3]], k);
+    assert.equal(i.f, 'ETF ' + C.ETF[k][4] + ' · ' + (bei ? 'BEI' : 'bursa AS') + ' · harga Yahoo Finance');
+    assert.deepEqual([a.kelas, a.kategori_zakat, a.satuan, a.mata_uang_harga, a.kode_sumber, a.nama], [kelas, kelas.toLowerCase(), bei ? 'lot' : 'lembar', bei ? 'IDR' : 'USD', k.replace('.JK', ''), C.ETF[k][3]], k);
+    assert.equal(P.kunci(a), i.key); assert.equal(P.jenisEtf(a), null);
+    assert.ok(a.gram_per_unit > 0 && C.gramPerUnit(a) === C.gramEtf(k), k);
+    assert.equal(globalThis.HF.asetInfo.dariAset(a, a.simbol).f, i.f);
+    assert.ok(P.daftar(kelas, [], null)[0].items.some((x) => x.key === i.key), k); assert.ok(!P.daftar(kelas, [Object.assign({ status: 'aktif' }, a)], null)[0].items.some((x) => x.key === i.key), k);
+  });
+  // BEI: miligram per basket ÷ unit per basket × 100 unit (PCF 21 Des 2026), tidak turun karena biaya dibayar dari kas
+  Object.entries({ XGLD: [10000, 1e5], XTRA: [100000, 1e6], XMES: [30000, 1e5], XDES: [39000, 1e5], XSGO: [40000, 1e5], XBGS: [50000, 1e5], XKGS: [25000, 2e5] }).forEach(([k, v]) => {
+    const g = Math.round(v[0] / v[1] / 1000 * 100 * 1e6) / 1e6; assert.equal(C.gramEtf(k + '.JK', acuan), g, k); assert.equal(C.gramEtf(k + '.JK', acuan + 365 * 864e5), g, k);
+  });
+  // kode sama di bursa lain bukan ETF ini
+  assert.equal(P.jadiAset({ key: 'saham:XTRA', n: 'XTRA', nm: 'x' }).kelas, 'Saham'); assert.equal(P.jadiAset({ key: 'saham:GLD.JK', n: 'GLD', nm: 'x' }).kelas, 'Saham');
+  ['SLVP', 'GDX', 'RING', 'SLVO', 'GLDI', 'IGLD', 'GLTR', 'CEF', 'XIIT.JK'].forEach((k) => { const i = cari(k); assert.equal(i.c, 'Saham', k); assert.equal(P.jadiAset(i).kategori_zakat, '', k); });
+});
+
+test('Harga terkini: ETF per lembar yang isinya sekitar 1 ons (YSAG) tidak ditulis "per oz"; token emas tetap', () => {
+  const P = globalThis.HF.populer, H = globalThis.HF.hargaTerkini, st = state();
+  st.aset = st.aset.concat([Object.assign({ aset_id: 'AS-901' }, P.jadiAset({ key: 'saham:YSAG', n: 'YSAG', nm: 'x' }))]);
+  st.harga.terakhir['AS-901'] = { harga: 42.3, mata_uang: 'USD', status: 'ok', waktu: '2026-12-22 09:00' };
+  const r = H.fromState(st, {}).rows; assert.equal(r.find((x) => x.id === 'AS-901').s, 'YSAG'); assert.match(r.find((x) => x.id === 'AS-PAXG').s, /per oz/);
 });

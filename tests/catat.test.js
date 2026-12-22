@@ -278,9 +278,9 @@ test('Tambah aset di Catat: chip Perak ada; SLV asli (Perak) tetap muncul walau 
     return c.HF.catat.view({ sq: 'slv', cat, nHasil: hasil }, c.HF.catatCtx.fromState(s, { y: 2026, m: 11, d: 25, hh: 9, mm: 5 }), { mulai: 'beli' }); };
   const kunci = (v) => JSON.parse(JSON.stringify(v.net.map((i) => i.key)));
   assert.deepEqual(JSON.parse(JSON.stringify(lihat([], [], 'Semua').catChips)), ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang']);
-  assert.deepEqual(JSON.parse(JSON.stringify(lihat([], [], 'Saham').lain.chips)), [{ l: 'Crypto', n: 2 }, { l: 'Perak', n: 1 }]);
-  assert.deepEqual(kunci(lihat([], [], 'Perak')), ['saham:SLV']);
-  assert.deepEqual(kunci(lihat([tok], trx, 'Semua')), ['saham:SLV', 'coingecko:slv-dinari']); // token yang dipakai tidak ditawarkan lagi, ETF asli tetap ada
-  assert.deepEqual(kunci(lihat([Object.assign({}, tok, { status: 'tersembunyi' })], [], 'Semua')), ['saham:SLV', 'coingecko:slv-robinhood', 'coingecko:slv-dinari']); // yang tersembunyi bisa ditemukan lagi
+  assert.deepEqual(JSON.parse(JSON.stringify(lihat([], [], 'Saham').lain.chips)), [{ l: 'Crypto', n: 2 }, { l: 'Perak', n: 2 }]); // SLV dan PSLV
+  assert.deepEqual(kunci(lihat([], [], 'Perak')), ['saham:SLV', 'saham:PSLV']);
+  assert.deepEqual(kunci(lihat([tok], trx, 'Semua')), ['saham:SLV', 'saham:PSLV', 'coingecko:slv-dinari']); // token yang dipakai tidak ditawarkan lagi, ETF asli tetap ada
+  assert.deepEqual(kunci(lihat([Object.assign({}, tok, { status: 'tersembunyi' })], [], 'Semua')), ['saham:SLV', 'saham:PSLV', 'coingecko:slv-robinhood', 'coingecko:slv-dinari']); // yang tersembunyi bisa ditemukan lagi
   assert.equal(P.kodeBeda(P.jadiAset({ key: 'saham:SLV', n: 'SLV', f: 'x' }), [tok]), 'SLV (Perak)');
 });

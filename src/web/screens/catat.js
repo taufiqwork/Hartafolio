@@ -161,7 +161,8 @@
       }, 350);
     }
     function pickNet(key) {
-      var it = (st.nHasil || []).concat(st.nPop || []).filter(function (x) { return x.key === key; })[0];
+      // Baris yang tampil berasal dari internet, daftar awal, atau daftar tetap (cariTetap): ketiganya harus bisa dipilih.
+      var it = (st.nHasil || []).concat(st.nPop || [], ctx.asetRows ? HF.populer.cariTetap(st.sq, 'Semua', ctx.asetRows) : []).filter(function (x) { return x.key === key; })[0];
       if (!it || st.nBusy || !o.onCari) return;
       st = Object.assign({}, st, { nBusy: key, nErr: '' });
       Promise.resolve(o.onCari({ key: it.key, n: it.n, nm: it.nm, c: it.c })).then(function (b) {

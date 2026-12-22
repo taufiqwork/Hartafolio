@@ -109,17 +109,19 @@ function apiAsetCari(tipe, q) {
   var s = Master_clean_(q);
   if (tipe !== 'saham') throw new Error('Pencarian ini belum tersedia.');
   if (s.length < 2) return [];
-  // Hasil per kata kunci disimpan 6 jam di cache skrip: pencarian ulang tidak ke Yahoo lagi (Yahoo dari server Google kadang lambat).
-  var cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null, kc = 'cariSaham:' + s.toLowerCase().slice(0, 200), hasil = null, isi = cache && cache.get(kc);
-  if (isi) { try { hasil = JSON.parse(isi); } catch (e) { hasil = null; } }
+  // Jawaban Yahoo per kata kunci disimpan 6 jam di cache skrip: pencarian ulang tidak ke Yahoo lagi (Yahoo dari server Google kadang lambat).
+  // Yang disimpan data mentah, bukan baris jadi: baris selalu disusun oleh versi aplikasi yang sedang jalan (versi 10 sempat menampilkan baris buatan versi 9).
+  var cache = typeof CacheService !== 'undefined' ? CacheService.getScriptCache() : null, kc = 'cariSahamMentah:' + s.toLowerCase().slice(0, 200), isi = cache && cache.get(kc);
+  var hasil = isi ? HF.populer.parse.yahooCari(isi) : null;
   if (!hasil) {
     var url = HF.populer.URL.cariSaham(s), opt = { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' } };
     var res = UrlFetchApp.fetch(url, opt);
     if (res.getResponseCode() !== 200) res = UrlFetchApp.fetch(url.replace('//query1.', '//query2.'), opt); // server cadangan Yahoo
     if (res.getResponseCode() !== 200) throw new Error('Pencarian belum tersambung ke sumber harga.');
-    hasil = HF.populer.parse.yahooCari(res.getContentText());
-    if (hasil === null) throw new Error('Pencarian belum tersambung ke sumber harga.');
-    if (cache) try { cache.put(kc, JSON.stringify(hasil), 21600); } catch (e) { /* cache penuh: lewati */ }
+    isi = HF.populer.parse.yahooRingkas(res.getContentText());
+    if (isi === null) throw new Error('Pencarian belum tersambung ke sumber harga.');
+    hasil = HF.populer.parse.yahooCari(isi);
+    if (cache) try { cache.put(kc, isi, 21600); } catch (e) { /* cache penuh: lewati */ }
   }
   var ada = HF.populer.fromAset(Repo_read_('Aset'), true);
   return hasil.filter(function (i) { return !HF.populer.sudah(ada, i.key); });
@@ -127,14 +129,20 @@ function apiAsetCari(tipe, q) {
 
 /**
  * Tambah aset dari daftar populer atau hasil pencarian (pilih = { key, n, nm }). Baris lama dengan sumber yang sama (disembunyikan atau dihapus)
- * dihidupkan lagi, bukan dibuat ganda. Kode yang sama dari sumber lain boleh; aset baru diberi kode pembeda (HF.populer.kodeBeda). Aset baru ditambahkan hanya bila hargamu bisa diambil dari sumbernya sekarang; kalau tidak, ditolak.
+ * dihidupkan lagi, bukan dibuat ganda; ETF emas/perak yang dulu tersimpan sebagai Saham sekalian dibetulkan jenisnya. Kode yang sama dari sumber lain boleh; aset baru diberi kode pembeda (HF.populer.kodeBeda). Aset baru ditambahkan hanya bila hargamu bisa diambil dari sumbernya sekarang; kalau tidak, ditolak.
  */
 function apiAsetCariTambah(pilih) {
   var P = HF.populer, kunciBaru = String(pilih && pilih.key || '');
   var semua = Repo_read_('Aset'), ada = semua.filter(function (x) { return kunciBaru && P.kunci(x) === kunciBaru; })[0];
   if (ada && ada.status === 'aktif') throw new Error(ada.simbol + ' sudah ada di daftar.');
   if (ada) {
-    var hasilLama = Master_dalamKunci_(function () { Repo_update_('Aset', ada.aset_id, { status: 'aktif', kunci_manual: false, simbol: P.kodeBeda(ada, semua) }); return AsetKelola_cari_(ada.aset_id); });
+    var hasilLama = Master_dalamKunci_(function () {
+      var patch = P.jenisEtf(ada) || {};
+      // Sudah pernah dicatat: zakat sebelum hari ini tetap memakai jenis lama (aturan yang sama dengan Ubah jenis, AsetKelola_jenis_).
+      if (patch.kelas && AsetKelola_fakta_(ada.aset_id).n > 0) { patch.kategori_zakat_lama = ada.kategori_zakat || ''; patch.jenis_berlaku = Master_now_().slice(0, 10); }
+      Repo_update_('Aset', ada.aset_id, Object.assign(patch, { status: 'aktif', kunci_manual: false, simbol: P.kodeBeda(Object.assign({}, ada, patch), semua) }));
+      return AsetKelola_cari_(ada.aset_id);
+    });
     AsetKelola_segarkanHarga_();
     return hasilLama;
   }

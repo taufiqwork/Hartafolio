@@ -197,6 +197,13 @@ test('zakat: ETF perak SLV dari pencarian dihitung per gram sebagai perak digita
   assert.equal(r.status_haul, 'berjalan');
 });
 
+test('zakat: ETF emas BEI per lot dihitung gram (XMES 3.000 lot = 90 g, lewat nisab)', () => {
+  const P = require('../src/engine/populer.js');
+  const xmes = Object.assign({ aset_id: 'AS-021' }, P.jadiAset({ key: 'saham:XMES.JK', n: 'XMES', nm: 'Mandiri ETF Emas' }));
+  const r = emas(Z.hitung(zIn([T({ jenis: 'Saldo awal', aset_id: 'AS-021', jumlah: 3000, tanggal: '2026-08-10' })], { aset: aset.concat([xmes]) })));
+  assert.equal(Math.round(r.gram_digital * 100) / 100, 90); assert.equal(r.status_haul, 'berjalan'); assert.equal(r.mulai_haul, '2026-08-10');
+});
+
 test('zakat: perak dan emas terpisah, per anggota', () => {
   const r = Z.hitung(zIn([T({ jenis: 'Saldo awal', aset_id: 'AS-PERAK', jumlah: 600, tanggal: '2026-02-01' }), T({ jenis: 'Saldo awal', jumlah: 10, anggota_id: 'PM-2' })], { anggota }));
   assert.equal(r.length, 4);

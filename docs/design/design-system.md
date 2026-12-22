@@ -204,7 +204,7 @@ Catat and Kelola aset use the same two sheets, pixel for pixel.
 - An import row or a "Cari aset lain" search that matches a hidden asset shows it with the tag "tersembunyi"; using it makes it visible again automatically.
 
 ## Zakat: only gold and silver (client decision, 11 Nov 2026)
-- Zakat mal counts only emas and perak, physical and digital (gold/silver tokens such as PAXG and XAUT, gold/silver ETFs such as GLD and SLV). Uang, saham (including gold-mining stocks such as GFI), crypto other than gold/silver tokens, reksa dana and properti are not counted. This replaces the earlier "emas + uang" rule.
+- Zakat mal counts only emas and perak, physical and digital (gold/silver tokens such as PAXG and XAUT, physical gold/silver ETFs on US exchanges and BEI such as GLD, SLV and XGLD; mining-stock, option and mixed-metal funds stay Saham). Uang, saham (including gold-mining stocks such as GFI), crypto other than gold/silver tokens, reksa dana and properti are not counted. This replaces the earlier "emas + uang" rule.
 - Two separate cards per member: Emas (nishob 85 g) and Perak (nishob 595 g); each shows "fisik X g · digital Y g". Nishob and haul run per metal.
 - The asset's Jenis decides it: only Jenis Emas and Perak count. Digital or non-gram units need "Gram per satuan" (asset field; the catalog fills it, the manual form asks for it when Jenis is Emas/Perak and Satuan is not gram; 14·2o). 1 oz = 31,1035 g.
 - Paying zakat can still come from any asset (IDR, USDT…): the payment source is not the zakat base.
@@ -579,7 +579,7 @@ Setup (screens 00 and 01-2/3) is built with classes `su-*` at the end of `bundle
 - **Baris pilihan aset: tiga baris, sama di semua daftar** (disetujui Ticon 22 Des 2026; Catat › Tambah aset dan Kelola aset › Tambah aset: katalog, populer, dipakai anggota lain, hasil pencarian). Komponen `.ct-sr`:
   1. Kode, 15/22 semibold (`.ct-sr-n`).
   2. Nama lengkap, 13/20 ink (`.ct-sr-nm`). Tidak ditampilkan bila sama dengan kode (BNB, XRP, reksa dana).
-  3. Jenis · bursa bila ada · sumber harga, caption muted. Contoh: "ETF BlackRock · bursa AS · harga Yahoo Finance", "Saham · BEI · harga Yahoo Finance", "Token emas · harga CoinGecko", "Token crypto · harga CoinGecko", "Crypto · harga CoinGecko", "Logam fisik · harga Gold-API", "Mata uang · kurs ExchangeRate-API", "Reksa dana · harga Cermati Invest". Di "Dipakai anggota lain" ditambah "· dipakai Yumna".
+  3. Jenis · bursa bila ada · sumber harga, caption muted. Contoh: "ETF BlackRock · bursa AS · harga Yahoo Finance", "ETF Mandiri · BEI · harga Yahoo Finance", "Saham · BEI · harga Yahoo Finance", "Token emas · harga CoinGecko", "Token crypto · harga CoinGecko", "Crypto · harga CoinGecko", "Logam fisik · harga Gold-API", "Mata uang · kurs ExchangeRate-API", "Reksa dana · harga Cermati Invest". Di "Dipakai anggota lain" ditambah "· dipakai Yumna".
   4. Pill, hanya bila ada (`.ct-sr-p`, jarak 4/8): emas "Bukan saham/ETF asli", lalu abu "Tersembunyi" (aset itu sudah ada dan sedang disembunyikan).
   Peringkat pasar, gram per token, dan satuan tidak ditulis lagi di baris ini.
 - **Lembar Ubah aset:** di bawah judul ada nama lengkap, lalu jenis dan sumber harga (13/20 muted), untuk semua aset. Sumber ikut pilihan Otomatis/Manual ("harga manual").

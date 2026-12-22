@@ -22,7 +22,7 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 |---|---|---|
 | Format Rupiah, persen, gram, tanggal | `src/engine/format.js` | `HF.format` |
 | Daftar kolom, tipe, pilihan, header, ID baru | `src/engine/schema.js` | `HF.schema` (`TABS`, `colNames`, `checkHeader`, `rowToObj`, `objToRow`, `nextId`, `newTrxId`) |
-| Katalog 13 aset bawaan | `src/engine/catalog.js` | `HF.catalog` |
+| Katalog 13 aset bawaan; daftar ETF emas/perak fisik dengan gram dan penerbit | `src/engine/catalog.js` | `HF.catalog` (`ETF`, `gramEtf`, `kodeEtf`, `gramPerUnit`) |
 | Saldo, validasi, modal rata-rata | `src/engine/ledger.js` | `balances`, `rollup`, `validate`, `costBasis`, `effects`, `sortTrx` |
 | Kurs beku | `src/engine/kurs.js` | `resolve`, `freeze` |
 | Harga ke Rupiah, total 3 tingkat, untung/rugi | `src/engine/valuation.js` | `hargaIdr`, `nilai`, `persenKelas`, `untung` |
@@ -78,7 +78,7 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 | Kelola aset: penulisan ke Sheet | `src/gas/AsetKelola.js` | `apiAsetUbah`, `apiAsetStatus`, `apiAsetKatalogTambah`, `apiAsetCari` (Yahoo), `apiAsetCariTambah`, jenis token di `apiAsetUbah` (area sensitif: penulisan Repo) |
 | Nama lengkap dan sumber harga tiap aset (murni; dimuat sebelum `populer.js`) | `src/engine/aset-info.js` | `HF.asetInfo.dariAset(aset, label)` → `{ nm, f, fM }`, `sumber`, `rapi`, `beda`; data contoh `src/demo/info-demo.js` (dijaga sama oleh `tests/aset-info.test.js`) |
 | Satu baris pilihan aset (dipakai Catat dan Kelola aset) | `src/web/screens/aset-baris.js` | `HF.asetBaris(k, act, v)` |
-| Pencarian aset: daftar populer, pencarian, pengurai, kunci pilihan, baris Aset dari pilihan (murni) | `src/engine/populer.js` | `HF.populer.daftar/cariTetap/parse/jadiAset/kunci`; `sudah` (sudah ada menurut sumber harga), `kodeBeda` (kode unik, mis. "SLV (Perak)") |
+| Pencarian aset: daftar populer, pencarian, pengurai, kunci pilihan, baris Aset dari pilihan (murni) | `src/engine/populer.js` | `HF.populer.daftar/cariTetap/parse/jadiAset/kunci`; `sudah` (sudah ada menurut sumber harga), `kodeBeda` (kode unik, mis. "SLV (Perak)"), `jenisEtf` (ETF logam yang tersimpan sebagai Saham) |
 | Pencarian aset lewat jaringan di browser (CoinGecko) dan server (Yahoo) | `src/web/js/cari-net.js` | `HF.cariNet.crypto/markets/saham` |
 | Harga otomatis: rencana, pengurai, penyusun baris Harga (murni) | `src/engine/harga-fetch.js` | `HF.hargaFetch.rencana/urls/parse/susun/saring/padatkan` |
 | Harga otomatis: pengambilan, jadwal 3 jam, saat dibuka, padatkan mingguan, menu | `src/gas/Harga.js` | `hargaOtomatis`, `apiHargaSegarkan`, `hargaPadatkan`, `hargaNyalakan`, `hargaMatikan`, `hargaSekarang`; izin `script.external_request` |

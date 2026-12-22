@@ -84,7 +84,7 @@
   function label(a) {
     if (a.kelas === 'Saham' || a.kelas === 'Mata uang') return [a.simbol, a.nama && a.nama !== a.simbol ? a.nama : (a.kelas === 'Saham' ? 'per ' + a.satuan : '')];
     if (a.bentuk === 'Fisik') return [a.nama || a.simbol, 'per ' + a.satuan];
-    var oz = (a.kelas === 'Emas' || a.kelas === 'Perak') && a.gram_per_unit > 31 && a.gram_per_unit < 32;
+    var oz = (a.kelas === 'Emas' || a.kelas === 'Perak') && a.sumber_harga !== 'saham' && a.gram_per_unit > 31 && a.gram_per_unit < 32;
     return [a.nama || a.simbol, a.simbol + (oz ? ' · per oz' : '')];
   }
 

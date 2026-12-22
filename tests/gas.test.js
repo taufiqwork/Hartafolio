@@ -790,3 +790,26 @@ test('Cari saham di server: hasil disimpan di cache 6 jam, query1 gagal pindah k
   const b = JSON.parse(JSON.stringify(g.run(`apiAsetCari('saham', 'gld')`))); // huruf beda, kunci cache sama: tidak ke Yahoo lagi
   assert.deepEqual(b, a); assert.equal(url.length, 2);
 });
+
+test('Cari saham di server: simpanan versi lama tidak dipakai; yang disimpan data mentah, jadi baris selalu tiga baris versi sekarang', () => {
+  const Y = JSON.stringify({ quotes: [{ symbol: 'SLV', longname: 'iShares Silver Trust', exchange: 'PCX', quoteType: 'ETF', sektor: 'x' }, { symbol: 'GLDM', longname: 'SPDR Gold MiniShares', exchange: 'PCX', quoteType: 'ETF' }] });
+  let n = 0; const { g } = bootCari(SEMUA, () => { n++; return Y; });
+  const store = { 'cariSaham:slv': JSON.stringify([{ key: 'saham:SLV', n: 'SLV', f: 'iShares Silver Trust · ETF perak · 1 lembar = 28,07 gram · US$', c: 'Perak' }]) }; // ditulis versi 9
+  g.ctx.CacheService = { getScriptCache: () => ({ get: (k) => store[k] || null, put: (k, v) => { store[k] = v; } }) };
+  const cari = () => JSON.parse(JSON.stringify(g.run(`apiAsetCari('saham', 'SLV')`))), a = cari();
+  assert.deepEqual([a[0].nm, a[0].f], ['iShares Silver Trust', 'ETF BlackRock · bursa AS · harga Yahoo Finance']); assert.equal(a[1].c, 'Emas');
+  assert.deepEqual(cari(), a); assert.equal(n, 1); // panggilan kedua dari simpanan, hasilnya sama
+  assert.deepEqual(Object.keys(JSON.parse(store['cariSahamMentah:slv']).quotes[0]), ['symbol', 'quoteType', 'exchange', 'longname', 'shortname'].filter((k) => k !== 'shortname'));
+});
+
+test('ETF emas yang dulu tersimpan sebagai Saham: dibetulkan saat ditambah lagi; bila sudah punya riwayat, zakat sebelum hari ini tetap memakai jenis lama', () => {
+  const J = (u) => /\/(GLDM|XGLD)/.test(u) ? JSON.stringify({ chart: { result: [{ meta: { currency: /JK/.test(u) ? 'IDR' : 'USD', regularMarketPrice: /JK/.test(u) ? 226 : 71.5 } }] } }) : SEMUA(u);
+  const { g } = bootCari(J), baris = (id) => ST(g).aset.find((a) => a.aset_id === id);
+  const x = g.run(`apiAsetCariTambah({ key: 'saham:XGLD.JK', n: 'XGLD', nm: 'x' })`);
+  assert.deepEqual([x.kelas, x.satuan, x.gram_per_unit, x.mata_uang_harga, x.kode_sumber], ['Emas', 'lot', 0.01, 'IDR', 'XGLD']); assert.equal(ST(g).harga.terakhir[x.aset_id].harga, 22600); // Rp 226 per unit x 100
+  const id = g.run(`apiAsetCariTambah({ key: 'saham:GLDM', n: 'GLDM', nm: 'x' })`).aset_id, lama = `{ kelas: 'Saham', kategori_zakat: '', gram_per_unit: '', status: 'tersembunyi' }`;
+  g.run(`Repo_update_('Aset', '${id}', ${lama})`); g.run(`apiAsetCariTambah({ key: 'saham:GLDM', n: 'GLDM', nm: 'x' })`);
+  assert.deepEqual([baris(id).kelas, baris(id).kategori_zakat, baris(id).gram_per_unit, baris(id).status, baris(id).jenis_berlaku || ''], ['Emas', 'emas', g.run(`HF.catalog.gramEtf('GLDM')`), 'aktif', '']);
+  g.run(`Repo_update_('Aset', '${id}', ${lama})`); g.run(`AsetKelola_fakta_ = function (a) { return { a: a, own: false, n: 2 }; }`); g.run(`apiAsetCariTambah({ key: 'saham:GLDM', n: 'GLDM', nm: 'x' })`);
+  assert.deepEqual([baris(id).kelas, baris(id).kategori_zakat_lama || ''], ['Emas', '']); assert.match(String(baris(id).jenis_berlaku), /^\d{4}-\d\d-\d\d$/);
+});
