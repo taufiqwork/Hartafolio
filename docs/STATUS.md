@@ -3,17 +3,17 @@
 Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/REGRESSION.md`. Rincian tiap putaran ada di `docs/CHANGELOG.md`; versi lama dokumen ini ada di riwayat git.
 
 ## Ringkas
-- **Aplikasi HP selesai dan dipakai klien.** Rilis 9 (21 Des 2026). Ticon mengecek web app uji @102 di HP, dan klien berhasil memperbarui salinannya (dilaporkan Ticon 22 Des).
+- **Aplikasi HP selesai dan dipakai klien.** Rilis 10 (22 Des 2026): perbaikan aset berkode sama (SLV), nama lengkap dan sumber harga di semua daftar aset. Klien masih perlu memperbarui salinannya ke versi 10.
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
-- **Sedang berjalan: perbaikan garansi aset berkode sama (SLV), untuk rilis 10.** Kode selesai 22 Des, belum dirilis. Menunggu Ticon: (1) cek di aplikasi uji, (2) setuju atau tidak dengan usulan nama lengkap tiga baris (board 05.aj, 04.z, 04.aa).
+- **Menunggu Ticon:** (1) lihat tampilan tiga baris di HP (belum terverifikasi di Google sungguhan), (2) pindahkan template induk ke versi 10 (perintah di `rilis/README.md` langkah 3).
 - **Ditunda Ticon 22 Des: pilihan desain grafik Beranda** (halaman "Pilihan Beranda" di artifact) dan **tata letak tablet dan PC** (belum dimulai; lihat di bawah).
 
 ## Yang terpasang
 | Bagian | Keadaan |
 |---|---|
-| Pustaka HartafolioInti | Versi 9 |
-| Web app Hartafolio Rilis | Menjawab versi 9 (diperiksa 21 Des) |
-| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 9 (Ticon mengecek di editor) |
+| Pustaka HartafolioInti | Versi 10 |
+| Web app Hartafolio Rilis | Menjawab versi 10 (diperiksa 22 Des) |
+| Template induk (Sheet yang disalin keluarga baru) | Pustaka versi 9; BELUM dipindah ke versi 10 |
 | Proyek uji "Hartafolio Uji" | Web app @102. Memakai pustaka mode pengembangan (HEAD), jadi selalu menjalankan kode terbaru; ini BUKAN perilaku salinan keluarga |
 | Skema Sheet | Versi 3 |
 
@@ -24,7 +24,7 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 - Import: Gabungkan / Tambah anggota dan lokasi, Dilewati, Gagal simpan, konfirmasi keluar, Urungkan (1 Des).
 - Harga otomatis, ETF emas/perak dengan gram otomatis, reksa dana Majoris, cadangan mingguan, antrean offline.
 - Serah terima: template induk, panduan (`docs/PANDUAN_KLIEN.md` dan artifact), video (`docs/handoff/hartafolio-handoff.mp4`).
-- Uji: `npm test` 209 lulus (22 Des). Piksel semua layar HP 336/337 lulus (22 Des).
+- Uji: `npm test` 213 lulus (22 Des). Piksel semua layar HP 341/342 lulus (22 Des).
 
 ## Sedang diminta: tablet dan PC
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).
