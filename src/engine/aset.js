@@ -5,13 +5,16 @@
  */
 (function (root) {
   'use strict';
-  var CLS = ['Emas', 'Perak', 'Crypto', 'Saham', 'Mata uang'];
-  var UNIT = { gram: ' g', token: ' token', lot: ' lot', lembar: ' lembar' }; // koin dan nominal ditulis tanpa satuan
+  var CLS = ['Emas', 'Perak', 'Crypto', 'Saham', 'Reksa dana', 'Mata uang', 'Properti', 'Lainnya']; // semua jenis di skema (HF.schema.ENUM.kelas); jenis yang tidak ada di sini hilang dari layar dan totalnya
+  var UNIT = { gram: ' g', token: ' token', lot: ' lot', lembar: ' lembar', unit: ' unit', 'm²': ' m²', m2: ' m²' }; // koin dan nominal ditulis tanpa satuan
   var ICON = {
     'Emas': ['M6 3h12l4 6-10 13L2 9Z', 'M11 3 8 9l4 13 4-13-3-6', 'M2 9h20'],
     'Crypto': ['M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727'],
     'Perak': ['M14 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0', 'M18.09 10.37A6 6 0 1 1 10.34 18', 'M7 6h1v4', 'm16.71 13.88.7.71-2.82 2.82'],
     'Saham': ['M9 5v4', 'M7 10a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z', 'M9 15v2', 'M17 3v2', 'M15 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z', 'M17 13v3', 'M3 3v16a2 2 0 0 0 2 2h16'],
+    'Reksa dana': ['M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z', 'M21.21 15.89A10 10 0 1 1 8 2.83'],
+    'Properti': ['M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8', 'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+    'Lainnya': ['M12 12h.01', 'M19 12h.01', 'M5 12h.01'],
     'Mata uang': ['M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2', 'M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'M6 12h.01M18 12h.01']
   };
   function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }

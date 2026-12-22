@@ -726,3 +726,10 @@
 - **HP selebar 360 px:** grafik 104 px (bukan 128), karena uji pertama menunjukkan angka total patah dua baris.
 - Skema Sheet, `ledger.js`, `zakat.js`, antrean offline tidak berubah.
 - Bukti: `npm test` 220 lulus (2 uji baru). Piksel semua layar HP 489/490 (tetap 12-Anggota@ke-hapus@120ms); 64 perbandingan Beranda lulus (62 = 0 piksel beda, dua lainnya paling besar 0,018%), termasuk 14 bingkai gerak titik. Uji sentuh di aplikasi: 6 bulan berhenti tepat, total tidak berubah, papan ketik, gerak dikurangi, lebar 390, 360, 320. BELUM TERVERIFIKASI di Google sungguhan dan di HP.
+
+## 23 Des 2026 · Perbaikan: jenis aset yang hilang di tab Aset (belum dirilis)
+- **Bug:** tab Aset hanya mengenal Emas, Perak, Crypto, Saham, dan Mata uang. Reksa dana, Properti, dan Lainnya tidak tampil dan tidak masuk total, sehingga total Aset lebih kecil daripada Beranda. Ada sejak 28 Nov, jadi rilis 11 ikut terkena.
+- **Sebab:** daftar jenis di `src/engine/aset.js` ditulis lima, padahal skema punya delapan. Mockup 03 · Aset hanya menggambar lima jenis itu, jadi perbandingan piksel tidak menangkapnya.
+- **Perbaikan:** kedelapan jenis tampil, urut dari nilai terbesar. Ikon Reksa dana, Properti, dan Lainnya sama dengan form Aset manual. Satuan "unit" dan "m²" kini tertulis di baris.
+- Skema Sheet, `ledger.js`, `zakat.js` tidak berubah.
+- Bukti: `npm test` 221 lulus (1 uji baru: daftar jenis = skema, total Aset = total Beranda; gagal sebelum perbaikan). Piksel 03-Aset 8/8. Tampilan delapan jenis dilihat di aplikasi dengan data tiruan. BELUM TERVERIFIKASI di Google sungguhan.

@@ -47,3 +47,18 @@ test('total di atas daftar punya baris dolar', () => {
   assert.equal(A.view(D.get('default').data, {}).totalU, '$ 10.609'); // 174,2 jt / 16.420
   assert.equal(A.view(D.get('kosong').data, {}).totalU, '');
 });
+
+test('semua jenis di skema tampil di Aset; total Aset = total Beranda (Reksa dana, Properti, Lainnya dulu hilang)', () => {
+  const KELAS = HF.schema.ENUM.kelas, SAT = { 'Reksa dana': 'unit', Properti: 'm²' };
+  assert.deepEqual(A.CLS.slice().sort(), KELAS.slice().sort());
+  const aset = KELAS.map((k, i) => ({ aset_id: 'T' + i, simbol: 'T' + i, nama: 'Tes ' + k, kelas: k, bentuk: 'Fisik', satuan: SAT[k] || 'unit', gram_per_unit: 1, mata_uang_harga: 'IDR', sumber_harga: 'manual', kunci_manual: true, status: 'aktif' }));
+  const terakhir = {}; aset.forEach((a) => { terakhir[a.aset_id] = { harga: 1000000, mata_uang: 'IDR', status: 'manual', waktu: '2026-12-20 10:00' }; });
+  const state = { aset, anggota: [{ anggota_id: 'PM-001', nama: 'Azlan', aktif: true }], lokasi: [{ lokasi_id: 'LK-001', nama: 'Rumah' }], harga: { terakhir },
+    transaksi: aset.map((a, i) => ({ trx_id: 'x' + i, status: 'aktif', tanggal: '2026-12-01', jam: '09:00', sumber: 'manual', jenis: 'Saldo awal', anggota_id: 'PM-001', lokasi_id: 'LK-001', aset_id: a.aset_id, jumlah: 10 })) };
+  const v = A.view(A.fromState(state, {}), {}), b = HF.beranda.fromState(state, { hariIni: '2026-12-22' });
+  assert.equal(v.count, 8); assert.equal(v.total, 'Rp 80,0 jt');
+  assert.equal(b.MX[0].reduce((x, y) => x + y, 0), 80, 'total Beranda');
+  v.groups.forEach((g) => { assert.equal(g.rows.length, 1, g.k); assert.ok(g.paths && g.paths.length, 'ikon ' + g.k); });
+  assert.equal(v.groups.find((g) => g.k === 'Reksa dana').rows[0].q, '10 unit · ');
+  assert.equal(v.groups.find((g) => g.k === 'Properti').rows[0].q, '10 m² · ');
+});
