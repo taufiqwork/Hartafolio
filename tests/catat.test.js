@@ -12,7 +12,7 @@ function load(files, extra) {
   files.forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
   return ctx;
 }
-const engine = ['engine/schema.js', 'engine/catalog.js', 'engine/ledger.js', 'engine/queue.js', 'engine/angka.js', 'engine/catat.js', 'engine/catat-ctx.js', 'demo/catat-demo.js'];
+const engine = ['engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/queue.js', 'engine/angka.js', 'engine/catat.js', 'engine/catat-ctx.js', 'demo/info-demo.js', 'demo/catat-demo.js'];
 const E = () => load(engine);
 
 test('Beli PAXG contoh: total sama dengan board (99,66 USDT · Rp 1,64 jt), alat bayar USDT di Binance', () => {
@@ -270,7 +270,7 @@ test('Aset yang dipakai anggota lain tidak muncul lagi di katalog harga otomatis
 });
 
 test('Tambah aset di Catat: chip Perak ada; SLV asli (Perak) tetap muncul walau token SLV sudah dipakai atau tersembunyi; dipilih = kode pembeda', () => {
-  const c = load(['engine/schema.js', 'engine/catalog.js', 'engine/ledger.js', 'engine/queue.js', 'engine/angka.js', 'engine/populer.js', 'engine/catat.js', 'engine/catat-ctx.js']);
+  const c = load(['engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/queue.js', 'engine/angka.js', 'engine/populer.js', 'engine/catat.js', 'engine/catat-ctx.js']);
   const P = c.HF.populer, tok = Object.assign(P.jadiAset({ key: 'coingecko:slv-robinhood', n: 'SLV', f: 'iShares Silver Trust • Robinhood Token' }), { aset_id: 'AS-101' });
   const hasil = [{ key: 'coingecko:slv-robinhood', n: 'SLV', f: 'x', c: 'Crypto', w: P.TIRUAN }, { key: 'coingecko:slv-dinari', n: 'SLV', f: 'x', c: 'Crypto', w: P.TIRUAN }];
   const trx = [{ trx_id: 'TX-1', tanggal: '2026-11-20', jenis: 'Saldo awal', anggota_id: 'PM-001', aset_id: 'AS-101', lokasi_id: 'LK-001', jumlah: 10, status: 'aktif' }];

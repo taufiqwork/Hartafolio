@@ -12,9 +12,9 @@
     if (ctx.demo && ANGKA_DEMO[mulai]) st = ANGKA_DEMO[mulai];
     if (ctx.demo && mulai === 'belum-lengkap') st = { tried: true, qv: '', pv: '' };
     if (ctx.demo && mulai === 'foto-kamera') st = { kamera: true };
-    /* Contoh hasil pencarian internet (hanya mode contoh): token saham tiruan, dan hasil di chip lain. Board 04-Catat-3g dan 3h. */
-    if (ctx.demo && mulai === 'cari-token') st = { sq: 'slv', cat: 'Crypto', nHasil: [{ key: 'saham:SLVP', n: 'SLVP', f: 'iShares MSCI Global Silver and Metals Miners ETF · bursa AS · per lembar · US$', c: 'Saham' }, { key: 'coingecko:ondo-slv', n: 'SLVON', f: 'iShares Silver Trust (Ondo Tokenized Stock) · peringkat 672', c: 'Crypto', w: 'Bukan saham/ETF asli' }, { key: 'coingecko:slvx', n: 'SLVX', f: 'iShares Silver Trust xStock · peringkat 2182', c: 'Crypto', w: 'Bukan saham/ETF asli' }] };
-    if (ctx.demo && mulai === 'cari-lain') st = { sq: 'kinesis', cat: 'Saham', nHasil: [{ key: 'coingecko:kinesis-gold', n: 'KAU', f: 'Kinesis Gold · token emas', c: 'Emas' }, { key: 'coingecko:kinesis-velocity-token', n: 'KVT', f: 'Kinesis Velocity Token', c: 'Crypto' }] };
+    /* Contoh hasil pencarian internet (hanya mode contoh). Board 04-Catat-3g, 3h, 3i. */
+    if (ctx.demo && (mulai === 'cari-token' || mulai === 'nama-lengkap')) st = { sq: 'slv', cat: mulai === 'cari-token' ? 'Crypto' : 'Semua', nHasil: HF.demoInfo.slv(mulai === 'nama-lengkap') };
+    if (ctx.demo && mulai === 'cari-lain') st = { sq: 'kinesis', cat: 'Saham', nHasil: HF.demoInfo.kinesis() };
     if (ctx.demo && mulai === 'foto-terlampir') st = { foto: { ok: true, nama: 'nota-binance.jpg', kb: 184 } };
     if (ctx.demo && mulai === 'foto-gagal') st = { foto: { ok: false } };
     if (ctx.demo && (mulai === 'pajak-catatan' || mulai === 'pajak-terisi')) st = mulai === 'pajak-terisi' ? { pajakOn: true, pajakV: '0,05', catatanV: 'Beli saat harga turun, sesuai rencana bulanan.' } : { pajakOn: true };
@@ -164,7 +164,7 @@
       var it = (st.nHasil || []).concat(st.nPop || []).filter(function (x) { return x.key === key; })[0];
       if (!it || st.nBusy || !o.onCari) return;
       st = Object.assign({}, st, { nBusy: key, nErr: '' });
-      Promise.resolve(o.onCari({ key: it.key, n: it.n, f: it.f, c: it.c })).then(function (b) {
+      Promise.resolve(o.onCari({ key: it.key, n: it.n, nm: it.nm, c: it.c })).then(function (b) {
         var nm = HF.catatCtx.label(b);
         ctx.ids.aset[nm] = b.aset_id; if (ctx.asetRows) ctx.asetRows = ctx.asetRows.concat([b]);
         ctx.assets[nm] = { unit: b.satuan, cat: b.kelas, quote: b.mata_uang_harga && b.mata_uang_harga !== 'IDR' ? b.mata_uang_harga : undefined, price: null };

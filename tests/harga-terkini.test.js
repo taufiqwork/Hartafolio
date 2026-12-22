@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'populer', 'ledger', 'dates', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola', 'harga-terkini', 'pengaturan', 'alat'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'aset-info', 'populer', 'ledger', 'dates', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola', 'harga-terkini', 'pengaturan', 'alat'].forEach((f) => require('../src/engine/' + f + '.js'));
 const H = globalThis.HF.hargaTerkini, C = globalThis.HF.catalog;
 const NOW = '2026-11-30 15:00';
 const aset = () => C.all().map((a) => Object.assign({}, a));

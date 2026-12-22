@@ -1,6 +1,6 @@
 /**
  * Hartafolio — Kelola aset: ubah nama dan sumber harga, simpan harga manual, tambah dari katalog, sembunyikan, tampilkan, hapus.
- * Aturan satu sumber di src/engine/kelola.js (cekStatus, mataManual, namaSimpan). Tidak ada hapus fisik: "hapus" mengubah status
+ * Aturan satu sumber di src/engine/kelola.js (cekStatus, mataManual, namaPatch). Tidak ada hapus fisik: "hapus" mengubah status
  * menjadi dihapus; aset yang sama bisa ditambahkan lagi dari katalog (barisnya dihidupkan, bukan dibuat ganda).
  * Harga manual masuk tab Harga sebagai baris berstatus manual; kolom kunci_manual menandai aset yang tidak diambil otomatis.
  */
@@ -49,12 +49,11 @@ function apiAsetUbah(id, d) {
     var nama = Master_clean_(d && d.nama), otomatis = !!(d && d.otomatis);
     if (!nama) throw new Error('Nama aset wajib diisi.');
     if (otomatis && (!K.canAuto(a) || a.sumber_harga === 'tetap')) throw new Error('Aset ini tidak punya sumber harga otomatis.');
-    var simpan = K.namaSimpan({ id: a.aset_id, a: AsetKelola_label_(a), nama: a.nama }, nama);
+    var ganti = K.namaPatch(a, nama);
     var lain = Repo_read_('Aset').filter(function (x) { return x.aset_id !== id && x.status !== 'dihapus'; });
-    if (lain.some(function (x) { return Master_sama_(AsetKelola_label_(x), nama) || Master_sama_(x.nama, simpan); })) throw new Error('Sudah ada aset bernama "' + nama + '".');
-    var patch = {}, harga = K.num(d && d.harga);
+    if (Object.keys(ganti).length && lain.some(function (x) { return Master_sama_(AsetKelola_label_(x), nama) || Master_sama_(x.nama, ganti.nama || nama); })) throw new Error('Sudah ada aset bernama "' + nama + '".');
+    var patch = ganti, harga = K.num(d && d.harga);
     AsetKelola_jenis_(a, d, patch);
-    if (simpan !== a.nama) { patch.nama = simpan; if (a.bentuk !== 'Fisik' && a.sumber_harga !== 'manual') patch.simbol = simpan; }
     if (otomatis) {
       if (a.kunci_manual) { patch.kunci_manual = false; perluSegar = true; }
     } else {
@@ -127,7 +126,7 @@ function apiAsetCari(tipe, q) {
 }
 
 /**
- * Tambah aset dari daftar populer atau hasil pencarian (pilih = { key, n, f }). Baris lama dengan sumber yang sama (disembunyikan atau dihapus)
+ * Tambah aset dari daftar populer atau hasil pencarian (pilih = { key, n, nm }). Baris lama dengan sumber yang sama (disembunyikan atau dihapus)
  * dihidupkan lagi, bukan dibuat ganda. Kode yang sama dari sumber lain boleh; aset baru diberi kode pembeda (HF.populer.kodeBeda). Aset baru ditambahkan hanya bila hargamu bisa diambil dari sumbernya sekarang; kalau tidak, ditolak.
  */
 function apiAsetCariTambah(pilih) {

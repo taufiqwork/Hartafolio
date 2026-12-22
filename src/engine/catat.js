@@ -19,10 +19,10 @@
     Masuk: 'Datang dari luar tanpa dibeli, misalnya hadiah atau warisan.', Keluar: 'Pergi ke luar tanpa dijual, misalnya hadiah atau sedekah.',
     Pindah: 'Antar lokasi atau anggota. Total harta tetap, kecuali biaya.' };
   var JENIS_MULAI = { ubah: 'Beli', 'pilih-tanggal': 'Beli', 'tanggal-lalu': 'Beli', 'kurs-manual': 'Beli', 'bayar-lain': 'Beli', 'bayar-btc': 'Beli', 'bayar-bybit': 'Beli', beli: 'Beli', 'beli-luar': 'Beli',
-    jual: 'Jual', masuk: 'Masuk', keluar: 'Keluar', pindah: 'Pindah', 'pindah-anggota': 'Pindah', 'pindah-anggota-lokasi': 'Pindah', awal: 'Masuk', 'awal-lanjut': 'Masuk', 'cari-aset': 'Beli', 'cari-token': 'Beli', 'cari-lain': 'Beli', 'lokasi-baru': 'Beli', 'aset-manual': 'Beli', 'foto-pilih': 'Beli', 'aset-manual-angka': 'Beli', 'angka-format': 'Beli', 'angka-titik': 'Beli', 'angka-inggris': 'Beli', 'angka-koma': 'Beli', 'foto-kamera': 'Beli', 'foto-terlampir': 'Beli', 'foto-gagal': 'Beli' };
+    jual: 'Jual', masuk: 'Masuk', keluar: 'Keluar', pindah: 'Pindah', 'pindah-anggota': 'Pindah', 'pindah-anggota-lokasi': 'Pindah', awal: 'Masuk', 'awal-lanjut': 'Masuk', 'cari-aset': 'Beli', 'nama-lengkap': 'Beli', 'cari-token': 'Beli', 'cari-lain': 'Beli', 'lokasi-baru': 'Beli', 'aset-manual': 'Beli', 'foto-pilih': 'Beli', 'aset-manual-angka': 'Beli', 'angka-format': 'Beli', 'angka-titik': 'Beli', 'angka-inggris': 'Beli', 'angka-koma': 'Beli', 'foto-kamera': 'Beli', 'foto-terlampir': 'Beli', 'foto-gagal': 'Beli' };
   var INIT = { ubah: { fA: 'PAXG', fL: 'Binance', qv: '0,0225', pv: '4.425', fee: '0,1', pay: 'USDT@Binance', d: 4, hh: 9, mm: 12 }, 'pilih-tanggal': { sheet: 'tgl', d: 10 }, 'tanggal-lalu': { d: 10 }, 'kurs-manual': { kv: '16.250' }, 'bayar-lain': { sheet: 'bayar' }, 'bayar-btc': { pay: 'BTC@Binance', fee: '0' },
     'bayar-bybit': { pay: 'USDT@Bybit' }, 'beli-luar': { fA: 'Emas fisik', fee: '0' }, keluar: { fA: 'Perak fisik', qv: '10' }, jual: { fA: 'GFI' },
-    'foto-pilih': { sheet: 'foto' }, 'cari-aset': { sheet: 'aset' }, 'cari-token': { sheet: 'aset' }, 'cari-lain': { sheet: 'aset' }, 'lokasi-baru': { sheet: 'lokasi' }, 'aset-manual': { sheet: 'manual' }, 'aset-manual-angka': { sheet: 'manual' } };
+    'foto-pilih': { sheet: 'foto' }, 'cari-aset': { sheet: 'aset' }, 'nama-lengkap': { sheet: 'aset' }, 'cari-token': { sheet: 'aset' }, 'cari-lain': { sheet: 'aset' }, 'lokasi-baru': { sheet: 'lokasi' }, 'aset-manual': { sheet: 'manual' }, 'aset-manual-angka': { sheet: 'manual' } };
 
   function num(x) { return parseFloat(String(x).replace(/\./g, '').replace(',', '.')); }
   function fmt(n, d) { return (isFinite(n) ? n : 0).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: d }); }
@@ -137,10 +137,10 @@
     var Pop0 = root.HF && root.HF.populer, tetap = sq.trim() && Pop0 && ctx.asetRows ? Pop0.cariTetap(sq.trim(), 'Semua', ctx.asetRows) : []; // daftar tetap (mis. reksa dana) ikut, seperti Kelola aset
     var adaK = Pop0 && ctx.asetRows ? Pop0.fromAset(ctx.asetRows, true) : null; // data nyata: "sudah ada" dilihat dari sumber harganya, bukan kodenya (token SLV dan ETF SLV berbeda)
     var netAll = (sq.trim() ? (st.nHasil || []).concat(tetap) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || (adaK ? Pop0.sudah(adaK, i.key) : haveA(i.n) || famMap[i.n] || kat.some(function (k) { return k[0] === i.n; })); seenN[i.key] = 1; return !dup; });
-    var Pop = root.HF && root.HF.populer, netItems = netAll.filter(function (i) { return okc(i.c); }); if (Pop) netItems = Pop.urutTiruan(netItems); // token saham tiruan di bawah
+    var Pop = root.HF && root.HF.populer, netItems = netAll.filter(function (i) { return okc(i.c); }); if (Pop) netItems = Pop.tandai(Pop.urutTiruan(netItems), ctx.asetRows); // token saham tiruan di bawah; aset tersembunyi diberi pill
     var CHIPS = ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'], katLain = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]); }).map(function (c) { return { c: c[2] }; });
     var lain = Pop && sq.trim() && !st.nMencari ? Pop.lainChip(sq.trim(), cat, netAll.concat(katLain), CHIPS) : null; // hasil di chip lain (sama dengan Kelola aset)
-    var fam = Object.keys(famMap).filter(function (n) { return bukanKas(n) && okq(n) && okc((AS[n] || {}).cat); }).map(function (n) { return { n: n, f: 'Dipakai ' + famMap[n].join(', '), c: (AS[n] || {}).cat, unit: unitOf(n) }; });
+    var fam = Object.keys(famMap).filter(function (n) { return bukanKas(n) && okq(n + ' ' + ((AS[n] || {}).nm || '')) && okc((AS[n] || {}).cat); }).map(function (n) { var x = AS[n] || {}; return { n: n, nm: x.nm, f: (x.f ? x.f + ' · d' : 'D') + 'ipakai ' + famMap[n].join(', '), c: x.cat, unit: unitOf(n) }; });
     var cal = calendar(st, ctx, { d: dd, m: dm, y: dy });
     var payNote;
     if (pay === 'luar') payNote = fJ === 'Jual' ? 'Ke rekening atau tunai yang tidak dicatat.' : 'Dari rekening atau tunai yang tidak dicatat.';

@@ -186,15 +186,15 @@
       if (K_num(d.harga) > 0) s.harga.terakhir[a.aset_id] = { harga: K_num(d.harga), mata_uang: 'IDR', sumber: 'manual', status: 'manual', waktu: dev.stamp() };
       save(); return Promise.resolve(a);
     },
-    /* Kelola aset: aturan sama dengan src/gas/AsetKelola.js lewat HF.kelola (cekStatus, mataManual, namaSimpan). */
+    /* Kelola aset: aturan sama dengan src/gas/AsetKelola.js lewat HF.kelola (cekStatus, mataManual, namaPatch). */
     asetCari: function (aid) { var s = load(); s.aset = s.aset || root.HF.catalog.all(); return { s: s, a: s.aset.filter(function (x) { return x.aset_id === aid; })[0] }; },
     apiAsetUbah: function (aid, d) {
       var c = dev.asetCari(aid), s = c.s, a = c.a, K = root.HF.kelola;
       if (!a || a.status === 'dihapus') return fail('Aset tidak ditemukan.');
       var nama = clean(d.nama); if (!nama) return fail('Nama aset wajib diisi.');
       if (d.otomatis && (!K.canAuto(a) || a.sumber_harga === 'tetap')) return fail('Aset ini tidak punya sumber harga otomatis.');
-      var simpan = K.namaSimpan({ id: a.aset_id, a: K.lab(a), nama: a.nama }, nama);
-      if (s.aset.some(function (x) { return x.aset_id !== aid && x.status !== 'dihapus' && (K.lab(x).toLowerCase() === nama.toLowerCase() || x.nama.toLowerCase() === simpan.toLowerCase()); })) return fail('Sudah ada aset bernama "' + nama + '".');
+      var ganti = K.namaPatch(a, nama);
+      if (Object.keys(ganti).length && s.aset.some(function (x) { return x.aset_id !== aid && x.status !== 'dihapus' && (K.lab(x).toLowerCase() === nama.toLowerCase() || x.nama.toLowerCase() === (ganti.nama || nama).toLowerCase()); })) return fail('Sudah ada aset bernama "' + nama + '".');
       if (d.kelas !== undefined || d.gram !== undefined) { // jenis token (sama dengan AsetKelola_jenis_ di server)
         if (a.sumber_harga !== 'coingecko') return fail('Jenis hanya bisa diubah untuk token crypto.');
         var kl = clean(d.kelas === undefined ? a.kelas : d.kelas), gr = K.num(d.gram), lg = kl === 'Emas' || kl === 'Perak';
@@ -209,7 +209,7 @@
       s.harga = s.harga || { terakhir: {}, kursSeries: [] };
       var harga = K.num(d.harga);
       if (!d.otomatis && !(harga > 0) && !(s.harga.terakhir[aid] && s.harga.terakhir[aid].harga > 0)) return fail('Isi harga per ' + a.satuan + '.');
-      if (simpan !== a.nama) { a.nama = simpan; if (a.bentuk !== 'Fisik' && a.sumber_harga !== 'manual') a.simbol = simpan; }
+      Object.assign(a, ganti);
       a.kunci_manual = !d.otomatis;
       if (!d.otomatis && harga > 0) s.harga.terakhir[aid] = { harga: harga, mata_uang: K.mataManual(a), sumber: 'manual', status: 'manual', waktu: dev.stamp() };
       if (!d.otomatis && harga > 0 && a.sumber_harga === 'kurs' && (a.kode_sumber || 'USD') === 'USD') { // Dolar AS: kurs seluruh aplikasi dibaca dari seri USDIDR (sama dengan server)

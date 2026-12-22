@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'populer', 'ledger', 'dates', 'valuation', 'piutang', 'zakat', 'beranda', 'master'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'aset-info', 'populer', 'ledger', 'dates', 'valuation', 'piutang', 'zakat', 'beranda', 'master'].forEach((f) => require('../src/engine/' + f + '.js'));
 const M = globalThis.HF.master, C = globalThis.HF.catalog;
 const A = (id, nama, hub, p) => ({ anggota_id: id, nama, hubungan: hub, is_pengelola: !!p, aktif: true });
 const T = (id, jenis, a, aset, lok, n, extra) => Object.assign({ trx_id: id, jenis, tanggal: '2026-10-01', anggota_id: a, aset_id: aset, lokasi_id: lok, jumlah: n, status: 'aktif' }, extra || {});

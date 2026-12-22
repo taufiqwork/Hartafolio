@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'populer', 'ledger', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola', 'harga-terkini'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'aset-info', 'populer', 'ledger', 'valuation', 'piutang', 'zakat', 'beranda', 'kelola', 'harga-terkini'].forEach((f) => require('../src/engine/' + f + '.js'));
 const K = globalThis.HF.kelola, C = globalThis.HF.catalog;
 
 const T = (o) => Object.assign({ status: 'aktif', anggota_id: 'PM-001', lokasi_id: 'LK-001', jam: '09:00', sumber: 'manual' }, o);
@@ -70,14 +70,16 @@ test('list: kelompok per jenis, "Lainnya" memuat jumlah tersembunyi, pemberitahu
   assert.ok(l.groups.find((g) => g.t === 'Crypto').rows.some((r) => r.bad));
 });
 
-test('cekUbah dan namaSimpan: nama kosong, manual tanpa harga, otomatis tanpa sumber; " fisik" tidak ikut disimpan', () => {
+test('cekUbah dan namaPatch: nama kosong, manual tanpa harga, otomatis tanpa sumber; " fisik" tidak ikut disimpan', () => {
   const r = { canAuto: false, punyaHarga: false, unit: 'gram' };
   assert.equal(K.cekUbah(r, { nama: ' ', otomatis: false, harga: '1' }), 'Nama aset wajib diisi.');
   assert.equal(K.cekUbah(r, { nama: 'A', otomatis: true }), 'Aset ini tidak punya sumber harga otomatis.');
   assert.equal(K.cekUbah(r, { nama: 'A', otomatis: false, harga: '' }), 'Isi harga per gram.');
   assert.equal(K.cekUbah(Object.assign({}, r, { punyaHarga: true }), { nama: 'A', otomatis: false, harga: '' }), '');
-  assert.equal(K.namaSimpan({ id: 'AS-EMAS', a: 'Emas fisik', nama: 'Emas' }, 'Emas Antam fisik'), 'Emas Antam');
-  assert.equal(K.namaSimpan({ id: 'AS-X1', a: 'Emas perhiasan', nama: 'Emas perhiasan' }, 'Perhiasan'), 'Perhiasan');
+  assert.deepEqual(K.namaPatch({ simbol: 'EMAS', nama: 'Emas', bentuk: 'Fisik', sumber_harga: 'logam' }, 'Emas Antam fisik'), { nama: 'Emas Antam' });
+  const slv = { simbol: 'SLV', nama: 'iShares Silver Trust', bentuk: 'Digital', sumber_harga: 'saham' };
+  assert.deepEqual(K.namaPatch(slv, ' SLV '), {}); assert.deepEqual(K.namaPatch(slv, 'Perak saya'), { simbol: 'Perak saya' }); // nama lengkap tidak tertimpa
+  assert.deepEqual(K.namaPatch({ simbol: 'X', nama: 'Emas perhiasan', bentuk: 'Fisik', sumber_harga: 'manual' }, 'Perhiasan'), { nama: 'Perhiasan' });
 });
 
 test('patch: ubah, sembunyikan, tampilkan, hapus, katalog, manual mengubah salinan, bukan data asli', () => {
@@ -95,7 +97,7 @@ test('patch: ubah, sembunyikan, tampilkan, hapus, katalog, manual mengubah salin
 });
 
 test('sheet: ubah (otomatis/manual), hapus tiga jalur, tersembunyi, tambah dan saldo', () => {
-  const g = require('../src/demo/kelola-demo.js') && globalThis.HF.kelolaDemo.get('ubah-otomatis'), d = g.data;
+  const g = require('../src/demo/info-demo.js') && require('../src/demo/kelola-demo.js') && globalThis.HF.kelolaDemo.get('ubah-otomatis'), d = g.data;
   let S = K.sheet(d, g.ui); assert.equal(S.title, 'Ubah BTC'); assert.equal(S.fields2[0].l, 'Harga otomatis sekarang'); assert.equal(S.fields2[0].v, 'Rp 1.452.000.000 per BTC'); assert.equal(S.optDef, 0);
   S = K.sheet(d, Object.assign({}, g.ui, { opt: 1 })); assert.equal(S.fields2[0].l, 'Harga manual per BTC (Rp)'); assert.equal(S.fields2[0].v, '1.452.000.000');
   const h = (n) => K.sheet(d, { sheet: 'hapus', sel: d.A.findIndex((r) => r.a === n) });
@@ -173,7 +175,7 @@ test('ETF emas/perak (GLD, IAU, SLV): kelas Emas/Perak dengan gram per lembar, t
   const emas = P.daftar('Emas', [], null)[0].items.map((i) => i.n), perak = P.daftar('Perak', [], null)[0].items.map((i) => i.n);
   assert.ok(emas.includes('GLD') && emas.includes('IAU') && !emas.includes('SLV'));
   assert.ok(perak.includes('SLV'));
-  assert.match(P.daftar('Perak', [], null)[0].items.find((i) => i.n === 'SLV').f, new RegExp('1 lembar = ' + String(Math.round(globalThis.HF.catalog.gramEtf('SLV') * 100) / 100).replace('.', ',') + ' gram'));
+  const bSlv = P.daftar('Perak', [], null)[0].items.find((i) => i.n === 'SLV'); assert.deepEqual([bSlv.nm, bSlv.f], ['iShares Silver Trust', 'ETF BlackRock · bursa AS · harga Yahoo Finance']);
   assert.ok(!P.daftar('Semua', [], null)[0].items.some((i) => P.ETF_LOGAM[i.n]));
   assert.deepEqual(P.cariTetap('gold', 'Emas', []).map((i) => i.n).filter((n) => P.ETF_LOGAM[n]), ['GLD', 'IAU']);
   // sudah ada di daftar keluarga: tidak ditawarkan lagi
