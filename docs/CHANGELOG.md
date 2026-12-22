@@ -705,7 +705,7 @@
 - Bukti: `npm test` 213 lulus (4 uji baru). Piksel 341/342 (5 skenario baru); yang gagal tetap 12-Anggota@ke-hapus@120ms. Alur klien (SLV lama aktif dan tersembunyi) dijalankan lagi di aplikasi dengan data tiruan: SLV asli tersimpan sebagai "SLV (Perak)". BELUM TERVERIFIKASI di Google sungguhan: tampilan tiga baris di HP.
 - **Rilis 10 (22 Des 2026):** pustaka HartafolioInti versi 10; web app Hartafolio Rilis menjawab versi 10; isi versi 10 di Google dicocokkan dengan hasil build. Template induk dipindah ke versi 10 oleh Ticon lewat `npm run template`.
 
-## 22 Des 2026 · ETF emas/perak lengkap dan simpanan pencarian (menunggu rilis 11)
+## 22 Des 2026 · ETF emas/perak lengkap dan simpanan pencarian (rilis 11)
 - **ETF emas/perak fisik masuk Emas/Perak** (permintaan Ticon), jadi langsung dihitung zakat. Sebelumnya hanya GLD, IAU, SLV; yang lain masuk Saham. Sekarang 22 kode di `HF.catalog.ETF`:
   - Emas bursa AS: GLD, IAU, GLDM, IAUM, SGOL, AAAU, BAR, OUNZ, FGDL, PHYS, YSAU. Perak bursa AS: SLV, SIVR, PSLV, YSAG.
   - Emas BEI (per lot = 100 unit, Rupiah): XGLD 0,01 g, XTRA 0,01 g, XMES 0,03 g, XDES 0,039 g, XSGO 0,04 g, XBGS 0,05 g, XKGS 0,0125 g per lot. Dari Portfolio Composition File BEI 21 Des 2026.
@@ -716,3 +716,4 @@
 - **Ikut diperbaiki:** di Catat, baris yang hanya berasal dari daftar tetap tampil tetapi tidak bereaksi saat diketuk (`pickNet`). Harga terkini tidak menulis "per oz" untuk ETF per lembar (YSAG).
 - Skema Sheet, `zakat.js`, dan board tidak berubah.
 - Bukti: `npm test` 218 lulus (5 uji baru). Piksel semua layar 341/342 (tetap 12-Anggota@ke-hapus@120ms); 140 skenario Catat, Kelola aset, Harga terkini diulang pada kode akhir: 140/140. Harga 22 ETF berhasil diambil dari Yahoo. Alur di aplikasi (data tiruan): cari "xmes", pilih, tersimpan Emas, lot, 0,03 g. BELUM TERVERIFIKASI di Google sungguhan.
+- **Rilis 11 (22 Des 2026):** dirilis setelah Ticon mengecek tiga baris di web app uji. Pustaka HartafolioInti versi 11; web app Hartafolio Rilis menjawab versi 11. Template induk belum dipindah.
