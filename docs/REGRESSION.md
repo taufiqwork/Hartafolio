@@ -123,6 +123,9 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Beranda nyata: tidak ada grafik, "dari Okt", atau kartu Harga (Main-2u, 2v, 2w lulus piksel tanpa parameter khusus).
 - [ ] Biaya Pindah satu baris: `koreksi.test.js` (saldo, hapus/pulihkan/ubah, gabung data lama), `gas.test.js` (rapikanBiayaPindah), piksel Pindah (2c, 2e, 2f) dan Riwayat detail Pindah lulus.
 
+## Menu bawah
+- [ ] Tombol tengah: ikon buku dan pena, label "Catat" segaris dengan label tab lain; mengetuk ikon maupun label membuka Catat. Toast di Beranda, Aset, Riwayat, Alat berjarak 16 px dari lingkaran.
+
 ## Aset (tab)
 - [ ] `npm run pixel`: 03-Aset (5 state) dan 03-Aset@buka-lokasi, @pilih-anggota, @pilih-lokasi lulus.
 - [ ] `npm test` (`aset.test.js`): demo = board (9 posisi, Rp 174,2 jt, urutan kelas), filter, data nyata (saldo x harga, satuan, tanpa harga).

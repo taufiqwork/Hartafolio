@@ -129,7 +129,8 @@ Rule for 16: nishob changes recompute running hauls. The "Ubah nishob" link in t
 
 
 ## Navigation and actions (Ticon, 10 Nov 2026)
-Bottom nav (Beranda, Aset, +, Riwayat, Alat) shows ONLY on the four tab roots: Beranda, Aset (03), Riwayat (05), Alat (09). Every pushed screen reached from them (Laporan 07, Zakat 08, Rincian bulan 07·3, Harga terkini 11, Anggota 12, Lokasi 13, Aset dan harga 14, Nishob 16, Google Sheet 17, Import / Export 10) hides the bottom nav and shows a back link at the top ("‹ Alat"). Reason: the center "+" records a transaction; showing it on a settings or list screen makes it look like "add a member / add an asset". Full-screen flows (Catat 04, Setup 01) also have no nav. Screens without the nav pad the bottom with the home-indicator inset.
+Bottom nav (Beranda, Aset, Catat, Riwayat, Alat) shows ONLY on the four tab roots: Beranda, Aset (03), Riwayat (05), Alat (09). Every pushed screen reached from them (Laporan 07, Zakat 08, Rincian bulan 07·3, Harga terkini 11, Anggota 12, Lokasi 13, Aset dan harga 14, Nishob 16, Google Sheet 17, Import / Export 10) hides the bottom nav and shows a back link at the top ("‹ Alat"). Reason: the center button records a transaction; showing it on a settings or list screen makes it look like "add a member / add an asset".
+- Center button (Ticon, 23 Dec 2026): Lucide `notebook-pen` 24 px in a 48 px brand circle (`.hf-nav a > .hf-add`), rising 13 px above the bar, with the label "Catat" 11/16 on the same line as the other tab labels, 4 px under the circle. The whole cell is the tap target; aria-label "Catat transaksi". It replaces the unlabeled "+" (52 px). Never use "+" for recording a transaction in the bottom nav. Full-screen flows (Catat 04, Setup 01) also have no nav. Screens without the nav pad the bottom with the home-indicator inset.
 Sticky page action: the main action of a screen (Simpan, Tambah aset, Lanjut, Unduh, Hubungkan ulang) lives in a footer that does not scroll: `flex: none`, `surface-raised` background, 1px top `line`, padding 12px 16px plus the safe-area inset. The content above scrolls and ends with 24px padding. The same applies inside bottom sheets: title and fields scroll, the buttons stay fixed at the bottom of the sheet (max height 90%). Import has no footer until a file is chosen (the empty state has its own actions). Toasts float 16px above the footer (80px + inset when a footer or the nav is present). Buttons inside an empty state card or a card that is one of several on the screen are contextual and stay in the card: "Catat pembayaran" lives inside the "Zakat <anggota>" card of screen 08 (the screen holds several cards), never in a footer.
 
 ## Build spec: Import (decided 10 Nov 2026)
@@ -212,7 +213,7 @@ Catat and Kelola aset use the same two sheets, pixel for pixel.
 - Data fix: GFI is a US stock in US$ per lembar (was IDX per lot).
 
 ## Import only from the Hartafolio template (Ticon, 11 Nov 2026; supersedes every earlier Import rule)
-The app does not read broker or exchange formats (Binance, Bybit, Pluang…). Import accepts ONLY the Hartafolio template (.xlsx) or a Data lengkap Excel file; anything else is rejected and no data is saved. Data from a broker is copied into the template by the user; a few transactions are faster through the + button. This supersedes every earlier mention of import modes, "Cocokkan kolom", "Pilih arti kolom", "Isi file ini adalah", "Nilai bulanan lama" as a mode, "format belum dikenal" and "Padanan nilai". Full spec on the canvas board "Template Hartafolio · format baku" (page Alur & IA) and the sample file Hartafolio-Template-Azlan.xlsx.
+The app does not read broker or exchange formats (Binance, Bybit, Pluang…). Import accepts ONLY the Hartafolio template (.xlsx) or a Data lengkap Excel file; anything else is rejected and no data is saved. Data from a broker is copied into the template by the user; a few transactions are faster through the Catat button. This supersedes every earlier mention of import modes, "Cocokkan kolom", "Pilih arti kolom", "Isi file ini adalah", "Nilai bulanan lama" as a mode, "format belum dikenal" and "Padanan nilai". Full spec on the canvas board "Template Hartafolio · format baku" (page Alur & IA) and the sample file Hartafolio-Template-Azlan.xlsx.
 
 Template file (downloaded per account from 10 · 2k or Setup step 4, named Hartafolio-Template-<nama>.xlsx):
 - Petunjuk; Transaksi (the only required sheet); Aset (optional: only new assets that are not in the price catalogue); Nilai bulanan (optional: months before using Hartafolio); a hidden Daftar sheet that feeds the dropdowns (explained in Petunjuk: not read on import, do not edit, unhide via right-click, download again for fresh lists). No Anggota/Lokasi sheets: they are dropdown sources only.
@@ -221,7 +222,7 @@ Template file (downloaded per account from 10 · 2k or Setup step 4, named Harta
 - Dropdowns: Jenis, Jenis aset, Satuan, Sumber harga are fixed lists and reject other input. Mata uang (IDR, USD, USDT, SGD, EUR) only warns, because a Pindah fee can be an asset code. Anggota, Lokasi, Aset, Ke anggota, Ke lokasi, Dibayar dengan are filled from the account when the template is downloaded and only warn on a new name, which is created after review.
 
 Import flow (10 and Setup step 4 are the same: File · Periksa · Simpan):
-- 10 empty: two numbered cards "1 Unduh template" (outline button) and "2 Isi, lalu pilih filenya" (primary "Pilih file template"), plus "Hanya beberapa transaksi? Lebih cepat lewat tombol +". No footer.
+- 10 empty: two numbered cards "1 Unduh template" (outline button) and "2 Isi, lalu pilih filenya" (primary "Pilih file template"), plus "Hanya beberapa transaksi? Lebih cepat lewat tombol Catat". No footer.
 - 10 · 2a file chosen: one row per sheet read (Transaksi wajib, Aset, Nilai bulanan, Petunjuk "tidak dibaca"); footer "Lanjut: periksa N baris". 2b reading, 2d checking (busy, no footer).
 - 10 · 2c not a template: "Ini bukan template Hartafolio", lists the missing required columns, says the app does not read broker formats, primary "Unduh template Hartafolio", link "Pilih file lain". No footer.
 - 10 · 2e Periksa: tiles siap disimpan / perlu dilengkapi / dilewati; "Dibuat otomatis" (new location/member/asset names; an asset that is neither in the catalogue nor in the Aset sheet gets a gold "Lengkapi" button, sheet 2f: Nama, Jenis chips, Satuan by Jenis, Gram per satuan when needed); "N baris tidak bisa dibaca" by row number (skipped; fix the file and import again, rows already imported do not duplicate); "baris sudah ada"; saldo awal already recorded (tercatat vs di file); months already recorded. Footer disabled "Lengkapi 1 aset dulu" until done (2g), then "Simpan 77 transaksi dan 12 bulan".
@@ -263,7 +264,7 @@ Import flow (10 and Setup step 4 are the same: File · Periksa · Simpan):
 
 ## Motion and gradient (audit 12 Nov 2026, board Alur 7)
 Rules live at the end of `components/bundle.css`. Short, calm, never bouncy; everything is switched off under `prefers-reduced-motion`.
-- Press: buttons, chips, select options and the + button scale to .97 (120 ms). Colour/state transitions 180 ms.
+- Press: buttons, chips, select options and the Catat button scale to .97 (120 ms). Colour/state transitions 180 ms.
 - Bottom sheets (`[role="dialog"]`) rise 24 px + fade, 320 ms, `cubic-bezier(.2,.8,.2,1)`. Toasts rise 12 px, 300 ms. Select menus 160 ms.
 - Progress tracks (`.hf-track > span`, Zakat) grow from the left, 900 ms.
 - Waiting lines (`.hf-progress > span`, role=progressbar: Membaca file, Membuat file, Menyimpan) loop while waiting: the filled part slides out to the right and comes back from the left, 1,6 s, `cubic-bezier(.4,0,.2,1)`. The first frame is the drawn position, so a still board equals frame 0. Added 1 Dec 2026 (Ticon: "bring the loading line alive").
@@ -275,7 +276,7 @@ Rules live at the end of `components/bundle.css`. Short, calm, never bouncy; eve
 - Beranda total card before two months of values exist (all transactions in the current month): a light dashed line `.hf-spark-tunggu` in the chart slot of the green card with "Grafik mulai 1 <next month>" under it, right-aligned. Not shown when older transactions exist (last month's value is recorded on the next price refresh). Board Main-2u/2v/2w.
 - Price rows (Harga terkini and the Beranda Harga terkini card) show the dollar price under the Rupiah price, on the same line as the change: "$ 90.274 · +1,8%" (option B, chosen by Ticon 10 Dec 2026 at the client's request). Dollar text is muted (`.hf-delta-flat`), the change keeps its color. Every asset gets it, Rupiah-priced ones too (Emas per gram "$ 144,95", saham BEI); only Dolar AS itself has none. Decimals: 0 from $ 100, 2 from $ 1, 4 below $ 1. Converted with the latest USD/IDR rate; no rate = no dollar text. `.hf-hsub`. Phone boards 11-Harga* and Main* updated in `reference/mockups/src`; the online mockup artifact is not changed.
 - Asset names in price rows (Harga terkini, Beranda card) stay on one line and end in "…" when they do not fit (`.hf-trunc`, `.br-hname`), so a long name never runs into the price column. Added 10 Dec 2026 after "iShares Silver Trust (Dinari Tokenized ETF)" overlapped the price.
-- Gradients: one hue to a 14–22% lighter tint of the same hue, never two hues. Used on the Beranda hero card, the primary button, the + button, chart fills (area 28% → 0%; bars light brand → brand; losses use the loss hue) and the urgent attention item (gold-soft). Never on text, icons, the screen background, chips or disabled buttons.
+- Gradients: one hue to a 14–22% lighter tint of the same hue, never two hues. Used on the Beranda hero card, the primary button, the Catat button, chart fills (area 28% → 0%; bars light brand → brand; losses use the loss hue) and the urgent attention item (gold-soft). Never on text, icons, the screen background, chips or disabled buttons.
 - Placeholders: weight 400, ink-muted, 75% opacity, globally. Inputs get the `focus-ring` outline on `:focus-visible`.
 - Still to build as components (not yet in the mockups): one Sheet component (handle, title + close, max-height 82%), a fixed toast position 16 px above the nav or footer, an `.hf-input` (label, help, error, trailing action) and one 32 px dashed "chip-add".
 
@@ -335,7 +336,7 @@ Input (`.hf-input`, `.hf-input-num` for amounts): 48 high, padding 0 12, border 
 
 Sheet: `.hf-scrim` + `.hf-sheet` (radius 20 top, `.hf-sheet-handle` 40×4, padding 8/16/12 + safe area, gap 12, max 88% of the screen) or `.hf-sheet-flush` for sheets whose list scrolls (padding 8/0/0, gap 0, the content pads itself). Rises 24 px in 320 ms.
 
-Toast (`.hf-toast`): dark ink pill, radius 12, min 52 high, padding 8/8/8/16, text 14/20, one `.hf-btn-sm.hf-btn-on-ink` action. Position is always 16 px above whatever sits at the bottom: bottom bar → `--toast-bottom: calc(var(--safe-bottom) + 83px)`; one-button sticky footer → `+ 85px`; nothing → `safe-bottom + 16px` (default).
+Toast (`.hf-toast`): dark ink pill, radius 12, min 52 high, padding 8/8/8/16, text 14/20, one `.hf-btn-sm.hf-btn-on-ink` action. Position is always 16 px above whatever sits at the bottom: bottom bar → `--toast-bottom: calc(var(--safe-bottom) + 96px)` (16 px above the Catat circle, which rises 13 px; was 83 px until 23 Dec 2026); one-button sticky footer → `+ 85px`; nothing → `safe-bottom + 16px` (default).
 
 Chip "add" (`.hf-chip.hf-chip-add`): the normal 32 px chip with a dashed line-strong border, ink-muted text and a Lucide plus icon. Never a typed "+".
 
@@ -344,7 +345,7 @@ Chip "add" (`.hf-chip.hf-chip-add`): the normal 32 px chip with a dashed line-st
 Same tokens, type scale and components as mobile; only the shell and the placement of overlays change. 39 boards (WD-*, WT-*): every main screen plus the states whose layout differs on a wide screen.
 
 Breakpoints
-- Mobile < 768: bottom nav with the + button (existing boards).
+- Mobile < 768: bottom nav with the Catat button (existing boards).
 - Tablet 768–1279 (board 1024×768 landscape): 88 px rail on the left: logo, the Catat button (52×52, radius 16, brand gradient) on top, then Beranda, Aset, Riwayat, Laporan, Zakat, Alat (icon 24 inside a 44×28 pill that turns brand-soft when active, label 11/16). Harga, Kelola aset, Anggota, Lokasi, Import live under Alat as on mobile. Content padding 24, gap 16.
 - Desktop ≥ 1280 (board 1440×900): 248 px sidebar: logo, "Catat transaksi" primary block button, primary items (Beranda, Aset, Riwayat, Laporan, Zakat mal with a count badge, Harga), section "Data" (Kelola aset with a loss count badge, Anggota, Lokasi, Import / Export, Pengaturan), account row at the bottom (Google Sheet sync status). Items 40 high, radius 12, 14/20; active = brand-soft background, brand text 600. Content padding 32/40, max width 1120, centred.
 - Laporan and Zakat are first-level on tablet and desktop (they sit under Alat on mobile only because the bottom bar has five slots).
@@ -535,9 +536,9 @@ Satu layar Catat dipakai dari semua pintu masuk. Isinya sama; yang berbeda hanya
 
 | Dibuka dari | Tutup (X) | Setelah Simpan |
 |---|---|---|
-| Beranda (tombol +) | Beranda | Beranda, toast "Tersimpan" dengan tautan Lihat |
-| Aset (tombol +) | Aset | Aset, toast dengan tautan Lihat |
-| Riwayat (tombol +) | Riwayat | Riwayat dengan baris baru di atas, toast |
+| Beranda (tombol Catat) | Beranda | Beranda, toast "Tersimpan" dengan tautan Lihat |
+| Aset (tombol Catat) | Aset | Aset, toast dengan tautan Lihat |
+| Riwayat (tombol Catat) | Riwayat | Riwayat dengan baris baru di atas, toast |
 | Alat | Alat | Alat, toast |
 | Laporan kosong (Catat transaksi pertama) | Laporan kosong | Laporan berisi |
 | Harga terkini | Harga terkini | Harga terkini |
