@@ -40,8 +40,8 @@ Hartafolio is a family wealth tracker: one manager records gold, silver, crypto,
 
 ## Breakdown on Beranda
 
-- The breakdown card has a mode toggle (person icon = per anggota, grid icon = per jenis aset) and a select below it ("Semua anggota" with a `chevron-down`) to pick one member or one asset type. The client chose this pattern on 6 Nov 2026.
-- Each detail row shows the name with its asset count and locations on the second line, and on the right the amount and its change since first recorded as a bare percentage ("+7,7%"), explained once by the caption under the card. If this proves too busy in testing, drop the second lines and keep name and amount only.
+- The breakdown card (`.br-bagi`) has one head row: on the left the member or asset picker as plain bold text with a chevron (`.br-pilih-btn`, menu 280 px), on the right the mode toggle (person icon = per anggota, grid icon = per jenis aset). There is no visible card title; it stays as a hidden h2 (`.br-sr`) for screen readers. Changed 22 Dec 2026 (client chose option B, variation 5); before that the picker was a bordered select below the title.
+- Each detail row shows the name, and on the second line its share, asset count and locations ("81% · 8 aset · Binance"); on the right the amount and its change since first recorded ("↑ +7,7%"), explained once by the caption "Panah: perubahan sejak awal dicatat". Rows have 8 px vertical padding so four members fit above the bottom bar.
 
 ## Icons
 
@@ -160,7 +160,7 @@ Snapshot is no longer a menu. The data stays (sheet "Snapshot" in the Google She
 - The month list always shows the family total; the member and USD filters apply to the chart and table above it, not to the list.
 - The snapshot date is fixed on the 1st. The "Tanggal snapshot" setting is removed, so every month compares the same point in time.
 - Old monthly totals are imported through Import / Export with a third mode, "Nilai bulanan lama" (10·2o): one row per month and total; months already recorded are skipped; no transactions or balances are created.
-- Beranda: the attention item reads "Nilai November dicatat 1 Des · Masuk ke riwayat Laporan" and opens Laporan; the sparkline also opens Laporan.
+- Beranda: the attention item reads "Nilai November dicatat 1 Des · Masuk ke riwayat Laporan" and opens Laporan; the gold label on the chart also opens Laporan.
 - Alat shortcuts are Laporan and Zakat mal only.
 
 
@@ -267,12 +267,12 @@ Rules live at the end of `components/bundle.css`. Short, calm, never bouncy; eve
 - Bottom sheets (`[role="dialog"]`) rise 24 px + fade, 320 ms, `cubic-bezier(.2,.8,.2,1)`. Toasts rise 12 px, 300 ms. Select menus 160 ms.
 - Progress tracks (`.hf-track > span`, Zakat) grow from the left, 900 ms.
 - Waiting lines (`.hf-progress > span`, role=progressbar: Membaca file, Membuat file, Menyimpan) loop while waiting: the filled part slides out to the right and comes back from the left, 1,6 s, `cubic-bezier(.4,0,.2,1)`. The first frame is the drawn position, so a still board equals frame 0. Added 1 Dec 2026 (Ticon: "bring the loading line alive").
-- Beranda: the total counts up once (900 ms, `@property --n`), the sparkline draws in with a soft area fill, the donut sweeps in, member rows rise in a 60 ms stagger. Tapping a member row highlights its segment (others drop to 22% opacity, the selected one thickens) and the donut centre shows name, value and "x% dari total"; tap again to clear. Caption: "Ketuk baris untuk menyorot · % sejak awal dicatat".
+- Beranda: the total counts up once (900 ms, `@property --n`), the chart line draws in with a soft area fill, the donut sweeps in, member rows rise in a 60 ms stagger. Tapping a member row highlights its segment (others drop to 22% opacity, the selected one thickens) and the text next to the ring shows name, value and "x% dari total harta"; tap again to clear. The hint "Ketuk baris untuk menyorot" sits next to the ring while nothing is selected.
 - Laporan: bars grow with a 60 ms stagger; each bar is a button. The selected bar is full strength, the others 55%; the card head shows that month's value and change.
 - Harga mini rows: a 24-hour sparkline per asset and a short flash when a price changes. Only one looping animation per screen (the live dot).
 - Search results (Kelola aset › Tambah aset, Catat › Tambah aset): crypto tokens that copy a stock or ETF price (Ondo, xStock, Robinhood, Dinari, Backed) keep the "Crypto" badge on the right, move below the ordinary crypto results, and get their own line under the description: a soft gold pill `.hf-badge.hf-badge-gold.hf-badge-warn` with a 12 px warning icon, text "Bukan saham/ETF asli" (decided by Ticon 10 Dec 2026). Board 14-Aset-2w.
 - Search with a chip other than Semua: when the query also matches assets in other chips, a grey box `.hf-cari-lain` sits below the results: "“slv” juga ditemukan di" + one chip per other group with its count ("Perak · 1"); tapping switches chip. When the chosen chip has no match it reads "Tidak ada di Saham. “kinesis” ditemukan di". Hidden while still searching. Boards 14-Aset-2w, 14-Aset-2x.
-- Beranda total card before two months of values exist (all transactions in the current month): a dashed line `.hf-spark-tunggu` in the chart slot with "Grafik mulai 1 <next month>" under it, right-aligned. Not shown when older transactions exist (last month's value is recorded on the next price refresh). Board Main-2u/2v/2w.
+- Beranda total card before two months of values exist (all transactions in the current month): a light dashed line `.hf-spark-tunggu` in the chart slot of the green card with "Grafik mulai 1 <next month>" under it, right-aligned. Not shown when older transactions exist (last month's value is recorded on the next price refresh). Board Main-2u/2v/2w.
 - Price rows (Harga terkini and the Beranda Harga terkini card) show the dollar price under the Rupiah price, on the same line as the change: "$ 90.274 · +1,8%" (option B, chosen by Ticon 10 Dec 2026 at the client's request). Dollar text is muted (`.hf-delta-flat`), the change keeps its color. Every asset gets it, Rupiah-priced ones too (Emas per gram "$ 144,95", saham BEI); only Dolar AS itself has none. Decimals: 0 from $ 100, 2 from $ 1, 4 below $ 1. Converted with the latest USD/IDR rate; no rate = no dollar text. `.hf-hsub`. Phone boards 11-Harga* and Main* updated in `reference/mockups/src`; the online mockup artifact is not changed.
 - Asset names in price rows (Harga terkini, Beranda card) stay on one line and end in "…" when they do not fit (`.hf-trunc`, `.br-hname`), so a long name never runs into the price column. Added 10 Dec 2026 after "iShares Silver Trust (Dinari Tokenized ETF)" overlapped the price.
 - Gradients: one hue to a 14–22% lighter tint of the same hue, never two hues. Used on the Beranda hero card, the primary button, the + button, chart fills (area 28% → 0%; bars light brand → brand; losses use the loss hue) and the urgent attention item (gold-soft). Never on text, icons, the screen background, chips or disabled buttons.
@@ -300,11 +300,21 @@ Import
 - Column "Kurs" (after Biaya, optional; decided by Ticon 12 Nov 2026). Filled = stored as is (source = manual). Empty on a non-IDR row = daily average of Tanggal (source = import), or the live rate when Tanggal is today. Rows in the past where no rate exists are listed in Periksa as "Kurs belum tersedia" with the row number and skipped.
 - Data lengkap always writes the stored rate in Kurs for every non-IDR row, so restoring never changes historical Rupiah values. Boards: Alur 5 (Template), 06 · Hasil export Data lengkap.
 
-## Beranda donut (Ticon, 12 Nov 2026)
-- 208 px, ring radius 86 in a 200 viewBox, stroke 14 with round caps, a 6-unit visual gap between segments (dash = arc − 6 − stroke). Every segment gets at least 26 units of arc (so a 1% share is a short pill, never hidden under a neighbour's cap); the other segments are scaled to fill the rest. The legend keeps the true values, a surface-sunken track behind, segments start at 12 o'clock clockwise, largest first. A segment too small for its caps is drawn as a dot.
-- Centre (max width = inner diameter − 2×40 px padding, never overlapping the ring): label 12/18 ink-muted, value 20/28 bold nowrap, and when a row is selected a brand-soft pill "x% dari total" (12/18, 600).
-- Selected row: its segment thickens to 20, others drop to 22% opacity; tap again to clear. Reference pattern: thin rounded-segment rings as in Apple Screen Time and Revolut analytics; the value lives in the centre, the legend carries the detail.
-- The `.hf-donut` rules in bundle.css still describe the older 168 px / stroke 22 version used in the BreakdownCard preview; the Beranda mockups override them in their own styles. Build the component from this section.
+## Beranda total card: green card with one sliding dot (client chose option B, variation 5, 22 Dec 2026)
+- Card `.hf-total.hf-hero.br-hero`: green radial gradient, white total, gold accent (`--br-emas`). Left: label, total, dollar line, piutang line. Right: 128 px chart (`.br-tren`).
+- The chart shows the last 2 to 6 months. One big dot sits on the current month; 4 px dots mark where it can stop. Dragging or tapping anywhere on the chart moves it to the nearest month: the gold label (`.br-tren-tag`) shows that month's value, the month name under the line lights up. On the current month the label shows the change from the previous month ("+Rp 4,1 jt", "−Rp 2,2 jt", "Rp 0" when equal). **The big total on the left never changes.**
+- Movement: the dot always travels along the line, never jumps or floats. Tap 200 ms + 70 ms per month, `cubic-bezier(.35,.05,.2,1)`; drag 220 ms, `cubic-bezier(.2,.8,.2,1)`; speed is even over the length of the line; a new tap takes over from where the dot is. Reduced motion: it moves at once.
+- The curve is monotone: it never rises above or drops below the real monthly values (`HF.trenGaris`).
+- Month names: the selected one always; the first and last too unless they are closer than 27% of the chart width to the selected one.
+- The gold label opens Laporan, the piutang line opens Piutang. Arrow keys work on a hidden range input. Each time Beranda opens, the dot starts on the current month.
+- Phones up to 374 px wide: chart 104 px and gap 8 px so the total stays on one line; up to 340 px the total is 26 px.
+- Boards: Main and Main-2a to 2z.
+
+## Beranda ring (22 Dec 2026, replaces the 208 px donut of 12 Nov)
+- 92 px, ring radius 86 in a 200 viewBox, stroke 24 with round caps, an 8-unit visual gap (dash = arc − 8 − stroke). Every segment gets at least 40 units of arc, so a 1% share is still a short pill; the others are scaled to fill the rest. The rows keep the true values.
+- No text in the centre. Text sits to the right (`.br-ring-tx`): nothing selected = "Paling besar" / "Azlan 81%" / "Ketuk baris untuk menyorot"; selected = name / value / "x% dari total harta". A long name ends in "…", the percentage always stays visible.
+- Selected row: its segment thickens to 28, others drop to 22% opacity; tap again to clear.
+- The Desktop and Tablet Beranda boards (WD-Beranda*, WT-Beranda*) still show the old total card and donut; redraw them with this section.
 
 ## Components v2 and the audit of 12 Nov 2026 (board Alur 7) — build from these, not from inline styles
 All rules are classes in `components/bundle.css`. Mockups may add layout inline (grid placement, width, margin) but never size, padding, radius or type.
@@ -540,7 +550,7 @@ Aturan umum: Tutup selalu kembali ke layar asal tanpa menyimpan, dan Simpan kemb
 
 ### Notifikasi Beranda: banner dan lonceng (Round 14)
 
-Kartu total Beranda punya satu baris redup "Termasuk piutang Rp X" (kelas `.hf-total-link`, bisa diketuk ke Piutang) di bawah selisih bulanan, hanya bila ada data. Nilai itu bagian dari total, bukan tambahan. Saat baris ini ada, kartu memakai modifier `.hf-total-with-link`: grafik garis memanjang dari atas angka total sampai baris terakhir, dan label sumbu (Jun · 6 bln · Nov) segaris dengan baris piutang. Tanpa baris piutang, grafik kembali ke tinggi biasa (48px).
+Kartu total Beranda punya satu baris redup "Termasuk piutang Rp X" (kelas `.hf-total-link`, bisa diketuk ke Piutang) di bawah selisih bulanan, hanya bila ada data. Nilai itu bagian dari total, bukan tambahan. Sejak 22 Des 2026 grafik mengikuti tinggi kartu, dengan atau tanpa baris ini (lihat "Beranda total card").
 
 Beranda menampilkan **satu banner saja** di bawah kartu total, dan lonceng di pojok kanan atas memuat **semua** hal yang perlu perhatian. Aturannya:
 

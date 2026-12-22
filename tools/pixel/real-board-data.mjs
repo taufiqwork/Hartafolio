@@ -2,10 +2,13 @@
 import { SEEDS } from './real-seeds.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-globalThis.HF = {}; require('../../src/engine/catalog.js'); require('../../src/engine/beranda.js');
+globalThis.HF = {};
+for (const f of ['format', 'schema', 'catalog', 'aset-info', 'ledger', 'dates', 'valuation', 'beranda', 'harga-terkini']) require('../../src/engine/' + f + '.js');
 const out = {};
 for (const [k, s] of Object.entries(SEEDS)) {
-  const d = globalThis.HF.beranda.fromState(JSON.parse(JSON.stringify(Object.assign({}, s, { aset: globalThis.HF.catalog.all() }))), {});
-  out[k] = { MEM: d.MEM, CLS: d.CLS, MX: d.MX, AR: d.AR, GM: d.GM, GC: d.GC, usd: d.usd, att: globalThis.HF.beranda.attention(d) , piutang: d.piutang };
+  const st = JSON.parse(JSON.stringify(Object.assign({}, s, { aset: globalThis.HF.catalog.all() })));
+  const d = Object.assign(globalThis.HF.beranda.fromState(st, {}), globalThis.HF.hargaTerkini.kartu(st, {}));
+  out[k] = { MEM: d.MEM, CLS: d.CLS, MX: d.MX, AR: d.AR, GM: d.GM, GC: d.GC, usd: d.usd, att: globalThis.HF.beranda.attention(d) , piutang: d.piutang,
+    harga: d.harga || null, live: d.live, hargaStale: !!d.hargaStale };
 }
 console.log(JSON.stringify(out));

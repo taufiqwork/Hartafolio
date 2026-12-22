@@ -80,6 +80,8 @@ Belum terukur: tahap Periksa/Lengkapi/Simpan Import (belum dibangun) dan mode ge
 - [ ] Tanpa `?demo` dan tanpa transaksi = Beranda kosong; dengan `?demo` = data contoh. Data contoh tidak pernah menulis ke Sheet.
 - [ ] Tanpa `?demo` dan dengan transaksi = Beranda dari data nyata (`HF.beranda.fromState`): total sama dengan jumlah aset x harga yang diisi, aset tanpa harga muncul di lonceng, banner zakat dan piutang dari data. Setelah Setup gagal simpan lalu dibuka lagi, Beranda yang telat tiba tidak boleh menimpa Setup (skenario piksel `19-Simpan-2d-Gagal-Lewati`). Tab Harga kosong = harga Beli terakhir jadi perkiraan (bukan Rp 0). Skenario piksel `Main-2u/2v/2w` (data nyata) harus 0 beda.
 - [ ] **Tahap B** `npm run pixel`: Main-2e, 2f, 2g, 2h, 2i, 2j, 2o, 2p, 2q, 2r + animasi `Main@buka-lonceng` = 0 piksel beda (terukur 25 Nov 2026). Seluruh suite: 57 perbandingan, 0 gagal.
+- [ ] **Grafik kartu total** (22 Des 2026) `npm run pixel`: Main-2x, 2y, 2z, `Main@ketuk-juni`, `@ketuk-oktober`, `@geser-jari`, `@bawah` = 0 piksel beda. Titik besar menelusuri garis, tidak melompat; total besar di kiri tidak berubah; label emas membuka Laporan, baris piutang membuka Piutang, tombol kembali menuju Beranda.
+- [ ] Lebar 360 px: angka total tetap satu baris.
 - [ ] Banner: zakat menang atas piutang; piutang yang kalah tetap ada di lonceng. Angka lonceng merah (`is-loss`) bila zakat atau piutang terlambat.
 
 ## 4d. Catat (Tahap 5 A sampai C), tiap perubahan di `catat*.js`, `morph.js`, `catat-save.js`, `catat-demo.js`

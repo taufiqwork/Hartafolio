@@ -9,7 +9,7 @@ function E() {
   const ctx = vm.createContext({ console, Math, Date, Object, Array, String, Number, JSON, Intl, RegExp });
   ctx.globalThis = ctx;
   ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js', 'engine/angka.js',
-    'engine/beranda.js', 'engine/pengaturan.js', 'engine/zakat-bayar.js', 'engine/zakat-view.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
+    'engine/tren-garis.js', 'engine/beranda.js', 'engine/pengaturan.js', 'engine/zakat-bayar.js', 'engine/zakat-view.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
   return ctx.HF;
 }
 const HARI = '2026-11-30';

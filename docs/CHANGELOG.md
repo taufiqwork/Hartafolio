@@ -717,3 +717,12 @@
 - Skema Sheet, `zakat.js`, dan board tidak berubah.
 - Bukti: `npm test` 218 lulus (5 uji baru). Piksel semua layar 341/342 (tetap 12-Anggota@ke-hapus@120ms); 140 skenario Catat, Kelola aset, Harga terkini diulang pada kode akhir: 140/140. Harga 22 ETF berhasil diambil dari Yahoo. Alur di aplikasi (data tiruan): cari "xmes", pilih, tersimpan Emas, lot, 0,03 g. BELUM TERVERIFIKASI di Google sungguhan.
 - **Rilis 11 (22 Des 2026):** dirilis setelah Ticon mengecek tiga baris di web app uji. Pustaka HartafolioInti versi 11; web app Hartafolio Rilis menjawab versi 11. Template induk dipindah ke versi 11 oleh Ticon lewat `npm run template`.
+
+## 22 Des 2026 · Desain Beranda baru: kartu hijau dengan titik geser (belum dirilis)
+- **Pilihan klien:** pilihan B variasi 5 (kartu hijau, garis emas, satu titik besar yang digeser per bulan). Gerak titik disetujui Ticon di HP ("Sudah pas").
+- **Board:** 24 board Beranda HP memakai desain baru, ditambah 3 board baru: 02.w grafik digeser ke Agustus, 02.x nilai turun, 02.y baru dua bulan. Diperbarui di artifact dan `reference/mockups/src`. Tiga board data nyata (02.t sampai 02.v) kini juga menggambar kartu Harga terkini, karena kartu itu sekarang terlihat tanpa menggulir.
+- **Aplikasi:** `src/engine/tren-garis.js` (garis), `src/web/js/tren-geser.js` (gambar dan gerak), kartu Pembagian harta ringkas di `screens/beranda.js`. Label emas membuka Laporan dan "Termasuk piutang" membuka Piutang; sebelumnya keduanya tidak bereaksi di aplikasi walau board menggambarnya sebagai tautan.
+- **Keputusan kecil di luar pilihan yang dilihat klien:** nilai sama dengan bulan lalu = label "Rp 0"; grafik 2 sampai 5 bulan disebar selebar kotak; nama panjang di samping cincin dipotong "…", persennya tetap; titik kembali ke bulan terbaru tiap Beranda dibuka.
+- **HP selebar 360 px:** grafik 104 px (bukan 128), karena uji pertama menunjukkan angka total patah dua baris.
+- Skema Sheet, `ledger.js`, `zakat.js`, antrean offline tidak berubah.
+- Bukti: `npm test` 220 lulus (2 uji baru). Piksel semua layar HP 489/490 (tetap 12-Anggota@ke-hapus@120ms); 64 perbandingan Beranda lulus (63 = 0 piksel beda, 1 = 0,018%), termasuk 14 bingkai gerak titik. Uji sentuh di aplikasi: 6 bulan berhenti tepat, total tidak berubah, papan ketik, gerak dikurangi, lebar 390, 360, 320. BELUM TERVERIFIKASI di Google sungguhan dan di HP.

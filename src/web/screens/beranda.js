@@ -1,10 +1,10 @@
-/* Beranda (tab Beranda). Tahap A: kerangka, total, grafik kecil, kartu Pembagian harta, Harga terkini, keadaan kosong.
+/* Beranda (tab Beranda). Tahap A: kerangka, total, grafik (gambar dan geraknya di js/tren-geser.js), kartu Pembagian harta, Harga terkini, keadaan kosong.
    Mengikuti board Main*.dc.html. Data = HF.demo (?demo) atau null (Beranda kosong). Banner zakat/piutang dan lonceng terbuka = tahap B. */
 (function (root) {
   'use strict';
-  var F = root.HF.setupForm, esc = F.esc, svg = F.svg, B = root.HF.beranda;
+  var F = root.HF.setupForm, esc = F.esc, svg = F.svg, B = root.HF.beranda, T = root.HF.trenGeser;
   var LOGO = '<svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><circle cx="24" cy="30" r="14" fill="var(--gold-fill)"></circle><circle cx="24" cy="30" r="9" fill="none" stroke="var(--gold-soft)" stroke-width="2.5"></circle><path d="M24 16V9" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"></path><path d="M23.07 11.75 C22.76 4.56 28 2 34 2 C34 8 30.04 13 23.07 11.75 Z" fill="var(--brand)"></path><path d="M24.89 12.197 C25.511 6.488 21 5 16 5 C16 10 19.89 12.197 24.89 12.197 Z" fill="var(--brand)"></path></svg>';
-  var CHEV = svg(['m9 18 6-6-6-6'], 14), CHEV16 = svg(['m9 18 6-6-6-6'], 16), CHEVD = svg(['m6 9 6 6 6-6']);
+  var CHEV = svg(['m9 18 6-6-6-6'], 14), CHEV16 = svg(['m9 18 6-6-6-6'], 16), CHEVD = svg(['m6 9 6 6 6-6'], 18);
   var BELL = svg(['M10.268 21a2 2 0 0 0 3.464 0', 'M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326']);
   var USER = svg(['M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2', 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0']);
   var GRID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>';
@@ -42,12 +42,12 @@
   }
 
   function hero(d, v) {
-    var spark = !d || !v.spark ? '' : '<a class="hf-spark" aria-label="Lihat laporan bulanan"><span class="br-spark-wrap"><svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hfSparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".26"></stop><stop offset="1" stop-color="var(--brand)" stop-opacity="0"></stop></linearGradient></defs><polygon class="area" points="' + v.spark.area + '" style="fill: url(#hfSparkFill);"></polygon><polyline class="line" pathLength="100" points="' + v.spark.pts + '"></polyline></svg><span class="hf-spark-end" aria-hidden="true" style="left: 98%; top: ' + v.spark.dy + ';"><span class="hf-spark-pulse"></span><span class="hf-spark-core"></span></span></span><span class="hf-spark-axis"><span>' + esc(v.spark.axis[0]) + '</span><span>' + esc(v.spark.axis[1]) + '</span><span>' + esc(v.spark.axis[2]) + '</span></span></a>';
+    var spark = v && v.tren ? T.html(v.tren) : '';
     if (!spark && d && d.sparkMulai) spark = '<span class="hf-spark hf-spark-tunggu" role="img" aria-label="' + esc(d.sparkMulai) + '"><span class="br-spark-wrap"><svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="40" x2="98" y2="40"></line></svg></span><span class="hf-spark-axis" aria-hidden="true"><span>' + esc(d.sparkMulai) + '</span></span></span>';
     var str = d ? v.hero.str : 'Rp 0';
-    return '<section class="hf-total hf-hero' + (d && (v.spark || d.piutang) ? ' hf-total-with-link' : '') + '" aria-label="Total harta"><div class="br-total-col"><span class="hf-total-label">Total semua anggota</span>' +
+    return '<section class="hf-total hf-hero br-hero" aria-label="Total harta"><div class="br-total-col"><span class="hf-total-label">Total semua anggota</span>' +
       '<span class="hf-total-amount" aria-label="' + str + '"><span aria-hidden="true">Rp <span class="hf-count" style="--n: ' + (d ? v.hero.int : 0) + ';"></span>' + (d ? v.hero.dec : '') + '</span></span>' +
-      (d ? '<span class="hf-total-sub">' + esc(d.usd) + (d.delta ? ' · <span class="hf-delta hf-delta-' + (d.deltaArah || 'up') + '">' + ({ up: '↑ ', down: '↓ ' }[d.deltaArah || 'up'] || '') + esc(d.delta) + '</span>' : '') + '</span>' + (d.piutang ? '<a class="hf-total-link" aria-label="Termasuk piutang ' + esc(d.piutang) + ', buka Piutang">Termasuk piutang ' + esc(d.piutang) + CHEV + '</a>' : '')
+      (d ? '<span class="hf-total-sub">' + esc(d.usd) + (d.delta ? ' · <span class="hf-delta hf-delta-' + (d.deltaArah || 'up') + '">' + ({ up: '↑ ', down: '↓ ' }[d.deltaArah || 'up'] || '') + esc(d.delta) + '</span>' : '') + '</span>' + (d.piutang ? '<a class="hf-total-link" href="#/piutang" aria-label="Termasuk piutang ' + esc(d.piutang) + ', buka Piutang">Termasuk piutang ' + esc(d.piutang) + CHEV + '</a>' : '')
         : '<span class="hf-total-sub">$ 0 · belum ada catatan</span>') + '</div>' + spark + '</section>';
   }
 
@@ -62,8 +62,9 @@
   }
   function subHtml(r) { return r.open ? '<div class="hf-subrows">' + r.subs.map(function (u) { return '<div class="hf-subrow"><span>' + esc(u.n) + '</span><span>' + u.v + '</span></div>'; }).join('') + '</div>' : ''; }
   function segsHtml(v) { return v.segs.map(function (s) { return '<circle class="' + s.cls + '" cx="100" cy="100" r="86" stroke-dasharray="' + s.da + '" stroke-dashoffset="' + s.off + '" style="opacity: ' + s.op + '; stroke-width: ' + s.sw + ';"></circle>'; }).join(''); }
-  function centerHtml(v) {
-    return '<span class="br-c-name">' + esc(v.cName) + '</span>' + (v.cHasCtx ? '<span class="br-c-ctx">' + esc(v.cCtx) + '</span>' : '') + '<span class="br-c-val">' + v.cValue + '</span>' + (v.cHasShare ? '<span class="hf-share">' + v.cShare + '</span>' : '');
+  function ringHtml(v) {
+    var r = v.ring;
+    return '<span class="caption">' + esc(r.a) + '</span><span class="br-ring-b"><span>' + esc(r.b) + '</span><span>' + esc(r.p) + '</span></span><span class="caption">' + esc(r.c) + '</span>';
   }
   function menuHtml(v) {
     return '<ul class="hf-select-menu" role="listbox" aria-label="Pilih">' + v.opts.map(function (o) {
@@ -71,12 +72,12 @@
     }).join('') + '</ul>';
   }
   function card(v) {
-    return '<section class="hf-card" aria-label="Pembagian harta"><div class="hf-card-head"><h2 class="hf-card-title">' + esc(v.title) + '</h2>' +
+    return '<section class="hf-card br-bagi" aria-label="Pembagian harta"><div class="hf-card-head"><h2 class="br-sr">' + esc(v.title) + '</h2>' +
+      '<div class="hf-select br-pilih" style="z-index: ' + (ui.open ? 30 : 10) + ';"><button class="br-pilih-btn" type="button" aria-haspopup="listbox" aria-expanded="' + ui.open + '" data-act="menu"><span>' + esc(v.selLabel) + '</span>' + CHEVD + '</button>' + (ui.open ? menuHtml(v) : '') + '</div>' +
       '<div class="hf-toggle" role="group" aria-label="Tampilkan"><button type="button" aria-label="Per anggota" aria-pressed="' + (v.mode === 'anggota') + '" data-act="mode" data-mode="anggota">' + USER + '</button>' +
       '<button type="button" aria-label="Per jenis aset" aria-pressed="' + (v.mode === 'aset') + '" data-act="mode" data-mode="aset">' + GRID + '</button></div></div>' +
-      '<div class="hf-select" style="z-index: ' + (ui.open ? 30 : 10) + ';"><button class="hf-select-btn" type="button" aria-haspopup="listbox" aria-expanded="' + ui.open + '" data-act="menu"><span>' + esc(v.selLabel) + '</span>' + CHEVD + '</button>' + (ui.open ? menuHtml(v) : '') + '</div>' +
-      '<div class="hf-donut"><svg class="' + v.swCls + '" viewBox="0 0 200 200" aria-hidden="true">' + segsHtml(v) + '</svg><div class="hf-donut-center">' + centerHtml(v) + '</div></div>' +
-      '<div class="hf-details">' + rowsHtml(v) + '</div><p class="br-note">Ketuk baris untuk menyorot · % sejak awal dicatat</p></section>';
+      '<div class="br-ring"><div class="hf-donut"><svg class="' + v.swCls + '" viewBox="0 0 200 200" aria-hidden="true">' + segsHtml(v) + '</svg></div><div class="br-ring-tx">' + ringHtml(v) + '</div></div>' +
+      '<div class="hf-details">' + rowsHtml(v) + '</div><p class="br-note">Panah: perubahan sejak awal dicatat</p></section>';
   }
 
   function harga(d) {
@@ -107,9 +108,10 @@
   function bind(el, d) {
     var tok = root.HF.listen.own(el); // timer toast tidak menggambar di layar lain
     function $(sel) { return el.querySelector(sel); }
+    if (d) T.bind(el, B.view(d, ui).tren);
     function paintMenu(v) {
       var sel = $('.hf-select'), ul = sel.querySelector('.hf-select-menu'), scrim = el.querySelector('.hf-scrim');
-      sel.style.zIndex = ui.open ? 30 : 10; sel.querySelector('.hf-select-btn').setAttribute('aria-expanded', String(ui.open));
+      sel.style.zIndex = ui.open ? 30 : 10; sel.querySelector('.br-pilih-btn').setAttribute('aria-expanded', String(ui.open));
       if (ui.open && !ul) sel.insertAdjacentHTML('beforeend', menuHtml(v)); if (!ui.open && ul) ul.remove();
       if (ui.open && !scrim) { var s = document.createElement('div'); s.className = 'hf-scrim'; s.setAttribute('data-act', 'close'); el.appendChild(s); }
       if (!ui.open && scrim) scrim.remove();
@@ -123,14 +125,14 @@
         b.setAttribute('aria-pressed', String(r.pressed)); b.style.opacity = r.op;
         if (r.open && !sub) wraps[i].insertAdjacentHTML('beforeend', subHtml(r)); if (!r.open && sub) sub.remove();
       });
-      $('.hf-donut-center').innerHTML = centerHtml(v);
+      $('.br-ring-tx').innerHTML = ringHtml(v);
     }
     function paintView(v) {
-      $('.hf-card-title').textContent = v.title;
+      $('.br-bagi h2').textContent = v.title;
       [].forEach.call(el.querySelectorAll('.hf-toggle button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === v.mode)); });
-      $('.hf-select-btn span').textContent = v.selLabel;
+      $('.br-pilih-btn span').textContent = v.selLabel;
       var svgEl = $('.hf-donut svg'); svgEl.innerHTML = segsHtml(v); svgEl.setAttribute('class', v.swCls);
-      $('.hf-details').innerHTML = rowsHtml(v); $('.hf-donut-center').innerHTML = centerHtml(v);
+      $('.hf-details').innerHTML = rowsHtml(v); $('.br-ring-tx').innerHTML = ringHtml(v);
       paintMenu(v);
     }
     function paintBell() {

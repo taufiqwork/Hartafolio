@@ -47,6 +47,36 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 .hf-tick{border-radius:8px;padding:0 4px;margin-right:-4px;animation:hfTick 5s ease-in-out 1.5s infinite}
 @keyframes hfTick{0%,8%,100%{background:transparent}3%{background:var(--brand-soft)}}
 @media (prefers-reduced-motion: reduce){.hf-count,.hf-spark svg,.hf-spark .area,.hf-spark-end,.hf-donut svg,.hf-rise,.hf-tick{animation:none}}
+
+/* ===== Beranda: kartu total hijau dengan titik geser, dan kartu Pembagian ringkas (dipilih klien 22 Des 2026). Sama persis dengan helmet board Main*.dc.html ===== */
+.hf-total.br-hero{--br-emas:#f3c969;--br-emas-terang:#ffdf9a;--br-redup:#d3e9df;--br-tepi:#0c5a43;grid-template-columns:minmax(0,1fr) 128px;align-items:stretch;background:radial-gradient(120% 130% at 100% 0,#1b8564 0%,#0f6b4f 45%,#0a4d39 100%);border-color:#0a4d39;color:#fff}
+.br-hero .hf-total-label,.br-hero .hf-total-sub,.br-hero .hf-total-link,.br-hero .hf-spark-axis{color:var(--br-redup)}.br-hero .hf-total-link:hover{color:#fff}
+.br-hero .hf-delta-up{color:#a6f0d1}.br-hero .hf-delta-down{color:#ffd0bd}.br-hero .hf-delta-flat{color:var(--br-redup)}
+.br-hero .hf-spark-tunggu{align-self:end}.br-hero .hf-spark-tunggu line{stroke:rgba(211,233,223,.6)}.br-hero .hf-spark-tunggu .hf-spark-axis{white-space:nowrap}
+.br-tren{position:relative;display:grid;grid-template-rows:24px minmax(0,1fr) auto}
+.br-tren-tag{position:relative;z-index:1;justify-self:end;display:inline-flex;align-items:center;gap:2px;height:24px;padding:0 4px 0 8px;border-radius:999px;background:var(--br-emas);color:#1d1405;font-size:12px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-decoration:none;animation:hfFade .3s 1.1s ease-out both}.br-tren-tag::after{content:'';position:absolute;inset:-12px -12px -8px}
+.br-tren-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.br-tren-plot{position:relative;display:block;margin-top:12px}
+.br-tren-kurva{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;animation:hfWipe 1.2s cubic-bezier(.4,0,.2,1) both}.br-tren-kurva stop{stop-color:var(--br-emas)}
+.br-tren-area{animation:hfFade .6s .7s ease-out both}
+.br-tren-garis{fill:none;stroke:var(--br-emas);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.br-tren-tik{position:absolute;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:999px;background:var(--br-emas);animation:hfFade .3s .9s ease-out both}
+.br-tren .hf-spark-core,.br-tren .hf-spark-pulse{background:var(--br-emas)}.br-tren .hf-spark-core{box-shadow:0 0 0 3px var(--br-tepi)}
+.br-tren-bulan{position:relative;display:block;height:20px;font-size:12px;line-height:20px;color:var(--br-redup)}.br-tren-bulan>span{position:absolute;transform:translateX(-50%);transition:opacity .15s,color .15s}.br-tren-bulan .is-on{color:var(--br-emas-terang);font-weight:700}.br-tren-bulan .is-off{opacity:0}
+.br-tren-range{position:absolute;inset:auto 0 0;width:100%;height:20px;margin:0;opacity:0;pointer-events:none;-webkit-appearance:none;appearance:none}
+.br-tren:has(.br-tren-range:focus-visible){outline:2px solid #fff;outline-offset:4px;border-radius:12px}
+.br-tren-usap{position:absolute;inset:36px -12px -12px;cursor:ew-resize;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.br-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.hf-card.br-bagi{gap:8px}.br-bagi .hf-detail{padding:8px 0}.br-bagi .hf-detail-main,.br-bagi .hf-detail-figs{gap:0}
+.br-pilih{min-width:0}.br-pilih-btn{font:inherit;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 8px;margin-left:-8px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:16px;line-height:24px;font-weight:600;cursor:pointer}.br-pilih-btn:hover{background:var(--surface-sunken)}.br-pilih-btn svg{color:var(--ink-muted);transition:transform .24s cubic-bezier(.2,.8,.2,1)}.br-pilih-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.br-pilih .hf-select-menu{right:auto;box-sizing:border-box;width:280px}
+.br-ring{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center;margin:0 0 4px}.br-ring .hf-donut{width:92px;height:92px;margin:0}
+.br-ring-tx{display:flex;flex-direction:column;min-width:0}.br-ring-tx .caption{color:var(--ink-muted)}
+.br-ring-b{display:flex;gap:5px;min-width:0;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.br-ring-b>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+/* HP sempit (360 px ke bawah): grafik mengecil supaya angka total dan baris piutang tetap satu baris. */
+@media (max-width: 374px){.hf-total.br-hero{grid-template-columns:minmax(0,1fr) 104px;gap:8px}.br-hero .hf-total-link{font-size:12px}.br-tren-usap{left:-4px}}
+@media (max-width: 340px){.br-hero .hf-total-amount{font-size:26px}}
+@media (prefers-reduced-motion: reduce){.br-tren-tag,.br-tren-kurva,.br-tren-area,.br-tren-tik{animation:none}}
 </style>
 </helmet>
 <div data-theme="{{ theme }}" style="width: 390px; height: 844px; --safe-top: 47px; --safe-bottom: 34px; position: relative; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--font-sans);">
@@ -58,18 +88,21 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 
 
 
-<section class="hf-total hf-hero {{ heroMod }}" aria-label="Total harta">
+<section class="hf-total hf-hero br-hero" aria-label="Total harta">
 <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
 <span class="hf-total-label">Total semua anggota</span>
 <span class="hf-total-amount" aria-label="{{ totalStr }}"><span aria-hidden="true">Rp <span class="hf-count" style="--n: {{ totalInt }};"></span>{{ totalDec }}</span></span>
-<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><span class="hf-total-sub">$ 9.979 · <span class="hf-delta hf-delta-up">↑ +2,4% dari Okt</span></span></sc-if>
+<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><span class="hf-total-sub">$ 9.979 · <span class="{{ deltaCls }}">{{ deltaStr }}</span></span></sc-if>
 <sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><a class="hf-total-link" href="18-Piutang.dc.html" aria-label="Termasuk piutang Rp 19,3 juta, buka Piutang">Termasuk piutang Rp 19,3 jt<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><span class="hf-total-sub">$ 0 · belum ada catatan</span></sc-if>
 </div>
-<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><a class="hf-spark" href="07-Laporan-2g-Dari-Beranda.dc.html" aria-label="Lihat laporan bulanan">
-<span style="position: relative; display: block;"><svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hfSparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brand)" stop-opacity=".26"></stop><stop offset="1" stop-color="var(--brand)" stop-opacity="0"></stop></linearGradient></defs><polygon class="area" points="{{ spark.area }}" style="fill: url(#hfSparkFill);"></polygon><polyline class="line" pathLength="100" points="{{ spark.pts }}"></polyline></svg><span class="hf-spark-end" aria-hidden="true" style="left: {{ spark.dx }}; top: {{ spark.dy }};"><span class="hf-spark-pulse"></span><span class="hf-spark-core"></span></span></span>
-<span class="hf-spark-axis"><span>Jun</span><span>6 bln</span><span>Nov</span></span>
-</a></sc-if>
+<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><div class="br-tren">
+<a class="br-tren-tag" href="07-Laporan-2g-Dari-Beranda.dc.html" aria-label="{{ g.tagLabel }}">{{ g.tag }}<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
+<span class="br-tren-plot"><svg class="br-tren-kurva" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="brTren" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".30"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient></defs><path class="br-tren-area" d="{{ g.area }}" fill="url(#brTren)"></path><path class="br-tren-garis" d="{{ g.line }}"></path></svg><sc-for list="{{ g.pts }}" as="p" hint-placeholder-count="6"><span class="br-tren-tik" aria-hidden="true" style="left: {{ p.x }}; top: {{ p.y }};"></span></sc-for><span class="hf-spark-end" aria-hidden="true" style="left: {{ g.sx }}; top: {{ g.sy }};"><span class="hf-spark-pulse"></span><span class="hf-spark-core"></span></span></span>
+<span class="br-tren-bulan" aria-hidden="true"><sc-for list="{{ g.pts }}" as="p" hint-placeholder-count="6"><span class="{{ p.cls }}" style="left: {{ p.x }};">{{ p.m }}</span></sc-for></span>
+<input class="br-tren-range" type="range" min="0" max="{{ g.last }}" step="1" value="{{ g.sel }}" aria-label="Geser untuk melihat bulan lain" aria-valuetext="{{ g.valuetext }}" onInput="{{ g.slide }}" onChange="{{ g.slide }}">
+<div class="br-tren-usap" onPointerDown="{{ g.tekan }}" onPointerMove="{{ g.geser }}"></div>
+</div></sc-if>
 </section>
 
 <sc-if value="{{ showZk }}" hint-placeholder-val="{{ true }}"><section role="status" aria-label="{{ zLabel }}" style="border-radius: 20px; padding: 14px; background: {{ zBg }}; border: 1.5px solid {{ zBd }}; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-items: center;">
@@ -78,26 +111,24 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <span class="caption" style="color: var(--ink-muted);">{{ zDesc }}</span>
 <a href="{{ zHref }}" class="{{ zBtnCls }}" style="grid-column: 1 / -1; margin-top: 8px;">{{ zCta }}</a>
 </section></sc-if>
-<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><section class="hf-card" aria-label="Pembagian harta">
+<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><section class="hf-card br-bagi" aria-label="Pembagian harta">
 <div class="hf-card-head">
-<h2 class="hf-card-title">{{ d.title }}</h2>
-<div class="hf-toggle" role="group" aria-label="Tampilkan">
-<button type="button" aria-label="Per anggota" aria-pressed="{{ tgMem.pressed }}" onClick="{{ tgMem.on }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
-<button type="button" aria-label="Per jenis aset" aria-pressed="{{ tgCls.pressed }}" onClick="{{ tgCls.on }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></button>
-</div>
-</div>
-<div class="hf-select" style="z-index: {{ selZ }};">
-<button class="hf-select-btn" type="button" aria-haspopup="listbox" aria-expanded="{{ openStr }}" onClick="{{ toggleMenu }}"><span>{{ selLabel }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<h2 class="br-sr">{{ d.title }}</h2>
+<div class="hf-select br-pilih" style="z-index: {{ selZ }};">
+<button class="br-pilih-btn" type="button" aria-haspopup="listbox" aria-expanded="{{ openStr }}" onClick="{{ toggleMenu }}"><span>{{ selLabel }}</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
 <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
 <ul class="hf-select-menu" role="listbox" aria-label="Pilih">
 <sc-for list="{{ opts }}" as="o" hint-placeholder-count="5"><li><button class="hf-select-opt" type="button" role="option" aria-selected="{{ o.sel }}" onClick="{{ o.on }}"><span>{{ o.l }}</span><span class="hf-sub">{{ o.v }}</span></button></li></sc-for>
 </ul>
 </sc-if>
 </div>
-<div class="hf-donut">
-<svg class="{{ swCls }}" viewBox="0 0 200 200" aria-hidden="true"><sc-for list="{{ segs }}" as="s" hint-placeholder-count="4"><circle class="{{ s.cls }}" cx="100" cy="100" r="86" stroke-dasharray="{{ s.da }}" stroke-dashoffset="{{ s.off }}" style="opacity: {{ s.op }}; stroke-width: {{ s.sw }};"></circle></sc-for></svg>
-<div class="hf-donut-center"><span style="font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">{{ cName }}</span><sc-if value="{{ cHasCtx }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">{{ cCtx }}</span></sc-if><span style="font-size: 20px; line-height: 28px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.01em;">{{ cValue }}</span><sc-if value="{{ cHasShare }}" hint-placeholder-val="{{ false }}"><span class="hf-share">{{ cShare }}</span></sc-if></div>
+<div class="hf-toggle" role="group" aria-label="Tampilkan">
+<button type="button" aria-label="Per anggota" aria-pressed="{{ tgMem.pressed }}" onClick="{{ tgMem.on }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+<button type="button" aria-label="Per jenis aset" aria-pressed="{{ tgCls.pressed }}" onClick="{{ tgCls.on }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></button>
 </div>
+</div>
+<div class="br-ring"><div class="hf-donut"><svg class="{{ swCls }}" viewBox="0 0 200 200" aria-hidden="true"><sc-for list="{{ segs }}" as="s" hint-placeholder-count="4"><circle class="{{ s.cls }}" cx="100" cy="100" r="86" stroke-dasharray="{{ s.da }}" stroke-dashoffset="{{ s.off }}" style="opacity: {{ s.op }}; stroke-width: {{ s.sw }};"></circle></sc-for></svg></div>
+<div class="br-ring-tx"><span class="caption">{{ ring.a }}</span><span class="br-ring-b"><span>{{ ring.b }}</span><span>{{ ring.p }}</span></span><span class="caption">{{ ring.c }}</span></div></div>
 <div class="hf-details">
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div><button class="hf-detail hf-legend hf-rise {{ rwCls }}" type="button" aria-pressed="{{ r.pressed }}" onClick="{{ r.tap }}" style="--i: {{ r.i }}; opacity: {{ r.op }}; border-top: {{ r.bt }};">
 <span class="hf-swatch" style="background: {{ r.c }};"></span>
@@ -105,7 +136,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <div class="hf-detail-figs"><span class="hf-detail-amount">{{ r.vs }}</span><span class="{{ r.dcls }}">{{ r.g }}</span></div>
 </button><sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><div class="hf-subrows"><sc-for list="{{ r.subs }}" as="u" hint-placeholder-count="5"><div class="hf-subrow"><span>{{ u.n }}</span><span>{{ u.v }}</span></div></sc-for></div></sc-if></div></sc-for>
 </div>
-<p style="margin: 0; font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: right;">Ketuk baris untuk menyorot · % sejak awal dicatat</p>
+<p style="margin: 0; font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: right;">Panah: perubahan sejak awal dicatat</p>
 </section></sc-if>
 
 <sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><section class="hf-card" aria-label="Harga terkini" style="gap: 12px;">
@@ -145,7 +176,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 83px);"><span>{{ savedToast }}</span><sc-if value="{{ savedAct }}" hint-placeholder-val="{{ true }}"><a class="hf-btn hf-btn-sm hf-btn-on-ink" href="05-Riwayat-2b-Detail.dc.html" style="flex: none;">Lihat</a></sc-if><button class="hf-toast-x" type="button" aria-label="Tutup pemberitahuan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","aset","menu","satu","kosong","zakat-mendekati","zakat-hari-h","zakat-terlambat","piutang-hari-h","piutang-terlambat","zakat-dan-piutang","perhatian-zakat-piutang","perhatian","perhatian-kosong","banyak","banyak-sisanya","satu-pilih","aset-pilih"],"default":"tersimpan"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "mulai": {"editor": "enum", "options": ["default", "aset", "menu", "satu", "kosong", "zakat-mendekati", "zakat-hari-h", "zakat-terlambat", "piutang-hari-h", "piutang-terlambat", "zakat-dan-piutang", "perhatian-zakat-piutang", "perhatian", "perhatian-kosong", "banyak", "banyak-sisanya", "satu-pilih", "aset-pilih", "geser-bulan", "turun", "dua-bulan"], "default": "tersimpan"}, "$preview": {"width": 390, "height": 844}}'>
 class Component extends DCLogic {
   renderVals() {
     const __t = ({'tersimpan': ['Beli PAXG 0,0225 tersimpan', true]})[this.props.mulai] || null;
@@ -186,7 +217,7 @@ class Component extends DCLogic {
     const hi0 = st.hi === undefined ? hiInit : st.hi;
     const hs = hi0 === undefined || hi0 === null || hi0 >= items.length ? null : hi0;
     const isG = k => !!grp && k === 4;
-    const raw = items.map(x => x[1] / total * C), MINL = 26, small = raw.map(l => items.length > 1 && l < MINL), fixedL = small.reduce((a, s) => a + (s ? MINL : 0), 0), restL = raw.reduce((a, l, i) => a + (small[i] ? 0 : l), 0); const Ls = raw.map((l, i) => small[i] ? MINL : l * (C - fixedL) / restL); const segs = items.map((x, k) => { const L = Ls[k]; const dash = items.length === 1 ? C : Math.max(L - 6 - 14, 0.01); const o = { cls: isG(k) ? 's6' : 's' + (k + 1), da: dash.toFixed(1) + ' ' + (C - dash).toFixed(1), off: (-acc).toFixed(1), op: hs === null || hs === k ? 1 : 0.22, sw: hs === k ? 20 : 14 }; acc += L; return o; });
+    const raw = items.map(x => x[1] / total * C), MINL = 40, small = raw.map(l => items.length > 1 && l < MINL), fixedL = small.reduce((a, s) => a + (s ? MINL : 0), 0), restL = raw.reduce((a, l, i) => a + (small[i] ? 0 : l), 0); const Ls = raw.map((l, i) => small[i] ? MINL : l * (C - fixedL) / restL); const segs = items.map((x, k) => { const L = Ls[k]; const dash = items.length === 1 ? C : Math.max(L - 8 - 24, 0.01); const o = { cls: isG(k) ? 's6' : 's' + (k + 1), da: dash.toFixed(1) + ' ' + (C - dash).toFixed(1), off: (-acc).toFixed(1), op: hs === null || hs === k ? 1 : 0.22, sw: hs === k ? 28 : 24 }; acc += L; return o; });
     const rows = items.map(([n, v], k) => {
       const g0 = isG(k);
       const isMem = g0 ? m === 'aset' || (m === 'anggota' && s === null) : MEM.includes(n);
@@ -205,8 +236,40 @@ class Component extends DCLogic {
     const totFor = i => m === 'anggota' ? sum(MX[i]) : sum(MX.map(r => r[i]));
     const open = st.open === undefined ? mulai === 'menu' : !!st.open;
     const opts = [null, ...list.map((_, i) => i)].map(i => ({ l: i === null ? allLabel : list[i], v: jt(i === null ? 174.2 : totFor(i)), sel: String(s === i), on: () => this.setState({ sel: i, open: false, hi: null, k: kk + 1 }) }));
-    const vals = [160.8, 164.0, 163.5, 166.6, 170.1, 174.2], lo = Math.min(...vals), hi = Math.max(...vals);
-    const pts = vals.map((v, i) => (2 + i * 96 / (vals.length - 1)).toFixed(1) + ',' + (42 - (v - lo) / (hi - lo) * 36).toFixed(1)).join(' ');
+    /* Grafik kartu total: nilai akhir tiap bulan (2 sampai 6 titik), kurva monoton (tidak pernah melewati titik datanya). Sama dengan HF.trenGaris. */
+    const T = mulai === 'turun' ? [[160.8, 164.0, 163.5, 170.9, 176.4, 174.2], ['Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov']] : mulai === 'dua-bulan' ? [[170.1, 174.2], ['Okt', 'Nov']] : [[160.8, 164.0, 163.5, 166.6, 170.1, 174.2], ['Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov']];
+    const gv = T[0], NM = T[1], NL = gv.length - 1, X0 = 4, X1 = 94, YT = 12, YB = 86, STEP = (X1 - X0) / NL, glo = Math.min(...gv), ghi = Math.max(...gv);
+    const gx = gv.map((_, i) => X0 + i * STEP), gy = gv.map(v => YB - (v - glo) / (ghi - glo) * (YB - YT));
+    const sl = gx.slice(1).map((x, i) => (gy[i + 1] - gy[i]) / (x - gx[i]));
+    const tg = gx.map((_, i) => i === 0 ? sl[0] : i === NL ? sl[NL - 1] : sl[i - 1] * sl[i] <= 0 ? 0 : 2 * sl[i - 1] * sl[i] / (sl[i - 1] + sl[i]));
+    const f2 = n => n.toFixed(2); let line = 'M' + f2(gx[0]) + ' ' + f2(gy[0]);
+    for (let i = 0; i < NL; i++) { const h = (gx[i + 1] - gx[i]) / 3; line += ' C' + [gx[i] + h, gy[i] + tg[i] * h, gx[i + 1] - h, gy[i + 1] - tg[i + 1] * h, gx[i + 1], gy[i + 1]].map(f2).join(' '); }
+    const gsel = st.bulan === undefined ? (mulai === 'geser-bulan' ? 2 : NL) : st.bulan, dif = gv[NL] - gv[NL - 1];
+    /* Label: bulan terpilih menyala; bulan pertama dan terakhir tampil selama tidak bertabrakan dengannya. */
+    const PT = gv.map((v, i) => ({ m: NM[i], x: f2(gx[i]) + '%', y: f2(gy[i]) + '%', cls: i === gsel ? 'is-on' : (i === 0 || i === NL) && Math.abs(gx[i] - gx[gsel]) > 27 ? '' : 'is-off' }));
+    const bez = (a, b, c, d, t) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; };
+    const yDi = x => { const i = Math.max(0, Math.min(NL - 1, Math.floor((x - X0) / STEP))), h = (gx[i + 1] - gx[i]) / 3; return bez(gy[i], gy[i] + tg[i] * h, gy[i + 1] - tg[i + 1] * h, gy[i + 1], (x - gx[i]) / (gx[i + 1] - gx[i])); };
+    /* Titik besar menelusuri garis: titik antara diambil dari kurva yang sama, kecepatannya rata menurut panjang garis. Bisa disela di tengah jalan. */
+    const pilih = (n, el, seret) => {
+      if (n === (this._bulan === undefined ? gsel : this._bulan)) return;
+      this._bulan = n;
+      const titik = el.parentElement.querySelector('.hf-spark-end'), b = el.parentElement.querySelector('.br-tren-plot').getBoundingClientRect();
+      const dari = Math.max(X0, Math.min(X1, parseFloat(getComputedStyle(titik).left) / b.width * 100)), jauh = Math.abs(gx[n] - dari) / 18, N = Math.max(8, Math.ceil(jauh * 12));
+      if (this._jalan) this._jalan.cancel();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const kf = []; let len = 0;
+        for (let k = 0; k <= N; k++) { const x = dari + (gx[n] - dari) * k / N, y = yDi(x), p = kf[k - 1]; if (p) len += Math.hypot((x - p.x) * b.width, (y - p.y) * b.height); kf.push({ x, y, len }); }
+        this._jalan = titik.animate(kf.map(p => ({ left: p.x + '%', top: p.y + '%', offset: len ? p.len / len : undefined })), seret ? { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' } : { duration: 200 + 70 * jauh, easing: 'cubic-bezier(.35,.05,.2,1)' });
+      }
+      this.setState({ bulan: n });
+    };
+    const ke = e => { const b = e.currentTarget.parentElement.querySelector('.br-tren-plot').getBoundingClientRect(); pilih(Math.max(0, Math.min(NL, Math.round(((e.clientX - b.left) / b.width * 100 - X0) / STEP))), e.currentTarget, e.type === 'pointermove'); };
+    const g = { line, area: line + ' L' + f2(gx[NL]) + ' 100 L' + f2(gx[0]) + ' 100 Z', pts: PT, sx: PT[gsel].x, sy: PT[gsel].y, sel: gsel, last: NL, valuetext: NM[gsel] + ' 2026, ' + jt(gv[gsel]), slide: e => pilih(Number(e.target.value), e.target),
+      tag: gsel === NL ? (dif < 0 ? '−' : '+') + jt(Math.abs(dif)) : jt(gv[gsel]), tagLabel: (gsel === NL ? (dif < 0 ? 'Turun ' : 'Naik ') + jt(Math.abs(dif)) + ' dari ' + NM[NL - 1] : NM[gsel] + ' 2026, ' + jt(gv[gsel])) + ', lihat laporan bulanan',
+      tekan: e => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} ke(e); }, geser: e => { if (e.buttons || e.pointerType === 'touch') ke(e); } };
+    const share = v => (Math.round(v / total * 100) || '< 1') + '%';
+    rows.forEach((r, k) => { r.sub = share(items[k][1]) + ' · ' + r.sub; });
+    const ring = hs === null ? { a: 'Paling besar', b: items[0][0], p: share(items[0][1]), c: 'Ketuk baris untuk menyorot' } : { a: items[hs][0], b: jt(items[hs][1]), p: '', c: share(items[hs][1]) + ' dari ' + (s === null ? 'total harta' : short) };
     const ZPI = mulai === 'zakat-dan-piutang' || mulai === 'perhatian-zakat-piutang';
     const zk = mulai === 'zakat-hari-h' || ZPI ? 'due' : (mulai === 'zakat-terlambat' ? 'late' : (mulai === 'zakat-mendekati' ? 'soon' : 'none'));
     const pk = mulai === 'piutang-hari-h' ? 'due' : (mulai === 'piutang-terlambat' || ZPI ? 'late' : 'none');
@@ -230,10 +293,8 @@ class Component extends DCLogic {
       notes, noNotes: notes.length === 0, hasBadge: notes.length > 0, badge: notes.length, badgeCls: zk === 'late' || pk === 'late' ? 'is-loss' : '', bellLabel: notes.length ? 'Perlu perhatian, ' + notes.length + ' hal' : 'Perlu perhatian, tidak ada', selZ: (open && !perOpen) ? 30 : 10, perOpen, perOpenStr: String(perOpen), togglePer: () => this.setState({ per: !perOpen, open: false }), closePer: () => this.setState({ per: false }),
       swCls: 'sw' + (kk % 2), rwCls: 'rw' + (kk % 2),
       theme: this.props.theme ?? 'light',
-      heroMod: mulai === 'kosong' ? '' : 'hf-total-with-link', empty: mulai === 'kosong', totalStr: mulai === 'kosong' ? 'Rp 0' : 'Rp 174,2 jt', hasData: mulai !== 'kosong',
-      spark: { pts, area: '2,48 ' + pts + ' 98,48', dx: '98%', dy: ((42 - (vals[vals.length - 1] - lo) / (hi - lo) * 36) / 48 * 100).toFixed(1) + '%' },
+      g, ring, deltaCls: 'hf-delta ' + (dif < 0 ? 'hf-delta-down' : 'hf-delta-up'), deltaStr: (dif < 0 ? '↓ −' : '↑ +') + Math.abs(dif / gv[NL - 1] * 100).toFixed(1).replace('.', ',') + '% dari ' + NM[NL - 1], empty: mulai === 'kosong', totalStr: mulai === 'kosong' ? 'Rp 0' : 'Rp 174,2 jt', hasData: mulai !== 'kosong',
       d: { title },
-      cName: hs === null ? short : items[hs][0], cHasCtx: hs !== null, cCtx: s === null ? (m === 'anggota' ? 'Total harta' : 'Total') : short, cValue: jt(hs === null ? total : items[hs][1]), cHasShare: hs !== null, cShare: hs === null ? '' : Math.round(items[hs][1] / total * 100) + '%',
       totalInt: mulai === 'kosong' ? 0 : 174, totalDec: mulai === 'kosong' ? '' : ',2 jt',
       segs, rows, opts, open, openStr: String(open),
       selLabel: s === null ? allLabel : list[s],

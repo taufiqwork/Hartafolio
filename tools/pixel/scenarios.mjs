@@ -15,6 +15,8 @@ const TAHAN = (nama) => `HF.api.call=(n,...a)=>n==='${nama}'?new Promise(()=>{})
 const GAGAL = (nama) => `HF.api.call=(n,...a)=>n==='${nama}'?Promise.reject(new Error('Service timed out')):orig(n,...a);`;
 
 
+// Beranda: sentuh grafik kartu total pada persen lebar tertentu (selektor sama di board dan aplikasi).
+const TITIK = (p, jenis = 'pointerdown') => `{const u=document.querySelector('.br-tren-usap'),b=document.querySelector('.br-tren-plot').getBoundingClientRect();u.dispatchEvent(new PointerEvent('${jenis}',{bubbles:true,pointerId:1,buttons:1,clientX:b.left+b.width*${p}/100,clientY:b.top+20}));}`;
 // Catat transaksi (?demo&mulai=...: data contoh dan keadaan awal sama dengan prop `mulai` board). Patch 2n: lihat deviasi di docs/CHANGELOG.
 const CT = (id, mulai, extra) => Object.assign({ id: '04-Catat' + id, board: '04-Catat' + id, query: 'demo&mulai=' + mulai, hash: '#/catat' }, extra || {});
 const TOMBOL_40 = [['width: auto; height: 44px; padding: 0; font: inherit', 'width: auto; height: 40px; padding: 0; font: inherit'], ['width: auto; height: 44px; font: inherit', 'width: auto; height: 40px; font: inherit'], ['right: 4px; top: 4px; width: 44px; height: 44px', 'right: 4px; top: 4px; width: 40px; height: 40px'], ['width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px', 'width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px']];
@@ -262,8 +264,17 @@ export const scenarios = [
   // Animasi Beranda: bekukan pada waktu tertentu setelah klik (board vs aplikasi). Selector kelas dipakai bersama oleh board dan aplikasi.
   { id: 'Main@sorot-baris', board: 'Main', query: 'demo', frames: { act: `document.querySelectorAll('.hf-legend')[1].click();`, at: [0, 80, 150, 300] } },
   { id: 'Main@tampilan-aset', board: 'Main', query: 'demo', frames: { act: `document.querySelector('button[aria-label="Per jenis aset"]').click();`, at: [0, 150, 400, 800, 1200] } },
-  { id: 'Main@pilih-anggota', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-select-btn').click();await new Promise(r=>setTimeout(r,80));document.querySelectorAll('.hf-select-opt')[1].click();`, at: [0, 150, 400, 800, 1200] } },
-  { id: 'Main@buka-menu', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-select-btn').click();`, at: [0, 100, 300] } },
+  { id: 'Main@pilih-anggota', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.br-pilih-btn').click();await new Promise(r=>setTimeout(r,80));document.querySelectorAll('.hf-select-opt')[1].click();`, at: [0, 150, 400, 800, 1200] } },
+  { id: 'Main@buka-menu', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.br-pilih-btn').click();`, at: [0, 100, 300] } },
+  // Grafik kartu total: titik besar menelusuri garis ke bulan yang diketuk (Nov ke Jun, lalu disela) atau mengikuti jari
+  { id: 'Main-2x-Geser-Bulan', board: 'Main-2x-Geser-Bulan', query: 'demo', js: TITIK(40) + `await sleep(700);` },
+  { id: 'Main-2y-Nilai-Turun', board: 'Main-2y-Nilai-Turun', query: 'demo=turun' },
+  { id: 'Main-2z-Dua-Bulan', board: 'Main-2z-Dua-Bulan', query: 'demo=dua-bulan' },
+  { id: 'Main@bawah', board: 'Main', query: 'demo', boardJs: SCROLL, js: SCROLL },
+  { id: 'Main-2u@bawah', board: 'Main-2u-Data-Nyata', seed: SEEDS.awal, boardJs: SCROLL, js: SCROLL },
+  { id: 'Main@ketuk-juni', board: 'Main', query: 'demo', frames: { act: TITIK(4), at: [0, 100, 200, 350, 500, 700] } },
+  { id: 'Main@ketuk-oktober', board: 'Main', query: 'demo', frames: { act: TITIK(76), at: [0, 100, 200, 350] } },
+  { id: 'Main@geser-jari', board: 'Main', query: 'demo', frames: { act: TITIK(94) + TITIK(58, 'pointermove'), at: [0, 60, 120, 250] } },
   // Beranda tahap B (banner, lonceng, toast; keadaan awal dari data contoh)
   { id: 'Main-2e-Zakat-Hari-H', board: 'Main-2e-Zakat-Hari-H', query: 'demo=zakat-hari-h' },
   { id: 'Main-2f-Zakat-Terlambat', board: 'Main-2f-Zakat-Terlambat', query: 'demo=zakat-terlambat' },
