@@ -7,7 +7,9 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
 - **Menunggu Ticon:** lihat tampilan tiga baris di HP (belum terverifikasi di Google sungguhan). Pesan cara memperbarui ke versi 10 untuk klien sudah dibuat (22 Des).
 - **SLV lama klien (token):** saldonya dibuat nol lewat transaksi Jual lalu disembunyikan; menurut Ticon tidak akan dikembalikan. Yang masih perlu ditanyakan ke klien: hasil Jual itu masuk ke aset tercatat (mis. USDT atau Rupiah) atau "luar". Bila masuk ke aset tercatat padahal bukan penjualan sungguhan, saldo aset itu terlalu besar.
-- **Belum diputuskan Ticon: ETF emas/perak selain SLV, GLD, IAU** (mis. SIVR, PSLV, GLDM, SGOL). Bisa dicari dan ditambah, tetapi masuk sebagai Saham sehingga tidak dihitung zakat, dan jenisnya tidak bisa diubah di layar Ubah. Perbaikannya: tambah ke daftar `ETF` di `src/engine/catalog.js` beserta gram per lembar (menyangkut zakat: perlu persetujuan Ticon dulu).
+- **Sudah di kode, menunggu rilis 11 (22 Des):** 22 ETF emas/perak fisik (15 bursa AS, 7 BEI) masuk Emas/Perak dan dihitung zakat; hasil pencarian saham tidak lagi memakai baris buatan versi lama; baris dari daftar tetap bisa dipilih di Catat.
+- **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).
+- **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
 - **Ditunda Ticon 22 Des: pilihan desain grafik Beranda** (halaman "Pilihan Beranda" di artifact) dan **tata letak tablet dan PC** (belum dimulai; lihat di bawah).
 
 ## Yang terpasang
@@ -26,7 +28,7 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 - Import: Gabungkan / Tambah anggota dan lokasi, Dilewati, Gagal simpan, konfirmasi keluar, Urungkan (1 Des).
 - Harga otomatis, ETF emas/perak dengan gram otomatis, reksa dana Majoris, cadangan mingguan, antrean offline.
 - Serah terima: template induk, panduan (`docs/PANDUAN_KLIEN.md` dan artifact), video (`docs/handoff/hartafolio-handoff.mp4`).
-- Uji: `npm test` 213 lulus (22 Des). Piksel semua layar HP 341/342 lulus (22 Des).
+- Uji: `npm test` 218 lulus (22 Des). Piksel semua layar HP 341/342 lulus (22 Des).
 
 ## Sedang diminta: tablet dan PC
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).
@@ -46,7 +48,6 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 ## Diketahui, dibiarkan
 - 14.a · Anggota "Hapus anggota", bingkai 120 ms: beda 0,42% (garis 1 px Chrome saat lembar bergerak). Hanya terlihat di alat piksel.
 - Harga Majoris dibaca dari halaman Cermati Invest, bukan layanan data resmi. Bila halamannya berubah, harga berstatus "gagal" dan harga terakhir yang baik tetap dipakai. Syarat penggunaan situs belum dibaca tuntas.
-- ETF emas/perak yang dicatat sebelum 10 Des tetap berjenis lama. Ubah lewat Kelola aset bila tersedia, atau hapus lalu tambah ulang.
 - Banner biru Google di atas web app tidak bisa dimatikan dari kode.
 
 ## Keputusan yang sudah diambil (jangan tanya ulang)

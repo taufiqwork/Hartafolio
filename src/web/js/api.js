@@ -239,7 +239,7 @@
       var c = dev.asetCari('-'), s = c.s, P = root.HF.populer, k = String(pilih && pilih.key || '');
       var ada = s.aset.filter(function (x) { return k && P.kunci(x) === k; })[0];
       if (ada && ada.status === 'aktif') return fail(ada.simbol + ' sudah ada di daftar.');
-      if (ada) { ada.status = 'aktif'; ada.kunci_manual = false; ada.simbol = P.kodeBeda(ada, s.aset); save(); return Promise.resolve(ada); }
+      if (ada) { Object.assign(ada, P.jenisEtf(ada) || {}); ada.status = 'aktif'; ada.kunci_manual = false; ada.simbol = P.kodeBeda(ada, s.aset); save(); return Promise.resolve(ada); }
       var b = P.jadiAset(pilih); if (!b) return fail('Aset tidak dikenal.');
       var kat = root.HF.catalog.katalog().filter(function (x) { return P.kunci(x) === k; })[0];
       b.aset_id = kat ? kat.aset_id : id('AS', s.aset, 'aset_id'); b.simbol = P.kodeBeda(b, s.aset); b.dibuat_pada = dev.stamp(); s.aset.push(b); save(); return Promise.resolve(b);

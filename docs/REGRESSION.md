@@ -135,6 +135,9 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Tampilkan lagi memunculkan aset di daftar, Catat, dan Aset. Tambah dari katalog dua kali ditolak; menambah ulang aset yang dihapus tidak membuat baris ganda.
 - [ ] Kode sama dari sumber berbeda (token SLV dan ETF SLV): keduanya bisa ditambah, yang baru berkode "SLV (Perak)", juga saat yang lama tersembunyi; sumber yang sama tetap ditolak. Uji: `gas.test.js` "Kode sama dari sumber berbeda", `catat.test.js` "chip Perak".
 - [ ] Tiga baris (kode, nama lengkap, jenis dan sumber harga) sama di Catat dan Kelola aset; pill "Tersembunyi" pada aset yang disembunyikan; Ubah menampilkan nama lengkap; mengganti nama tidak menghapus nama lengkap. Uji: `tests/aset-info.test.js`, `kelola.test.js` "namaPatch"; piksel 04-Catat-3i, 14-Aset-2y, 2z.
+- [ ] ETF emas/perak fisik (22 kode di `HF.catalog.ETF`, bursa AS per lembar dan BEI per lot) masuk Emas/Perak dengan gram; dana tambang, opsi, dan campuran tetap Saham. Uji: `kelola.test.js` "Semua ETF emas/perak fisik", `engine.test.js` "ETF emas BEI per lot".
+- [ ] Cache pencarian saham menyimpan data mentah Yahoo, bukan baris jadi: sesudah rilis, pencarian lama tidak menampilkan format lama. Uji: `gas.test.js` "simpanan versi lama tidak dipakai".
+- [ ] Catat › Tambah aset: baris yang hanya ada di daftar tetap (mis. ketik "xmes" tanpa jawaban Yahoo) bisa dipilih.
 - [ ] Penolakan server mengembalikan daftar ke keadaan sebelumnya dengan pesan.
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: semua tulis ke Sheet dari layar ini.
 

@@ -7,8 +7,8 @@
 (function (root) {
   'use strict';
   var SUMBER = { coingecko: 'harga CoinGecko', saham: 'harga Yahoo Finance', logam: 'harga Gold-API', kurs: 'kurs ExchangeRate-API', reksa: 'harga Cermati Invest', manual: 'harga manual' };
-  /** Penerbit ETF logam yang dikenal (daftar tetap, sama dengan HF.catalog.ETF). */
-  var PENERBIT = { SLV: 'BlackRock', IAU: 'BlackRock', GLD: 'State Street' };
+  /** Penerbit ETF logam yang dikenal (HF.catalog.ETF, dibaca saat dipakai karena katalog dimuat sesudah berkas ini), atau ''. */
+  function penerbit(o) { var E = root.HF && root.HF.catalog && root.HF.catalog.ETF, e = E && E[String(o.kode).replace(/\.JK$/, '') + (o.idx ? '.JK' : '')]; return e ? e[4] : ''; }
   /** Token kripto yang meniru saham atau ETF. */
   var TOKEN_SAHAM = /tokeni[sz]ed|xstock|\bastock\b|\brstock\b|robinhood token|dinari|backed[- ]finance/i;
 
@@ -21,7 +21,7 @@
   function sumber(o) {
     var s = SUMBER[o.manual ? 'manual' : o.tipe] || SUMBER.manual;
     if (o.tipe === 'coingecko') return (o.kelas === 'Emas' ? 'Token emas' : o.kelas === 'Perak' ? 'Token perak' : o.tiruan ? 'Token crypto' : 'Crypto') + ' · ' + s;
-    if (o.tipe === 'saham') return (!o.idx && PENERBIT[o.kode] ? 'ETF ' + PENERBIT[o.kode] : o.etf ? 'ETF' : 'Saham') + ' · ' + (o.idx ? 'BEI' : 'bursa AS') + ' · ' + s;
+    if (o.tipe === 'saham') return (penerbit(o) ? 'ETF ' + penerbit(o) : o.etf ? 'ETF' : 'Saham') + ' · ' + (o.idx ? 'BEI' : 'bursa AS') + ' · ' + s;
     if (o.tipe === 'logam') return 'Logam fisik · ' + s;
     if (o.tipe === 'tetap') return 'Mata uang · selalu 1 Rupiah';
     return (o.kelas || 'Aset') + ' · ' + s;
