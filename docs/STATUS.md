@@ -5,7 +5,9 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 ## Ringkas
 - **Aplikasi HP selesai dan dipakai klien.** Rilis 10 (22 Des 2026): perbaikan aset berkode sama (SLV), nama lengkap dan sumber harga di semua daftar aset. Klien masih perlu memperbarui salinannya ke versi 10.
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
-- **Menunggu Ticon:** lihat tampilan tiga baris di HP (belum terverifikasi di Google sungguhan).
+- **Menunggu Ticon:** lihat tampilan tiga baris di HP (belum terverifikasi di Google sungguhan). Pesan cara memperbarui ke versi 10 untuk klien sudah dibuat (22 Des).
+- **SLV lama klien (token):** saldonya dibuat nol lewat transaksi Jual lalu disembunyikan; menurut Ticon tidak akan dikembalikan. Yang masih perlu ditanyakan ke klien: hasil Jual itu masuk ke aset tercatat (mis. USDT atau Rupiah) atau "luar". Bila masuk ke aset tercatat padahal bukan penjualan sungguhan, saldo aset itu terlalu besar.
+- **Belum diputuskan Ticon: ETF emas/perak selain SLV, GLD, IAU** (mis. SIVR, PSLV, GLDM, SGOL). Bisa dicari dan ditambah, tetapi masuk sebagai Saham sehingga tidak dihitung zakat, dan jenisnya tidak bisa diubah di layar Ubah. Perbaikannya: tambah ke daftar `ETF` di `src/engine/catalog.js` beserta gram per lembar (menyangkut zakat: perlu persetujuan Ticon dulu).
 - **Ditunda Ticon 22 Des: pilihan desain grafik Beranda** (halaman "Pilihan Beranda" di artifact) dan **tata letak tablet dan PC** (belum dimulai; lihat di bawah).
 
 ## Yang terpasang
