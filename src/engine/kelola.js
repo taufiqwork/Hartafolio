@@ -164,7 +164,7 @@
     return 'Sebagai ' + baru.toLowerCase() + (logam(baru) ? ', aset ini ikut' : ', aset ini tidak lagi') + ' dihitung zakat mulai hitungan berikutnya. Zakat yang sudah dibayar tidak berubah.';
   }
 
-  /** Isi lembar (board Harga aset E, F, G, K, L dan 14·2e sampai 2y). ui = { sheet, sel, opt, nama, harga, pk, q, hid, added }. null bila tak ada lembar atau lembar form manual. */
+  /** Isi lembar (board 04.e sampai 04.r). ui = { sheet, sel, opt, nama, harga, pk, q, hid, added }. null bila tak ada lembar atau lembar form manual. */
   function sheet(d, ui) {
     var id = ui.sheet, r = d.A[ui.sel || 0] || {};
     if (!id || id === 'manual') return null;

@@ -1,5 +1,5 @@
 /**
- * Harga aset (board Harga aset A sampai G): satu daftar untuk semua aset keluarga, gabungan layar lama Harga terkini dan Kelola aset (disetujui Ticon 23 Des 2026).
+ * Harga aset (board 04.a sampai 04.j): satu daftar untuk semua aset keluarga, gabungan layar lama Harga terkini dan Kelola aset (disetujui Ticon 23 Des 2026).
  * JS murni, tanpa DOM. Aturan aset dan isi lembarnya dari HF.kelola; perubahan 24 jam, garis tren, dan status pembaruan dari HF.hargaTerkini.
  * Urutan: "Belum punya harga" paling atas, lalu jenis menurut urutan chip, di dalamnya yang dimiliki lebih dulu; "Aset tersembunyi" paling bawah.
  * Layar ini tidak menampilkan nilai harta, jadi urutannya bukan dari nilai terbesar (itu aturan tab Aset).

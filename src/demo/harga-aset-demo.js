@@ -1,8 +1,8 @@
 /**
- * DATA CONTOH (demo) untuk Harga aset, disalin dari board Harga aset A sampai L. Dipakai dengan `?demo=<keadaan>&dari=<alat|aset|beranda|zakat>#/harga`.
+ * DATA CONTOH (demo) untuk Harga aset, disalin dari board 04.a sampai 04.r. Dipakai dengan `?demo=<keadaan>&dari=<alat|aset|beranda|zakat>#/harga`.
  * Bisa dihapus bersama src/demo/ (lihat catatan di demo.js). Keadaan = prop `mulai` board: default, semua-crypto, properti, offline, ubah-otomatis, ubah-belum,
  * ubah-emas, ubah-crypto, harga-tersimpan, ubah-manual, isi-harga, tambah, tambah-manual, tambah-digital, tanya-saldo, hapus-ditolak, hapus-sembunyikan, hapus-konfirmasi,
- * tersembunyi, ditampilkan, saldo-tersimpan; pencarian (board 14-Aset-2q sampai 2y): tambah-teratas, cari-crypto, cari-saham, cari-gagal, cari-mencari, cari-token, cari-lain, nama-lengkap.
+ * tersembunyi, ditampilkan, saldo-tersimpan; pencarian (board 04.k sampai 04.r): tambah-teratas, cari-crypto, cari-saham, cari-gagal, cari-mencari, cari-token, cari-lain, nama-lengkap.
  */
 (function (root) {
   'use strict';

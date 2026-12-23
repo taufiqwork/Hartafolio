@@ -27,7 +27,7 @@
 
   /* ---- 2 dan 3: potret sebelum, bandingkan sesudah ----
      Yang dibandingkan isinya (nama kartu, teks baris), bukan elemennya: layar yang menggambar ulang dan layar yang mengubah di tempat bergerak sama. */
-  function jenisLembar(el) { return /wx-laci|wx-pop|wx-dlg/.exec(el.className) || 'bawah'; }
+  function jenisLembar(el) { return /wx-laci|wx-pop|wx-dlg|wx-cetak/.exec(el.className) || 'bawah'; }
   function kunciWadah(g) { return g.matches('.hf-sheet') ? 'lembar ' + jenisLembar(g) : g.nodeName + '.' + (g.getAttribute('aria-label') || g.className); }
   function kunciKotak(el, urut) { var k = el.matches('.hf-sheet') ? kunciWadah(el) : kunciWadah(wadah(el)) + '|' + (el.getAttribute('aria-label') || el.className); urut[k] = (urut[k] || 0) + 1; return k + '#' + urut[k]; }
   function potret(e) {
@@ -124,12 +124,12 @@
     catatan.forEach(function (m) {
       if (m.type === 'characterData') { if (m.target.isConnected && berubah.indexOf(m.target.parentElement) < 0) berubah.push(m.target.parentElement); return; }
       if (m.type !== 'childList') return;
-      Array.prototype.forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1 && !n.isConnected && m.target.isConnected && !n.matches('.hf-keluar')) layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarLama = true; 
+      Array.prototype.forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1 && !n.isConnected && m.target.isConnected && !n.matches('.hf-keluar,.hf-gulir-t,.hf-gulir-ukur')) layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarLama = true; 
         var kelas = [], x = el.parentElement; while (x) { kelas.push(x.className); x = x.parentElement; } // pembungkus yang ikut terbuang; sisanya diambil dari tempat asalnya
         buang.push({ el: el, dari: m.target, kelas: kelas });
       }); });
       Array.prototype.forEach.call(m.addedNodes, function (n) {
-        if (!n.isConnected || n.nodeType === 1 && n.matches('.hf-keluar')) return;
+        if (!n.isConnected || n.nodeType === 1 && n.matches('.hf-keluar,.hf-gulir-t,.hf-gulir-ukur')) return;
         if (n.nodeType === 3) { if (n.data.trim() && berubah.indexOf(n.parentElement) < 0) berubah.push(n.parentElement); return; }
         if (n.nodeType !== 1 || n.closest('svg')) return;
         baru.push(n); layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarBaru.push(el); if (el.matches('.hf-sheet')) lembarBaru.push(el); });

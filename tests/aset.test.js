@@ -5,7 +5,7 @@ global.HF = {};
 require('../src/demo/aset-demo.js');
 const A = globalThis.HF.aset, D = globalThis.HF.asetDemo;
 
-test('demo default = board Harga aset H: 11 posisi, Rp 1,02 M; kategori urut nilai; Milik N anggota digabung dengan jumlahnya', () => {
+test('demo default = board 03.a: 11 posisi, Rp 1,02 M; kategori urut nilai; Milik N anggota digabung dengan jumlahnya', () => {
   const g = D.get('default'), v = A.view(g.data, g.ui);
   assert.equal(v.count, 11); assert.equal(v.total, 'Rp 1,02 M');
   assert.deepEqual(v.groups.map((x) => x.k + ' ' + x.share), ['Properti 83% dari total', 'Emas 9% dari total', 'Crypto 5% dari total', 'Perak 2% dari total', 'Saham 1% dari total', 'Mata uang < 1% dari total', 'Reksa dana < 1% dari total']);
@@ -23,14 +23,27 @@ test('demo satu anggota dan filter lokasi: jumlah tampil, total mengikuti, pilih
   assert.equal(A.view(D.get('kosong').data, {}).empty, true); assert.equal(A.view(D.get('kosong').data, {}).totalU, '', 'kosong: tanpa $ 0,00');
 });
 
-test('rincian satu aset (board Harga aset I): sekeluarga walau daftar sedang disaring, satu kartu per anggota, lokasi dengan jumlahnya bila lebih dari satu', () => {
-  const g = D.get('rincian'), r = A.view(g.data, Object.assign({}, g.ui, { aM: 'Yumna', aL: 'Bybit' })).rincian;
+test('rincian satu aset (board 03.d): sekeluarga saat daftar tidak disaring, satu kartu per anggota, lokasi dengan jumlahnya bila lebih dari satu', () => {
+  const g = D.get('rincian'), r = A.view(g.data, g.ui).rincian;
   assert.deepEqual([r.t, r.s, r.v, r.q, r.p + r.per, r.ket, r.k, r.judul], ['BTC', 'Bitcoin · Crypto', 'Rp 47,0 jt', '0,03237 BTC', 'Rp 1.452.000.000 /BTC', '+1,8% · 24 jam', 1, 'Dimiliki 4 anggota']);
+  assert.equal(r.bagian, null, 'tidak disaring: tanpa pilihan bagian'); assert.equal(r.dari, '');
   assert.deepEqual(r.milik.map((m) => m.in + ' ' + m.s), ['Az 90% · 0,02927 BTC', 'AG 5% · 0,00172 BTC', 'MY 4% · 0,00124 BTC', 'Yu < 1% · 0,00014 BTC']);
   assert.deepEqual(r.milik[0].lok, [{ l: 'Bybit', q: '0,02032 BTC' }, { l: 'Binance', q: '0,00895 BTC' }]); assert.deepEqual(r.milik[1].lok, [{ l: 'Bybit', q: '' }]);
   assert.deepEqual(r.milik.map((m) => m.w), [1, 2, 3, 4], 'warna = urutan anggota, sama dengan Beranda');
-  const gfi = A.view(g.data, { dt: 'GFI' }).rincian; assert.equal(gfi.v, 'Belum dihitung'); assert.equal(gfi.u, ''); assert.equal(gfi.perlu, true); assert.equal(gfi.milik[0].v, '—'); assert.equal(gfi.milik[0].s, '4,81 lembar');
+  const gfi = A.view(g.data, { dt: 'GFI' }).rincian; assert.equal(gfi.v, 'Belum dihitung'); assert.equal(gfi.u, ''); assert.equal(gfi.perlu, true); assert.equal(gfi.milik[0].v, '—'); assert.equal(gfi.milik[0].s, '4,81 lembar'); assert.equal(gfi.judul, 'Pemilik dan lokasi');
   assert.equal(A.view(g.data, { dt: 'IDR' }).rincian.q, 'Rp 4.300.000 tunai'); assert.equal(A.view(g.data, { dt: 'tidak ada' }).rincian, null);
+});
+
+test('rincian mengikuti saringan (board 03.e): bagian yang disaring dulu, "Semua anggota" membuka sekeluarga; pilihan hilang bila saringan tidak mengurangi apa pun', () => {
+  const g = D.get('rincian-satu'), r = A.view(g.data, g.ui).rincian, L = (x) => x.bagian.map((b) => b.l + ' ' + b.pressed);
+  assert.deepEqual([r.v, r.q, r.dari, r.judul, r.panjang], ['Rp 42,5 jt', '0,02927 BTC', '90% dari seluruh BTC', 'Pemilik dan lokasi', false]);
+  assert.deepEqual(L(r), ['Milik Azlan true', 'Semua anggota false']); assert.deepEqual(r.milik.map((m) => m.n + ' ' + m.s), ['Azlan 0,02927 BTC']);
+  const s = A.view(g.data, Object.assign({}, g.ui, { semua: true })).rincian;
+  assert.deepEqual([s.v, s.q, s.dari, s.milik.length], ['Rp 47,0 jt', '0,03237 BTC', '', 4]); assert.deepEqual(L(s), ['Milik Azlan false', 'Semua anggota true']);
+  const lok = A.view(g.data, { dt: 'BTC', aL: 'Bybit' }).rincian; assert.deepEqual(L(lok), ['Di Bybit true', 'Semua lokasi false']); assert.equal(lok.dari, '72% dari seluruh BTC'); assert.equal(lok.milik.length, 4);
+  const dua = A.view(g.data, { dt: 'BTC', aM: 'Al Ghafiqi', aL: 'Bybit' }).rincian; assert.deepEqual(L(dua), ['Milik Al Ghafiqi di Bybit true', 'Semua false']); assert.equal(dua.panjang, true);
+  assert.equal(A.view(g.data, { dt: 'BTC', aM: 'Yumna' }).rincian.dari, '< 1% dari seluruh BTC');
+  assert.equal(A.view(g.data, { dt: 'GFI', aM: 'Azlan' }).rincian.bagian, null, 'GFI hanya milik Azlan: tidak ada yang perlu dipilih');
 });
 
 test('fromState: saldo x harga (harga transaksi terakhir sebagai perkiraan), satuan, aset tanpa harga dihitung terpisah', () => {

@@ -1,5 +1,5 @@
 /**
- * Daftar populer dan pencarian aset untuk Harga aset > Tambah aset (board 14-Aset-2q sampai 2u). Murni, diuji di Node.
+ * Daftar populer dan pencarian aset untuk Harga aset > Tambah aset (board 04.k sampai 04.r). Murni, diuji di Node.
  * Keputusan Ticon 28 Nov 2026: daftar awal memakai aset yang dikenal keluarga, bukan urutan nilai pasar mentah.
  *  - Crypto: allowlist koin yang dikenal; urutan hidup dari nilai pasar CoinGecko bila bisa diambil (parse.markets), kalau tidak urutan tetap di sini.
  *  - Saham, mata uang, emas, perak: daftar tetap di bawah (tidak ada sumber gratis yang mengurutkannya). Diperbarui TANGGAL; segarkan bila diminta.

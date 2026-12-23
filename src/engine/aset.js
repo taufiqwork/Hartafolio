@@ -1,5 +1,5 @@
 /**
- * Aset (tab): posisi per anggota, aset, dan lokasi, dikelompokkan per kelas aset. JS murni, tanpa DOM. Mengikuti board Harga aset H dan I.
+ * Aset (tab): posisi per anggota, aset, dan lokasi, dikelompokkan per kelas aset. JS murni, tanpa DOM. Mengikuti board 03.a sampai 03.h.
  * Satu posisi = [nama aset, kelas, lokasi, anggota, angka jumlah, nilai dalam juta Rupiah, aset_id, satuan: ' token' | null untuk Rupiah tunai]. Data contoh
  * (src/demo/aset-demo.js) dan data nyata (fromState) memakai bentuk yang sama. Nilai null = dimiliki tetapi belum punya harga ("Perlu diisi", tidak masuk total).
  */
@@ -53,7 +53,7 @@
   }
 
   /**
-   * Model tampilan. ui = { aM: anggota|null, aL: lokasi|null, lokOpen: bool, pilihSaldo: bool (lembar pilihan aset tanpa saldo), dt: aset_id yang rinciannya terbuka }.
+   * Model tampilan. ui = { aM: anggota|null, aL: lokasi|null, lokOpen: bool, pilihSaldo: bool (lembar pilihan aset tanpa saldo), dt: aset_id yang rinciannya terbuka, semua: bool (rincian menampilkan semua anggota dan lokasi walau daftar disaring) }.
    * Tanpa anggota dipilih, aset yang sama di lokasi yang sama dari beberapa anggota digabung ("0,966 token · Milik 4 anggota").
    */
   function view(d, ui) {
@@ -81,22 +81,27 @@
     var ts = !empty && !aM && !aL ? d.tanpaSaldo || [] : [], tn = ts.map(function (x) { return x.n; }), sisa = ts.length - 3; // saldo dihitung sekeluarga: baris ini tidak ikut filter
     return { perlu: tanpaNilai.length ? (tanpaNilai.length === 1 ? tanpaNilai[0] : tanpaNilai.length + ' aset') + ' belum punya harga, jadi belum masuk total.' : '',
       saldo: ts.length ? { t: (ts.length === 1 ? tn[0] : ts.length + ' aset') + ' belum punya saldo', s: ts.length === 1 ? '' : (sisa > 1 ? tn.slice(0, 3).join(', ') + ', dan ' + sisa + ' lainnya' : tn.join(', ')) + '.', satu: ts.length === 1 ? tn[0] : '', list: ts } : null, pilihSaldo: !!ui.pilihSaldo && ts.length > 1,
-      hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: all > 0 ? usdJt(all, d.kurs) : '', lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0, rincian: ui.dt ? rincian(d, ui.dt) : null };
+      hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: all > 0 ? usdJt(all, d.kurs) : '', lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0, rincian: ui.dt ? rincian(d, ui.dt, ui) : null };
   }
 
   function inisial(n) { return /[ .]/.test(n) ? n.split(/[ .]+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase() : n.slice(0, 2); }
 
   /**
-   * Isi lembar rincian satu aset (board Harga aset I): nilai, jumlah, harga sekarang, lalu satu kartu per anggota dengan lokasinya di dalam. Selalu sekeluarga,
-   * tidak ikut filter anggota dan lokasi. Warna anggota sama dengan di Beranda (urutan anggota). Aset tanpa harga: bagian dan nilainya tidak ditulis.
+   * Isi lembar rincian satu aset (board 03.d dan 03.e): nilai, jumlah, harga sekarang, lalu satu kartu per anggota dengan lokasinya di dalam. Mengikuti saringan
+   * anggota dan lokasi yang sedang dipakai; `bagian` = pilihan "Milik Azlan | Semua anggota" (null bila tidak disaring atau saringannya tidak mengurangi apa pun),
+   * `dari` = "90% dari seluruh BTC". Warna anggota sama dengan di Beranda (urutan anggota). Aset tanpa harga: bagian dan nilainya tidak ditulis.
    */
-  function rincian(d, id) {
-    var L = (d.AR || []).filter(function (r) { return r[6] === id; }); if (!L.length) return null;
+  function rincian(d, id, ui) {
+    var S = (d.AR || []).filter(function (r) { return r[6] === id; }); if (!S.length) return null;
+    var aM = ui.aM || null, aL = ui.aL || null, F = S.filter(function (r) { return (!aM || r[3] === aM) && (!aL || r[2] === aL); });
+    var sar = F.length > 0 && F.length < S.length, sebagian = sar && !ui.semua, L = sebagian ? F : S, jml = function (x) { return sum(x.map(function (r) { return r[4]; })); };
+    var nama = (aM ? 'Milik ' + aM : '') + (aM && aL ? ' di ' + aL : aL ? 'Di ' + aL : '');
     var h = (d.harga || {})[id] || {}, v = sum(L.map(function (r) { return r[5] || 0; })), tunai = L[0][7] === null;
     var milik = d.MEM.map(function (m, i) { return { m: m, w: i % 5 + 1, L: L.filter(function (r) { return r[3] === m; }) }; }).filter(function (o) { return o.L.length; });
-    return { id: id, t: L[0][0], s: (h.nm ? h.nm + ' · ' : '') + L[0][1], v: v ? jt(v) : 'Belum dihitung', u: v ? usdJt(v, d.kurs) : '', perlu: !!h.perlu,
+    return { id: id, bagian: sar ? [{ l: nama, v: '', pressed: String(sebagian) }, { l: aM && aL ? 'Semua' : aM ? 'Semua anggota' : 'Semua lokasi', v: '1', pressed: String(!sebagian) }] : null, panjang: nama.length > 20,
+      dari: sebagian ? persen(jml(F) / jml(S) * 100) + ' dari seluruh ' + S[0][0] : '', t: L[0][0], s: (h.nm ? h.nm + ' · ' : '') + L[0][1], v: v ? jt(v) : 'Belum dihitung', u: v ? usdJt(v, d.kurs) : '', perlu: !!h.perlu,
       q: tunai ? root.HF.format.rupiah(Math.round(sum(L.map(function (r) { return r[4]; })))) + ' tunai' : jumlah(L), p: h.p || '—', per: h.per || '', ket: h.ket || '', k: h.k || 0,
-      judul: 'Dimiliki ' + milik.length + ' anggota', milik: milik.map(function (o) {
+      judul: milik.length === 1 ? 'Pemilik dan lokasi' : 'Dimiliki ' + milik.length + ' anggota', milik: milik.map(function (o) {
         var n = sum(o.L.map(function (r) { return r[5] || 0; })), p = v ? n / v * 100 : 100 / milik.length;
         return { n: o.m, in: inisial(o.m), w: o.w, d: Math.max(p, 2).toFixed(1), s: (v && milik.length > 1 ? persen(p) + ' · ' : '') + jumlah(o.L), v: n ? jt(n) : '—', u: n ? usdJt(n, d.kurs) : '',
           lok: o.L.map(function (r) { return { l: r[2], q: o.L.length > 1 ? jumlah([r]) : '' }; }) };

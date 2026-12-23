@@ -1,5 +1,5 @@
 /* Isi lembar di layar Harga aset: Ubah, Hapus, Tambah aset (pilihan dan pencarian), Aset tersembunyi, Saldo awal. Modelnya dari HF.kelola.sheet (engine);
-   berkas ini hanya HTML, kliknya ditangani harga-aset.js lewat data-act dan data-in. Mengikuti board Harga aset E, F, K, L dan 14-Aset-2e sampai 2y. */
+   berkas ini hanya HTML, kliknya ditangani harga-aset.js lewat data-act dan data-in. Mengikuti board 04.e sampai 04.r dan, untuk lembar yang tidak berubah, board Kelola aset lama di Arsip. */
 (function (root) {
   'use strict';
   var esc = root.HF.setupForm.esc;
