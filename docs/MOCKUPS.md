@@ -344,3 +344,18 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 05.ah · Catat · Cari token saham tiruan | belum diekspor | `04-Catat-3g-Cari-Token.dc.html` |
 | 05.ai · Catat · Hasil ditemukan di chip lain | belum diekspor | `04-Catat-3h-Cari-Chip-Lain.dc.html` |
 | 05.aj · Catat · Cari SLV, nama lengkap dan aset tersembunyi | belum diekspor | `04-Catat-3i-Nama-Lengkap.dc.html` |
+
+## Usulan Harga aset (belum disetujui, belum ada kodenya)
+
+| Judul di kanvas | PNG | Sumber |
+|---|---|---|
+| Harga aset A · Utama, yang dimiliki | `png/Usulan-Harga-Aset-A-Utama.png` | `src/Usulan-Harga-Aset-A-Utama.dc.html` |
+| Harga aset B · Crypto, termasuk yang belum dimiliki | `png/Usulan-Harga-Aset-B-Semua-Aset.png` | `src/Usulan-Harga-Aset-B-Semua-Aset.dc.html` |
+| Harga aset C · Properti, harga diisi sendiri | `png/Usulan-Harga-Aset-C-Properti.png` | `src/Usulan-Harga-Aset-C-Properti.dc.html` |
+| Harga aset D · Tidak terhubung | `png/Usulan-Harga-Aset-D-Offline.png` | `src/Usulan-Harga-Aset-D-Offline.dc.html` |
+| Harga aset E · Aset diketuk, harga otomatis | `png/Usulan-Harga-Aset-E-Ubah.png` | `src/Usulan-Harga-Aset-E-Ubah.dc.html` |
+| Harga aset F · Aset belum dimiliki diketuk | `png/Usulan-Harga-Aset-F-Belum-Dimiliki.png` | `src/Usulan-Harga-Aset-F-Belum-Dimiliki.dc.html` |
+| Harga aset G · Harga tersimpan | `png/Usulan-Harga-Aset-G-Tersimpan.png` | `src/Usulan-Harga-Aset-G-Tersimpan.dc.html` |
+| Harga aset H · Tab Aset, baris bisa diketuk | `png/Usulan-Harga-Aset-H-Tab-Aset.png` | `src/Usulan-Harga-Aset-H-Tab-Aset.dc.html` |
+| Harga aset I · Tab Aset, BTC diketuk | `png/Usulan-Harga-Aset-I-Tab-Aset-Rincian.png` | `src/Usulan-Harga-Aset-I-Tab-Aset-Rincian.dc.html` |
+| Harga aset J · Alat, satu menu | `png/Usulan-Harga-Aset-J-Alat.png` | `src/Usulan-Harga-Aset-J-Alat.dc.html` |
