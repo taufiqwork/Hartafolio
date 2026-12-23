@@ -741,3 +741,8 @@
 - Toast di empat tab naik dari 83 ke 96 px supaya tetap berjarak 16 px dari tombol (aturan Design System).
 - Board: 50 board HP dan CSS komponennya, serta teks "tombol +" di tiga board Alur. Board PC dan tablet belum diubah: tombolnya sudah bertulisan "Catat transaksi" (PC) atau digambar ulang di putaran PC dan tablet.
 - Bukti: `npm test` 221 lulus. Piksel semua layar HP 349/350 skenario (tetap 12-Anggota@ke-hapus@120ms). Diukur di aplikasi: label kelima tab segaris di lebar 390 dan 360; ketukan membuka Catat; tema gelap dilihat. BELUM TERVERIFIKASI di Google sungguhan dan di HP.
+
+## 23 Des 2026 · Ikon tombol Catat: papan jepit dan pena (belum dirilis)
+- **Keputusan Ticon:** ikon `notebook-pen` diganti Lucide `clipboard-pen`. Ukuran, posisi, dan tulisan "Catat" tetap.
+- Aplikasi, halaman contoh komponen, dan 50 board HP diperbarui bersamaan.
+- Bukti: `npm test` 221 lulus; piksel layar HP 349/350 (tetap 12-Anggota@ke-hapus@120ms); tema gelap dilihat. BELUM TERVERIFIKASI di HP.
