@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tablet · 01.i · Setup · Langkah 4, import selesai</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hartafolio/tokens.css">
+<link rel="stylesheet" href="ds/hartafolio/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--brand)}a:hover{color:var(--ink)}
+/* ===== KOMPONEN BOARD LEBAR (23 Des 2026). Sumber CSS semua board WD-* (PC 1440) dan WT-* (tablet 1024); disalin ke helmet board oleh tools/papan-lebar. Dipasang ke bundle.css saat layar lebar dibangun. ===== */
+body{margin:0}
+a{color:var(--brand)}
+.wx{--safe-top:0px;--safe-bottom:0px;position:relative;overflow:hidden;background:var(--surface);color:var(--ink);font-family:var(--font-sans);box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr)}
+.wx *{box-sizing:border-box}
+.wd{grid-template-columns:248px minmax(0,1fr)}
+.wt{grid-template-columns:88px minmax(0,1fr)}
+.wx-satu{grid-template-columns:minmax(0,1fr)}
+/* Menu samping PC dan rel tablet */
+.wd-side{display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px;background:var(--surface-raised);border-right:1px solid var(--line);min-height:0}
+.wd-logo{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.wd-logo b{color:var(--brand);font-weight:700}
+.wd-nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.wd-nav-a{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:var(--radius-md);font-size:14px;line-height:20px;font-weight:500;color:var(--ink-muted);text-decoration:none;transition:background-color .18s ease,color .18s ease}
+.wd-nav-a:hover{background:var(--surface-sunken);color:var(--ink)}
+.wd-nav-a[aria-current="page"]{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.wx [aria-current="page"] .hf-ico-fill{fill:var(--brand-soft)}
+.wd-nav-a svg{flex:none}
+.wd-n{margin-left:auto}
+.wd-nav-a .hf-attn-count{min-width:20px;height:20px;font-size:11px}
+.wd-sec{padding:16px 12px 4px;font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted)}
+.wd-acct{display:flex;align-items:center;gap:12px;padding:12px 8px 0;border-top:1px solid var(--line)}
+.wd-av{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:14px}
+.wd-acct-t{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:18px;color:var(--ink-muted)}
+.wd-acct-t>:first-child{font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+.wt-rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 8px;background:var(--surface-raised);border-right:1px solid var(--line)}
+.wt-logo{padding:4px 0 8px}
+.wt-nav{display:flex;flex-direction:column;gap:4px;width:100%}
+.wt-rail-a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:var(--radius-md);font-size:11px;line-height:16px;font-weight:500;color:var(--ink-muted);text-decoration:none}
+.wt-rail-a svg{width:44px;height:28px;padding:2px 10px;border-radius:999px;transition:background-color .18s ease}
+.wt-rail-a:hover{color:var(--ink)}
+.wt-rail-a[aria-current="page"]{color:var(--brand);font-weight:600}
+.wt-rail-a[aria-current="page"] svg{background:var(--brand-soft)}
+.wt-add{width:64px;height:60px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:16px;font-weight:600;text-decoration:none;color:var(--on-brand);background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 78%,#fff) 0%,var(--brand) 70%);box-shadow:0 6px 16px color-mix(in srgb,var(--brand) 32%,transparent);margin-bottom:8px}
+.wt-add:hover{color:var(--on-brand)}
+/* Kolom isi: judul lengket, lebar isi paling besar 1120 px, 12 kolom */
+.wx-main{overflow:auto;min-height:0;min-width:0;scrollbar-width:none}
+.wd .wx-main{padding:0 40px 40px}
+.wt .wx-main{padding:0 24px 32px}
+.wx-satu .wx-main{padding:0}
+.wx-stick{position:sticky;top:0;z-index:8;display:flex;flex-direction:column;gap:12px;background:var(--surface);border-bottom:1px solid var(--line);padding:32px 40px 12px;margin:0 -40px}
+.wt .wx-stick{padding:24px 24px 12px;margin:0 -24px}
+.wx-in{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.wt .wx-in{gap:16px}
+.wx-head{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.wx-h1{margin:0;min-height:44px;display:flex;align-items:center}
+.wx-head-act{display:flex;align-items:center;gap:8px;flex:none}
+.wx-sub{margin:0;font-size:14px;line-height:20px;color:var(--ink-muted);max-width:768px}
+.wx-back{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:24px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+.wx-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.wt .wx-g{gap:16px}
+.wx-g>*{grid-column:span 12;min-width:0}
+.wx-kol{display:flex;flex-direction:column;gap:24px;min-width:0}
+.wt .wx-kol{gap:16px}
+.wd .d3{grid-column:span 3}.wd .d4{grid-column:span 4}.wd .d5{grid-column:span 5}.wd .d6{grid-column:span 6}.wd .d7{grid-column:span 7}.wd .d8{grid-column:span 8}.wd .d9{grid-column:span 9}
+.wt .t4{grid-column:span 4}.wt .t5{grid-column:span 5}.wt .t6{grid-column:span 6}.wt .t7{grid-column:span 7}.wt .t8{grid-column:span 8}
+.wx-lengket{position:sticky;top:24px}
+.wx .hf-card{padding:20px 24px}
+.wt .hf-card{padding:16px 20px}
+.wx-muted{margin:0;font-size:13px;line-height:20px;color:var(--ink-muted)}
+/* Tabel */
+.wx-row{display:grid;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.wx-row:first-child{border-top:0}
+.wx-th{display:grid;align-items:center;gap:16px;padding:0 0 8px;font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted);border-bottom:1px solid var(--line)}
+.wx-th + .wx-row{border-top:0}
+.wx-num{font-size:15px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wx-r{text-align:right;justify-self:end}
+.wx-tr{transition:background-color .18s ease}
+@media (hover:hover){.wx-tr:hover{background:color-mix(in srgb,var(--surface-sunken) 60%,transparent)}}
+/* Dialog: sheet HP jadi kotak di tengah dengan tombol tutup dan kaki satu baris */
+.wx .wx-dlg.hf-sheet{inset:0;margin:auto;width:var(--dlg,520px);max-width:calc(100% - 48px);height:fit-content;max-height:min(86%,900px);padding:0;gap:0;border-radius:var(--radius-lg);overflow:hidden}
+.wx-x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:999px;border:0;display:grid;place-items:center;background:var(--surface-sunken);color:var(--ink);cursor:pointer}
+.wx-x:hover{background:var(--line)}
+.wx-db{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:24px;display:flex;flex-direction:column;gap:20px}
+.wx-db>*{flex-shrink:0}
+.wx-db>:first-child{padding-right:48px}
+.wx-df{flex:none;display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;padding:16px 24px;border-top:1px solid var(--line);background:var(--surface-raised)}
+.wx-df>.hf-btn-block{width:auto}
+.wx-df>.hf-btn-primary{min-width:160px}
+.wx-df>.hf-btn-ghost{margin-right:auto;margin-left:-12px;padding:0 12px}
+.wx .wx-dlg-pop{padding:20px 12px 12px!important;gap:4px!important}
+.wx .wx-dlg-pop>.heading{padding:4px 56px 8px 12px!important}
+/* Lembar kecil yang menempel di tombolnya (lonceng) */
+.wx-scrim-bening{background:transparent!important}
+.wx .wx-pop.hf-sheet{inset:auto;top:88px;right:40px;width:420px;max-height:min(70%,640px);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 8px 8px}
+.wt .wx-pop.hf-sheet{top:80px;right:24px}
+/* Panel samping: rincian di sebelah daftar */
+.wx-panel{display:flex;flex-direction:column;min-height:0;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;position:relative}
+.wx-panel-b{display:flex;flex-direction:column;gap:20px;padding:24px}
+.wt .wx-panel-b{padding:20px;gap:16px}
+.wx-panel>.wx-df{padding:16px 24px}
+.wt .wx-panel>.wx-df{padding:16px 20px}
+/* Pemberitahuan: kiri bawah kolom isi */
+.wx .hf-toast{left:288px;right:auto;bottom:24px;width:440px}
+.wt .hf-toast{left:112px}
+@media (prefers-reduced-motion: reduce){.wx *{animation:none!important}}
+/* Beranda lebar */
+.wx .hf-total.br-hero{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px;padding:24px;min-height:232px;align-items:stretch}
+.wt .hf-total.br-hero{grid-template-columns:minmax(0,248px) minmax(0,1fr);gap:24px;padding:20px;min-height:208px}
+.wx .br-hero .hf-total-amount{font-size:40px;line-height:48px}
+.wx .br-hero .hf-total-link{margin-top:auto}
+.wx .br-tren-bulan .is-off,.wx .br-tren-bulan>span:not(.is-on){opacity:1}
+.wx .br-tren-plot{margin-top:8px}
+.wx-spanduk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:16px 24px;border-radius:20px;border:1.5px solid}
+.wt .wx-spanduk{padding:16px 20px}
+.wx-spanduk>:first-child{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--surface-raised);grid-row:span 2}
+.wx-spanduk>a{grid-column:3;grid-row:1/span 2;width:auto;min-width:200px}
+.wx-spanduk-t{font-size:15px;line-height:22px;font-weight:600}
+.wx .hf-card.br-bagi{grid-template-columns:200px minmax(0,1fr);gap:12px 32px;align-items:center}
+.wx .br-bagi>.hf-card-head,.wx .br-bagi>p{grid-column:1/-1}
+.wx .br-ring{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px;margin:0}
+.wx .br-ring .hf-donut{width:176px;height:176px}
+.wx .br-ring-tx{align-items:center}
+.wx .br-bagi .hf-detail{padding:12px 0}
+.wx-kepala{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.wx-lihat{display:inline-flex;align-items:center;gap:2px;min-height:36px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+.wx-trx{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.wx-trx:first-child{border-top:0}
+.wx-trx>:first-child{width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+.wx-zk{display:flex;flex-direction:column;gap:8px}
+.wx-zk+.wx-zk{padding-top:16px;border-top:1px solid var(--line)}
+.wx-zk-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;line-height:22px;font-weight:600}
+.wx-zk-h span:last-child{font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.wx-rata{align-items:stretch}
+.wx-rata>.hf-card,.wx-rata>sc-if>.hf-card{align-content:start}
+.wx .hf-total.br-hero:not(:has(.br-tren)){min-height:0;grid-template-columns:minmax(0,1fr)}
+/* Laci: rincian satu baris di tepi kanan, daftar di kiri tetap terbaca */
+.wx .wx-laci.hf-sheet{inset:0 0 0 auto;margin:0;width:var(--laci,440px);max-width:calc(100% - 88px);height:100%;max-height:none;padding:0;gap:0;border-radius:0;border-left:1px solid var(--line);overflow:hidden;animation-name:wxLaci}
+@keyframes wxLaci{from{transform:translateX(24px);opacity:0}}
+/* Aset: ringkasan dengan batang jenis aset, lalu tabel per jenis */
+.wx-bilah{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.wx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wx-batang{display:flex;gap:3px;height:12px;border-radius:999px;overflow:hidden}
+.wx-batang>span{min-width:4px}
+.wx-ket{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.wx-ket>span{display:inline-flex;align-items:center;gap:8px}
+.wx-ket b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wx-ket i{width:10px;height:10px;border-radius:3px}
+.wx .hf-card.wx-tabel{padding:0;gap:0;overflow:hidden}
+.wx-tabel .wx-th{padding:12px 24px;border-bottom:1px solid var(--line)}
+.wx-tabel .wx-kel{display:grid;align-items:center;gap:16px;padding:12px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wx-tabel .wx-th+section .wx-kel{border-top:0}
+.wx-kel-n{display:flex;align-items:center;gap:12px;min-width:0;font-size:15px;line-height:22px;font-weight:600}
+.wx-kel-n>:first-child{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surface-raised);flex:none}
+.wx-kel-n small{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}
+.wx-brs{font:inherit;color:var(--ink);background:transparent;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;align-items:center;gap:16px;padding:12px 24px;min-height:60px;text-decoration:none}
+.wx-kel+.wx-brs,.wx-th+.wx-brs{border-top:0}
+.wx-brs[aria-current="true"]{background:var(--brand-soft)}
+.wx-brs-n{font-size:15px;line-height:22px;font-weight:600;min-width:0}
+.wx .wx-brs-n small{font-size:inherit;line-height:inherit;font-weight:500;color:var(--ink-muted)}
+.wx-2{display:flex;flex-direction:column;min-width:0}
+.wx-2 small{font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.wx-sel{font-size:14px;line-height:20px;color:var(--ink-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wx-ang{font-size:14px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wx-ang small{font-size:12px;font-weight:500;color:var(--ink-muted)}
+.wt .wx-tabel .wx-th,.wt .wx-tabel .wx-kel,.wt .wx-brs{padding-left:20px;padding-right:20px}
+.wd .ka{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 120px 176px 112px 16px}
+.wt .ka{grid-template-columns:minmax(0,1fr) 128px 168px 112px 16px}
+.wd .ka2{grid-template-columns:minmax(0,1fr) auto 16px}
+.wt .ka2{grid-template-columns:minmax(0,1fr) auto 16px}
+.wt .hanya-pc{display:none}
+.wd .hanya-tb{display:none}
+.wx-kosong{padding:48px 24px!important;gap:12px;justify-items:center;text-align:center}
+.wx-catatan{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:center;min-height:48px;padding:12px 24px;border-radius:12px;background:var(--gold-soft);color:var(--ink);font-size:14px;line-height:20px;text-decoration:none}
+.wx-catatan b{font-weight:600}
+.wx .wx-dlg-isi{padding:24px!important;gap:20px!important;overflow-y:auto!important}
+.wx-dlg-isi>.heading:first-of-type{padding-right:48px}
+.wx-df-tx{display:block}
+.wx-brs-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Harga aset: daftar di kiri, formulir aset terpilih di kanan */
+.wx-saklar{width:300px}
+.wt .wx-saklar{width:264px}
+.wx .wx-saklar button{height:36px}
+.wx-ha .hf-ha-segar{min-height:24px}
+.wx-ha .hf-ha-kop{padding:4px 24px}
+.wx-ha .hf-card>div{padding:0 24px!important}
+.wt .wx-ha .hf-ha-kop{padding:4px 20px}
+.wt .wx-ha .hf-card>div{padding:0 20px!important}
+.wx-ha .hf-ha{margin:0 -24px;padding:10px 24px;width:calc(100% + 48px)}
+.wt .wx-ha .hf-ha{margin:0 -20px;padding:10px 20px;width:calc(100% + 40px)}
+@media (hover:hover){.wx-ha .hf-ha:hover{background:color-mix(in srgb,var(--surface-sunken) 60%,transparent)}}
+.wx-ha .hf-ha[aria-current="true"]{background:var(--brand-soft)}
+.wx-panel [role="radiogroup"]{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.wx-panel [role="radiogroup"]>.label{grid-column:1/-1}
+.wx-panel .hf-btn-danger{color:var(--loss)}
+.wx .hf-ha-lama{padding:16px 24px}
+.wx .wd-nav-a,.wx .wt-rail-a{border-top:0}
+.wd .hf-toggle.wx-saklar{width:300px!important}
+.wt .hf-toggle.wx-saklar{width:264px!important}
+.wx-df-tx,.wx-df>div:has(>.caption){flex:1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px!important}
+/* Riwayat: satu tabel, dikelompokkan per hari */
+.wx-cari{width:360px;max-width:100%}
+.wx-hari{padding:16px 24px 8px;border-top:1px solid var(--line);font-size:13px;line-height:20px;font-weight:600;color:var(--ink-muted);background:color-mix(in srgb,var(--surface-sunken) 45%,transparent)}
+.wt .wx-hari{padding:16px 20px 8px}
+.wx-th+section>.wx-hari{border-top:0}
+.wd .kr{grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.3fr) 120px 144px 16px}
+.wt .kr{grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.3fr) 88px 112px 16px}
+.wd .kh{grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.3fr) 120px 144px 104px}
+.wt .kh{grid-template-columns:36px minmax(0,1.2fr) minmax(0,1fr) 88px 104px 104px}
+.wx-ik{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.wx-back-b{font-family:inherit;border:0;padding:0;background:transparent;color:var(--brand);cursor:pointer}
+/* Alat: kelompok dua kolom */
+.wx-daftar{padding:0 24px!important}
+.wt .wx-daftar{padding:0 20px!important}
+.wx-daftar .hf-detail{min-height:60px}
+/* Laporan */
+.wx-lap .hf-barcol .hf-bar{max-width:56px!important}
+.wd .kb{grid-template-columns:minmax(0,1fr) 160px 160px 120px 16px}
+.wt .kb{grid-template-columns:minmax(0,1fr) 184px 136px 104px 16px}
+.wx-kartu-judul{display:flex;flex-direction:column;gap:4px;padding:20px 24px 12px}
+.wt .wx-kartu-judul{padding:20px 20px 12px}
+.wx-kolom2{columns:2;column-gap:24px}
+.wx-kolom2>*{break-inside:avoid;margin-bottom:24px}
+.wt .wx-kolom2{column-gap:20px}
+.wt .wx-kolom2>*{margin-bottom:20px}
+.wx-df>.hf-btn-danger{margin-right:auto}
+/* Zakat: kartu logam berdampingan, riwayat haul di halaman yang sama */
+.wd .wx-dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.wt .wx-dua{display:flex;flex-direction:column;gap:20px}
+.wx-dua>.hf-card{align-content:start}
+.wd .kz{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 160px 128px}
+.wt .kz{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 112px 120px}
+.wx-nihil{margin:0;padding:16px 24px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+/* Nishob: satu kartu per logam */
+.wx-dua-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.wt .wx-dua-k{gap:20px}
+/* Piutang: daftar di kiri, rincian peminjam di kanan */
+.wx-pt .hf-detail{padding:12px 24px;margin:0 -24px;width:calc(100% + 48px)!important}
+.wt .wx-pt .hf-detail{padding:12px 20px;margin:0 -20px;width:calc(100% + 40px)!important}
+.wx-pt .hf-detail[aria-current="true"]{background:var(--brand-soft)}
+.wx-pn-kop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wx-pn-blok{display:flex;flex-direction:column;gap:4px}
+.wx-pn-daftar{display:flex;flex-direction:column}
+.wx-pn-daftar .hf-detail{padding:10px 0;min-height:44px;box-sizing:border-box;align-items:center}
+/* Anggota dan lokasi: dua daftar berdampingan */
+.wx-al-kop{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wx-al-aksi{display:flex;padding:16px 0 20px;border-top:1px solid var(--line)}
+/* Import: tahap, dua kolom, kaki halaman */
+.wx-tahap{display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px}
+.wx-jatuh{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--surface-sunken);font-size:14px;line-height:20px}
+.wx-jatuh>.hf-btn-block{width:auto}
+.wx-ik-besar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.wx-kv{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px}
+.wx-kv>:first-child{color:var(--ink-muted)}
+.wx-kv>:last-child{font-weight:500;text-align:right;max-width:60%}
+.wx-kaki{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px 16px}
+.wx-kaki .hf-btn-block{width:auto;min-width:200px}
+.wx-kaki .hf-btn-ghost.hf-btn-block{min-width:0}
+.wx-kaki .hf-progress{flex:1 1 100%;order:-1}
+.wx-tengah{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.wx-ekspor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;align-items:start}
+.wt .wx-ekspor{gap:20px 24px}
+.wx-ekspor>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.wx-kaki.wx-kaki-t{flex-direction:row-reverse;gap:12px 16px}
+.wx-kaki-t .hf-btn-ghost.hf-btn-block{margin-right:auto}
+.wx-kaki-t>span{flex:1 1 100%;text-align:right!important}
+/* Setup: panel merek di kiri (PC), satu kolom 560 px di kanan; tablet satu kolom */
+.wd.wx-setup{grid-template-columns:480px minmax(0,1fr)}
+.wt.wx-setup{grid-template-columns:minmax(0,1fr)}
+.wx-merek{display:flex;flex-direction:column;justify-content:space-between;padding:40px;background:linear-gradient(160deg,color-mix(in srgb,var(--brand-soft) 90%,var(--surface-raised)),var(--surface) 70%);border-right:1px solid var(--line)}
+.wx-merek .wd-logo{padding:0}
+.wx-merek-t{font-size:24px;line-height:32px;font-weight:700;max-width:360px}
+.wx-merek-l{display:flex;gap:12px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wx-merek-l>span{color:var(--brand);display:grid}
+.wx-setup .wx-main{padding:0 40px}
+.wx-langkah{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:24px;padding:0 0 48px}
+.wx-langkah-k{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:8;background:var(--surface);padding:48px 0 12px;border-bottom:1px solid var(--line)}
+.wt .wx-langkah-k{padding-top:40px}
+.wx-langkah-f{display:flex;flex-direction:column;gap:12px}
+/* Layar pembuka: isi di tengah layar */
+.wx-buka{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;height:100%;text-decoration:none;color:inherit}
+.wx-buka .title{font-size:28px;line-height:36px}
+.wx-buka-b{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:280px}
+/* Catat: dialog 720 px di atas layar terakhir; kolom berpasangan */
+.wx .wx-catat.hf-sheet{max-height:calc(100% - 48px)}
+.wx-catat-h{flex:none;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.wx-catat-h .heading{margin:0}
+.wx-form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;align-content:start}
+.wx-form2>*{grid-column:1/-1;margin:0!important}
+.wx-form2>.wx-f1{grid-column:auto}
+.wx-form2>:first-child{padding-right:0}
+.wx-f1 .label:is(label){min-height:32px;display:flex;align-items:flex-end}
+.wx-f1:has(>#jml) .label:is(label){min-height:0}
+.wx-pindah{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:12px;align-items:center}
+.wx-pindah>.hf-card{height:100%;box-sizing:border-box;align-content:start}
+.wx-pindah>div svg{transform:rotate(-90deg)}
+.wx-df-catat{flex-direction:row;gap:12px}
+.wx-df-catat>div{margin-right:auto;flex:none!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+.wx-df-catat>div:has(>div){flex:1 1 0!important;max-width:400px;gap:4px!important}
+.wx-df-catat>div>div{width:100%}
+.wx-df-catat>.hf-btn-primary{order:3;margin-left:auto}
+.wx-df-catat>.hf-btn-ghost{order:2;margin:0}
+.wx-df-catat>.hf-btn-danger{order:1;margin:0 auto 0 -12px}
+.wx-df-ket{flex-direction:row;justify-content:space-between}
+.wx-df-ket>.hf-btn-ghost{margin:0 -12px 0 0;align-self:center!important}
+.wx-atas{display:contents}
+.wx-atas .hf-scrim{z-index:30}
+.wx-atas .hf-sheet{z-index:31}
+
+</style>
+</helmet>
+<div data-theme="{{ theme }}" class="wx wt wx-setup" style="width: 1024px; height: 788px;">
+<main class="wx-main"><div class="wx-langkah"><div class="wx-langkah-k"><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;" aria-hidden="true"><span style="height: 4px; border-radius: 999px; background: var(--brand);"></span><span style="height: 4px; border-radius: 999px; background: var(--brand);"></span><span style="height: 4px; border-radius: 999px; background: var(--brand);"></span><span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px;"><sc-for list="{{ ticks }}" as="t" hint-placeholder-count="3"><span style="height: 4px; border-radius: 999px; background: {{ t.c }};"></span></sc-for></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-size: 13px; line-height: 20px; font-weight: 500; color: var(--ink-muted);">{{ stageLabel }}</span><sc-if value="{{ hasBack }}" hint-placeholder-val="{{ true }}"><a class="wx-back" href="{{ backHref }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="m15 18-6-6 6-6"></path></svg>Kembali</a></sc-if></div></div>
+<!-- ============ Tahap 1: pilih file ============ -->
+<sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<h1 class="title" style="margin: 0;">Punya catatan lama?</h1>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-muted);">Pindahkan sekaligus lewat template Hartafolio. Langkah ini opsional, boleh dilewati.</p>
+</div>
+<sc-if value="{{ noFile }}" hint-placeholder-val="{{ false }}"><section class="hf-card" style="gap: 16px; padding: 16px;" aria-label="Import dengan template">
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start;"><span style="width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 600; line-height: 20px;">1</span><div style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">Unduh template</span><span class="caption" style="color: var(--ink-muted);">Anggota dan lokasi tadi sudah jadi pilihan.</span></div><button class="hf-btn hf-btn-block" type="button" onClick="{{ dlTpl }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Template tabel Hartafolio</button></div></div>
+<div style="height: 1px; background: var(--line); margin-left: 40px;"></div>
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start;"><span style="width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 600; line-height: 20px;">2</span><div style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">Isi, lalu unggah</span><span class="caption" style="color: var(--ink-muted);">Cukup sheet Transaksi, simpan sebagai .xlsx.</span></div><div class="wx-jatuh"><span class="wx-ik-besar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></svg></span><span>Tarik file .xlsx ke sini, atau</span><button class="hf-btn hf-btn-primary hf-btn-block" type="button" onClick="{{ pickFile }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path></svg><span>Pilih file template</span></button></div></div></div>
+</section></sc-if>
+<sc-if value="{{ hasFile }}" hint-placeholder-val="{{ true }}">
+<section class="hf-card" style="gap: 12px;" aria-label="File terpilih">
+<div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center;">
+<span style="width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="22" height="22"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Hartafolio-Template-Azlan.xlsx</span><span class="caption" style="color: var(--ink-muted);">{{ fileMeta }}</span></span>
+<button class="hf-btn hf-btn-ghost" type="button" onClick="{{ clearFile }}">Ganti</button>
+</div>
+</section>
+<sc-if value="{{ reading }}" hint-placeholder-val="{{ false }}"><section class="hf-card" style="gap: 12px;" aria-label="Membaca file"><span class="heading">Membaca file…</span><div class="hf-progress" style="height: 6px; border-radius: 999px; background: var(--surface-sunken); overflow: hidden;" role="progressbar" aria-label="Membaca file" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span style="display: block; width: 40%; height: 100%; background: var(--brand);"></span></div><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Mengenali sheet Transaksi, Aset, dan Nilai bulanan. Belum ada yang disimpan.</span></section></sc-if>
+<sc-if value="{{ readDone }}" hint-placeholder-val="{{ true }}"><section class="hf-card" style="gap: 0; padding: 4px 16px;" aria-label="Isi file">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3"><div class="hf-detail" style="grid-template-columns: 40px minmax(0, 1fr) auto;">
+<span style="width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><sc-for list="{{ r.icon }}" as="ic" hint-placeholder-count="2"><path d="{{ ic.d }}"></path></sc-for></svg></span>
+<div class="hf-detail-main"><span class="hf-detail-name">{{ r.n }}</span><span class="hf-detail-meta" style="white-space: normal;">{{ r.d }}</span></div>
+<span class="{{ r.cls }}">{{ r.badge }}</span>
+</div></sc-for>
+</section></sc-if>
+</sc-if>
+</sc-if>
+
+<!-- ============ Tahap 2: periksa ============ -->
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+<h1 class="title" style="margin: 0;">Periksa sebelum disimpan</h1>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 20px; background: var(--surface-sunken);">
+<span style="width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 600; line-height: 16px;">XLSX</span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">Hartafolio-Template-Azlan.xlsx</span><span class="caption" style="color: var(--ink-muted);">Template dikenali · 88 baris</span></div>
+</div>
+<section class="hf-card" style="gap: 12px;" aria-label="Hasil pemeriksaan">
+<div style="display: flex; justify-content: space-between; align-items: baseline;"><span class="heading">Hasil pemeriksaan</span><span class="caption" style="color: var(--ink-muted);">88 baris</span></div>
+<div style="display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden;" role="img" aria-label="{{ barAria }}"><sc-for list="{{ segs }}" as="g" hint-placeholder-count="3"><span style="flex: {{ g.n }} 1 0; background: {{ g.c }};"></span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<sc-for list="{{ legend }}" as="g" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span style="width: 10px; height: 10px; border-radius: 999px; background: {{ g.c }};"></span><span style="font-size: 14px; line-height: 20px; color: {{ g.fg }};">{{ g.l }}</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{ g.fg }};">{{ g.n }}</span></div></sc-for>
+</div>
+</section>
+<sc-if value="{{ needBlock }}" hint-placeholder-val="{{ true }}"><section class="hf-card" style="gap: 12px; background: var(--gold-soft); border-color: transparent;" aria-label="Perlu dilengkapi">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Perlu dilengkapi · 1 aset</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Nama ini tidak ada di katalog maupun sheet Aset. Tanpa jenis dan satuan, baris-barisnya belum bisa disimpan.</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">Emas perhiasan</span><span class="caption" style="color: var(--ink-muted);">Dipakai di 5 baris</span></span><button class="hf-btn hf-btn-sm hf-btn-gold" type="button" onClick="{{ openSheet }}">Lengkapi</button></div>
+</section></sc-if>
+<sc-if value="{{ doneBlock }}" hint-placeholder-val="{{ false }}"><section class="hf-card" style="gap: 12px;" aria-label="Sudah dilengkapi">
+<span class="heading">Sudah dilengkapi</span>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">Emas perhiasan</span><span class="caption" style="color: var(--ink-muted);">{{ doneMeta }}</span></span><span style="color: var(--brand); display: grid;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M20 6 9 17l-5-5"></path></svg></span></div>
+<button class="hf-btn hf-btn-ghost" type="button" onClick="{{ openSheet }}" style="justify-self: start;">Ubah</button>
+</section></sc-if>
+<sc-if value="{{ hasSkip }}" hint-placeholder-val="{{ true }}"><section class="hf-card" style="gap: 12px;" aria-label="Dilewati">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Dilewati · {{ legend.2.n }} baris</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Tidak ikut disimpan. Perbaiki di template, lalu import lagi dari menu Alat. Data tidak akan dobel.</span></div>
+<sc-for list="{{ errs }}" as="e" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding: 8px 12px; border-radius: 8px; background: var(--surface-sunken); font-size: 13px; line-height: 20px;"><span style="font-weight: 700;">{{ e.r }}</span><span>{{ e.t }}</span></div></sc-for>
+</section></sc-if>
+<section class="hf-card" style="gap: 8px;" aria-label="Dikenali otomatis">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span class="heading">Dikenali otomatis · 8 aset</span><span style="color: var(--brand); display: grid;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M20 6 9 17l-5-5"></path></svg></span></div>
+<span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">PAXG, BTC, USDT, Emas fisik, Perak fisik, GFI, BBCA, USD. Ada di katalog, jadi harganya terisi otomatis.</span>
+</section>
+</sc-if>
+
+<!-- ============ Tahap 3: selesai ============ -->
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding-top: 8px;">
+<span style="width: 64px; height: 64px; border-radius: 999px; display: grid; place-items: center; background: {{ s3Bg }}; color: {{ s3Fg }};"><sc-if value="{{ undone }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="32" height="32"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></sc-if><sc-if value="{{ notUndone }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="32" height="32"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>
+<h1 class="title" style="margin: 0;">{{ s3Title }}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: var(--ink-muted);">{{ s3Desc }}</p>
+</div>
+<sc-if value="{{ notUndone }}" hint-placeholder-val="{{ true }}"><section class="hf-card" style="gap: 0; padding: 4px 16px;" aria-label="Yang tersimpan">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3"><div class="hf-detail" style="grid-template-columns: 40px minmax(0, 1fr) auto;">
+<span style="width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><sc-for list="{{ r.icon }}" as="ic" hint-placeholder-count="2"><path d="{{ ic.d }}"></path></sc-for></svg></span>
+<div class="hf-detail-main"><span class="hf-detail-name">{{ r.n }}</span><span class="hf-detail-meta" style="white-space: normal;">{{ r.d }}</span></div>
+<span class="{{ r.cls }}">{{ r.badge }}</span>
+</div></sc-for>
+</section></sc-if>
+<span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">{{ doneNote }}</span>
+</sc-if>
+<div class="wx-langkah-f"><sc-if value="{{ f1no }}" hint-placeholder-val="{{ true }}"><a class="hf-btn hf-btn-block" href="WT-Beranda.dc.html">Lewati, mulai dari nol</a></sc-if>
+<sc-if value="{{ f1no }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: center;">Import juga bisa dilakukan nanti dari menu Alat</span></sc-if>
+<sc-if value="{{ f1yes }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-primary hf-btn-block" href="WT-Setup-4.dc.html">Periksa 88 baris</a></sc-if>
+<sc-if value="{{ f1read }}" hint-placeholder-val="{{ false }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">Membaca file…</button></sc-if>
+<sc-if value="{{ f1yesAny }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-ghost hf-btn-block" href="WT-Beranda.dc.html">Lewati, mulai dari nol</a></sc-if>
+<sc-if value="{{ f2need }}" hint-placeholder-val="{{ false }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">Lengkapi 1 aset dulu</button></sc-if>
+<sc-if value="{{ f2ok }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-primary hf-btn-block" href="WT-Setup-4.dc.html">{{ saveLabel }}</a></sc-if>
+<sc-if value="{{ f2save }}" hint-placeholder-val="{{ false }}"><div class="hf-progress" style="height: 4px; border-radius: 999px; background: var(--surface-sunken); overflow: hidden;" role="progressbar" aria-label="Menyimpan" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><span style="display: block; width: 70%; height: 100%; background: var(--brand);"></span></div><button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">Menyimpan 86 baris…</button></sc-if>
+<sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: center;">{{ s2Note }}</span></sc-if>
+<sc-if value="{{ s3ok }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-primary hf-btn-block" href="WT-Beranda.dc.html">Buka Beranda</a></sc-if>
+<sc-if value="{{ s3ok }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-ghost hf-btn-block" href="WT-Setup-4.dc.html">Urungkan import ini</a></sc-if>
+<sc-if value="{{ undone }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-primary hf-btn-block" href="WT-Setup-4.dc.html">Pilih file lagi</a></sc-if>
+<sc-if value="{{ undone }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-ghost hf-btn-block" href="WT-Beranda.dc.html">Lewati, mulai dari nol</a></sc-if>
+<sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: center;">{{ s3Note }}</span></sc-if>
+</div></div></main>
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style=""><span>{{ toastTxt }}</span><button class="hf-toast-x" type="button" aria-label="Tutup pemberitahuan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></sc-if><!-- ===== hfForm: form bersama tambah/ubah anggota, lokasi, aset manual (satu sumber) ===== -->
+<sc-if value="{{ fmOn }}" hint-placeholder-val="{{ false }}"><div class="hf-scrim" onClick="{{ fmClose }}"></div>
+<section class="wx-dlg hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ fmTitle }}" style="--dlg: 560px;">
+<button class="wx-x" type="button" aria-label="Tutup" onClick="{{ fmClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<div class="wx-db">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">{{ fmTitle }}</span><sc-if value="{{ fmHasDesc }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">{{ fmDesc }}</span></sc-if></div>
+<sc-for list="{{ fmFields }}" as="f" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var(--ink-muted);">{{ f.l }}</span>
+<sc-if value="{{ f.isIn }}" hint-placeholder-val="{{ true }}"><input class="hf-input" type="text" inputmode="{{ f.im }}" value="{{ f.v }}" placeholder="{{ f.ph }}" aria-label="{{ f.l }}" onInput="{{ f.onIn }}"></sc-if>
+<sc-if value="{{ f.isRo }}" hint-placeholder-val="{{ false }}"><span style="min-height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: var(--surface-sunken); color: var(--ink-muted); font-size: 16px; line-height: 24px;">{{ f.v }}</span></sc-if>
+<sc-if value="{{ f.isSel }}" hint-placeholder-val="{{ false }}"><button class="hf-select-btn" type="button" aria-haspopup="listbox" aria-expanded="{{ f.openStr }}" onClick="{{ f.open }}" style="min-height: 48px; font-size: 16px;"><span style="color: {{ f.vc }};">{{ f.sv }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="hf-collapse" data-open="{{ f.openStr }}"><div class="hf-collapse-in"><div role="listbox" aria-label="{{ f.l }}" style="display: flex; flex-direction: column; gap: 2px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-raised);">
+<sc-for list="{{ f.selOpts }}" as="o" hint-placeholder-count="5"><button type="button" role="option" aria-selected="{{ o.sel }}" onClick="{{ o.on }}" style="font: inherit; display: grid; grid-template-columns: {{ o.cols }}; gap: 12px; align-items: center; min-height: 48px; padding: 4px {{ o.px }}; border: 0; border-radius: 8px; background: {{ o.bg }}; color: var(--ink); text-align: left; cursor: pointer;">
+<sc-if value="{{ o.hasIcon }}" hint-placeholder-val="{{ true }}"><span style="width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: {{ o.ibg }}; color: {{ o.ifg }};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><sc-for list="{{ o.icon }}" as="ic" hint-placeholder-count="2"><path d="{{ ic.d }}"></path></sc-for></svg></span></sc-if>
+<span style="display: flex; flex-direction: column; gap: 0; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">{{ o.l }}</span><sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ true }}"><span class="caption" style="color: var(--ink-muted);">{{ o.sub }}</span></sc-if></span>
+<span style="color: var(--brand); display: grid; visibility: {{ o.vis }};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button></sc-for>
+</div></div></div></sc-if>
+<sc-if value="{{ f.isSeg }}" hint-placeholder-val="{{ false }}"><div class="hf-toggle" role="group" aria-label="{{ f.l }}" style="display: grid; grid-template-columns: {{ f.segCols }}; width: 100%; box-sizing: border-box;"><sc-for list="{{ f.opts }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.on }}" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">{{ c.l }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.hasHint }}" hint-placeholder-val="{{ false }}"><span class="caption" style="color: var(--ink-muted);">{{ f.hint }}</span></sc-if>
+</div></sc-for>
+</div>
+<div class="wx-df">
+<sc-if value="{{ fmOk }}" hint-placeholder-val="{{ true }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" onClick="{{ fmSave }}">{{ fmPrimary }}</button></sc-if>
+<sc-if value="{{ fmNotOk }}" hint-placeholder-val="{{ false }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">{{ fmPrimary }}</button></sc-if>
+<sc-if value="{{ fmHasSec }}" hint-placeholder-val="{{ false }}"><button class="{{ fmSecCls }}" type="button" onClick="{{ fmSecOn }}">{{ fmSec }}</button></sc-if>
+</div>
+</section></sc-if>
+<!-- ===== /hfForm ===== -->
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["belum","template","file","membaca","periksa","lengkapi","siap","menyimpan","selesai","diurungkan"],"default":"selesai"},"$preview":{"width":1024,"height":788}}'>
+/* ===== hfForm: satu sumber untuk form tambah/ubah anggota, lokasi, aset manual ===== */
+const HF_IC = {
+  exchange: ['M3 3v16a2 2 0 0 0 2 2h16', 'm19 9-5 5-4-4-3 3'],
+  wallet: ['M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z', 'M16.5 7.5h.01'],
+  sekuritas: ['M16 7h6v6', 'm22 7-8.5 8.5-5-5L2 17'],
+  app: ['M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z', 'M12 18h.01'],
+  coin: ['M13.744 17.736a6 6 0 1 1-7.48-7.48', 'M15 6h1v4', 'm6.134 14.768.866-.5 2 3.464', 'M22 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0'],
+  bank: ['M10 18v-7', 'M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z', 'M14 18v-7', 'M18 18v-7', 'M3 22h18', 'M6 18v-7'],
+  ewallet: ['M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1', 'M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'],
+  vault: ['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2', 'M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0', 'M7 7h.01', 'M17 7h.01', 'M7 17h.01', 'M17 17h.01'],
+  btc: ['M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727'],
+  pie: ['M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z', 'M21.21 15.89A10 10 0 1 1 8 2.83'],
+  cash: ['M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2', 'M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'M6 12h.01', 'M18 12h.01'],
+  home: ['M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8', 'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+  dots: ['M12 12h.01', 'M19 12h.01', 'M5 12h.01']
+};
+const HF_LOK = [['exchange', 'Exchange crypto', 'Binance, Indodax'], ['wallet', 'Wallet crypto', 'Ledger, MetaMask'], ['sekuritas', 'Sekuritas saham', 'Ajaib, IPOT'], ['app', 'Aplikasi investasi', 'Pluang, Bibit'], ['coin', 'Emas digital', 'Pegadaian, Treasury'], ['bank', 'Bank atau deposito', 'Rekening, deposito, safe deposit'], ['ewallet', 'Dompet digital', 'GoPay, OVO'], ['vault', 'Simpanan fisik', 'Brankas, laci, lemari di rumah'], ['dots', 'Lainnya', 'Tempat lain yang tidak ada di daftar']];
+const HF_LOK_GOLD = ['coin', 'vault'];
+const HF_REL = ['Pasangan', 'Anak', 'Orang tua', 'Saudara', 'Lainnya'];
+const HF_JA = [['coin', 'Emas', 'Zakat mal, nishob 85 g · logam mulia, perhiasan, token emas'], ['coin', 'Perak', 'Zakat mal, nishob 595 g · fisik maupun digital'], ['btc', 'Crypto', 'BTC, ETH, stablecoin'], ['sekuritas', 'Saham', 'Saham dan ETF'], ['pie', 'Reksa dana', 'Pasar uang, obligasi, saham'], ['cash', 'Mata uang', 'Tunai dan tabungan valas'], ['home', 'Properti', 'Rumah, tanah, ruko'], ['dots', 'Lainnya', 'Aset lain dengan harga sendiri']];
+const HF_MU = { 'Emas': ['gram', 'oz', 'token', 'lembar'], 'Perak': ['gram', 'oz', 'token', 'lembar'], 'Crypto': ['koin', 'token'], 'Saham': ['lot', 'lembar'], 'Reksa dana': ['unit'], 'Mata uang': ['nominal'], 'Properti': ['unit', 'm²'], 'Lainnya': ['unit', 'gram', 'lot', 'lembar'] };
+function hfForm(self, F) {
+  const off = { fmOn: false, fmTitle: '', fmHasDesc: false, fmDesc: '', fmFields: [], fmOk: false, fmNotOk: false, fmPrimary: '', fmSave: undefined, fmHasSec: false, fmSec: '', fmSecCls: '', fmSecOn: undefined, fmClose: undefined, pkOn: false, pkTitle: '', pkOpts: [], pkClose: undefined };
+  if (!F) return off;
+  const st = self.state || {};
+  const id = F.id || (F.k + '-' + F.mode);
+  const V = Object.assign({}, F.val || {}, (st.fmv && st.fmv.id === id) ? st.fmv.v : {});
+  const put = (patch, extra) => self.setState(Object.assign({ fmv: { id, v: Object.assign({}, V, patch) } }, extra || {}));
+  const pk = (st.fmPk && st.fmPk.id === id) ? st.fmPk.f : (F.pk || null);
+  const ubah = F.mode === 'ubah';
+  const B = { l: '', v: '', ph: '', im: 'text', onIn: undefined, isIn: false, isRo: false, isSel: false, isOpenSel: false, selOpts: [], k: '', isSeg: false, sv: '', vc: 'var(--ink)', open: undefined, openStr: 'false', opts: [], segCols: '', hint: '', hasHint: false };
+  const H = h => ({ hint: h || '', hasHint: !!h });
+  const inF = (key, l, ph, h, im) => Object.assign({}, B, { l, isIn: true, v: V[key] == null ? '' : V[key], ph: ph || '', im: im || 'text', onIn: e => put({ [key]: e.target.value }) }, H(h));
+  const roF = (l, v, h) => Object.assign({}, B, { l, isRo: true, v }, H(h));
+  const selF = (key, l, ph, h) => Object.assign({}, B, { l, isSel: true, k: key, sv: V[key] || ph, vc: V[key] ? 'var(--ink)' : 'var(--ink-muted)', open: () => self.setState({ fmPk: { id, f: pk === key ? null : key } }), openStr: String(pk === key) }, H(h));
+  const segF = (key, l, opts, cur, h) => Object.assign({}, B, { l, isSeg: true, segCols: 'repeat(' + opts.length + ', minmax(0, 1fr))', opts: opts.map(o => ({ l: o, pressed: String(o === cur), on: () => put({ [key]: o }) })) }, H(h));
+  let title = '', desc = '', primary = 'Simpan', fields = [], ok = true, pkTitle = '', pkList = [];
+  const nama = String(V.nama == null ? '' : V.nama).trim();
+  if (F.k === 'anggota') {
+    title = ubah ? 'Ubah ' + (F.name || nama) : (F.owner ? 'Tambah diri Anda' : 'Tambah anggota');
+    desc = ubah ? '' : (F.owner ? 'Anda pengelola akun ini. Anggota lain ditambahkan setelah ini.' : 'Mulai tanpa aset. Saldo awalnya bisa dicatat setelah ini.');
+    primary = ubah ? 'Simpan' : 'Tambah anggota';
+    fields = [inF('nama', 'Nama', 'Nama panggilan', ubah ? 'Mengganti nama tidak mengubah riwayat. Nama baru muncul di semua laporan.' : '')];
+    fields.push(F.owner ? roF('Hubungan dengan Anda', 'Diri sendiri', ubah ? 'Pengelola akun selalu Diri sendiri.' : '') : selF('rel', 'Hubungan dengan Anda', 'Pilih hubungan', ubah ? 'Hanya label. Tidak mengubah aset maupun riwayat.' : ''));
+    ok = !!nama && (F.owner || !!V.rel);
+    pkTitle = 'Hubungan dengan Anda';
+    pkList = HF_REL.map(l => ({ l, sub: '', icon: null, gold: false }));
+  } else if (F.k === 'lokasi') {
+    title = ubah ? 'Ubah ' + (F.name || nama) : 'Tambah lokasi';
+    desc = ubah ? '' : 'Lokasi baru langsung bisa dipilih saat mencatat transaksi.';
+    primary = ubah ? 'Simpan' : 'Tambah lokasi';
+    fields = [inF('nama', 'Nama lokasi', 'Contoh: Tokopedia Emas', ubah ? 'Mengganti nama tidak mengubah riwayat.' : ''), selF('jenis', 'Jenis', 'Pilih jenis lokasi', ubah ? 'Hanya pengelompokan. Bisa diubah kapan saja.' : '')];
+    ok = !!nama && !!V.jenis;
+    pkTitle = 'Jenis lokasi';
+    pkList = HF_LOK.map(([k, l, sub]) => ({ l, sub, icon: HF_IC[k], gold: HF_LOK_GOLD.includes(k) }));
+  } else {
+    const j = V.jenis || null, units = j ? HF_MU[j] : [], sat = units.includes(V.sat) ? V.sat : (units[0] || null);
+    const zak = j === 'Emas' || j === 'Perak';
+    title = F.title || 'Aset manual';
+    desc = F.desc || 'Untuk aset tanpa harga pasar, misalnya emas perhiasan. Harganya Anda isi sendiri.';
+    primary = F.primary || 'Tambah aset';
+    fields = [inF('nama', 'Nama', 'Misalnya Emas perhiasan'),
+      selF('jenis', 'Jenis', 'Pilih jenis aset', !j ? 'Menentukan cara aset ini dihitung untuk zakat mal.' : (zak ? j + ' dihitung untuk zakat mal dengan nishob ' + (j === 'Emas' ? '85' : '595') + ' g, fisik maupun digital.' : 'Tidak dihitung untuk zakat mal. Zakat hanya dari emas dan perak.'))];
+    if (j) fields.push(segF('sat', 'Satuan', units, sat, 'Jenis dan satuan tidak bisa diubah setelah aset dipakai.'));
+    if (zak && sat !== 'gram') fields.push(inF('gram', 'Berat per 1 satuan (gram)', 'Contoh: 31,1035', 'Untuk nishob zakat. Contoh: 1 oz atau 1 token PAXG = 31,1035 g.', 'decimal'));
+    fields.push(inF('harga', 'Harga per satuan (Rp)', '0', 'Harga per ' + (sat || 'satuan') + ' hari ini. Bisa diubah kapan saja.', 'decimal'));
+    ok = !!nama && !!j;
+    pkTitle = 'Jenis aset';
+    pkList = HF_JA.map(([k, l, sub]) => ({ l, sub, icon: HF_IC[k], gold: k === 'coin' }));
+    V.sat = sat;
+  }
+  if (F.title) title = F.title;
+  if (F.desc !== undefined) desc = F.desc;
+  if (F.primary) primary = F.primary;
+  const pkKey = F.k === 'anggota' ? 'rel' : 'jenis';
+  const selOpts = pkList.map(o => {
+    const on = V[pkKey] === o.l;
+    return { l: o.l, sub: o.sub, hasSub: !!o.sub, hasIcon: !!o.icon, icon: (o.icon || []).map(d => ({ d })), ibg: o.gold ? 'var(--gold-soft)' : 'var(--brand-soft)', ifg: o.gold ? 'var(--gold)' : 'var(--brand)',
+      cols: o.icon ? '36px minmax(0, 1fr) 20px' : 'minmax(0, 1fr) 20px', px: o.icon ? '8px' : '12px',
+      sel: String(on), vis: on ? 'visible' : 'hidden', bg: on ? 'var(--brand-soft)' : 'transparent',
+      on: () => put(pkKey === 'jenis' && F.k === 'aset' ? { jenis: o.l, sat: null } : { [pkKey]: o.l }, { fmPk: { id, f: null } }) };
+  });
+  /* Pilihan terbuka INLINE di bawah field (bukan sheet kedua di atas sheet form). */
+  fields = fields.map(f => f.isSel ? Object.assign({}, f, { selOpts }) : f);
+  return {
+    fmOn: true, fmTitle: title, fmHasDesc: !!desc, fmDesc: desc, fmFields: fields,
+    fmOk: ok, fmNotOk: !ok, fmPrimary: primary,
+    fmSave: () => { if (F.onSave) F.onSave(Object.assign({}, V, { nama })); },
+    fmHasSec: !!F.sec, fmSec: F.sec ? F.sec.l : '', fmSecCls: 'hf-btn hf-btn-ghost hf-btn-block' + (F.sec && F.sec.danger ? ' hf-btn-danger' : ''), fmSecOn: F.sec ? F.sec.on : undefined,
+    fmClose: F.onClose,
+    pkOn: false, pkTitle, pkClose: undefined, pkOpts: []
+  };
+}
+/* ===== /hfForm ===== */
+
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const mulai = this.props.mulai ?? 'selesai';
+    const ALAT = false;
+    const EXP = { 'export': ['lengkap', 'form', 'xlsx'], 'export-ringkasan': ['ringkasan', 'form', 'pdf'], 'export-membuat': ['lengkap', 'busy', 'xlsx'], 'export-berhasil': ['lengkap', 'done', 'xlsx'], 'export-berhasil-ringkasan': ['ringkasan', 'done', 'pdf'], 'export-gagal': ['lengkap', 'fail', 'xlsx'] }[mulai];
+    const tab = st.tab ?? (EXP ? 'exp' : 'imp');
+    const m = EXP ? 'belum' : mulai;
+    const stage = { belum: 1, template: 1, file: 1, membaca: 1, periksa: 2, lengkapi: 2, siap: 2, menyimpan: 2, selesai: 3, diurungkan: 3 }[m];
+    const file = st.file ?? (m !== 'belum' && m !== 'template');
+    const reading = m === 'membaca' && st.file === undefined;
+    const fix = st.fix === undefined ? ({ siap: 'done', menyimpan: 'done', selesai: 'done', diurungkan: 'done' }[m] || null) : st.fix;
+    const sheet = st.sheet === undefined ? m === 'lengkapi' : st.sheet;
+    const toast = st.toast !== undefined ? st.toast : (m === 'siap' ? 'Emas perhiasan dilengkapi · 5 baris siap' : (m === 'template' ? 'Hartafolio-Template-Azlan.xlsx diunduh' : ''));
+    const IC = {
+      trx: ['M8 3 4 7l4 4', 'M4 7h16', 'm16 21 4-4-4-4', 'M20 17H4'],
+      cal: ['M8 2v4', 'M16 2v4', 'M3 10h18', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2'],
+      aset: ['M13.744 17.736a6 6 0 1 1-7.48-7.48', 'M15 6h1v4', 'm6.134 14.768.866-.5 2 3.464', 'M22 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0']
+    };
+    const ic = k => IC[k].map(d => ({ d }));
+    const N = fix === 'done' ? { ok: 86, need: 0, skip: 2 } : (fix === 'skip' ? { ok: 81, need: 0, skip: 7 } : { ok: 81, need: 5, skip: 2 });
+    const legend = [
+      { l: 'Siap disimpan', n: N.ok, c: 'var(--brand)', fg: 'var(--ink)' },
+      { l: 'Perlu dilengkapi', n: N.need, c: 'var(--gold-fill)', fg: N.need ? 'var(--ink)' : 'var(--ink-muted)' },
+      { l: 'Dilewati', n: N.skip, c: 'var(--line-strong)', fg: 'var(--ink)' }
+    ];
+    const errs = [
+      { r: 'Baris 31', t: 'Sheet Transaksi · tanggal tidak dikenali ("31/02/2024"). Tulis seperti 2025-03-28.' },
+      { r: 'Baris 57', t: 'Sheet Transaksi · jumlah bukan angka ("0,05 oz"). Tulis angkanya saja; satuan ada di sheet Aset.' }
+    ].concat(fix === 'skip' ? [{ r: '5 baris', t: 'Emas perhiasan · belum dilengkapi, jadi tidak ikut disimpan.' }] : []);
+    const BR = 'hf-badge hf-badge-brand', NE = 'hf-badge';
+    const rows = stage === 3 ? [
+      { n: 'Transaksi', d: (fix === 'skip' ? '74' : '79') + ' baris · termasuk 11 saldo awal', badge: 'Tersimpan', cls: BR, icon: ic('trx') },
+      { n: 'Nilai bulanan', d: '7 bulan tersimpan', badge: 'Tersimpan', cls: BR, icon: ic('cal') },
+      { n: 'Aset baru', d: (fix === 'skip' ? '8' : '9') + ' aset dibuat otomatis', badge: 'Tersimpan', cls: BR, icon: ic('aset') }
+    ] : [
+      { n: 'Transaksi', d: '81 baris · termasuk 11 saldo awal', badge: 'Terbaca', cls: BR, icon: ic('trx') },
+      { n: 'Nilai bulanan', d: '7 baris · total harta per bulan', badge: 'Terbaca', cls: BR, icon: ic('cal') },
+      { n: 'Aset', d: 'Tidak diisi · aset dikenali dari katalog', badge: 'Kosong', cls: NE, icon: ic('aset') }
+    ];
+    const need = fix === null;
+    const saving = m === 'menyimpan';
+    const undone = m === 'diurungkan';
+    const imp = tab === 'imp';
+    const label = { 1: 'Pilih file (1/3)', 2: 'Periksa (2/3)', 3: undone ? 'Diurungkan' : 'Selesai (3/3)' }[stage];
+    const F = sheet && stage === 2 ? {
+      id: 'imp-lengkapi', k: 'aset', mode: 'tambah', title: 'Aset manual',
+      desc: 'Emas perhiasan muncul di 5 baris sheet Transaksi, tapi tidak ada di katalog maupun sheet Aset. Lengkapi agar barisnya bisa disimpan.',
+      val: { nama: 'Emas perhiasan', jenis: 'Emas', sat: 'gram', harga: '' }, primary: 'Tambah aset',
+      onSave: () => this.setState({ fix: 'done', sheet: false, toast: 'Emas perhiasan dilengkapi · 5 baris siap' }),
+      onClose: () => this.setState({ sheet: false }),
+      sec: { l: 'Lewati 5 baris', on: () => this.setState({ fix: 'skip', sheet: false, toast: '' }) }
+    } : null;
+    const X = !ALAT || imp ? null : { id: 'alat-export', ctx: '', jenis: EXP ? EXP[0] : 'lengkap', view: EXP ? EXP[1] : 'form', fmt: EXP ? EXP[2] : null, onClose: () => {} };
+    const exv = ALAT ? hfExport(this, X) : {};
+    const isS1 = stage === 1 && imp;
+    return {
+      theme: this.props.theme ?? 'light',
+      ticks: [1, 2, 3].map(i => ({ c: i <= stage ? 'var(--brand)' : 'var(--surface-sunken)' })),
+      stageLabel: (ALAT ? 'Import · ' : 'Langkah 4 dari 4 · ') + label,
+      hasBack: stage < 3,
+      backHref: stage === 1 ? (ALAT ? 'WT-Lainnya.dc.html' : (mulai === 'belum' ? 'WT-Setup-3.dc.html' : 'WT-Setup-3.dc.html')) : (ALAT ? 'WT-Import.dc.html' : 'WT-Setup-4.dc.html'),
+      isS1: ALAT ? stage === 1 : stage === 1, notS1: stage > 1, isImp1: isS1,
+      isS2: stage === 2 && imp, isS3: stage === 3 && imp,
+      impP: String(imp), expP: String(!imp), isExp: !imp,
+      goImp: () => this.setState({ tab: 'imp' }), goExp: () => this.setState({ tab: 'exp', toast: '' }),
+      noFile: stage === 1 && !file, hasFile: stage === 1 && file,
+      reading, readDone: !reading, fileMeta: reading ? 'Membaca file…' : 'Template dikenali · 88 baris',
+      f1no: isS1 && !file, f1yes: isS1 && file && !reading, f1read: isS1 && reading, f1yesAny: isS1 && file,
+      hasFooter: !(isS1 && !file),
+      pickFile: () => this.setState({ file: true, toast: '' }), clearFile: () => this.setState({ file: false }),
+      dlTpl: () => this.setState({ toast: 'Hartafolio-Template-Azlan.xlsx diunduh' }),
+      rows,
+      segs: legend.filter(g => g.n > 0), legend, errs,
+      barAria: N.ok + ' siap disimpan, ' + N.need + ' perlu dilengkapi, ' + N.skip + ' dilewati',
+      needBlock: need, doneBlock: fix === 'done', hasSkip: true,
+      doneMeta: 'Emas · gram · harga diisi sendiri · 5 baris siap',
+      f2need: stage === 2 && imp && need, f2ok: stage === 2 && imp && !need && !saving, f2save: stage === 2 && imp && saving,
+      s2Note: saving ? 'Jangan tutup halaman ini sampai selesai' : 'Belum ada yang tersimpan sampai Anda menekan Simpan',
+      saveLabel: 'Simpan ' + N.ok + ' baris',
+      s3ok: stage === 3 && imp && !undone, undone: undone && imp, notUndone: !undone,
+      s3Title: undone ? 'Import diurungkan' : 'Import selesai',
+      s3Desc: undone ? '86 baris dari file ini sudah dihapus lagi dari Google Sheet Anda. Data lain tidak berubah.' : 'Catatan lama sudah masuk ke Google Sheet Anda dan siap dipakai.',
+      s3Bg: undone ? 'var(--surface-sunken)' : 'var(--brand-soft)', s3Fg: undone ? 'var(--ink-muted)' : 'var(--brand)',
+      s3Note: undone ? 'Perbaiki file bila perlu, lalu import lagi' : (ALAT ? 'Bisa diurungkan selama 7 hari dari halaman ini' : 'Import berikutnya ada di menu Alat'),
+      doneNote: (fix === 'skip' ? '7' : '2') + ' baris dilewati, tidak ada yang berubah di Sheet Anda. Perbaiki di template, lalu import lagi' + (ALAT ? '.' : ' dari menu Alat.'),
+      sheetOn: false, toastTxt: toast,
+      toastOn: !!toast && imp && !(isS1 && !file), toastFree: !!toast && imp && isS1 && !file,
+      openSheet: () => this.setState({ sheet: true, toast: '' }), closeSheet: () => this.setState({ sheet: false }),
+      ...hfForm(this, F),
+      ...exv
+    };
+  }
+}
+</script>
+</body>
+</html>

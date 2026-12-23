@@ -96,6 +96,7 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 | Uji komponen | `src/web/components.html`, `src/web/js/components.js` | `?page=components` |
 | Perbandingan piksel board vs aplikasi | `tools/pixel/run.mjs`, `scenarios.mjs`, `diff.py` | `npm run pixel`; runtime board di `reference/mockups/runtime/` |
 | Build | `tools/build.mjs` | daftar JS per halaman ada di komentar `<!-- @js:... -->` di `src/web/index.html` |
+| Board PC dan tablet (bukan aplikasi) | `tools/papan-lebar/`: `buat.py` (tulis 138 board), `cek.py` (periksa tautan, kelas, sisa ukuran HP), `kanvas.py` (posisi di kanvas), `inti.py` + satu berkas per layar | board `WD-*`/`WT-*` dihasilkan dari board HP; ubah board HP atau generatornya, jangan hasilnya. CSS: `docs/design/lebar.css` |
 
 ## 3. Satu jalur antar-bagian
 
