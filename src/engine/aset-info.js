@@ -1,5 +1,5 @@
 /**
- * Nama lengkap dan sumber harga sebuah aset, untuk baris daftar aset (Catat dan Kelola aset › Tambah aset) dan lembar Ubah. Murni.
+ * Nama lengkap dan sumber harga sebuah aset, untuk baris daftar aset (Catat dan Harga aset › Tambah aset) dan lembar Ubah. Murni.
  * Tiga baris yang sama di semua tempat (disetujui Ticon 22 Des 2026, board 05.aj, 04.z, 04.aa):
  *   kode (SLV) · nama lengkap (iShares Silver Trust) · jenis dan sumber harga (ETF BlackRock · bursa AS · harga Yahoo Finance).
  * Berkas ini harus dimuat sebelum populer.js (abjadnya lebih awal di Apps Script).
@@ -28,14 +28,14 @@
   }
 
   /**
-   * Baris Aset (Sheet) → { nm, f, fM }: nama lengkap, baris sumber harga sekarang, dan baris sumber bila memakai harga manual.
+   * Baris Aset (Sheet) → { nm, f, fM, fA }: nama lengkap, baris sumber harga sekarang, baris sumber bila memakai harga manual, dan bila memakai harga otomatis.
    * nm kosong bila sama dengan nama yang sudah tampil. Nama yang pernah tertimpa kodenya dicari lagi dari daftar tetap (HF.populer.namaTetap).
    */
   function dariAset(a, label) {
     var nama = rapi(a.nama), P = root.HF && root.HF.populer, fisik = a.bentuk === 'Fisik', kunci = a.kunci_manual === true || /^true$/i.test(a.kunci_manual || '');
     if (nama === rapi(a.simbol) && P && a.sumber_harga !== 'manual') nama = P.namaTetap(P.kunci(a)) || nama;
     var o = { tipe: a.sumber_harga, kelas: a.kelas, kode: a.kode_sumber, idx: a.mata_uang_harga === 'IDR', etf: /\bETF\b/i.test(nama), tiruan: TOKEN_SAHAM.test(nama + ' ' + a.kode_sumber) };
-    return { nm: fisik || beda(nama, label) === '' ? '' : nama, f: sumber(Object.assign({ manual: kunci }, o)), fM: sumber(Object.assign({ manual: true }, o)) };
+    return { nm: fisik || beda(nama, label) === '' ? '' : nama, f: sumber(Object.assign({ manual: kunci }, o)), fM: sumber(Object.assign({ manual: true }, o)), fA: sumber(o) };
   }
   /** Nama lengkap yang ditampilkan: kosong bila sama dengan baris pertama (BNB · BNB). */
   function beda(nm, n) { return String(nm || '').trim().toLowerCase() === String(n || '').trim().toLowerCase() ? '' : nm; }

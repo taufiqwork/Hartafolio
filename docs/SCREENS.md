@@ -68,7 +68,22 @@ Sumber: mockup hi-fi (kanvas) dan prototype. Nama file mengikuti `reference/mock
 - `03-Aset-2e-Perlu-Harga.dc.html` — Aset tanpa harga dan aset belum punya saldo
 - `03-Aset-2f-Pilih-Saldo.dc.html` — Pilih aset untuk dicatat saldonya
 
-## 04 Kelola aset (17 layar)
+## Harga aset (12 layar; gabungan 04 Kelola aset dan 12 Harga terkini, sudah ada di aplikasi)
+- `Usulan-Harga-Aset-A-Utama.dc.html` — Utama, yang dimiliki
+- `Usulan-Harga-Aset-B-Semua-Aset.dc.html` — Crypto, termasuk yang belum dimiliki
+- `Usulan-Harga-Aset-C-Properti.dc.html` — Properti, harga diisi sendiri
+- `Usulan-Harga-Aset-D-Offline.dc.html` — Tidak terhubung
+- `Usulan-Harga-Aset-E-Ubah.dc.html` — Aset diketuk, harga otomatis
+- `Usulan-Harga-Aset-F-Belum-Dimiliki.dc.html` — Aset belum dimiliki diketuk
+- `Usulan-Harga-Aset-G-Tersimpan.dc.html` — Harga tersimpan
+- `Usulan-Harga-Aset-H-Tab-Aset.dc.html` — Tab Aset, baris bisa diketuk
+- `Usulan-Harga-Aset-I-Tab-Aset-Rincian.dc.html` — Tab Aset, BTC diketuk
+- `Usulan-Harga-Aset-J-Alat.dc.html` — Alat, satu menu
+- `Usulan-Harga-Aset-K-Jenis-Emas.dc.html` — Jenis diganti ke Emas
+- `Usulan-Harga-Aset-L-Jenis-Crypto.dc.html` — Jenis diganti ke Crypto
+Board H dan I = tab Aset yang berlaku (menggantikan 03.a, 03.b, 03.c, 03.e, 03.f), board J = Alat yang berlaku (menggantikan 07.a).
+
+## 04 Kelola aset (17 layar; digantikan "Harga aset" 23 Des 2026, board tetap disimpan)
 - `14-Aset.dc.html` — Utama
 - `14-Aset-2a-Ubah-Otomatis.dc.html` — Ubah, harga otomatis
 - `14-Aset-2b-Ubah-Manual.dc.html` — Pilih harga manual
@@ -186,7 +201,7 @@ Sumber: mockup hi-fi (kanvas) dan prototype. Nama file mengikuti `reference/mock
 - `16-Nishob-2c-Diubah.dc.html` — Sudah diubah
 - `16-Nishob-2d-Dari-Zakat.dc.html` — Dibuka dari Zakat
 
-## 12 Harga terkini (6 layar)
+## 12 Harga terkini (6 layar; digantikan "Harga aset" 23 Des 2026, board tetap disimpan)
 - `11-Harga.dc.html` — Utama
 - `11-Harga-2a-Crypto.dc.html` — Crypto
 - `11-Harga-2b-Dimiliki.dc.html` — Yang dimiliki

@@ -11,13 +11,14 @@
     { id: 'riwayat', label: 'Riwayat', icon: 'receipt' },
     { id: 'alat', label: 'Alat', icon: 'wrench' }
   ];
-  var TITLES = { pembaruan: 'Pembaruan aplikasi', gsheet: 'Google Sheet', impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', 'saldo-awal': 'Catat transaksi', kelola: 'Kelola aset', harga: 'Harga terkini', anggota: 'Anggota', lokasi: 'Lokasi' };
+  var TITLES = { pembaruan: 'Pembaruan aplikasi', gsheet: 'Google Sheet', impor: 'Import / Export', laporan: 'Laporan', bulan: 'Rincian bulan', piutang: 'Piutang', zakat: 'Zakat mal', nishob: 'Nishob', beranda: 'Beranda', aset: 'Aset', riwayat: 'Riwayat', alat: 'Alat', catat: 'Catat transaksi', 'saldo-awal': 'Catat transaksi', harga: 'Harga aset', anggota: 'Anggota', lokasi: 'Lokasi' };
 
   var bulanP = null, ubahId = null; // #/ubah/<trx_id>: layar Ubah transaksi (bagian dari alur Riwayat)
   function route() {
     var h = (location.hash || '#/beranda').replace(/^#\//, '');
     if (/^ubah\//.test(h)) { ubahId = decodeURIComponent(h.slice(5)); return 'ubah'; }
     if (h === 'pengingat') return 'zakat';
+    if (h === 'kelola') return 'harga'; // alamat lama Kelola aset: sekarang satu layar dengan Harga aset
     if (/^bulan\//.test(h)) { bulanP = decodeURIComponent(h.slice(6)); return 'bulan'; } // #/bulan/2026-10: rincian satu bulan (Laporan) // Alat › Pengingat zakat: Zakat mal dengan lembar Pengingat terbuka (board 08-Zakat-2i)
     return TITLES[h] ? h : 'beranda';
   }
@@ -56,8 +57,8 @@
     });
   }
   /* Toast setelah Catat menyimpan: tampil di tab yang akan dibuka (Beranda atau Riwayat). */
-  var kelolaToast = null; // toast untuk Kelola aset (layar tanpa flash): dipasang saat Kelola dibuka lagi
-  function flash(t) { if (lastTab === 'kelola') { kelolaToast = t.text; return; } (lastTab === 'riwayat' ? HF.riwayatScreen : lastTab === 'aset' ? HF.asetScreen : lastTab === 'alat' ? HF.alatScreen : HF.berandaScreen).flash(t); }
+  var hargaToast = null; // toast untuk Harga aset (layar tanpa flash): dipasang saat layarnya dibuka lagi
+  function flash(t) { if (lastTab === 'harga') { hargaToast = t.text; return; } (lastTab === 'riwayat' ? HF.riwayatScreen : lastTab === 'aset' ? HF.asetScreen : lastTab === 'alat' ? HF.alatScreen : HF.berandaScreen).flash(t); }
   /* Koreksi data nyata (Ubah, Hapus, Pulihkan): aturan yang sama dengan server dicek di perangkat dulu (jawaban cepat, tanpa menunggu Google),
      lalu layar langsung diperbarui dan server dikirimi; bila server menolak atau gagal, data dimuat ulang dari Sheet. */
   function koreksiLokal(id, aksi, isi) {
@@ -76,8 +77,9 @@
     hapus: function (id) { return kirimKoreksi('apiTransaksiHapus', id, 'hapus', null); },
     pulihkan: function (id) { return kirimKoreksi('apiTransaksiPulihkan', id, 'pulihkan', null); }
   };
-  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', kelolaDari = 'aset', nishobDari = 'alat', zakatDari = 'alat', piutangDari = 'alat', laporanDari = 'alat'; // catatMulai: 'awal' dari Kelola aset (Catat saldo awal); kelolaDari: layar yang membuka Kelola aset
-  var catatAset = null; // aset yang baru ditambah di Kelola aset: Catat saldo awal langsung memilihnya
+  var catatMulai = null, hargaSeri = null, hargaDari = 'alat', hargaMulai = null, nishobDari = 'alat', zakatDari = 'alat', piutangDari = 'alat', laporanDari = 'alat'; // catatMulai: 'awal' = langsung Catat saldo awal; hargaDari: layar yang membuka Harga aset; hargaMulai: { buka: aset_id yang lembarnya langsung terbuka, ui: { own } }
+  var catatAset = null; // aset yang langsung terpilih di Catat saldo awal (dari Harga aset dan tab Aset)
+  function saldoAwal(n) { catatMulai = 'awal'; catatAset = n || null; location.hash = '#/catat'; }
   var tokoHapus = null; // id transaksi yang baru dihapus dari layar Ubah: Riwayat menampilkan toast Pulihkan
   function openCatat(ubah) {
     var el = document.getElementById('app'), mulai = ubah ? 'ubah' : (demoParam !== null ? (param('mulai') || 'beli') : (catatMulai || 'beli')), baris = null;
@@ -123,7 +125,7 @@
         onLokasi: ctx.demo ? null : function (nama, jenis) { return HF.api.call('apiLokasiTambah', { nama: nama, jenis: jenis }); },
         onAset: ctx.demo ? null : function (d) { return HF.api.call('apiAsetTambah', d); },
         net: ctx.demo ? null : HF.cariNet,
-        onCari: ctx.demo ? null : function (p) { appState = null; return HF.api.call('apiAsetCariTambah', p); }, // aset baru: layar lain (Kelola aset, Aset) memuat ulang daftar
+        onCari: ctx.demo ? null : function (p) { appState = null; return HF.api.call('apiAsetCariTambah', p); }, // aset baru: layar lain (Harga aset, Aset) memuat ulang daftar
         onSave: ubah && !ctx.demo ? simpanUbah : simpanBaru(ctx),
         onHapus: ubah ? (ctx.demo ? function () { location.hash = '#/riwayat'; } : hapusDariUbah) : null });
     }
@@ -157,36 +159,27 @@
     HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
+  /* Riwayat harga (garis tren, perubahan 24 jam): dimuat sekali untuk semua layar; ok = perbarui layar yang memintanya di tempat. Gagal = dicoba lagi saat layar dibuka lagi. */
+  var seriJanji = null;
+  function muatSeri(ok) {
+    if (hargaSeri || demoParam !== null) return;
+    seriJanji = seriJanji || HF.api.call('apiHargaSeri').then(function (x) { hargaSeri = (x || {}).seri || {}; });
+    seriJanji.then(ok).catch(function () { seriJanji = null; });
+  }
+
   /* Aset: data contoh (?demo=keadaan) atau data nyata dari apiState (posisi dari saldo x harga). */
   function renderAset() {
     var el = document.getElementById('app'), seq = ++loadSeq;
     document.title = 'Aset · Hartafolio';
-    var on = { saldoAwal: function (n) { catatMulai = 'awal'; catatAset = n; location.hash = '#/catat'; } }; // kartu "belum punya saldo": Catat saldo awal dengan aset itu terpilih
+    // saldoAwal: kartu "belum punya saldo"; atur: buka Harga aset, langsung ke lembar satu aset atau ke Semua aset (yang belum dimiliki tidak tampil di Dimiliki)
+    var on = { saldoAwal: saldoAwal, atur: function (id) { hargaMulai = id ? { buka: id } : { ui: { own: false } }; location.hash = '#/harga'; } };
     if (demoParam !== null) { var g = HF.asetDemo.get(demoParam); return HF.asetScreen.mount(el, { data: g.data, ui: g.ui, saved: g.saved, real: false, on: on }, nav('aset')); }
     var ready = function (s) {
       appState = s;
       if (route() !== 'aset' || seq !== loadSeq) return;
-      HF.asetScreen.mount(el, { data: HF.aset.fromState(s, {}), real: true, on: on }, nav('aset'));
-    };
-    if (appState) return ready(appState);
-    el.innerHTML = HF.setup.splash();
-    HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
-  }
-
-  /* Kelola aset (layar penuh, tanpa menu bawah): data contoh (?demo=keadaan) atau data nyata dari apiState. Tulis ke Sheet lewat apiAset*. */
-  function renderKelola() {
-    var el = document.getElementById('app'), seq = ++loadSeq, dari = kelolaDari;
-    document.title = 'Kelola aset · Hartafolio';
-    if (demoParam !== null) { var g = HF.kelolaDemo.get(demoParam); return HF.kelolaScreen.mount(el, { data: g.data, ui: g.ui, toast: g.toast, notice: g.notice, simpan: g.simpan, dari: g.dari, real: false }); }
-    var segar = function () { return HF.api.call('apiState').then(function (s) { appState = s; return HF.kelola.fromState(s); }); };
-    var ready = function (s) {
-      appState = s;
-      if (route() !== 'kelola' || seq !== loadSeq) return;
-      var kt = kelolaToast; kelolaToast = null;
-      HF.kelolaScreen.mount(el, { data: HF.kelola.fromState(s), real: true, dari: dari, toast: kt, refresh: segar, net: HF.cariNet,
-        on: { ubah: function (id, d) { appState = null; return HF.api.call('apiAsetUbah', id, d); }, status: function (id, aksi) { appState = null; return HF.api.call('apiAsetStatus', id, aksi); },
-          katalog: function (id) { appState = null; return HF.api.call('apiAsetKatalogTambah', id); }, cari: function (pilih) { appState = null; return HF.api.call('apiAsetCariTambah', pilih); }, manual: function (d) { appState = null; return HF.api.call('apiAsetTambah', d); },
-          saldoAwal: function (n) { catatMulai = 'awal'; catatAset = n || null; location.hash = '#/catat'; } } });
+      var data = function () { return HF.aset.fromState(appState, { harga: HF.hargaAset.ringkas(HF.hargaAset.fromState(appState, hargaSeri || {})) }); };
+      HF.asetScreen.mount(el, { data: data(), real: true, on: on }, nav('aset'));
+      muatSeri(function () { if (route() === 'aset' && seq === loadSeq && appState) HF.asetScreen.update(data()); }); // perubahan 24 jam di lembar rincian
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
@@ -327,32 +320,29 @@
     HF.api.call('apiState').then(ready).catch(function (e) { putus(el, e); });
   }
 
-  /* Harga terkini (layar penuh, tanpa menu bawah): data contoh (?demo=keadaan&dari=beranda|zakat) atau data nyata (apiState + riwayat harga 7 hari). */
+  /* Harga aset (layar penuh, tanpa menu bawah): data contoh (?demo=keadaan&dari=aset) atau data nyata (apiState + riwayat harga 7 hari). Tulis ke Sheet lewat apiAset*. */
   function renderHarga() {
-    var el = document.getElementById('app'), seq = ++loadSeq, dari = hargaDari;
-    document.title = 'Harga terkini · Hartafolio';
-    if (demoParam !== null) { var g = HF.hargaDemo.get(demoParam, param('dari') || 'alat'); return HF.hargaScreen.mount(el, { data: g.data, ui: g.ui, dari: g.dari, real: false }); }
-    var muat = function () { return Promise.all([HF.api.call('apiState'), HF.api.call('apiHargaSeri')]).then(function (x) { appState = x[0]; hargaSeri = (x[1] || {}).seri || {}; return HF.hargaTerkini.fromState(x[0], hargaSeri); }); };
-    var segar = function () {
-      return HF.api.call('apiHargaSegarkan', true).then(function (r) {
-        return muat().then(function (d) {
-          return { data: d, pesan: r && r.alasan === 'baru' ? 'Harga sudah terbaru' : (r && r.alasan === 'galat' ? 'Belum bisa memperbarui harga. Coba lagi.' : 'Harga diperbarui') };
-        });
-      });
+    var el = document.getElementById('app'), seq = ++loadSeq, mulai = hargaMulai || {}; hargaMulai = null;
+    document.title = 'Harga aset · Hartafolio';
+    if (demoParam !== null) { var g = HF.hargaAsetDemo.get(demoParam); return HF.hargaAsetScreen.mount(el, { data: g.data, ui: Object.assign(g.ui, mulai.ui), buka: mulai.buka, toast: g.toast, simpan: g.simpan, hariIni: g.hariIni, dari: param('dari') || hargaDari, real: false }); }
+    var data = function () { return HF.hargaAset.fromState(appState, hargaSeri || {}); }, sah = function () { return route() === 'harga' && seq === loadSeq; };
+    var seri = function () { return HF.api.call('apiHargaSeri').then(function (x) { hargaSeri = (x || {}).seri || {}; }); };
+    var segarkan = function () { return HF.api.call('apiState').then(function (s) { appState = s; return data(); }); };
+    var tulis = function (fn) { return function (a, b) { appState = null; return HF.api.call(fn, a, b); }; };
+    var buka = function () {
+      var kt = hargaToast; hargaToast = null;
+      HF.hargaAsetScreen.mount(el, { data: data(), ui: mulai.ui, buka: mulai.buka, real: true, dari: hargaDari, toast: kt, refresh: segarkan, net: HF.cariNet,
+        on: { segar: function () {
+          return HF.api.call('apiHargaSegarkan', true).then(function (r) {
+            return Promise.all([segarkan(), seri()]).then(function () { return { data: data(), pesan: r && r.alasan === 'baru' ? 'Harga sudah terbaru' : (r && r.alasan === 'galat' ? 'Belum bisa memperbarui harga. Coba lagi.' : 'Harga diperbarui') }; });
+          });
+        }, ubah: tulis('apiAsetUbah'), status: tulis('apiAsetStatus'), katalog: tulis('apiAsetKatalogTambah'), cari: tulis('apiAsetCariTambah'), manual: tulis('apiAsetTambah'), saldoAwal: saldoAwal } });
+      // Garis tren dan perubahan 24 jam menyusul di tempat. appState kosong = ada perubahan yang sedang dikirim: penyegarannya nanti sudah memakai riwayat ini.
+      seri().then(function () { if (sah() && appState) HF.hargaAsetScreen.update(data()); }).catch(function () { /* garis tren tetap datar; harga tetap tampil */ });
     };
-    var buka = function (d) { HF.hargaScreen.mount(el, { data: d, dari: dari, real: true, on: { segar: segar } }); };
-    var tunggu = function (p) { return p.then(function (x) { return route() === 'harga' && seq === loadSeq ? x : null; }); };
-    if (appState) { // data sudah ada (dari tab lain): layar langsung terbuka, garis tren menyusul di tempat tanpa splash
-      buka(HF.hargaTerkini.fromState(appState, hargaSeri || {}));
-      tunggu(HF.api.call('apiHargaSeri')).then(function (x) {
-        if (!x) return;
-        hargaSeri = (x || {}).seri || {};
-        HF.hargaScreen.update(HF.hargaTerkini.fromState(appState, hargaSeri));
-      }).catch(function () { /* garis tren tetap datar; harga tetap tampil */ });
-      return;
-    }
-    el.innerHTML = HF.setup.splash(); // hanya saat dibuka langsung tanpa data apa pun
-    tunggu(muat()).then(function (d) { if (d) buka(d); }).catch(function (e) { putus(el, e); });
+    if (appState) return buka(); // data sudah ada (dari layar lain): langsung terbuka tanpa splash
+    el.innerHTML = HF.setup.splash();
+    HF.api.call('apiState').then(function (s) { appState = s; if (sah()) buka(); }).catch(function (e) { putus(el, e); });
   }
 
   /* Riwayat layar yang dibuka (tumpukan): tombol kembali layar tumpuk menuju layar yang membukanya, bukan induk tetap. */
@@ -397,7 +387,7 @@
     if (r === 'saldo-awal') { document.title = 'Catat transaksi · Hartafolio'; catatMulai = 'awal'; return openCatat(); } // tautan Catat saldo awal (Aset, Zakat)
     if (r === 'catat') { document.title = 'Catat transaksi · Hartafolio'; return openCatat(); }
     if (r === 'ubah') { document.title = 'Ubah transaksi · Hartafolio'; lastTab = 'riwayat'; return openCatat(true); }
-    if (r === 'harga') { hargaDari = asal(['alat', 'beranda', 'zakat'], 'alat'); lastTab = r; return renderHarga(); }
+    if (r === 'harga') { hargaDari = asal(['alat', 'aset', 'beranda', 'zakat'], hargaDari); lastTab = r; return renderHarga(); }
     if (r === 'alat') { lastTab = r; return renderAlat(); }
     if (r === 'gsheet') { lastTab = r; return renderGsheet(); }
     if (r === 'pembaruan') { lastTab = r; return renderPembaruan(); }
@@ -408,7 +398,6 @@
     if (r === 'zakat') { zakatDari = asal(['alat', 'beranda'], 'alat'); lastTab = r; return renderZakat(); }
     if (r === 'nishob') { nishobDari = asal(['alat', 'zakat'], 'alat'); lastTab = r; return renderNishob(); }
     if (r === 'anggota' || r === 'lokasi') { lastTab = r; return renderMaster(r); }
-    if (r === 'kelola') { kelolaDari = asal(['aset', 'alat', 'beranda'], 'aset'); lastTab = r; return renderKelola(); }
     lastTab = r;
     if (r === 'beranda') {
       var el = document.getElementById('app');
@@ -422,11 +411,7 @@
       if (demoParam !== null) return draw(berandaData);
       var ready = function (s) {
         appState = s; draw(berandaNyata(s));
-        if (hargaSeri || demoParam !== null) return; // garis tren: riwayat harga dimuat sekali, kartu diperbarui di tempat
-        HF.api.call('apiHargaSeri').then(function (x) {
-          hargaSeri = (x || {}).seri || {};
-          if (route() === 'beranda' && seq === loadSeq && appState) HF.berandaScreen.updateHarga(el, berandaNyata(appState));
-        }).catch(function () { /* garis tetap datar */ });
+        muatSeri(function () { if (route() === 'beranda' && seq === loadSeq && appState) HF.berandaScreen.updateHarga(el, berandaNyata(appState)); }); // garis tren menyusul: kartu diperbarui di tempat
       };
       if (appState) return ready(appState);
       el.innerHTML = HF.setup.splash();

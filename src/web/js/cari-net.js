@@ -1,5 +1,5 @@
 /**
- * Pencarian aset lewat jaringan untuk Kelola aset › Tambah aset.
+ * Pencarian aset lewat jaringan untuk Harga aset › Tambah aset.
  *  crypto  CoinGecko /search langsung dari browser (izinkan CORS; Google memblokir panggilan dari server, jadi tidak lewat server).
  *  markets CoinGecko /coins/markets: urutan nilai pasar untuk daftar crypto populer.
  *  saham   Yahoo tidak mengizinkan panggilan dari browser, jadi lewat server (apiAsetCari).

@@ -186,7 +186,7 @@
       if (K_num(d.harga) > 0) s.harga.terakhir[a.aset_id] = { harga: K_num(d.harga), mata_uang: 'IDR', sumber: 'manual', status: 'manual', waktu: dev.stamp() };
       save(); return Promise.resolve(a);
     },
-    /* Kelola aset: aturan sama dengan src/gas/AsetKelola.js lewat HF.kelola (cekStatus, mataManual, namaPatch). */
+    /* Harga aset: aturan sama dengan src/gas/AsetKelola.js lewat HF.kelola (cekStatus, mataManual, namaPatch). */
     asetCari: function (aid) { var s = load(); s.aset = s.aset || root.HF.catalog.all(); return { s: s, a: s.aset.filter(function (x) { return x.aset_id === aid; })[0] }; },
     apiAsetUbah: function (aid, d) {
       var c = dev.asetCari(aid), s = c.s, a = c.a, K = root.HF.kelola;

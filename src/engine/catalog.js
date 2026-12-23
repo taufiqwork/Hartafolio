@@ -23,7 +23,7 @@
     ['AS-GFI', 'GFI', 'Gold Fields', 'Saham', 'Digital', 'lembar', null, 'USD', 'saham', 'GFI']
   ];
 
-  /** Katalog tambahan: tidak ikut ditanam di Setup; baru masuk daftar keluarga lewat Kelola aset › Tambah aset. */
+  /** Katalog tambahan: tidak ikut ditanam di Setup; baru masuk daftar keluarga lewat Harga aset › Tambah aset. */
   var EXTRA = [
     ['AS-BNB', 'BNB', 'BNB', 'Crypto', 'Token', 'koin', null, 'USD', 'coingecko', 'binancecoin']
   ];

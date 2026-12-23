@@ -30,19 +30,17 @@ test('fromState: hanya aset otomatis yang punya harga; manual, terkunci, tersemb
   const usd = d.rows.find((r) => r.id === 'AS-USD'); assert.equal(usd.p, 'Rp 16.250'); assert.equal(usd.grp, 'Kurs'); assert.equal(usd.ch, '+0,3%');
   assert.equal(d.live, true); assert.equal(d.jam, '14.32');
   const lama = H.fromState(state({ pengaturan: { harga_terakhir: '2026-11-30 09:00' } }), {}); // 6 jam lalu
-  assert.equal(lama.live, false); const v = H.view(lama, {}); assert.equal(v.refresh, 'Coba lagi'); assert.match(v.banner, /^Gagal memperbarui sejak /);
+  assert.equal(lama.live, false); assert.equal(lama.sejak, '2026-11-30 14:32'); // harga otomatis terakhir yang tersimpan
   assert.equal(H.fromState(state({ pengaturan: { harga_terakhir: '2026-11-30 14:50 GAGAL: x' } }), {}).live, false);
 });
 
-test('view: kelompok dan saklar "Hanya yang saya miliki"; Alat: baris yang layarnya ada dan yang belum', () => {
-  const d = H.fromState(state({ transaksi: [{ trx_id: 't1', jenis: 'Saldo awal', tanggal: '2026-10-01', anggota_id: 'PM-001', aset_id: 'AS-BTC', lokasi_id: 'LK-001', jumlah: 0.1, status: 'aktif' }] }), {});
-  assert.deepEqual(H.view(d, { grp: 'Crypto' }).rows.map((r) => r.id), ['AS-BTC', 'AS-ETH', 'AS-USDT'].filter((i) => d.rows.some((r) => r.id === i)));
-  assert.deepEqual(H.view(d, { own: true }).rows.map((r) => r.id), ['AS-BTC']);
-  assert.equal(H.view(d, { grp: 'Saham', own: true }).noRows, true);
+test('Alat: baris yang layarnya ada dan yang belum; satu menu Harga aset, lencana hanya bila ada yang perlu diisi', () => {
   const al = globalThis.HF.alat.fromState(state());
   const rows = al.groups.reduce((s, g) => s.concat(g.rows), []);
-  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Harga terkini', 'Piutang', 'Kelola aset', 'Anggota', 'Lokasi', 'Nishob emas / perak', 'Pengingat zakat', 'Import / Export', 'Google Sheet', 'Pembaruan aplikasi']);
-  assert.equal(rows.find((r) => r.a === 'Anggota').b, '1'); assert.equal(rows.find((r) => r.a === 'Harga terkini').b, 'Live');
+  assert.deepEqual(rows.filter((r) => r.href).map((r) => r.a), ['Piutang', 'Harga aset', 'Anggota', 'Lokasi', 'Nishob emas / perak', 'Pengingat zakat', 'Import / Export', 'Google Sheet', 'Pembaruan aplikasi']);
+  assert.equal(rows.find((r) => r.a === 'Anggota').b, '1'); assert.equal(rows.find((r) => r.a === 'Harga aset').b, ''); assert.equal(rows.find((r) => r.a === 'Harga aset').href, '#/harga');
+  const perlu = globalThis.HF.alat.fromState(state({ transaksi: [{ trx_id: 't1', jenis: 'Saldo awal', tanggal: '2026-10-01', anggota_id: 'PM-001', aset_id: 'AS-GFI', lokasi_id: 'LK-001', jumlah: 1, status: 'aktif' }] })).groups[1].rows[0];
+  assert.equal(perlu.b, '1 perlu diisi'); assert.match(perlu.bcls, /loss/);
 });
 
 test('kartu Beranda: sampai 4 aset dimiliki bergantian per kelompok; tanpa aset dimiliki kartu tidak ada; ikon, nada, harga ringkas, arah', () => {

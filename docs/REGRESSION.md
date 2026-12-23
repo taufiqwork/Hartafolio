@@ -56,7 +56,7 @@ Aturan Ticon: tidak ada beda kecil. Tiap layar yang selesai:
 - [ ] **Tidak ada gaya inline per layar**. Komponen baru masuk `docs/design/design-system.md` dan `docs/design/bundle.css`.
 - [ ] Angka gaya Indonesia: "Rp 174,2 jt", "Rp 2.380.000", koma desimal, minus asli "−". Kategori: Emas, Perak, Crypto, Saham, Mata uang. Tanpa emoji dan tanda seru.
 - [ ] Mockup dan dokumen teks bentrok = ikuti mockup, lalu **laporkan** ke Ticon. Keadaan yang tidak digambar mockup = **tanya, jangan menebak**.
-- [ ] Layar punya banyak jalan masuk (mis. Harga terkini dibuka dari Beranda dan Zakat): sebut tiap jalan masuk di laporan, tandai yang belum dicoba "BELUM TERVERIFIKASI".
+- [ ] Layar punya banyak jalan masuk (mis. Harga aset dibuka dari Alat, Aset, Beranda, dan Zakat): sebut tiap jalan masuk di laporan, tandai yang belum dicoba "BELUM TERVERIFIKASI".
 
 Yang tidak bisa saya cek sendiri di Google Apps Script: tampilan di HP sungguhan dan di dalam sandbox HtmlService. Tandai "BELUM TERVERIFIKASI".
 
@@ -128,23 +128,29 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Selama layar berganti (animasi masuk 0,24 detik) lingkaran Catat tetap utuh di atas isi layar. Uji: `aset.test.js` "menu bawah di atas isi layar".
 
 ## Aset (tab)
-- [ ] `npm run pixel`: 03-Aset (7 state, 03.f juga digulir ke bawah), 03-Aset@buka-lokasi, @pilih-anggota, @pilih-lokasi, dan 03-Aset-2e@buka-pilih-saldo lulus.
-- [ ] `npm test` (`aset.test.js`): demo = board (9 posisi, Rp 174,2 jt, urutan kelas), filter, data nyata (saldo x harga, satuan, tanpa harga).
+- [ ] `npm run pixel`: `Aset`, `Aset-*`, `Aset@*` (board Harga aset H dan I; keadaan kosong memakai 03-Aset-2c) lulus, termasuk bingkai animasi buka rincian, menu Lokasi, dan lembar pilih saldo.
+- [ ] `npm test` (`aset.test.js`): demo = board (11 posisi, Rp 1,02 M, urutan kelas), filter, data nyata (saldo x harga, satuan, tanpa harga), rincian per pemilik.
+- [ ] Mengetuk baris membuka lembar rincian: jumlah sekeluarga (bukan hasil saringan), satu kartu per pemilik urut bagian terbesar, "< 1%" bila di bawah satu persen, lokasi beserta jumlahnya bila lebih dari satu. "Atur di Harga aset" membuka lembar Ubah aset itu; tautan kembalinya "Aset". Uji: `aset.test.js` "rincian satu aset".
 - [ ] Semua jenis di skema (termasuk Reksa dana, Properti, Lainnya) tampil di Aset dan masuk totalnya. Uji: `aset.test.js` "semua jenis di skema".
 - [ ] Tanpa `?demo`: total Aset = total Beranda untuk aset yang punya harga.
-- [ ] Aset yang dimiliki tetapi belum punya harga tetap tampil dengan "Perlu diisi", tidak masuk total, dan pemberitahuan emas menuju Kelola aset; kelompok yang isinya hanya itu menulis "—" dan "belum dihitung". Titik merah di Kelola tetap ada. Uji: `aset.test.js` "dimiliki tetapi tanpa harga".
+- [ ] Aset yang dimiliki tetapi belum punya harga tetap tampil dengan "Perlu diisi", tidak masuk total, dan pemberitahuan emas menuju Harga aset; kelompok yang isinya hanya itu menulis "—" dan "belum dihitung". Titik merah di tombol Harga tetap ada. Uji: `aset.test.js` "dimiliki tetapi tanpa harga".
 - [ ] Baris "n aset belum punya saldo" di bawah daftar menyebut aset aktif bersaldo nol, jenis yang belum tampil lebih dulu; hilang saat difilter dan saat tab kosong. Uji: `aset.test.js` "aset di daftar tanpa saldo".
-- [ ] Mengetuk baris itu membuka lembar pilihan (03.g), bukan Kelola aset; memilih aset membuka Catat saldo awal dengan aset itu terpilih; bila hanya satu aset, langsung ke Catat. Uji: `aset.test.js` "kartu belum punya saldo", piksel 03-Aset-2f dan `03-Aset-2e@buka-pilih-saldo`.
+- [ ] Mengetuk baris itu membuka lembar pilihan (03.g), bukan Harga aset; memilih aset membuka Catat saldo awal dengan aset itu terpilih; bila hanya satu aset, langsung ke Catat. Uji: `aset.test.js` "kartu belum punya saldo", piksel `Aset-Pilih-Saldo` dan `Aset@buka-pilih-saldo`.
 - [ ] Toast "tersimpan" setelah Catat dari tab Aset tampil di Aset. BELUM TERVERIFIKASI di Google sungguhan.
 
 
-## Kelola aset
-- [ ] `npm run pixel`: 14-Aset (27 board) dan 14-Aset@buka-ubah, @buka-tambah, @ke-hapus, @pilih-manual, @nanti-saja, @simpan-harga-hasil lulus.
+## Harga aset (gabungan Kelola aset dan Harga terkini)
+- [ ] `npm run pixel`: `Harga-Aset*` (board Harga aset A sampai G, K, L, lembar lain, dan animasi) serta `14-Aset-2q` sampai `2y` (lembar pencarian; hanya latar di belakang lembar yang dikecualikan) lulus.
+- [ ] `npm test`: `tests/harga-aset.test.js` (urutan kelompok, isi baris, harga lama dengan tanggal, chip "Lainnya", ringkas untuk tab Aset).
+- [ ] Tidak ada aset yang hilang dari daftar: jumlah baris di Semua aset = semua aset aktif; aset manual, terkunci, dan Rupiah ikut tampil; "Belum punya harga" paling atas; "Aset tersembunyi" paling bawah.
+- [ ] Aset manual tidak punya garis tren dan bertanda pensil dengan tanggalnya; aset otomatis tanpa harga kemarin tidak menulis perubahan palsu.
+- [ ] Bagian "Jenis aset" di lembar Ubah menulis catatan zakat hanya setelah jenis diganti, dua arah. Uji: `kelola.test.js` "Ubah token crypto".
+- [ ] Alamat lama `#/kelola` tetap membuka Harga aset.
 - [ ] Tanpa `?demo`: Ubah ke Manual lalu Simpan menaruh baris Harga berstatus manual dan mengunci aset; Ubah kembali ke Otomatis mematikan kunci.
 - [ ] Aset yang dimiliki tidak bisa dihapus atau disembunyikan; yang terjual habis hanya bisa disembunyikan; yang tidak punya riwayat bisa dihapus. Hapus tidak menghilangkan baris di Sheet.
 - [ ] Tampilkan lagi memunculkan aset di daftar, Catat, dan Aset. Tambah dari katalog dua kali ditolak; menambah ulang aset yang dihapus tidak membuat baris ganda.
 - [ ] Kode sama dari sumber berbeda (token SLV dan ETF SLV): keduanya bisa ditambah, yang baru berkode "SLV (Perak)", juga saat yang lama tersembunyi; sumber yang sama tetap ditolak. Uji: `gas.test.js` "Kode sama dari sumber berbeda", `catat.test.js` "chip Perak".
-- [ ] Tiga baris (kode, nama lengkap, jenis dan sumber harga) sama di Catat dan Kelola aset; pill "Tersembunyi" pada aset yang disembunyikan; Ubah menampilkan nama lengkap; mengganti nama tidak menghapus nama lengkap. Uji: `tests/aset-info.test.js`, `kelola.test.js` "namaPatch"; piksel 04-Catat-3i, 14-Aset-2y, 2z.
+- [ ] Tiga baris (kode, nama lengkap, jenis dan sumber harga) sama di Catat dan lembar Tambah aset; pill "Tersembunyi" pada aset yang disembunyikan; Ubah menampilkan nama lengkap; mengganti nama tidak menghapus nama lengkap. Uji: `tests/aset-info.test.js`, `kelola.test.js` "namaPatch"; piksel 04-Catat-3i, 14-Aset-2y.
 - [ ] ETF emas/perak fisik (22 kode di `HF.catalog.ETF`, bursa AS per lembar dan BEI per lot) masuk Emas/Perak dengan gram; dana tambang, opsi, dan campuran tetap Saham. Uji: `kelola.test.js` "Semua ETF emas/perak fisik", `engine.test.js` "ETF emas BEI per lot".
 - [ ] Cache pencarian saham menyimpan data mentah Yahoo, bukan baris jadi: sesudah rilis, pencarian lama tidak menampilkan format lama. Uji: `gas.test.js` "simpanan versi lama tidak dipakai".
 - [ ] Catat › Tambah aset: baris yang hanya ada di daftar tetap (mis. ketik "xmes" tanpa jawaban Yahoo) bisa dipilih.
@@ -167,14 +173,13 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Saldo awal: keterangan harga beli rata-rata menyebut akibat mengosongkan; kosong = tidak ada untung-rugi untuk bagian itu, nilai tetap dari harga hari ini.
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: pencarian CoinGecko dari halaman Apps Script (CORS), pencarian Yahoo di server, migrasi kolom Aset di Sheet nyata (jalankan Hartafolio > Siapkan sheet, atau cukup buka aplikasi: kolom kanan dilengkapi otomatis saat dibaca).
 
-## Alat dan Harga terkini
-- [ ] `npm test`: `tests/harga-terkini.test.js` (perubahan 24 jam, garis tren, kelompok, saklar, Live kurang dari 4 jam, Alat), `tests/gas.test.js` (`apiHargaSeri`, jeda Segarkan 2 menit dan 30 menit).
-- [ ] Pixel: `09-Lainnya`, `11-Harga`, `2a` sampai `2e`, dan aksi `11-Harga@x-*` lulus (semua 6 board tanpa menu bawah, tanpa area yang dikecualikan). Membuka Harga terkini dari tab Alat tidak menampilkan splash.
-- [ ] Alat: hanya Harga terkini dan Kelola aset yang bisa diketuk; baris lain tampil sama tetapi tidak berfungsi sampai layarnya ada. Kelola aset dari Alat punya tautan kembali "Alat".
-- [ ] Harga terkini: aset manual, terkunci manual, tersembunyi, dihapus dan Rupiah tidak tampil; aset baru tanpa harga kemarin menampilkan "-".
-- [ ] BELUM TERVERIFIKASI di Google sungguhan: `apiHargaSeri` pada Sheet nyata, garis tren dan persen 24 jam dari data nyata, tombol Segarkan (jeda 2 menit, CoinGecko), lencana Live/Tertunda, jumlah di Alat.
+## Alat, garis tren, dan Segarkan
+- [ ] `npm test`: `tests/harga-terkini.test.js` (perubahan 24 jam, garis tren, jam pembaruan, harga dianggap lama sesudah 4 jam, Alat), `tests/gas.test.js` (`apiHargaSeri`, jeda Segarkan 2 menit dan 30 menit).
+- [ ] Pixel: `09-Lainnya` (board Harga aset J) lulus. Membuka Harga aset dari tab Alat tidak menampilkan splash.
+- [ ] Alat: satu baris "Harga aset" (tidak ada lagi kelompok Pasar), lencana "n perlu diisi" hanya bila ada aset dimiliki tanpa harga.
+- [ ] BELUM TERVERIFIKASI di Google sungguhan: `apiHargaSeri` pada Sheet nyata, garis tren dan persen 24 jam dari data nyata, tombol Segarkan (jeda 2 menit, CoinGecko), status "Harga otomatis diperbarui" dan pemberitahuan harga lama, jumlah di Alat.
 - [ ] Pixel Anggota dan Lokasi: `12-Anggota`, `2a` sampai `2e`, `13-Lokasi`, `2a` sampai `2e` dan animasi `12-Anggota@*`, `13-Lokasi@*` lulus. Tambah, ubah, dan hapus (ditolak dan konfirmasi) diuji di dev; di Google Sheet BELUM TERVERIFIKASI sampai Ticon mencoba.
-- [ ] Tombol kembali layar tumpuk menuju layar asal: Beranda › Harga terkini kembali ke Beranda, Alat › Harga terkini kembali ke Alat, dan mundur tidak menambah riwayat peramban.
+- [ ] Tombol kembali layar tumpuk menuju layar asal: Harga aset kembali ke Beranda, Alat, Aset, atau Zakat sesuai pembukanya, dan mundur tidak menambah riwayat peramban.
 - [ ] Pixel Nishob dan lembar Alat: `16-Nishob`, `2a` sampai `2d`, `09-Lainnya`, `2a`, `2c`, `2d` dan animasi `16-Nishob@*`, `09-Lainnya@*` lulus. Nishob disimpan lalu Alat menampilkan angka baru (diuji di dev); di Google Sheet BELUM TERVERIFIKASI sampai Ticon mencoba.
 
 
@@ -205,7 +210,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 ## Saldo awal dan layar bersama #app (uji Google 30 Nov 2026)
 - [ ] Aset › "Catat saldo awal" dan "Catat aset pertama" membuka Catat dalam mode **Saldo awal** (rute `#/saldo-awal`), bukan Beli.
 - [ ] Catat Beli/Masuk › tautan "Punya aset lama… Catat saldo awal." mengganti form ke Saldo awal.
-- [ ] Kelola aset › tambah aset › "Catat saldo awal": Saldo awal terbuka dengan aset itu terpilih, dan **tetap terbuka lewat 6 detik** (timer toast layar lama tidak boleh menggambar ulang; `HF.listen.own/mine`).
+- [ ] Harga aset › tambah aset › "Catat saldo awal": Saldo awal terbuka dengan aset itu terpilih, dan **tetap terbuka lewat 6 detik** (timer toast layar lama tidak boleh menggambar ulang; `HF.listen.own/mine`).
 - [ ] Saldo awal › "Simpan & tambah aset lain": tersimpan, daftar "Sudah dicatat · N aset" bertambah, form kosong; "Simpan & selesai" dengan form kosong = tutup.
 - [ ] Toast sesudah Saldo awal: "Saldo awal <aset> tersimpan".
 - [ ] Layar baru yang memakai timer atau jawaban server untuk menggambar ulang wajib memakai `HF.listen.own(el)` saat dipasang dan `HF.listen.mine(el, tok)` sebelum menggambar.

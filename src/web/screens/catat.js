@@ -136,7 +136,7 @@
     /* Pencarian internet di lembar Tambah aset (hanya data nyata): crypto dari CoinGecko di browser, saham dan ETF lewat server; tertunda 350 ms,
        hasil lama dibuang bila ketikan berganti. Memilih hasil menambahkan aset ke daftar keluarga (server mengecek harga dulu), lalu memilihnya. */
     var seqCari = 0, tCari = null, urut = null, urutMinta = false;
-    function populer() { // daftar awal saat kotak cari kosong (sama dengan Kelola aset), menurut chip yang dipilih
+    function populer() { // daftar awal saat kotak cari kosong (sama dengan Harga aset), menurut chip yang dipilih
       if (!o.net || !ctx.asetRows) return [];
       return HF.populer.daftar(st.cat || 'Semua', ctx.asetRows, urut).reduce(function (a, s) { return a.concat(s.items); }, []);
     }

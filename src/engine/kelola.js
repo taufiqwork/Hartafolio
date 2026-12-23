@@ -1,8 +1,9 @@
 /**
- * Kelola aset: daftar aset keluarga dan sumber harganya (board 14-Aset*). JS murni, tanpa DOM. Aturan hapus/sembunyikan/harga di sini
- * dipakai bersama oleh layar, tiruan dev, dan server (src/gas/Master.js), supaya tidak ada dua versi aturan.
- * Satu baris aset: { id, a: nama tampil, kelas, per: 'per gram', auto, b: teks harga, diisi: 'diisi 2 Nov'|'', own, sold: 'terjual habis Agu 2026'|'',
- *   perlu, n: jumlah transaksi, unit, kunci, canAuto, mata, simbol }. Data contoh (src/demo/kelola-demo.js) dan data nyata (fromState) sama bentuk.
+ * Aturan aset keluarga dan isi lembarnya (Ubah, Hapus, Tambah, Aset tersembunyi, Saldo awal) di layar Harga aset. JS murni, tanpa DOM. Aturan
+ * hapus/sembunyikan/harga di sini dipakai bersama oleh layar, tiruan dev, dan server (src/gas/AsetKelola.js), supaya tidak ada dua versi aturan.
+ * Daftarnya (kelompok, baris, tren) disusun HF.hargaAset. Satu baris aset: { id, a: nama tampil, kelas, per: 'per gram', auto, b: teks harga, h: Rupiah per satuan|null,
+ *   u: teks dolar, diisi: 'diisi 2 Nov'|'', own, sold: 'terjual habis Agu 2026'|'', perlu, n: jumlah transaksi, unit, kunci, canAuto, mata, simbol }.
+ *   Data contoh (src/demo/harga-aset-demo.js) dan data nyata (fromState) sama bentuk.
  */
 (function (root) {
   'use strict';
@@ -83,13 +84,13 @@
       var man = harga[a.aset_id] && harga[a.aset_id].status === 'manual' ? harga[a.aset_id] : null;
       var perlu = a.sumber_harga !== 'tetap' && h === null && !!held[a.aset_id]; // hanya aset yang dimiliki butuh harga; yang belum dimiliki cukup kosong
       return { id: a.aset_id, a: lab(a), nama: a.nama, info: root.HF.asetInfo.dariAset(a, lab(a)), kelas: a.kelas, per: perLabel(a), unit: a.satuan, auto: auto, canAuto: canAuto(a) && a.sumber_harga !== 'tetap', tetap: a.sumber_harga === 'tetap',
-        b: perlu ? 'Perlu diisi' : hargaTeks(a, p, hp.kurs, auto), u: !perlu && h > 0 && !(!auto && p && p.mata_uang === 'USD') && root.HF.hargaTerkini ? root.HF.hargaTerkini.dolar(a, h, hp.kurs) : '', diisi: !auto && man ? 'diisi ' + tglPendek(man.waktu) : '', own: !!held[a.aset_id],
+        b: perlu ? 'Perlu diisi' : hargaTeks(a, p, hp.kurs, auto), h: h, u: perlu || !(h > 0) || a.sumber_harga === 'tetap' ? '' : (!auto && p && p.mata_uang === 'USD' ? F().usd(p.harga, 2) : (root.HF.hargaTerkini ? root.HF.hargaTerkini.dolar(a, h, hp.kurs) : '')),
+        lama: perlu && p && p.harga > 0 && p.mata_uang === 'USD' ? F().usd(p.harga, 2) : '', diisi: !auto && man ? 'diisi ' + tglPendek(man.waktu) : '', own: !!held[a.aset_id],
         sold: !held[a.aset_id] && last[a.aset_id] ? 'terjual habis ' + blnTahun(last[a.aset_id]) : '', perlu: perlu, n: jml[a.aset_id] || 0, simbol: a.simbol,
-        saldo: held[a.aset_id] ? (qty[a.aset_id] ? F().number(Math.round(qty[a.aset_id] * 1e8) / 1e8) + ' ' + a.satuan + ' · ' + Object.keys(mem[a.aset_id] || {}).length + ' anggota' : 'masih ada') : '',
+        saldo: held[a.aset_id] ? (qty[a.aset_id] ? F().number(Math.round(qty[a.aset_id] * 1e8) / 1e8) + ' ' + (a.satuan === 'koin' || a.satuan === 'nominal' ? a.simbol : a.satuan) + ' · ' + Object.keys(mem[a.aset_id] || {}).length + ' anggota' : 'masih ada') : '',
         upd: p && p.waktu && p.status !== 'manual' ? String(p.waktu).slice(11, 16).replace(':', '.') : '',
         hargaIsi: man ? (man.mata_uang === 'USD' ? F().number(man.harga, 2) : F().number(man.harga)) : (mataManual(a) === 'IDR' && h > 0 ? F().number(Math.round(h)) : ''),
         hidNote: 'Terjual habis ' + blnTahun(last[a.aset_id]) + ' · ' + (jml[a.aset_id] || 0) + ' transaksi' + (auto ? '' : ' · harga manual'),
-        nilai: held[a.aset_id] && h > 0 && qty[a.aset_id] ? qty[a.aset_id] * h : 0,
         mata: a.mata_uang_harga || 'IDR', mataMan: mataManual(a), punyaHarga: !!(p && p.harga > 0), kunci: isKunci(a), kelasAset: a.kelas,
         jenisBisa: a.sumber_harga === 'coingecko', gramTeks: a.gram_per_unit > 0 ? String(+a.gram_per_unit).replace('.', ',') : '' };
     }
@@ -99,29 +100,7 @@
     var kat = root.HF.catalog.katalog().filter(function (c) { return !ada[c.aset_id]; }).map(function (c) {
       var i = root.HF.asetInfo.dariAset(c, c.simbol); return { n: c.simbol, nm: c.nama, f: i.f, c: c.kelas, id: c.aset_id, key: root.HF.populer.kunci(c), auto: true, per: perLabel(c) };
     });
-    var tot = {}; aktif.forEach(function (r) { tot[r.kelas] = (tot[r.kelas] || 0) + (r.nilai || 0); });
-    var order = KELAS.concat(aktif.map(function (r) { return r.kelas; })).filter(function (k, i, a) { return a.indexOf(k) === i && aktif.some(function (r) { return r.kelas === k; }); })
-      .sort(function (x, y) { return (tot[y] || 0) - (tot[x] || 0); }); // urutan jenis: dari nilai terbesar (aturan proyek); seri mengikuti urutan KELAS
-    return { real: true, A: aktif, HID: tersembunyi, KAT: kat, order: order, aset: state.aset || [] };
-  }
-
-  function sub(r) {
-    return r.per + ' · ' + (r.auto ? 'otomatis' : (r.diisi || 'manual')) + (r.own ? '' : (r.sold ? ' · ' + r.sold : ' · belum dimiliki'));
-  }
-
-  /** Model daftar: kelompok per jenis (urutan nilai tidak ada di sini: mengikuti urutan KELAS), baris, pemberitahuan, dan kelompok "Lainnya". */
-  function list(d) {
-    var rows = d.A, need = rows.filter(function (r) { return r.perlu; });
-    var order = KELAS.filter(function (k) { return rows.some(function (r) { return r.kelas === k; }); });
-    var seen = {}; order.forEach(function (k) { seen[k] = 1; });
-    d.A.forEach(function (r) { if (!seen[r.kelas]) { seen[r.kelas] = 1; order.push(r.kelas); } });
-    if (d.order) order = d.order;
-    var groups = order.map(function (k) {
-      return { t: k, rows: rows.map(function (r, i) { return { r: r, i: i }; }).filter(function (o) { return o.r.kelas === k; }).map(function (o) {
-        return { a: o.r.a, sub: sub(o.r), b: o.r.b, u: o.r.u || '', bad: o.r.b === 'Perlu diisi', i: o.i }; }) };
-    });
-    groups.push({ t: 'Lainnya', rows: [{ a: 'Aset tersembunyi', sub: 'Tidak muncul di daftar dan pilihan Catat', b: String(d.HID.length), bad: false, i: -1, hid: true }] });
-    return { title: 'Kelola aset', intro: 'Aset keluarga dan sumber harganya: otomatis dari pasar, atau diisi sendiri.', need: need.length, needName: need.length ? need[0].a : '', groups: groups };
+    return { real: true, A: aktif, HID: tersembunyi, KAT: kat, kurs: hp.kurs, aset: state.aset || [] };
   }
 
   /** Nama aset di daftar yang cocok dengan pencarian, untuk catatan "X dan Y sudah ada di daftar." */
@@ -176,7 +155,16 @@
     return a.bentuk === 'Fisik' ? { nama: n.replace(/\s+fisik$/i, '') } : { simbol: n };
   }
 
-  /** Isi lembar (board 14·2a sampai 2p). ui = { sheet, sel, opt, nama, harga, pk, q, hid, added }. null bila tak ada lembar atau lembar form manual. */
+  /** Sumber harga tanpa kata depan: "Crypto · harga CoinGecko" menjadi "CoinGecko". */
+  function sumberPendek(f) { return String(f || '').split(' · ').pop().replace(/^(harga|kurs) /, ''); }
+  function logam(k) { return k === 'Emas' || k === 'Perak'; }
+  /** Catatan di bawah Jenis aset: hanya bila pilihannya mengubah hitungan zakat (menjadi atau berhenti menjadi emas/perak). */
+  function catatanJenis(baru, lama) {
+    if (baru === lama || (!logam(baru) && !logam(lama))) return '';
+    return 'Sebagai ' + baru.toLowerCase() + (logam(baru) ? ', aset ini ikut' : ', aset ini tidak lagi') + ' dihitung zakat mulai hitungan berikutnya. Zakat yang sudah dibayar tidak berubah.';
+  }
+
+  /** Isi lembar (board Harga aset E, F, G, K, L dan 14·2e sampai 2y). ui = { sheet, sel, opt, nama, harga, pk, q, hid, added }. null bila tak ada lembar atau lembar form manual. */
   function sheet(d, ui) {
     var id = ui.sheet, r = d.A[ui.sel || 0] || {};
     if (!id || id === 'manual') return null;
@@ -204,17 +192,19 @@
     var hint = r.canAuto ? 'Dipakai sampai Anda menyalakan harga otomatis lagi. Harga pasar tidak dipakai selama mode manual.' : (r.perluNote || 'Aset ini tidak punya harga otomatis.' + (r.diisi ? ' Terakhir ' + r.diisi + '.' : ''));
     if (r.canAuto && r.perluNote) hint = r.perluNote;
     var price = manual ? { l: 'Harga manual per ' + u + (usd ? ' (US$)' : ' (Rp)'), v: ui.harga === undefined || ui.harga === null ? (r.hargaIsi || '') : ui.harga, input: true, hint: hint }
-      : { l: 'Harga otomatis sekarang', v: (r.b || '-') + ' per ' + u, input: false, hint: 'Pasar · diperbarui ' + (r.upd || '-') + '. Hanya info, tidak bisa diubah.' };
+      : (r.tetap ? { l: 'Harga otomatis sekarang', v: 'Rp 1', input: false, hint: '' }
+        : { l: 'Harga otomatis sekarang', v: !r.auto ? 'Diambil setelah disimpan' : (r.b ? r.b + ' per ' + u : 'Belum ada harga'), input: false, // manual yang baru dipindah ke Otomatis: harga pasarnya belum diketahui
+          hint: 'Harga perkiraan dari ' + sumberPendek(r.info && (r.info.fA || r.info.f)) + (r.auto && r.upd ? ', diperbarui ' + r.upd : '') + '. Harga saat dijual bisa sedikit berbeda.' });
     var gfi = manual && r.perlu;
     var fields = [{ l: 'Nama', v: nama, input: true, key: 'nama' }, { l: 'Jenis', v: r.kelas }, { l: 'Satuan', v: unit, hint: 'Jenis dan satuan tidak bisa diubah setelah aset dipakai.' }];
     if (r.jenisBisa) { // token crypto: jenis bisa diubah (Crypto, Emas, Perak); berlaku untuk hitungan zakat berikutnya
       var kl = ui.kelas || r.kelasAset || r.kelas;
-      fields = [fields[0], { l: 'Jenis aset', v: kl, seg: ['Crypto', 'Emas', 'Perak'], key: 'kelas', hint: 'Zakat yang sudah dibayar tidak berubah. Jenis baru dipakai mulai hitungan zakat berikutnya.' }];
+      fields = [fields[0], { l: 'Jenis aset', v: kl, seg: ['Crypto', 'Emas', 'Perak'], key: 'kelas', hint: catatanJenis(kl, r.kelasAset || r.kelas) }];
       if (kl !== 'Crypto') fields.push({ l: 'Berat per 1 token (gram)', v: ui.gram === undefined || ui.gram === null ? (r.gramTeks || '') : ui.gram, input: true, key: 'gram', hint: 'Isi berat emas atau perak dalam 1 token, mis. 1 PAXG = 31,1035 gram. Dipakai untuk hitung zakat.' });
       fields.push({ l: 'Satuan', v: unit, hint: 'Satuan tidak bisa diubah setelah aset dipakai.' });
     }
-    var inf = r.info, desc = inf ? (inf.nm ? inf.nm + '\n' : '') + (manual ? inf.fM : inf.f) : ''; // nama lengkap, lalu jenis dan sumber harga yang sedang dipilih (board 04.aa)
-    return { title: 'Ubah ' + r.a, desc: desc, fields: fields,
+    var inf = r.info, desc = inf ? (inf.nm ? inf.nm + '\n' : '') + (manual ? inf.fM : (inf.fA || inf.f)) : ''; // nama lengkap, lalu jenis dan sumber harga yang sedang dipilih (board 04.aa)
+    return { title: 'Ubah ' + r.a, desc: desc, fields: fields, awal: r.own ? '' : (r.sold ? r.sold.charAt(0).toUpperCase() + r.sold.slice(1) + '.' : 'Belum dimiliki, jadi belum tampil di Aset.'),
       fields2: [price], optLabel: 'Sumber harga', opts: opts, optDef: opt,
       primary: { l: gfi ? 'Simpan harga' : 'Simpan', act: 'simpan-ubah' }, secondary: { l: 'Hapus aset', danger: true, act: 'hapus-buka' } };
   }
@@ -224,12 +214,14 @@
    * layar memuat ulang dari Sheet sehingga hasil akhir selalu dari server. aksi: ubah | sembunyikan | tampilkan | hapus | katalog | manual.
    */
   function patch(d, aksi, p, hariIni) {
-    var n = { A: d.A.map(function (r) { return Object.assign({}, r); }), HID: d.HID.map(function (r) { return Object.assign({}, r); }), KAT: d.KAT.slice(), order: d.order, aset: d.aset };
+    var n = Object.assign({}, d, { A: d.A.map(function (r) { return Object.assign({}, r); }), HID: d.HID.map(function (r) { return Object.assign({}, r); }), KAT: d.KAT.slice() });
     if (aksi === 'ubah') {
       var r = n.A[p.i], usd = r.mataMan === 'USD';
       r.a = String(p.nama || r.a).trim() || r.a; r.auto = !!p.otomatis; r.kunci = !p.otomatis;
-      if (r.jenisBisa && p.kelas) { r.kelas = p.kelas; r.kelasAset = p.kelas; if (p.gram) r.gramTeks = String(p.gram); if (n.order && n.order.indexOf(p.kelas) < 0) n.order = n.order.concat([p.kelas]); }
-      if (!p.otomatis && num(p.harga) > 0) { r.b = usd ? 'US$ ' + F().number(num(p.harga), 2) : F().rupiah(Math.round(num(p.harga))); r.diisi = 'diisi ' + tglPendek(hariIni); r.perlu = false; r.punyaHarga = true; r.hargaIsi = p.harga; }
+      if (r.jenisBisa && p.kelas) { r.kelas = p.kelas; r.kelasAset = p.kelas; if (p.gram) r.gramTeks = String(p.gram); }
+      if (r.info && r.info.f) r.info = Object.assign({}, r.info, { f: r.auto ? (r.info.fA || r.info.f) : r.info.fM });
+      if (!p.otomatis && num(p.harga) > 0) { r.b = usd ? 'US$ ' + F().number(num(p.harga), 2) : F().rupiah(Math.round(num(p.harga))); r.diisi = 'diisi ' + tglPendek(hariIni); r.perlu = false; r.punyaHarga = true; r.hargaIsi = p.harga; r.h = usd ? (d.kurs > 0 ? num(p.harga) * d.kurs : null) : num(p.harga);
+        r.u = usd ? F().usd(num(p.harga), 2) : (r.a !== 'USD' && root.HF.hargaTerkini ? root.HF.hargaTerkini.dolar({}, r.h, d.kurs) : ''); }
       if (r.perlu && !r.auto && !(num(p.harga) > 0)) r.perlu = true;
     } else if (aksi === 'sembunyikan') {
       var h = n.A.splice(p.i, 1)[0]; h.hidNote = 'Terjual habis ' + (h.sold ? h.sold.replace('terjual habis ', '') : '') + ' · ' + h.n + ' transaksi' + (h.auto ? '' : ' · harga manual'); n.HID.push(h);
@@ -239,14 +231,14 @@
       n.A.splice(p.i, 1);
     } else if (aksi === 'katalog') {
       var k = n.KAT.filter(function (x) { return x.id === p.id; })[0];
-      if (k) { n.KAT = n.KAT.filter(function (x) { return x.id !== p.id; }); n.A.push({ id: k.id, a: k.n, kelas: k.c, per: k.per || 'per unit', auto: true, canAuto: true, b: '', diisi: '', own: false, sold: '', perlu: false, n: 0, unit: (k.per || 'per unit').replace('per ', ''), mataMan: 'IDR', punyaHarga: false, hargaIsi: '' }); }
+      if (k) { n.KAT = n.KAT.filter(function (x) { return x.id !== p.id; }); n.A.push({ id: k.id, a: k.n, info: { nm: k.nm, f: k.f, fM: k.f }, kelas: k.c, per: k.per || 'per unit', auto: true, canAuto: true, b: '', h: null, u: '', diisi: '', own: false, sold: '', perlu: false, n: 0, unit: (k.per || 'per unit').replace('per ', ''), mataMan: 'IDR', punyaHarga: false, hargaIsi: '' }); }
     } else if (aksi === 'manual') {
-      n.A.push({ id: 'baru-' + n.A.length, a: p.nama, kelas: p.kelas, per: 'per ' + p.satuan, auto: false, canAuto: false, b: F().rupiah(Math.round(num(p.harga))), diisi: 'diisi ' + tglPendek(hariIni), own: false, sold: '', perlu: false, n: 0, unit: p.satuan, mataMan: 'IDR', punyaHarga: num(p.harga) > 0, hargaIsi: p.harga });
+      n.A.push({ id: 'baru-' + n.A.length, a: p.nama, info: { nm: '', f: p.kelas + ' · harga manual', fM: p.kelas + ' · harga manual' }, kelas: p.kelas, per: 'per ' + p.satuan, auto: false, canAuto: false, b: F().rupiah(Math.round(num(p.harga))), h: num(p.harga), u: root.HF.hargaTerkini ? root.HF.hargaTerkini.dolar({}, num(p.harga), d.kurs) : '', diisi: 'diisi ' + tglPendek(hariIni), own: false, sold: '', perlu: false, n: 0, unit: p.satuan, mataMan: 'IDR', punyaHarga: num(p.harga) > 0, hargaIsi: p.harga });
     }
     return n;
   }
 
-  var api = { picker: picker, patch: patch, sheet: sheet, KELAS: KELAS, stats: stats, mataManual: mataManual, cekStatus: cekStatus, fromState: fromState, list: list, sub: sub, hapusKeputusan: hapusKeputusan, cekUbah: cekUbah, katalog: katalog,
+  var api = { picker: picker, patch: patch, sheet: sheet, KELAS: KELAS, stats: stats, mataManual: mataManual, cekStatus: cekStatus, fromState: fromState, sumberPendek: sumberPendek, catatanJenis: catatanJenis, hapusKeputusan: hapusKeputusan, cekUbah: cekUbah, katalog: katalog,
     namaPatch: namaPatch, tglPendek: tglPendek, blnTahun: blnTahun, num: num, lab: lab, canAuto: canAuto, perLabel: perLabel };
   root.HF = root.HF || {};
   root.HF.kelola = api;
