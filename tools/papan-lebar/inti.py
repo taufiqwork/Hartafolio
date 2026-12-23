@@ -7,9 +7,12 @@ Jalankan: python3 tools/papan-lebar/buat.py [nama board ...]
 import json
 import os
 import re
+import sys
 
 AKAR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC = os.path.join(AKAR, 'reference/mockups/src/')
+sys.path.insert(0, os.path.join(AKAR, 'tools'))
+import gerak_papan   # noqa: E402  gerak bersama yang ditanam di tiap board
 UKURAN = {'d': (1440, 900, 'wd'), 't': (1024, 768, 'wt')}
 
 
@@ -27,7 +30,7 @@ class Hp:
         self.css = '\n'.join(re.findall(r'<style>(.*?)</style>', h, re.S))
         self.t = s[s.index('</helmet>') + 9:s.index('</x-dc>')].strip()
         i = s.index('<script type="text/x-dc"')
-        self.js = re.sub(r'data-props="([^"]*)"', lambda m: "data-props='%s'" % m.group(1).replace('&quot;', '"'), s[i:s.rindex('</script>') + 9], count=1)
+        self.js = re.sub(r'data-props="([^"]*)"', lambda m: "data-props='%s'" % m.group(1).replace('&quot;', '"'), gerak_papan.tanpa(s[i:s.rindex('</script>') + 9]), count=1)
 
     def ambil(self, pola, ke=0):
         return elemen(self.t, pola, ke)[2]
@@ -115,6 +118,7 @@ MENU = [('beranda', 'Beranda', 'Beranda'), ('aset', 'Aset', 'Aset'), ('riwayat',
 
 
 def sisi(aktif, kosong=False):
+    """kosong: True = tanpa angka peringatan; 'zakat' = hanya angka di Zakat mal yang hilang."""
     r = []
     for k, l, f in MENU:
         if k is None:
@@ -123,7 +127,7 @@ def sisi(aktif, kosong=False):
         n = ''
         if not kosong and k == 'zakat':
             n = '<span class="hf-attn-count wd-n" aria-label="1 hal perlu perhatian">1</span>'
-        if not kosong and k == 'harga':
+        if kosong is not True and k == 'harga':
             n = '<span class="hf-badge hf-badge-loss wd-n" aria-label="1 aset belum punya harga">1</span>'
         r.append('<a class="wd-nav-a" href="WD-%s.dc.html"%s>%s<span>%s</span>%s</a>' % (f, ' aria-current="page"' if k == aktif else '', svg(IKON[k]), l, n))
     return ('<aside class="wd-side" aria-label="Menu utama"><a class="wd-logo" href="WD-Beranda.dc.html">%s<span>Harta<b>folio</b></span></a>'
@@ -149,6 +153,11 @@ def kepala(judul, aksi='', balik=None, bawah='', sub=''):
     b = ('<a class="wx-back" href="@@-%s.dc.html">%s%s</a>' % (balik[1], svg(IKON['kiri'], 16), balik[0])) if balik else ''
     return ('<div class="wx-stick">%s<header class="wx-head"><h1 class="title wx-h1">%s</h1>%s</header>%s%s</div>'
             % (b, judul, '<div class="wx-head-act">%s</div>' % aksi if aksi else '', '<p class="wx-sub">%s</p>' % sub if sub else '', bawah))
+
+
+def bagian(kartu, judul, kelas=''):
+    """Kartu dengan judul kecil di atasnya, sama dengan kelompok di Alat. Dipakai kartu samping supaya tepi atasnya sejajar dengan kartu di kiri."""
+    return '<div class="wx-samp %s"><span class="label wx-muted">%s</span>%s</div>' % (kelas, judul, kartu)
 
 
 def tombol_tutup(aksi, label='Tutup'):
@@ -238,7 +247,25 @@ def panel(e, awalan='pn', tambah=''):
     return d
 
 
+# ---------- lingkaran inisial anggota ----------
+# AV('Azlan') -> { t: inisial, c: warna }; warnanya sama dengan urutan anggota di rincian aset. Dipasang di awal skrip board.
+AV_JS = "const AV = m => ({ t: /[ .]/.test(m) ? m.split(/[ .]+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() : m.slice(0, 2), c: 'var(--chart-' + ((['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'].indexOf(m) + 5) % 5 + 1) + ')' });\n"
+
+
+def avatar(daftar):
+    return '<span class="wx-av" aria-hidden="true"><sc-for list="{{ %s }}" as="m"><span style="--mc: {{ m.c }};">{{ m.t }}</span></sc-for></span>' % daftar
+
+
 # ---------- menulis board ----------
+JENDELA = re.sub(r'/\*.*?\*/\s*', '', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jendela.js')).read(), flags=re.S).strip()
+
+
+def tanam(js):
+    js = gerak_papan.tanam(js)
+    i = js.index(gerak_papan.TUTUP)
+    return js[:i] + '\n' + JENDELA + js[i:]
+
+
 TAUT = {}      # nama board HP -> nama layar lebar (tanpa awalan), diisi taut.py
 HASIL = {}     # nama berkas -> catatan (judul, w, h, bagian)
 
@@ -257,7 +284,7 @@ def taut(t, awal):
 
 
 # 'Ketuk' hanya untuk layar sentuh; di layar lebar 'Pilih'. Petunjuk 'Pasang di layar HP' tetap.
-KATA = [('Ketuk baris untuk menyorot', 'Pilih baris untuk menyorot'), ("includes('Ketuk')", "includes('Pilih')"), ('Masih gagal? Ketuk aset', 'Masih gagal? Pilih aset'),
+KATA = [('Ketuk Buka editor skrip', 'Pilih Buka editor skrip'), ('Ketuk baris untuk menyorot', 'Pilih baris untuk menyorot'), ("includes('Ketuk')", "includes('Pilih')"), ('Masih gagal? Ketuk aset', 'Masih gagal? Pilih aset'),
         ('Ketuk untuk mengisi', 'Pilih untuk mengisi'), ('lalu ketuk Coba lagi', 'lalu pilih Coba lagi'), ('lalu ketuk lingkaran', 'lalu tekan lingkaran')]
 
 
@@ -290,7 +317,7 @@ def tulis(berkas, uk, judul, css, badan, melayang, js, mulai='default', aktif='b
          '<link rel="stylesheet" href="ds/hartafolio/tokens.css">\n<link rel="stylesheet" href="ds/hartafolio/components/bundle.css">\n</head>\n<body>\n<x-dc>\n<helmet>\n'
          '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">\n'
          '<style>\n%s\n%s\n%s\n</style>\n</helmet>\n%s\n</x-dc>\n%s\n</body>\n</html>\n'
-         % (('PC · ' if uk == 'd' else 'Tablet · ') + judul, css.strip(), css_lebar(), css_tambah.strip(), akar, js))
+         % (('PC · ' if uk == 'd' else 'Tablet · ') + judul, css.strip(), css_lebar(), css_tambah.strip(), akar, tanam(js)))
     for a, b in KATA:
         s = s.replace(a, b)
     s = taut(s, awal)

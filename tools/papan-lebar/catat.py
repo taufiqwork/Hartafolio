@@ -16,7 +16,7 @@ def latar(nama, uk):
         t = re.sub(r'<nav ', '<nav inert ', t, count=1)
     css = s[s.index('<style>') + 7:s.index('/* ===== KOMPONEN BOARD LEBAR')]
     js = s[s.index('data-dc-script'):]
-    js = js[js.index('>') + 1:js.index('</script>')]
+    js = gerak_papan.tanpa(js[js.index('>') + 1:js.index('</script>')])
     js = 'const LATAR = (function () {\n' + ganti(js, 'class Component extends DCLogic {', 'return class {\n  constructor(p) { this.props = p; this.state = {}; }\n  setState() {}') + '\n})();\n'
     return t.strip(), css, js
 
@@ -25,7 +25,7 @@ def tengah(t, a, b, n=1):
     return ganti(t, a, b, n)
 
 
-def dialog_catat(H):
+def dialog_catat(H, uk):
     t = H.t
     isi = dalam(elemen(t, r'<main ')[2])
     kaki = dalam(elemen(t, r'<footer ')[2])
@@ -41,13 +41,25 @@ def dialog_catat(H):
     m = re.search(r'aria-label="\{\{ toTitle \}\}"', isi)
     y = isi.index('</section>', m.end()) + len('</section>')
     isi = isi[:x] + '<div class="wx-pindah">' + isi[x:y] + '</div>' + isi[y:]
-    return ('<a class="hf-scrim" href="{{ closeHref }}" aria-label="Tutup"></a>\n<section class="wx-dlg wx-catat hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ title }}" style="--dlg: 720px;"><a class="wx-x" href="{{ closeHref }}" aria-label="Tutup">%s</a>'
-            '<div class="wx-catat-h"><h2 class="heading">{{ title }}</h2></div><div class="wx-db wx-form2">%s</div><div class="wx-df wx-df-catat">%s</div></section>') % (svg(IKON['x']), isi, kaki)
+    # Dua kolom: siapa dan apa di kiri, angka di kanan, bukti dan catatan di bawah kolom kiri. Hampir semua isian terlihat tanpa digulir.
+    p, q, r = (isi.index('<sc-if value="{{ %s }}"' % k) for k in ('notMove', 'showTgl', 'notPiu'))
+    if uk == 't':   # tablet lebih pendek: Tanggal pindah ke kolom kiri supaya semua angka tetap terlihat
+        e = elemen(isi, r'<sc-if value="\{\{ showTgl \}\}"')[2]
+        isi = isi.replace(e, '')
+        kiri = '<sc-if value="{{ bukanPindah }}">%s</sc-if>' % e
+        isi = isi[:q] + kiri + '<sc-if value="{{ isMove }}">%s</sc-if>' % e + isi[q:]
+        q, r = q + len(kiri), isi.index('<sc-if value="{{ notPiu }}"')
+    isi = isi[:p] + '<div class="wx-ck">' + isi[p:q] + '</div><div class="wx-cn wx-form2">' + isi[q:r] + '</div><div class="wx-cb">' + isi[r:] + '</div>'
+    isi = tengah(isi, '<div class="hf-toggle" role="group" aria-label="Jenis transaksi"', '<div class="hf-toggle wx-tg-jenis" role="group" aria-label="Jenis transaksi"')
+    isi = tengah(isi, '<div class="hf-toggle" role="group" aria-label="Pindah ke"', '<div class="hf-toggle wx-tg-ke" role="group" aria-label="Pindah ke"')
+    return ('<a class="hf-scrim" href="{{ closeHref }}" aria-label="Tutup"></a>\n<section class="wx-dlg wx-catat hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ title }}" style="--dlg: 960px;"><a class="wx-x" href="{{ closeHref }}" aria-label="Tutup">%s</a>'
+            '<div class="wx-catat-h"><h2 class="heading">{{ title }}</h2></div><div class="wx-db wx-form2 wx-form-k">%s</div><div class="wx-df wx-df-catat">%s</div></section>') % (svg(IKON['x']), isi, kaki)
 
 
 def sheet_catat(H):
     s = H.t[H.t.index('</footer>') + 9:]
     s = s[:s.rindex('</div>')]
+    s = ganti(s, '<span class="caption" style="color: var(--ink-muted);">Geser untuk memilih jam dan menit.</span>', '')   # tertutup kaki dialog; roda jamnya sudah bisa diklik langsung
     a, b, e = elemen(s, r'<section class="hf-sheet" role="dialog" aria-label="Tambah aset"')
     g, k, kk = elemen(e, r'<div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 0 0; flex: none; border-top')
     h = re.search(r'<span[^>]*class="hf-sheet-handle"[^>]*></span>', e).end()
@@ -60,5 +72,5 @@ def buat(uk):
     for berkas, judul, mulai, H in (('Catat', 'a · Catat · Utama', 'beli', HP), ('Catat-Tanggal', 'b · Catat · Pilih tanggal', 'pilih-tanggal', HP), ('Catat-Kurs', 'c · Catat · Kurs diisi sendiri', 'kurs-manual', HP),
                                     ('Catat-Pindah', 'd · Catat · Pindah antar anggota', 'pindah-anggota', HP), ('Catat-Saldo-Awal', 'e · Catat · Saldo awal', 'awal', HP), ('Catat-Cari', 'f · Catat · Cari aset', 'cari-token', CARI)):
         js = ganti(H.js, 'class Component', lt_js + 'class Component')
-        js = ganti(js, "title: awal ? 'Saldo awal'", "lt: new LATAR({ theme: this.props.theme, mulai: 'default' }).renderVals(), kJml: awal ? '' : 'wx-f1',\n      title: awal ? 'Saldo awal'")
-        tulis(berkas, uk, '05.' + judul, H.css + '\n' + lt_css, lt, dialog_catat(H) + '\n' + sheet_catat(H), js, mulai, jadi=True)
+        js = ganti(js, "title: awal ? 'Saldo awal'", "lt: new LATAR({ theme: this.props.theme, mulai: 'default' }).renderVals(), kJml: '', bukanPindah: !isMove,\n      title: awal ? 'Saldo awal'")
+        tulis(berkas, uk, '05.' + judul, H.css + '\n' + lt_css, lt, dialog_catat(H, uk) + '\n' + sheet_catat(H), js, mulai, jadi=True)

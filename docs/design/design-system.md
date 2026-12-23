@@ -284,13 +284,12 @@ Import flow (10 and Setup step 4 are the same: File · Periksa · Simpan):
 - 75 strings were shortened, on average by 45%. Do not reintroduce the longer versions.
 
 ## Motion and gradient (audit 12 Nov 2026, board Alur 7)
-Rules live at the end of `components/bundle.css`. Short, calm, never bouncy; everything is switched off under `prefers-reduced-motion`.
-- Press: buttons, chips, select options and the Catat button scale to .97 (120 ms). Colour/state transitions 180 ms.
-- Bottom sheets (`[role="dialog"]`) rise 24 px + fade, 320 ms, `cubic-bezier(.2,.8,.2,1)`. Toasts rise 12 px, 300 ms. Select menus 160 ms.
-- Progress tracks (`.hf-track > span`, Zakat) grow from the left, 900 ms.
+**Durations and easing are superseded by "Gerak" (24 Dec 2026) below: every duration comes from a `--gerak-*` token, never a number.** What still holds here: which elements move, and that motion is short, calm, never bouncy, and off under `prefers-reduced-motion`.
+- Press: buttons, chips, select options and the Catat button scale to .97.
+- Progress tracks (`.hf-track > span`, Zakat) grow from the left.
 - Waiting lines (`.hf-progress > span`, role=progressbar: Membaca file, Membuat file, Menyimpan) loop while waiting: the filled part slides out to the right and comes back from the left, 1,6 s, `cubic-bezier(.4,0,.2,1)`. The first frame is the drawn position, so a still board equals frame 0. Added 1 Dec 2026 (Ticon: "bring the loading line alive").
-- Beranda: the total counts up once (900 ms, `@property --n`), the chart line draws in with a soft area fill, the donut sweeps in, member rows rise in a 60 ms stagger. Tapping a member row highlights its segment (others drop to 22% opacity, the selected one thickens) and the text next to the ring shows name, value and "x% dari total harta"; tap again to clear. The hint "Ketuk baris untuk menyorot" sits next to the ring while nothing is selected.
-- Laporan: bars grow with a 60 ms stagger; each bar is a button. The selected bar is full strength, the others 55%; the card head shows that month's value and change.
+- Beranda: the total counts up once (`@property --n`), the chart line draws in with a soft area fill, each donut segment grows from its own start, member rows rise one after another. Tapping a member row highlights its segment (others drop to 22% opacity, the selected one thickens) and the text next to the ring shows name, value and "x% dari total harta"; tap again to clear. The hint "Ketuk baris untuk menyorot" sits next to the ring while nothing is selected.
+- Laporan: bars grow one after another; each bar is a button. The selected bar is full strength, the others 55%; the card head shows that month's value and change.
 - Harga mini rows: a 24-hour sparkline per asset and a short flash when a price changes. Only one looping animation per screen (the live dot).
 - Search results (Kelola aset › Tambah aset, Catat › Tambah aset): crypto tokens that copy a stock or ETF price (Ondo, xStock, Robinhood, Dinari, Backed) keep the "Crypto" badge on the right, move below the ordinary crypto results, and get their own line under the description: a soft gold pill `.hf-badge.hf-badge-gold.hf-badge-warn` with a 12 px warning icon, text "Bukan saham/ETF asli" (decided by Ticon 10 Dec 2026). Board 14-Aset-2w.
 - Search with a chip other than Semua: when the query also matches assets in other chips, a grey box `.hf-cari-lain` sits below the results: "“slv” juga ditemukan di" + one chip per other group with its count ("Perak · 1"); tapping switches chip. When the chosen chip has no match it reads "Tidak ada di Saham. “kinesis” ditemukan di". Hidden while still searching. Boards 14-Aset-2w, 14-Aset-2x.
@@ -363,9 +362,9 @@ Chip "add" (`.hf-chip.hf-chip-add`): the normal 32 px chip with a dashed line-st
 
 
 ## Desktop and tablet (12 Nov 2026, redrawn 23 Dec 2026; canvas pages "Desktop 1440" and "Tablet 1024")
-Status 23 Dec 2026: all boards drawn, waiting for Ticon's comments. No app code yet (the app is still locked to the phone layout).
+Status 24 Dec 2026: 21 comments on the Desktop page done on both sizes, waiting for Ticon's approval. No app code yet (the app is still locked to the phone layout).
 
-Same tokens, type scale, components and copy as the phone; only the shell, the columns and the placement of overlays change. 138 boards: 69 `WD-*` (D00 to D20) and 69 `WT-*` (T00 to T20), one row per section. **Rule for new boards:** draw a wide board only when the screen or its layout differs; any other state uses the phone board's content inside a centred dialog. The boards are generated from the phone boards by `tools/papan-lebar/` (same text, data and behaviour), CSS in `docs/design/lebar.css`, section "KOMPONEN BOARD LEBAR". Change a phone board first, then run the generator; do not edit a `WD-*`/`WT-*` file by hand.
+Same tokens, type scale, components and copy as the phone; only the shell, the columns and the placement of overlays change. 148 boards: 74 `WD-*` (D00 to D20) and 74 `WT-*` (T00 to T20), one row per section. **Rule for new boards:** draw a wide board only when the screen or its layout differs; any other state uses the phone board's content inside a centred dialog. The boards are generated from the phone boards by `tools/papan-lebar/` (same text, data and behaviour), CSS in `docs/design/lebar.css`, section "KOMPONEN BOARD LEBAR". Change a phone board first, then run the generator; do not edit a `WD-*`/`WT-*` file by hand.
 
 Breakpoints (Ticon, 23 Dec 2026)
 - Phone < 744: bottom nav with the Catat button.
@@ -375,25 +374,30 @@ Breakpoints (Ticon, 23 Dec 2026)
 Grid: 12 columns, gap 24 (PC) / 16 (tablet). Page header: title left, actions right, line below.
 
 Screens that differ from the phone
-- Beranda: the green total card with the sliding dot, full width (no period picker); ring and Harga terkini side by side; Transaksi terakhir and Zakat mal below (wide only). Tablet: ring full width. The bell opens a 420 px popover without a dark scrim.
-- Aset: summary bar with the total on top, then a table (aset · lokasi, pemilik, jumlah, harga sekarang, nilai) grouped by kind, largest value first. A row opens a 440 px drawer on the right without a scrim, so the list stays readable.
-- Harga aset: list (6 columns) and the "Ubah" form beside it (6 columns). The form has the phone sheet's content. The selected row is tinted `brand-soft`.
-- Riwayat: table with date rows, filters in the header; a row opens the same drawer with Hapus | Ubah. No Export button here (Export lives in Laporan and Import / Export).
-- Laporan: monthly table and the asset-kind bars side by side.
-- Zakat mal: the metal cards, Pengingat zakat and Harga acuan in one view, Riwayat haul as a table on the same page.
-- Piutang: list left, the chosen loan right.
-- Anggota dan lokasi: one page, two columns, one menu entry.
-- Import / Export: file area (drag and drop) with the template columns beside it; the check step puts Dilewati and Dikenali in the right column.
+- Beranda: the green total card with the sliding dot, full width (no period picker), its height fixed so it never stretches; ring and Harga terkini side by side; Transaksi terakhir and Zakat mal below (wide only). Tablet: ring full width. Zakat mal card: one ring per metal with how much of the nishob is reached, and the next step under it; when nobody holds gold or silver it says so and offers "Catat saldo awal" (board D02.g). The bell opens a 420 px popover without a dark scrim.
+- Aset: total with a bar of the kinds on top, then a table (aset and lokasi, pemilik as avatars, jumlah, harga sekarang with its 24-hour change, share within its kind as a bar, nilai) grouped by kind, largest value first. Rows are white with hairlines, never tinted. A row opens the 440 px drawer; its button stays in view at the bottom.
+- Detail follows the filter: when the table is filtered to one person, the drawer opens on that person's share, with a segmented control on top ("Milik Azlan" | "Semua anggota") and the share of the whole beside the dollar value (board D03.e). Same for a location. A number in the drawer must match the number in the row that opened it.
+- Harga aset: full-width table; "Ubah", "Isi harga" and "Tambah aset" open in the right drawer with the phone sheet's content. No permanent second card.
+- Riwayat: grouped per month with the month's total, a date block (day number and weekday) for each day, avatars for people, additions in green with "+"; filters in the header; a row opens the drawer with Hapus | Ubah. No Export button here (Export lives in Laporan and Import / Export).
+- Riwayat detail reads like a receipt (`.wx-struk`): the amount on top, a dashed line, then the lines in order, the total last.
+- Laporan: Bulanan | Triwulan. One diagram with the change per period as bars above and below a zero line, value labels on the bars, the running period tinted; the asset kinds beside it. Bulanan shows 6 months, Triwulan the 4 quarters of the year (board D08.b; the phone shows 2 because of its width).
+- Laporan › Rincian satu bulan: total and change on top, small month bars to switch month, Per anggota with avatars, the ring per kind.
+- Zakat mal: the metal cards, Pengingat zakat and Harga acuan in one view, Riwayat haul as a table on the same page, and the nishob values as one card with an Ubah dialog. Nishob has no page of its own on wide screens; on the phone it stays a small separate screen, because Zakat mal is already long there.
+- Piutang: the same table as Aset and Riwayat (peminjam with avatar, aset dipinjamkan, "Sudah kembali" bar, jatuh tempo, status, nilai sisa); the chosen loan opens in the drawer with its schedule as a timeline (board D16.b).
+- Anggota dan lokasi: one page, two columns, one menu entry, member avatars as in the tables.
+- Import / Export: file area (drag and drop) with the template columns beside it; the check step puts Dilewati and Dikenali in the right column. Export: Ringkasan | Data lengkap on its own row with one line of explanation, then what the file contains (left) and the format (right).
 - Setup: PC has a 480 px brand panel on the left; tablet shows the form alone, centred.
-- Nishob, Alat, Google Sheet, Pembaruan aplikasi: two columns of cards.
+- Alat, Google Sheet, Pembaruan aplikasi: two columns of cards. A side card has its label above the card, like the cards on the left, so both tops line up.
+- Avatars (`.wx-av`): the first two letters of a name in the person's Beranda colour; used wherever a person is named in a table.
 - Captions that say "Ketuk…" on the phone read "Pilih…" on wide screens.
 
 Overlays
-- Bottom sheets become a centred dialog: `.hf-sheet.wx-dlg`, radius 20, max height 86%, no handle, round close button 40 px at 16/16 (it does not scroll away), body padding 24, footer with a top border, primary action right. Widths: 520 (default), 560 (Zakat, Nishob, form with long notes), 720 (Catat). A sheet opened from a dialog is a second dialog on top.
-- Catat is a 720 px dialog over the screen it was opened from, with two-column fields.
+- Scrim: token `--scrim`, a dark layer in both themes (light `rgba(20,32,27,.42)`, dark `rgba(0,0,0,.64)`). Before 24 Dec 2026 the dark theme mixed the ink colour, which is light there, so the page behind a dialog turned pale grey. Same token on the phone.
+- Bottom sheets become a centred dialog: `.hf-sheet.wx-dlg`, radius 20, max height 86%, no handle, round close button 40 px at 16/16 (it does not scroll away), body padding 24, footer with a top border, primary action right. Widths: 520 (default), 560 (Zakat, Nishob, form with long notes), 960 in two columns (Catat, so the whole form fits a 900 px window). A dialog whose content is still taller shows its scrollbar and a shadow above the footer while there is more below. A sheet opened from a dialog is a second dialog on top.
+- Catat is a 960 px dialog over the screen it was opened from, two columns: who and what on the left (the photo below it), the numbers on the right.
 - Drawer `.wx-laci`: 440 px, full height, no scrim, for reading one row of a table.
 - Menus stay anchored under their field, as on the phone.
-- Toast: bottom left of the content (288 px / 112 px from the left), 440 px wide, 24 px from the bottom.
+- Toast: bottom centre of the content column (not of the window), 440 px wide, 24 px from the bottom, no dimming. It confirms what was just done and must not block the next action; the bell is for things that wait, so a toast never sits next to it.
 
 ## Setup updates (Ticon, 13 Nov 2026)
 - Splash (`00-Splash`): one screen before step 1. Plain `--surface` background (no gradient), 96 px mark, "Hartafolio" in `.title`, tagline "Harta keluarga, tercatat rapi.", a 96 px `.hf-track` + caption "Menyiapkan data Anda" at the bottom. Tapping opens step 1.
@@ -493,11 +497,31 @@ Hollow buttons (`.hf-btn-ghost`, including ghost + danger) and text links never 
 - **Garis tepi (Round 9)**: semua kontrol bergaris luar (tombol, chip, tombol ikon, input, select) memakai 1px `--line-strong`. Sebelumnya tombol 1,5px dan chip 1px. Pedoman Material 3: tombol outlined dan chip outlined sama-sama 1dp warna `outline`; kontras 3:1 untuk komponen UI (WCAG 1.4.11) terpenuhi oleh `--line-strong`. Tombol tutup (X) di header Catat juga bergaris 1px, berlatar `--surface-raised`.
 - **Pilihan di dalam sheet**: sheet tidak ditumpuk di atas sheet. Pilihan dari field (Hubungan, Jenis lokasi, Jenis aset) terbuka inline di bawah field (listbox), bukan sheet kedua. Sheet pemilih terpisah hanya dipakai dari layar penuh.
 
-## Gerak (Round 10)
-- Buka/tutup yang mengubah tinggi (daftar pilihan di dalam sheet) beranimasi, tidak berubah instan: `.hf-collapse` (grid 0fr ke 1fr, 280 ms) dan chevron berputar 180 derajat.
-- Elemen yang muncul dan hilang (sheet, scrim, menu, toast) punya animasi masuk dan keluar. Masuk lewat CSS, keluar lewat `motion.js` kecil di prototype.
-- Pindah layar: isi layar (`main.hf-scroll`) memudar masuk 240 ms, header dan menu bawah diam.
-- Semua gerak tenang, tidak memantul, dan mati saat pengguna memilih reduced motion.
+## Gerak (24 Des 2026, menggantikan Round 10; berlaku di HP, tablet, dan PC)
+Tujuannya satu irama: apa pun yang bergerak memakai lama dan kurva dari token yang sama, jadi tidak ada yang terasa lebih cepat atau lebih lambat daripada yang lain. **Jangan menulis angka milidetik di CSS layar; pakai token.**
+
+| Token (`tokens.css`) | Lama | Dipakai untuk |
+|---|---|---|
+| `--gerak-tekan` | 120 ms | tombol, chip, dan baris saat ditekan; menu yang ditutup |
+| `--gerak-cepat` | 200 ms | warna, garis, dan bayangan berubah; menu terbuka; toast pergi |
+| `--gerak-isi` | 240 ms | isi berganti, segmented control bergeser, kartu berubah tinggi, pindah halaman, lembar / dialog / laci ditutup |
+| `--gerak-buka` | 320 ms | lembar, dialog, laci, toast, dan latar gelap terbuka; baris yang muncul |
+| `--gerak-grafik` | 800 ms | grafik digambar pertama kali (garis, batang, donut, cincin) |
+| `--gerak-urut` | 60 ms | jeda antarbaris yang muncul berurutan |
+
+Kurva: `--gerak-kurva` untuk masuk dan berubah, `--gerak-keluar` untuk pergi. Tidak ada yang memantul.
+
+Aturannya
+1. **Datang dan pergi berpasangan.** Yang datang dari bawah pergi ke bawah (lembar), dari kanan pergi ke kanan (laci), membesar lalu mengecil (dialog, menu). Pergi selalu sedikit lebih cepat daripada datang.
+2. **Isi berganti** (saringan, segmented control, ganti anggota): baris baru muncul berurutan 60 ms, dan kartunya melebar atau menyusut ke tinggi baru, tidak melompat. Elemen yang tetap ada tidak dimainkan ulang.
+3. **Segmented control:** kotak putihnya bergeser dari pilihan lama ke pilihan baru.
+4. **Grafik:** digambar sekali saat halaman dibuka (800 ms). Saat angkanya berganti, batang dan bagiannya mengalir ke ukuran baru dalam 240 ms.
+5. **Pindah halaman:** isi, judul, dan bilah tombol bawah bergerak bersama; menu bawah dan menu samping diam. Masuk ke halaman lebih dalam datang 24 px dari kanan, kembali datang 24 px dari kiri, pindah lewat menu naik 6 px.
+6. **Ukuran layar berubah** (HP diputar, jendela PC ditarik): selama masih di susunan yang sama, isi mengikuti langsung tanpa gerak supaya tidak tertinggal dari jendela. Saat melewati 744 px atau 1200 px dan susunannya berganti, menu samping berubah lebar dan isi masuk seperti pindah halaman (naik 6 px), keduanya `--gerak-isi`. Board lebarnya tetap, jadi aturan ini hanya bisa diperiksa di aplikasi.
+7. **Bukan perpindahan:** garis menunggu, putaran Menyimpan, dan titik "harga langsung" boleh berulang terus dengan lamanya sendiri. Paling banyak satu yang berulang per layar.
+8. Semua mati bila perangkat meminta gerak dikurangi.
+
+Letaknya: CSS di blok GERAK `bundle.css` (dan `lebar.css` untuk layar lebar), yang butuh skrip di `src/web/js/gerak.js`. Setelah mengubah salah satunya, jalankan `python3 tools/gerak_papan.py` dan `python3 tools/papan-lebar/buat.py` supaya board ikut sama.
 
 ### Judul layar (Round 11)
 

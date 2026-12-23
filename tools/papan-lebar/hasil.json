@@ -116,7 +116,7 @@
  "WT-Setup-4": {
   "judul": "01.f · Setup · Langkah 4, import",
   "w": 1024,
-  "h": 772,
+  "h": 768,
   "uk": "t"
  },
  "WT-Setup-4-Periksa": {
@@ -146,13 +146,13 @@
  "WD-Beranda": {
   "judul": "02.a · Beranda · Utama",
   "w": 1440,
-  "h": 1160,
+  "h": 1264,
   "uk": "d"
  },
  "WD-Beranda-Aset": {
   "judul": "02.b · Beranda · Per jenis aset",
   "w": 1440,
-  "h": 1224,
+  "h": 1328,
   "uk": "d"
  },
  "WD-Beranda-Kosong": {
@@ -164,7 +164,7 @@
  "WD-Beranda-Zakat": {
   "judul": "02.d · Beranda · Zakat hari H",
   "w": 1440,
-  "h": 1264,
+  "h": 1368,
   "uk": "d"
  },
  "WD-Beranda-Perhatian": {
@@ -179,16 +179,22 @@
   "h": 900,
   "uk": "d"
  },
+ "WD-Beranda-Tanpa-Logam": {
+  "judul": "02.g · Beranda · Belum ada emas atau perak",
+  "w": 1440,
+  "h": 1264,
+  "uk": "d"
+ },
  "WT-Beranda": {
   "judul": "02.a · Beranda · Utama",
   "w": 1024,
-  "h": 1448,
+  "h": 1200,
   "uk": "t"
  },
  "WT-Beranda-Aset": {
   "judul": "02.b · Beranda · Per jenis aset",
   "w": 1024,
-  "h": 1516,
+  "h": 1264,
   "uk": "t"
  },
  "WT-Beranda-Kosong": {
@@ -200,7 +206,7 @@
  "WT-Beranda-Zakat": {
   "judul": "02.d · Beranda · Zakat hari H",
   "w": 1024,
-  "h": 1548,
+  "h": 1296,
   "uk": "t"
  },
  "WT-Beranda-Perhatian": {
@@ -215,10 +221,16 @@
   "h": 768,
   "uk": "t"
  },
+ "WT-Beranda-Tanpa-Logam": {
+  "judul": "02.g · Beranda · Belum ada emas atau perak",
+  "w": 1024,
+  "h": 1200,
+  "uk": "t"
+ },
  "WD-Aset": {
   "judul": "03.a · Aset · Utama",
   "w": 1440,
-  "h": 1844,
+  "h": 1764,
   "uk": "d"
  },
  "WD-Aset-Rincian": {
@@ -239,10 +251,16 @@
   "h": 900,
   "uk": "d"
  },
+ "WD-Aset-Rincian-Satu": {
+  "judul": "03.e · Aset · Rincian saat disaring ke Azlan",
+  "w": 1440,
+  "h": 900,
+  "uk": "d"
+ },
  "WT-Aset": {
   "judul": "03.a · Aset · Utama",
   "w": 1024,
-  "h": 1776,
+  "h": 1692,
   "uk": "t"
  },
  "WT-Aset-Rincian": {
@@ -263,38 +281,50 @@
   "h": 768,
   "uk": "t"
  },
+ "WT-Aset-Rincian-Satu": {
+  "judul": "03.e · Aset · Rincian saat disaring ke Azlan",
+  "w": 1024,
+  "h": 768,
+  "uk": "t"
+ },
  "WD-Harga-Aset": {
   "judul": "04.a · Harga aset · Utama",
   "w": 1440,
-  "h": 1480,
+  "h": 1404,
   "uk": "d"
  },
  "WD-Harga-Aset-Ubah": {
   "judul": "04.b · Harga aset · Aset dengan harga otomatis",
   "w": 1440,
-  "h": 1480,
+  "h": 900,
+  "uk": "d"
+ },
+ "WD-Harga-Aset-Isi": {
+  "judul": "04.c · Harga aset · Isi harga yang kosong",
+  "w": 1440,
+  "h": 900,
   "uk": "d"
  },
  "WD-Harga-Aset-Belum": {
-  "judul": "04.c · Harga aset · Semua aset, belum dimiliki",
+  "judul": "04.d · Harga aset · Semua aset, belum dimiliki",
   "w": 1440,
-  "h": 1960,
+  "h": 900,
   "uk": "d"
  },
  "WD-Harga-Aset-Offline": {
-  "judul": "04.d · Harga aset · Tidak terhubung",
+  "judul": "04.e · Harga aset · Tidak terhubung",
   "w": 1440,
-  "h": 1592,
+  "h": 1516,
   "uk": "d"
  },
  "WD-Harga-Aset-Tambah": {
-  "judul": "04.e · Harga aset · Tambah aset",
+  "judul": "04.f · Harga aset · Tambah aset",
   "w": 1440,
   "h": 900,
   "uk": "d"
  },
  "WD-Harga-Aset-Tersimpan": {
-  "judul": "04.f · Harga aset · Tersimpan",
+  "judul": "04.g · Harga aset · Tersimpan",
   "w": 1440,
   "h": 900,
   "uk": "d"
@@ -302,35 +332,41 @@
  "WT-Harga-Aset": {
   "judul": "04.a · Harga aset · Utama",
   "w": 1024,
-  "h": 1476,
+  "h": 1456,
   "uk": "t"
  },
  "WT-Harga-Aset-Ubah": {
   "judul": "04.b · Harga aset · Aset dengan harga otomatis",
   "w": 1024,
-  "h": 1476,
+  "h": 768,
+  "uk": "t"
+ },
+ "WT-Harga-Aset-Isi": {
+  "judul": "04.c · Harga aset · Isi harga yang kosong",
+  "w": 1024,
+  "h": 768,
   "uk": "t"
  },
  "WT-Harga-Aset-Belum": {
-  "judul": "04.c · Harga aset · Semua aset, belum dimiliki",
+  "judul": "04.d · Harga aset · Semua aset, belum dimiliki",
   "w": 1024,
-  "h": 1948,
+  "h": 768,
   "uk": "t"
  },
  "WT-Harga-Aset-Offline": {
-  "judul": "04.d · Harga aset · Tidak terhubung",
+  "judul": "04.e · Harga aset · Tidak terhubung",
   "w": 1024,
-  "h": 1588,
+  "h": 1568,
   "uk": "t"
  },
  "WT-Harga-Aset-Tambah": {
-  "judul": "04.e · Harga aset · Tambah aset",
+  "judul": "04.f · Harga aset · Tambah aset",
   "w": 1024,
   "h": 768,
   "uk": "t"
  },
  "WT-Harga-Aset-Tersimpan": {
-  "judul": "04.f · Harga aset · Tersimpan",
+  "judul": "04.g · Harga aset · Tersimpan",
   "w": 1024,
   "h": 768,
   "uk": "t"
@@ -410,13 +446,13 @@
  "WD-Riwayat": {
   "judul": "06.a · Riwayat · Utama",
   "w": 1440,
-  "h": 1540,
+  "h": 1320,
   "uk": "d"
  },
  "WD-Riwayat-Filter": {
   "judul": "06.b · Riwayat · Saringan terbuka",
   "w": 1440,
-  "h": 1540,
+  "h": 1320,
   "uk": "d"
  },
  "WD-Riwayat-Detail": {
@@ -434,13 +470,13 @@
  "WT-Riwayat": {
   "judul": "06.a · Riwayat · Utama",
   "w": 1024,
-  "h": 1508,
+  "h": 1288,
   "uk": "t"
  },
  "WT-Riwayat-Filter": {
   "judul": "06.b · Riwayat · Saringan terbuka",
   "w": 1024,
-  "h": 1508,
+  "h": 1288,
   "uk": "t"
  },
  "WT-Riwayat-Detail": {
@@ -482,17 +518,23 @@
  "WD-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1440,
-  "h": 1096,
+  "h": 1324,
+  "uk": "d"
+ },
+ "WD-Laporan-Triwulan": {
+  "judul": "08.b · Laporan · Triwulan",
+  "w": 1440,
+  "h": 1268,
   "uk": "d"
  },
  "WD-Laporan-Export": {
-  "judul": "08.b · Laporan · Export",
+  "judul": "08.c · Laporan · Export",
   "w": 1440,
   "h": 900,
   "uk": "d"
  },
  "WD-Laporan-Bulan": {
-  "judul": "08.c · Laporan · Rincian satu bulan",
+  "judul": "08.d · Laporan · Rincian satu bulan",
   "w": 1440,
   "h": 900,
   "uk": "d"
@@ -500,31 +542,37 @@
  "WT-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1024,
-  "h": 1388,
+  "h": 1688,
+  "uk": "t"
+ },
+ "WT-Laporan-Triwulan": {
+  "judul": "08.b · Laporan · Triwulan",
+  "w": 1024,
+  "h": 1632,
   "uk": "t"
  },
  "WT-Laporan-Export": {
-  "judul": "08.b · Laporan · Export",
+  "judul": "08.c · Laporan · Export",
   "w": 1024,
   "h": 768,
   "uk": "t"
  },
  "WT-Laporan-Bulan": {
-  "judul": "08.c · Laporan · Rincian satu bulan",
+  "judul": "08.d · Laporan · Rincian satu bulan",
   "w": 1024,
-  "h": 836,
+  "h": 988,
   "uk": "t"
  },
  "WD-Zakat": {
   "judul": "10.a · Zakat mal · Utama",
   "w": 1440,
-  "h": 1108,
+  "h": 1160,
   "uk": "d"
  },
  "WD-Zakat-Jatuh-Tempo": {
   "judul": "10.b · Zakat mal · Jatuh tempo",
   "w": 1440,
-  "h": 1048,
+  "h": 1096,
   "uk": "d"
  },
  "WD-Zakat-Bayar": {
@@ -542,13 +590,13 @@
  "WT-Zakat": {
   "judul": "10.a · Zakat mal · Utama",
   "w": 1024,
-  "h": 1224,
+  "h": 1308,
   "uk": "t"
  },
  "WT-Zakat-Jatuh-Tempo": {
   "judul": "10.b · Zakat mal · Jatuh tempo",
   "w": 1024,
-  "h": 1224,
+  "h": 1300,
   "uk": "t"
  },
  "WT-Zakat-Bayar": {
@@ -564,25 +612,25 @@
   "uk": "t"
  },
  "WD-Nishob": {
-  "judul": "11.a · Nishob · Utama",
+  "judul": "11.a · Nishob · Ubah, di Zakat mal",
   "w": 1440,
   "h": 900,
   "uk": "d"
  },
- "WD-Nishob-Ubah": {
-  "judul": "11.b · Nishob · Ubah nishob emas",
+ "WD-Nishob-Diubah": {
+  "judul": "11.b · Nishob · Sesudah diubah",
   "w": 1440,
   "h": 900,
   "uk": "d"
  },
  "WT-Nishob": {
-  "judul": "11.a · Nishob · Utama",
+  "judul": "11.a · Nishob · Ubah, di Zakat mal",
   "w": 1024,
   "h": 768,
   "uk": "t"
  },
- "WT-Nishob-Ubah": {
-  "judul": "11.b · Nishob · Ubah nishob emas",
+ "WT-Nishob-Diubah": {
+  "judul": "11.b · Nishob · Sesudah diubah",
   "w": 1024,
   "h": 768,
   "uk": "t"
@@ -710,23 +758,29 @@
  "WD-Piutang": {
   "judul": "16.a · Piutang · Utama",
   "w": 1440,
-  "h": 1284,
+  "h": 900,
+  "uk": "d"
+ },
+ "WD-Piutang-Rincian": {
+  "judul": "16.b · Piutang · Rincian peminjam",
+  "w": 1440,
+  "h": 900,
   "uk": "d"
  },
  "WD-Piutang-Tambah": {
-  "judul": "16.b · Piutang · Catat piutang",
+  "judul": "16.c · Piutang · Catat piutang",
   "w": 1440,
   "h": 900,
   "uk": "d"
  },
  "WD-Piutang-Cicilan": {
-  "judul": "16.c · Piutang · Catat cicilan diterima",
+  "judul": "16.d · Piutang · Catat cicilan diterima",
   "w": 1440,
   "h": 900,
   "uk": "d"
  },
  "WD-Piutang-Kosong": {
-  "judul": "16.d · Piutang · Belum ada",
+  "judul": "16.e · Piutang · Belum ada",
   "w": 1440,
   "h": 900,
   "uk": "d"
@@ -734,23 +788,29 @@
  "WT-Piutang": {
   "judul": "16.a · Piutang · Utama",
   "w": 1024,
-  "h": 1292,
+  "h": 768,
+  "uk": "t"
+ },
+ "WT-Piutang-Rincian": {
+  "judul": "16.b · Piutang · Rincian peminjam",
+  "w": 1024,
+  "h": 768,
   "uk": "t"
  },
  "WT-Piutang-Tambah": {
-  "judul": "16.b · Piutang · Catat piutang",
+  "judul": "16.c · Piutang · Catat piutang",
   "w": 1024,
   "h": 768,
   "uk": "t"
  },
  "WT-Piutang-Cicilan": {
-  "judul": "16.c · Piutang · Catat cicilan diterima",
+  "judul": "16.d · Piutang · Catat cicilan diterima",
   "w": 1024,
   "h": 768,
   "uk": "t"
  },
  "WT-Piutang-Kosong": {
-  "judul": "16.d · Piutang · Belum ada",
+  "judul": "16.e · Piutang · Belum ada",
   "w": 1024,
   "h": 768,
   "uk": "t"

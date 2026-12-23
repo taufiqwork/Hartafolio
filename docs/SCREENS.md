@@ -288,4 +288,4 @@ Board H dan I = tab Aset yang berlaku (menggantikan 03.a, 03.b, 03.c, 03.e, 03.f
 - `17-Google-Sheet-2h-Unduh-Data-Lengkap.dc.html` — Unduh data lengkap
 
 ## Desktop 1440 dan Tablet 1024
-69 board per ukuran (`WD-*` = D00 sampai D20, `WT-*` = T00 sampai T20), digambar ulang 23 Des 2026 mengikuti aplikasi HP; daftarnya di `docs/MOCKUPS.md`, aturannya di bagian "Desktop and tablet" design-system.md. Anggota dan Lokasi satu halaman; Harga aset menggantikan Harga terkini dan Kelola aset. Menunggu komentar Ticon, belum ada kode.
+74 board per ukuran (`WD-*` = D00 sampai D20, `WT-*` = T00 sampai T20), diperbarui 24 Des 2026 setelah 21 komentar Ticon; daftarnya di `docs/MOCKUPS.md`, aturannya di bagian "Desktop and tablet" design-system.md. Anggota dan Lokasi satu halaman; Harga aset menggantikan Harga terkini dan Kelola aset; Nishob menjadi satu kartu di Zakat mal. Menunggu persetujuan Ticon, belum ada kode.

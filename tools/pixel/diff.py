@@ -10,6 +10,13 @@ b = np.asarray(Image.open(sys.argv[2]).convert('RGB')).astype(int)
 if a.shape != b.shape:
     print(json.dumps({'error': 'ukuran beda', 'board': a.shape[:2], 'app': b.shape[:2]})); sys.exit(0)
 d = np.abs(a - b).max(axis=2) > TH
+if len(sys.argv) > 5 and sys.argv[5] == 'gerak':
+    # Di tengah gerakan Chrome membulatkan letak pecahan piksel dengan cara berbeda (dibulatkan atau dihaluskan). Piksel dianggap sama bila nilainya
+    # ada di antara nilai tiga piksel yang berdekatan ke atas-bawah pada gambar satunya; beda lebih dari 1 piksel tetap tertangkap.
+    def di_antara(x, y):
+        t = np.stack([np.roll(y, k, axis=0) for k in (-1, 0, 1)])
+        return ((x >= t.min(axis=0) - TH) & (x <= t.max(axis=0) + TH)).all(axis=2)
+    d &= ~(di_antara(a, b) | di_antara(b, a))
 skip = 0
 for (mx, my, mw, mh) in (json.loads(sys.argv[4]) if len(sys.argv) > 4 else []):   # penyimpangan yang sengaja dicatat
     skip += int(d[my:my+mh, mx:mx+mw].sum()); d[my:my+mh, mx:mx+mw] = False

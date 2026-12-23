@@ -1,6 +1,6 @@
 # Mockup hi-fi (sumber kebenaran visual dan perilaku)
 
-472 board di kanvas (251 HP, 69 PC, 69 tablet, 12 Harga aset, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
+483 board di kanvas (251 HP, 74 PC, 74 tablet, 13 Harga aset, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
 `canvas.json` memuat judul, posisi, dan urutan board. Judul board berbentuk "kode · nama" (mis. "05.a · Catat transaksi"); pakai kode itu saat melapor ke Ticon.
 
 Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau lebih tinggi (board lebar setinggi isinya), board Alur/Arsip lebar (dokumen alur, sitemap, audit).
@@ -84,6 +84,7 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | Harga aset J · Alat, satu menu | `png/Usulan-Harga-Aset-J-Alat.png` | `src/Usulan-Harga-Aset-J-Alat.dc.html` |
 | Harga aset K · Jenis diganti ke Emas | `png/Usulan-Harga-Aset-K-Jenis-Emas.png` | `src/Usulan-Harga-Aset-K-Jenis-Emas.dc.html` |
 | Harga aset L · Jenis diganti ke Crypto | `png/Usulan-Harga-Aset-L-Jenis-Crypto.png` | `src/Usulan-Harga-Aset-L-Jenis-Crypto.dc.html` |
+| Harga aset M · Isi harga yang kosong | `png/Usulan-Harga-Aset-M-Isi-Harga.png` | `src/Usulan-Harga-Aset-M-Isi-Harga.dc.html` |
 | 04.a · Kelola aset · Utama (Arsip sejak 23 Des 2026) | `png/14-Aset.png` | `src/14-Aset.dc.html` |
 | 04.b · Kelola aset · Ubah, harga otomatis (Arsip sejak 23 Des 2026) | `png/14-Aset-2a-Ubah-Otomatis.png` | `src/14-Aset-2a-Ubah-Otomatis.dc.html` |
 | 04.c · Kelola aset · Pilih harga manual (Arsip sejak 23 Des 2026) | `png/14-Aset-2b-Ubah-Manual.png` | `src/14-Aset-2b-Ubah-Manual.dc.html` |
@@ -303,16 +304,19 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | D02.d · Beranda · Zakat hari H | `png/WD-Beranda-Zakat.png` | `src/WD-Beranda-Zakat.dc.html` |
 | D02.e · Beranda · Lonceng terbuka | `png/WD-Beranda-Perhatian.png` | `src/WD-Beranda-Perhatian.dc.html` |
 | D02.f · Beranda · Transaksi tersimpan | `png/WD-Beranda-Toast.png` | `src/WD-Beranda-Toast.dc.html` |
+| D02.g · Beranda · Belum ada emas atau perak | `png/WD-Beranda-Tanpa-Logam.png` | `src/WD-Beranda-Tanpa-Logam.dc.html` |
 | D03.a · Aset · Utama | `png/WD-Aset.png` | `src/WD-Aset.dc.html` |
 | D03.b · Aset · Rincian | `png/WD-Aset-Rincian.png` | `src/WD-Aset-Rincian.dc.html` |
 | D03.c · Aset · Pilih aset untuk saldo awal | `png/WD-Aset-Pilih-Saldo.png` | `src/WD-Aset-Pilih-Saldo.dc.html` |
 | D03.d · Aset · Kosong | `png/WD-Aset-Kosong.png` | `src/WD-Aset-Kosong.dc.html` |
+| D03.e · Aset · Rincian saat disaring ke Azlan | `png/WD-Aset-Rincian-Satu.png` | `src/WD-Aset-Rincian-Satu.dc.html` |
 | D04.a · Harga aset · Utama | `png/WD-Harga-Aset.png` | `src/WD-Harga-Aset.dc.html` |
 | D04.b · Harga aset · Aset dengan harga otomatis | `png/WD-Harga-Aset-Ubah.png` | `src/WD-Harga-Aset-Ubah.dc.html` |
-| D04.c · Harga aset · Semua aset, belum dimiliki | `png/WD-Harga-Aset-Belum.png` | `src/WD-Harga-Aset-Belum.dc.html` |
-| D04.d · Harga aset · Tidak terhubung | `png/WD-Harga-Aset-Offline.png` | `src/WD-Harga-Aset-Offline.dc.html` |
-| D04.e · Harga aset · Tambah aset | `png/WD-Harga-Aset-Tambah.png` | `src/WD-Harga-Aset-Tambah.dc.html` |
-| D04.f · Harga aset · Tersimpan | `png/WD-Harga-Aset-Tersimpan.png` | `src/WD-Harga-Aset-Tersimpan.dc.html` |
+| D04.c · Harga aset · Isi harga yang kosong | `png/WD-Harga-Aset-Isi.png` | `src/WD-Harga-Aset-Isi.dc.html` |
+| D04.d · Harga aset · Semua aset, belum dimiliki | `png/WD-Harga-Aset-Belum.png` | `src/WD-Harga-Aset-Belum.dc.html` |
+| D04.e · Harga aset · Tidak terhubung | `png/WD-Harga-Aset-Offline.png` | `src/WD-Harga-Aset-Offline.dc.html` |
+| D04.f · Harga aset · Tambah aset | `png/WD-Harga-Aset-Tambah.png` | `src/WD-Harga-Aset-Tambah.dc.html` |
+| D04.g · Harga aset · Tersimpan | `png/WD-Harga-Aset-Tersimpan.png` | `src/WD-Harga-Aset-Tersimpan.dc.html` |
 | D05.a · Catat · Utama | `png/WD-Catat.png` | `src/WD-Catat.dc.html` |
 | D05.b · Catat · Pilih tanggal | `png/WD-Catat-Tanggal.png` | `src/WD-Catat-Tanggal.dc.html` |
 | D05.c · Catat · Kurs diisi sendiri | `png/WD-Catat-Kurs.png` | `src/WD-Catat-Kurs.dc.html` |
@@ -326,14 +330,15 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | D07.a · Alat · Utama | `png/WD-Lainnya.png` | `src/WD-Lainnya.dc.html` |
 | D07.b · Alat · Mata uang | `png/WD-Lainnya-Mata-Uang.png` | `src/WD-Lainnya-Mata-Uang.dc.html` |
 | D08.a · Laporan · Utama | `png/WD-Laporan.png` | `src/WD-Laporan.dc.html` |
-| D08.b · Laporan · Export | `png/WD-Laporan-Export.png` | `src/WD-Laporan-Export.dc.html` |
-| D08.c · Laporan · Rincian satu bulan | `png/WD-Laporan-Bulan.png` | `src/WD-Laporan-Bulan.dc.html` |
+| D08.b · Laporan · Triwulan | `png/WD-Laporan-Triwulan.png` | `src/WD-Laporan-Triwulan.dc.html` |
+| D08.c · Laporan · Export | `png/WD-Laporan-Export.png` | `src/WD-Laporan-Export.dc.html` |
+| D08.d · Laporan · Rincian satu bulan | `png/WD-Laporan-Bulan.png` | `src/WD-Laporan-Bulan.dc.html` |
 | D10.a · Zakat mal · Utama | `png/WD-Zakat.png` | `src/WD-Zakat.dc.html` |
 | D10.b · Zakat mal · Jatuh tempo | `png/WD-Zakat-Jatuh-Tempo.png` | `src/WD-Zakat-Jatuh-Tempo.dc.html` |
 | D10.c · Zakat mal · Catat pembayaran | `png/WD-Zakat-Bayar.png` | `src/WD-Zakat-Bayar.dc.html` |
 | D10.d · Zakat mal · Pengingat | `png/WD-Zakat-Pengingat.png` | `src/WD-Zakat-Pengingat.dc.html` |
-| D11.a · Nishob · Utama | `png/WD-Nishob.png` | `src/WD-Nishob.dc.html` |
-| D11.b · Nishob · Ubah nishob emas | `png/WD-Nishob-Ubah.png` | `src/WD-Nishob-Ubah.dc.html` |
+| D11.a · Nishob · Ubah, di Zakat mal | `png/WD-Nishob.png` | `src/WD-Nishob.dc.html` |
+| D11.b · Nishob · Sesudah diubah | `png/WD-Nishob-Diubah.png` | `src/WD-Nishob-Diubah.dc.html` |
 | D13.a · Import / Export · Import | `png/WD-Import.png` | `src/WD-Import.dc.html` |
 | D13.b · Import / Export · File dipilih | `png/WD-Import-File.png` | `src/WD-Import-File.dc.html` |
 | D13.c · Import / Export · Periksa | `png/WD-Import-Periksa.png` | `src/WD-Import-Periksa.dc.html` |
@@ -345,9 +350,10 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | D14.b · Anggota dan lokasi · Tambah anggota | `png/WD-Anggota-Tambah.png` | `src/WD-Anggota-Tambah.dc.html` |
 | D14.c · Anggota dan lokasi · Ubah lokasi | `png/WD-Anggota-Ubah-Lokasi.png` | `src/WD-Anggota-Ubah-Lokasi.dc.html` |
 | D16.a · Piutang · Utama | `png/WD-Piutang.png` | `src/WD-Piutang.dc.html` |
-| D16.b · Piutang · Catat piutang | `png/WD-Piutang-Tambah.png` | `src/WD-Piutang-Tambah.dc.html` |
-| D16.c · Piutang · Catat cicilan diterima | `png/WD-Piutang-Cicilan.png` | `src/WD-Piutang-Cicilan.dc.html` |
-| D16.d · Piutang · Belum ada | `png/WD-Piutang-Kosong.png` | `src/WD-Piutang-Kosong.dc.html` |
+| D16.b · Piutang · Rincian peminjam | `png/WD-Piutang-Rincian.png` | `src/WD-Piutang-Rincian.dc.html` |
+| D16.c · Piutang · Catat piutang | `png/WD-Piutang-Tambah.png` | `src/WD-Piutang-Tambah.dc.html` |
+| D16.d · Piutang · Catat cicilan diterima | `png/WD-Piutang-Cicilan.png` | `src/WD-Piutang-Cicilan.dc.html` |
+| D16.e · Piutang · Belum ada | `png/WD-Piutang-Kosong.png` | `src/WD-Piutang-Kosong.dc.html` |
 | D17.a · Google Sheet · Utama | `png/WD-GSheet.png` | `src/WD-GSheet.dc.html` |
 | D17.b · Google Sheet · Terputus | `png/WD-GSheet-Terputus.png` | `src/WD-GSheet-Terputus.dc.html` |
 | D18.a · Simpan · Menyimpan | `png/WD-Simpan.png` | `src/WD-Simpan.dc.html` |
@@ -372,16 +378,19 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | T02.d · Beranda · Zakat hari H | `png/WT-Beranda-Zakat.png` | `src/WT-Beranda-Zakat.dc.html` |
 | T02.e · Beranda · Lonceng terbuka | `png/WT-Beranda-Perhatian.png` | `src/WT-Beranda-Perhatian.dc.html` |
 | T02.f · Beranda · Transaksi tersimpan | `png/WT-Beranda-Toast.png` | `src/WT-Beranda-Toast.dc.html` |
+| T02.g · Beranda · Belum ada emas atau perak | `png/WT-Beranda-Tanpa-Logam.png` | `src/WT-Beranda-Tanpa-Logam.dc.html` |
 | T03.a · Aset · Utama | `png/WT-Aset.png` | `src/WT-Aset.dc.html` |
 | T03.b · Aset · Rincian | `png/WT-Aset-Rincian.png` | `src/WT-Aset-Rincian.dc.html` |
 | T03.c · Aset · Pilih aset untuk saldo awal | `png/WT-Aset-Pilih-Saldo.png` | `src/WT-Aset-Pilih-Saldo.dc.html` |
 | T03.d · Aset · Kosong | `png/WT-Aset-Kosong.png` | `src/WT-Aset-Kosong.dc.html` |
+| T03.e · Aset · Rincian saat disaring ke Azlan | `png/WT-Aset-Rincian-Satu.png` | `src/WT-Aset-Rincian-Satu.dc.html` |
 | T04.a · Harga aset · Utama | `png/WT-Harga-Aset.png` | `src/WT-Harga-Aset.dc.html` |
 | T04.b · Harga aset · Aset dengan harga otomatis | `png/WT-Harga-Aset-Ubah.png` | `src/WT-Harga-Aset-Ubah.dc.html` |
-| T04.c · Harga aset · Semua aset, belum dimiliki | `png/WT-Harga-Aset-Belum.png` | `src/WT-Harga-Aset-Belum.dc.html` |
-| T04.d · Harga aset · Tidak terhubung | `png/WT-Harga-Aset-Offline.png` | `src/WT-Harga-Aset-Offline.dc.html` |
-| T04.e · Harga aset · Tambah aset | `png/WT-Harga-Aset-Tambah.png` | `src/WT-Harga-Aset-Tambah.dc.html` |
-| T04.f · Harga aset · Tersimpan | `png/WT-Harga-Aset-Tersimpan.png` | `src/WT-Harga-Aset-Tersimpan.dc.html` |
+| T04.c · Harga aset · Isi harga yang kosong | `png/WT-Harga-Aset-Isi.png` | `src/WT-Harga-Aset-Isi.dc.html` |
+| T04.d · Harga aset · Semua aset, belum dimiliki | `png/WT-Harga-Aset-Belum.png` | `src/WT-Harga-Aset-Belum.dc.html` |
+| T04.e · Harga aset · Tidak terhubung | `png/WT-Harga-Aset-Offline.png` | `src/WT-Harga-Aset-Offline.dc.html` |
+| T04.f · Harga aset · Tambah aset | `png/WT-Harga-Aset-Tambah.png` | `src/WT-Harga-Aset-Tambah.dc.html` |
+| T04.g · Harga aset · Tersimpan | `png/WT-Harga-Aset-Tersimpan.png` | `src/WT-Harga-Aset-Tersimpan.dc.html` |
 | T05.a · Catat · Utama | `png/WT-Catat.png` | `src/WT-Catat.dc.html` |
 | T05.b · Catat · Pilih tanggal | `png/WT-Catat-Tanggal.png` | `src/WT-Catat-Tanggal.dc.html` |
 | T05.c · Catat · Kurs diisi sendiri | `png/WT-Catat-Kurs.png` | `src/WT-Catat-Kurs.dc.html` |
@@ -395,14 +404,15 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | T07.a · Alat · Utama | `png/WT-Lainnya.png` | `src/WT-Lainnya.dc.html` |
 | T07.b · Alat · Mata uang | `png/WT-Lainnya-Mata-Uang.png` | `src/WT-Lainnya-Mata-Uang.dc.html` |
 | T08.a · Laporan · Utama | `png/WT-Laporan.png` | `src/WT-Laporan.dc.html` |
-| T08.b · Laporan · Export | `png/WT-Laporan-Export.png` | `src/WT-Laporan-Export.dc.html` |
-| T08.c · Laporan · Rincian satu bulan | `png/WT-Laporan-Bulan.png` | `src/WT-Laporan-Bulan.dc.html` |
+| T08.b · Laporan · Triwulan | `png/WT-Laporan-Triwulan.png` | `src/WT-Laporan-Triwulan.dc.html` |
+| T08.c · Laporan · Export | `png/WT-Laporan-Export.png` | `src/WT-Laporan-Export.dc.html` |
+| T08.d · Laporan · Rincian satu bulan | `png/WT-Laporan-Bulan.png` | `src/WT-Laporan-Bulan.dc.html` |
 | T10.a · Zakat mal · Utama | `png/WT-Zakat.png` | `src/WT-Zakat.dc.html` |
 | T10.b · Zakat mal · Jatuh tempo | `png/WT-Zakat-Jatuh-Tempo.png` | `src/WT-Zakat-Jatuh-Tempo.dc.html` |
 | T10.c · Zakat mal · Catat pembayaran | `png/WT-Zakat-Bayar.png` | `src/WT-Zakat-Bayar.dc.html` |
 | T10.d · Zakat mal · Pengingat | `png/WT-Zakat-Pengingat.png` | `src/WT-Zakat-Pengingat.dc.html` |
-| T11.a · Nishob · Utama | `png/WT-Nishob.png` | `src/WT-Nishob.dc.html` |
-| T11.b · Nishob · Ubah nishob emas | `png/WT-Nishob-Ubah.png` | `src/WT-Nishob-Ubah.dc.html` |
+| T11.a · Nishob · Ubah, di Zakat mal | `png/WT-Nishob.png` | `src/WT-Nishob.dc.html` |
+| T11.b · Nishob · Sesudah diubah | `png/WT-Nishob-Diubah.png` | `src/WT-Nishob-Diubah.dc.html` |
 | T13.a · Import / Export · Import | `png/WT-Import.png` | `src/WT-Import.dc.html` |
 | T13.b · Import / Export · File dipilih | `png/WT-Import-File.png` | `src/WT-Import-File.dc.html` |
 | T13.c · Import / Export · Periksa | `png/WT-Import-Periksa.png` | `src/WT-Import-Periksa.dc.html` |
@@ -414,9 +424,10 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | T14.b · Anggota dan lokasi · Tambah anggota | `png/WT-Anggota-Tambah.png` | `src/WT-Anggota-Tambah.dc.html` |
 | T14.c · Anggota dan lokasi · Ubah lokasi | `png/WT-Anggota-Ubah-Lokasi.png` | `src/WT-Anggota-Ubah-Lokasi.dc.html` |
 | T16.a · Piutang · Utama | `png/WT-Piutang.png` | `src/WT-Piutang.dc.html` |
-| T16.b · Piutang · Catat piutang | `png/WT-Piutang-Tambah.png` | `src/WT-Piutang-Tambah.dc.html` |
-| T16.c · Piutang · Catat cicilan diterima | `png/WT-Piutang-Cicilan.png` | `src/WT-Piutang-Cicilan.dc.html` |
-| T16.d · Piutang · Belum ada | `png/WT-Piutang-Kosong.png` | `src/WT-Piutang-Kosong.dc.html` |
+| T16.b · Piutang · Rincian peminjam | `png/WT-Piutang-Rincian.png` | `src/WT-Piutang-Rincian.dc.html` |
+| T16.c · Piutang · Catat piutang | `png/WT-Piutang-Tambah.png` | `src/WT-Piutang-Tambah.dc.html` |
+| T16.d · Piutang · Catat cicilan diterima | `png/WT-Piutang-Cicilan.png` | `src/WT-Piutang-Cicilan.dc.html` |
+| T16.e · Piutang · Belum ada | `png/WT-Piutang-Kosong.png` | `src/WT-Piutang-Kosong.dc.html` |
 | T17.a · Google Sheet · Utama | `png/WT-GSheet.png` | `src/WT-GSheet.dc.html` |
 | T17.b · Google Sheet · Terputus | `png/WT-GSheet-Terputus.png` | `src/WT-GSheet-Terputus.dc.html` |
 | T18.a · Simpan · Menyimpan | `png/WT-Simpan.png` | `src/WT-Simpan.dc.html` |
@@ -468,3 +479,5 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | Harga aset I · Tab Aset, BTC diketuk | `png/Usulan-Harga-Aset-I-Tab-Aset-Rincian.png` | `src/Usulan-Harga-Aset-I-Tab-Aset-Rincian.dc.html` |
 | Harga aset J · Alat, satu menu | `png/Usulan-Harga-Aset-J-Alat.png` | `src/Usulan-Harga-Aset-J-Alat.dc.html` |
 | Harga aset K · Jenis diganti ke Emas | `png/Usulan-Harga-Aset-K-Jenis-Emas.png` | `src/Usulan-Harga-Aset-K-Jenis-Emas.dc.html` |
+| Harga aset L · Jenis diganti ke Crypto | `png/Usulan-Harga-Aset-L-Jenis-Crypto.png` | `src/Usulan-Harga-Aset-L-Jenis-Crypto.dc.html` |
+| Harga aset M · Isi harga yang kosong | `png/Usulan-Harga-Aset-M-Isi-Harga.png` | `src/Usulan-Harga-Aset-M-Isi-Harga.dc.html` |
