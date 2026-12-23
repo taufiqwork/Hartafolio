@@ -1,6 +1,6 @@
 # Mockup hi-fi (sumber kebenaran visual dan perilaku)
 
-483 board di kanvas (251 HP, 74 PC, 74 tablet, 13 Harga aset, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
+484 board di kanvas (262 HP, 74 PC, 74 tablet, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
 `canvas.json` memuat judul, posisi, dan urutan board. Judul board berbentuk "kode · nama" (mis. "05.a · Catat transaksi"); pakai kode itu saat melapor ke Ticon.
 
 Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau lebih tinggi (board lebar setinggi isinya), board Alur/Arsip lebar (dokumen alur, sitemap, audit).
@@ -68,23 +68,32 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | 03.a · Aset · Utama | `png/03-Aset.png` | `src/03-Aset.dc.html` |
 | 03.b · Aset · Satu anggota dipilih | `png/03-Aset-2a-Satu-Anggota.png` | `src/03-Aset-2a-Satu-Anggota.dc.html` |
 | 03.c · Aset · Filter lokasi terbuka | `png/03-Aset-2b-Lokasi-Menu.png` | `src/03-Aset-2b-Lokasi-Menu.dc.html` |
-| 03.d · Aset · Aset kosong (dari nol) | `png/03-Aset-2c-Kosong.png` | `src/03-Aset-2c-Kosong.dc.html` |
-| 03.e · Aset · Transaksi tersimpan (toast) | `png/03-Aset-2d-Tersimpan.png` | `src/03-Aset-2d-Tersimpan.dc.html` |
-| 03.f · Aset · Aset tanpa harga dan aset belum punya saldo | `png/03-Aset-2e-Perlu-Harga.png` | `src/03-Aset-2e-Perlu-Harga.dc.html` |
-| 03.g · Aset · Pilih aset untuk dicatat saldonya | `png/03-Aset-2f-Pilih-Saldo.png` | `src/03-Aset-2f-Pilih-Saldo.dc.html` |
-| Harga aset A · Utama, yang dimiliki | `png/Usulan-Harga-Aset-A-Utama.png` | `src/Usulan-Harga-Aset-A-Utama.dc.html` |
-| Harga aset B · Crypto, termasuk yang belum dimiliki | `png/Usulan-Harga-Aset-B-Semua-Aset.png` | `src/Usulan-Harga-Aset-B-Semua-Aset.dc.html` |
-| Harga aset C · Properti, harga diisi sendiri | `png/Usulan-Harga-Aset-C-Properti.png` | `src/Usulan-Harga-Aset-C-Properti.dc.html` |
-| Harga aset D · Tidak terhubung | `png/Usulan-Harga-Aset-D-Offline.png` | `src/Usulan-Harga-Aset-D-Offline.dc.html` |
-| Harga aset E · Aset diketuk, harga otomatis | `png/Usulan-Harga-Aset-E-Ubah.png` | `src/Usulan-Harga-Aset-E-Ubah.dc.html` |
-| Harga aset F · Aset belum dimiliki diketuk | `png/Usulan-Harga-Aset-F-Belum-Dimiliki.png` | `src/Usulan-Harga-Aset-F-Belum-Dimiliki.dc.html` |
-| Harga aset G · Harga tersimpan | `png/Usulan-Harga-Aset-G-Tersimpan.png` | `src/Usulan-Harga-Aset-G-Tersimpan.dc.html` |
-| Harga aset H · Tab Aset, baris bisa diketuk | `png/Usulan-Harga-Aset-H-Tab-Aset.png` | `src/Usulan-Harga-Aset-H-Tab-Aset.dc.html` |
-| Harga aset I · Tab Aset, BTC diketuk | `png/Usulan-Harga-Aset-I-Tab-Aset-Rincian.png` | `src/Usulan-Harga-Aset-I-Tab-Aset-Rincian.dc.html` |
-| Harga aset J · Alat, satu menu | `png/Usulan-Harga-Aset-J-Alat.png` | `src/Usulan-Harga-Aset-J-Alat.dc.html` |
-| Harga aset K · Jenis diganti ke Emas | `png/Usulan-Harga-Aset-K-Jenis-Emas.png` | `src/Usulan-Harga-Aset-K-Jenis-Emas.dc.html` |
-| Harga aset L · Jenis diganti ke Crypto | `png/Usulan-Harga-Aset-L-Jenis-Crypto.png` | `src/Usulan-Harga-Aset-L-Jenis-Crypto.dc.html` |
-| Harga aset M · Isi harga yang kosong | `png/Usulan-Harga-Aset-M-Isi-Harga.png` | `src/Usulan-Harga-Aset-M-Isi-Harga.dc.html` |
+| 03.d · Aset · Rincian aset, semua anggota | `png/03-Aset-2g-Rincian.png` | `src/03-Aset-2g-Rincian.dc.html` |
+| 03.e · Aset · Rincian aset saat disaring ke Azlan | `png/03-Aset-2h-Rincian-Disaring.png` | `src/03-Aset-2h-Rincian-Disaring.dc.html` |
+| 03.f · Aset · Pilih aset untuk dicatat saldonya | `png/03-Aset-2f-Pilih-Saldo.png` | `src/03-Aset-2f-Pilih-Saldo.dc.html` |
+| 03.g · Aset · Transaksi tersimpan (toast) | `png/03-Aset-2d-Tersimpan.png` | `src/03-Aset-2d-Tersimpan.dc.html` |
+| 03.h · Aset · Aset kosong (dari nol) | `png/03-Aset-2c-Kosong.png` | `src/03-Aset-2c-Kosong.dc.html` |
+| 04.a · Harga aset · Utama, yang dimiliki | `png/14-Harga-Aset.png` | `src/14-Harga-Aset.dc.html` |
+| 04.b · Harga aset · Crypto, termasuk yang belum dimiliki | `png/14-Harga-Aset-2a-Crypto.png` | `src/14-Harga-Aset-2a-Crypto.dc.html` |
+| 04.c · Harga aset · Properti, harga diisi sendiri | `png/14-Harga-Aset-2b-Properti.png` | `src/14-Harga-Aset-2b-Properti.dc.html` |
+| 04.d · Harga aset · Tidak terhubung | `png/14-Harga-Aset-2c-Tidak-Terhubung.png` | `src/14-Harga-Aset-2c-Tidak-Terhubung.dc.html` |
+| 04.e · Harga aset · Ubah aset, harga otomatis | `png/14-Harga-Aset-2d-Otomatis.png` | `src/14-Harga-Aset-2d-Otomatis.dc.html` |
+| 04.f · Harga aset · Ubah aset, jenis diganti ke Emas | `png/14-Harga-Aset-2e-Jenis-Emas.png` | `src/14-Harga-Aset-2e-Jenis-Emas.dc.html` |
+| 04.g · Harga aset · Ubah aset, jenis diganti ke Crypto | `png/14-Harga-Aset-2f-Jenis-Crypto.png` | `src/14-Harga-Aset-2f-Jenis-Crypto.dc.html` |
+| 04.h · Harga aset · Ubah aset yang belum dimiliki | `png/14-Harga-Aset-2g-Belum-Dimiliki.png` | `src/14-Harga-Aset-2g-Belum-Dimiliki.dc.html` |
+| 04.i · Harga aset · Isi harga yang kosong | `png/14-Harga-Aset-2h-Isi-Harga.png` | `src/14-Harga-Aset-2h-Isi-Harga.dc.html` |
+| 04.j · Harga aset · Harga tersimpan | `png/14-Harga-Aset-2i-Tersimpan.png` | `src/14-Harga-Aset-2i-Tersimpan.dc.html` |
+| 04.k · Harga aset · Tambah aset, crypto populer | `png/14-Harga-Aset-3a-Populer.png` | `src/14-Harga-Aset-3a-Populer.dc.html` |
+| 04.l · Harga aset · Tambah aset, sedang mencari | `png/14-Harga-Aset-3b-Mencari.png` | `src/14-Harga-Aset-3b-Mencari.dc.html` |
+| 04.m · Harga aset · Tambah aset, hasil crypto | `png/14-Harga-Aset-3c-Cari-Crypto.png` | `src/14-Harga-Aset-3c-Cari-Crypto.dc.html` |
+| 04.n · Harga aset · Tambah aset, hasil saham | `png/14-Harga-Aset-3d-Cari-Saham.png` | `src/14-Harga-Aset-3d-Cari-Saham.dc.html` |
+| 04.o · Harga aset · Tambah aset, token saham tiruan | `png/14-Harga-Aset-3e-Cari-Token.png` | `src/14-Harga-Aset-3e-Cari-Token.dc.html` |
+| 04.p · Harga aset · Tambah aset, nama lengkap dan aset tersembunyi | `png/14-Harga-Aset-3f-Nama-Lengkap.png` | `src/14-Harga-Aset-3f-Nama-Lengkap.dc.html` |
+| 04.q · Harga aset · Tambah aset, ditemukan di chip lain | `png/14-Harga-Aset-3g-Chip-Lain.png` | `src/14-Harga-Aset-3g-Chip-Lain.dc.html` |
+| 04.r · Harga aset · Tambah aset, pencarian tidak tersambung | `png/14-Harga-Aset-3h-Tidak-Tersambung.png` | `src/14-Harga-Aset-3h-Tidak-Tersambung.dc.html` |
+| Arsip · Aset · Aset tanpa harga dan aset belum punya saldo | `png/03-Aset-2e-Perlu-Harga.png` | `src/03-Aset-2e-Perlu-Harga.dc.html` |
+| Arsip · Aset · Utama, sebelum baris bisa diketuk | `png/Arsip-Aset-Lama.png` | `src/Arsip-Aset-Lama.dc.html` |
+| Arsip · alasan tab Aset lama | `png/Arsip-Alasan-Aset-Lama.png` | `src/Arsip-Alasan-Aset-Lama.dc.html` |
 | 04.a · Kelola aset · Utama (Arsip sejak 23 Des 2026) | `png/14-Aset.png` | `src/14-Aset.dc.html` |
 | 04.b · Kelola aset · Ubah, harga otomatis (Arsip sejak 23 Des 2026) | `png/14-Aset-2a-Ubah-Otomatis.png` | `src/14-Aset-2a-Ubah-Otomatis.dc.html` |
 | 04.c · Kelola aset · Pilih harga manual (Arsip sejak 23 Des 2026) | `png/14-Aset-2b-Ubah-Manual.png` | `src/14-Aset-2b-Ubah-Manual.dc.html` |
@@ -102,15 +111,7 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | 04.o · Kelola aset · Aset ditampilkan lagi (Arsip sejak 23 Des 2026) | `png/14-Aset-2n-Ditampilkan-Lagi.png` | `src/14-Aset-2n-Ditampilkan-Lagi.dc.html` |
 | 04.p · Kelola aset · Emas digital, setara gram (Arsip sejak 23 Des 2026) | `png/14-Aset-2o-Tambah-Emas-Digital.png` | `src/14-Aset-2o-Tambah-Emas-Digital.dc.html` |
 | 04.q · Kelola aset · Saldo awal tersimpan (toast) (Arsip sejak 23 Des 2026) | `png/14-Aset-2p-Saldo-Tersimpan.png` | `src/14-Aset-2p-Saldo-Tersimpan.dc.html` |
-| 04.r · Harga aset · Tambah, crypto populer | `src/14-Aset-2q-Tambah-Teratas.dc.html` (belum ada PNG) | `src/14-Aset-2q-Tambah-Teratas.dc.html` |
-| 04.s · Harga aset · Cari crypto, harga otomatis | `src/14-Aset-2r-Cari-Crypto.dc.html` (belum ada PNG) | `src/14-Aset-2r-Cari-Crypto.dc.html` |
-| 04.t · Harga aset · Cari saham, harga otomatis | `src/14-Aset-2s-Cari-Saham.dc.html` (belum ada PNG) | `src/14-Aset-2s-Cari-Saham.dc.html` |
-| 04.u · Harga aset · Pencarian tidak tersambung | `src/14-Aset-2t-Cari-Gagal.dc.html` (belum ada PNG) | `src/14-Aset-2t-Cari-Gagal.dc.html` |
 | 04.v · Kelola aset · Ubah jenis token (Crypto ke Emas) (Arsip sejak 23 Des 2026) | `src/14-Aset-2u-Ubah-Jenis-Token.dc.html` (belum ada PNG) | `src/14-Aset-2u-Ubah-Jenis-Token.dc.html` |
-| 04.w · Harga aset · Mencari di sumber harga | `src/14-Aset-2v-Mencari.dc.html` (belum ada PNG) | `src/14-Aset-2v-Mencari.dc.html` |
-| 04.x · Harga aset · Cari token saham tiruan | `src/14-Aset-2w-Cari-Token.dc.html` (belum ada PNG) | `src/14-Aset-2w-Cari-Token.dc.html` |
-| 04.y · Harga aset · Hasil ditemukan di chip lain | `src/14-Aset-2x-Cari-Chip-Lain.dc.html` (belum ada PNG) | `src/14-Aset-2x-Cari-Chip-Lain.dc.html` |
-| 04.z · Harga aset · Cari SLV, nama lengkap dan aset tersembunyi | belum diekspor | `src/14-Aset-2y-Nama-Lengkap.dc.html` |
 | 04.aa · Kelola aset · Ubah, nama lengkap ETF (Arsip sejak 23 Des 2026) | belum diekspor | `src/14-Aset-2z-Ubah-Nama-Lengkap.dc.html` |
 | 05.a · Catat · Beli, dibayar USDT | `png/04-Catat.png` | `src/04-Catat.dc.html` |
 | 05.b · Catat · Beli, dibayar dari luar Hartafolio | `png/04-Catat-2m-Beli-Dari-Luar.png` | `src/04-Catat-2m-Beli-Dari-Luar.dc.html` |
@@ -463,21 +464,3 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | 05.ah · Catat · Cari token saham tiruan | belum diekspor | `04-Catat-3g-Cari-Token.dc.html` |
 | 05.ai · Catat · Hasil ditemukan di chip lain | belum diekspor | `04-Catat-3h-Cari-Chip-Lain.dc.html` |
 | 05.aj · Catat · Cari SLV, nama lengkap dan aset tersembunyi | belum diekspor | `04-Catat-3i-Nama-Lengkap.dc.html` |
-
-## Harga aset (disetujui 23 Des 2026, sudah menjadi kode HP)
-
-| Judul di kanvas | PNG | Sumber |
-|---|---|---|
-| Harga aset A · Utama, yang dimiliki | `png/Usulan-Harga-Aset-A-Utama.png` | `src/Usulan-Harga-Aset-A-Utama.dc.html` |
-| Harga aset B · Crypto, termasuk yang belum dimiliki | `png/Usulan-Harga-Aset-B-Semua-Aset.png` | `src/Usulan-Harga-Aset-B-Semua-Aset.dc.html` |
-| Harga aset C · Properti, harga diisi sendiri | `png/Usulan-Harga-Aset-C-Properti.png` | `src/Usulan-Harga-Aset-C-Properti.dc.html` |
-| Harga aset D · Tidak terhubung | `png/Usulan-Harga-Aset-D-Offline.png` | `src/Usulan-Harga-Aset-D-Offline.dc.html` |
-| Harga aset E · Aset diketuk, harga otomatis | `png/Usulan-Harga-Aset-E-Ubah.png` | `src/Usulan-Harga-Aset-E-Ubah.dc.html` |
-| Harga aset F · Aset belum dimiliki diketuk | `png/Usulan-Harga-Aset-F-Belum-Dimiliki.png` | `src/Usulan-Harga-Aset-F-Belum-Dimiliki.dc.html` |
-| Harga aset G · Harga tersimpan | `png/Usulan-Harga-Aset-G-Tersimpan.png` | `src/Usulan-Harga-Aset-G-Tersimpan.dc.html` |
-| Harga aset H · Tab Aset, baris bisa diketuk | `png/Usulan-Harga-Aset-H-Tab-Aset.png` | `src/Usulan-Harga-Aset-H-Tab-Aset.dc.html` |
-| Harga aset I · Tab Aset, BTC diketuk | `png/Usulan-Harga-Aset-I-Tab-Aset-Rincian.png` | `src/Usulan-Harga-Aset-I-Tab-Aset-Rincian.dc.html` |
-| Harga aset J · Alat, satu menu | `png/Usulan-Harga-Aset-J-Alat.png` | `src/Usulan-Harga-Aset-J-Alat.dc.html` |
-| Harga aset K · Jenis diganti ke Emas | `png/Usulan-Harga-Aset-K-Jenis-Emas.png` | `src/Usulan-Harga-Aset-K-Jenis-Emas.dc.html` |
-| Harga aset L · Jenis diganti ke Crypto | `png/Usulan-Harga-Aset-L-Jenis-Crypto.png` | `src/Usulan-Harga-Aset-L-Jenis-Crypto.dc.html` |
-| Harga aset M · Isi harga yang kosong | `png/Usulan-Harga-Aset-M-Isi-Harga.png` | `src/Usulan-Harga-Aset-M-Isi-Harga.dc.html` |

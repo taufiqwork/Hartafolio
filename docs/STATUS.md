@@ -1,4 +1,4 @@
-# Status Hartafolio (diperbarui 23 Des 2026)
+# Status Hartafolio (diperbarui 24 Des 2026)
 
 Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/REGRESSION.md`. Rincian tiap putaran ada di `docs/CHANGELOG.md`; versi lama dokumen ini ada di riwayat git.
 
@@ -10,8 +10,9 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **SLV lama klien: selesai.** Hasil Jual-nya keluar dari Hartafolio, jadi tidak ada saldo lain yang ikut bertambah (konfirmasi Ticon 22 Des).
 - **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
-- **"Harga aset" sudah menjadi kode (23 Des 2026), belum dirilis:** satu layar menggantikan Harga terkini dan Kelola aset; tab Aset punya lembar rincian per aset. Board: "Harga aset A" sampai "L". Menunggu Ticon mengecek di Hartafolio Uji. Board lama (12 Harga terkini, 04 Kelola aset) ada di halaman Arsip; 8 board pencarian tetap di halaman Phone.
-- **Board PC dan tablet: 21 komentar Ticon dikerjakan (24 Des 2026), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
+- **"Harga aset" sudah menjadi kode (23 Des 2026), belum dirilis:** satu layar menggantikan Harga terkini dan Kelola aset; tab Aset punya lembar rincian per aset. Board: 03.a sampai 03.h dan 04.a sampai 04.r di halaman Phone (halaman "Harga aset" dihapus 24 Des 2026). Menunggu Ticon mengecek di Hartafolio Uji. Board lama (Harga terkini, Kelola aset, tab Aset lama) ada di halaman Arsip.
+- **Rincian aset di HP mengikuti saringan (24 Des 2026), belum dirilis:** pilihan "Milik Azlan | Semua anggota", sama dengan PC dan tablet. Batang gulir mengambang dan batang bertumpuk yang membulat juga sudah di aplikasi HP.
+- **Board PC dan tablet: 30 komentar Ticon dikerjakan dalam dua putaran (24 Des 2026), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
 
 ## Yang terpasang
 | Bagian | Keadaan |

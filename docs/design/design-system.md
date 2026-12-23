@@ -30,7 +30,8 @@ Hartafolio is a family wealth tracker: one manager records gold, silver, crypto,
 
 - Design for a 360–430px phone first. Keep a `space-4` side gutter, `space-4` card padding, `space-5` to `space-6` between cards, 14px vertical padding inside rows and `space-1` between a row's two lines.
 - Respect the phone's safe areas: content starts below the status bar (`env(safe-area-inset-top)`, 47px on the 390×844 mockups) and the bottom bar and sticky footers pad by the home-indicator inset (34px on the mockups).
-- Scroll areas show no fixed scrollbar; the phone draws its own floating indicator while scrolling.
+- Scrollbars always float over the content and never take width, so nothing shifts when one appears (Ticon, 24 Dec 2026). Phones and trackpads already do this. Where the browser's own bar takes room (mouse, Windows, macOS "always show"), `src/web/js/gulir.js` puts `hf-gulir` on `<html>`, hides the native bar everywhere, and draws one thin thumb (`.hf-gulir-t`, 6 px, 8 px on hover) at the right edge of the area under the pointer. It appears on scroll or hover, can be dragged, and fades after one second. Never add `scrollbar-width: thin`, `scrollbar-gutter`, or a coloured native scrollbar.
+- Stacked bars (`.hf-batang` 8 px, `.wx-batang` 12 px): every segment is rounded at both ends with a gap of 3 to 4 px between them, and the smallest segment is a dot. Never clip the whole bar with one rounded parent.
 - Cards are `radius-lg`, buttons, inputs and the select `radius-md`, chips and badges `radius-pill`.
 - Touch targets are at least 44px tall; the primary button is 48px.
 - In two-line rows, align the swatch, icon or avatar with the first line, not the middle of the row.
@@ -165,7 +166,7 @@ Snapshot is no longer a menu. The data stays (sheet "Snapshot" in the Google She
 - Alat shortcuts are Laporan and Zakat mal only.
 
 
-## Harga aset (approved by Ticon 23 Dec 2026; boards "Harga aset A" to "L")
+## Harga aset (approved by Ticon 23 Dec 2026; boards 04.a to 04.r)
 One screen replaces Harga terkini (11) and Kelola aset (14) on the phone, in the app since 23 Dec 2026. Where older sections of this file say "Harga terkini" (the screen) or "Kelola aset", read "Harga aset"; their rules on deleting, hiding, adding and price sources still hold unless this section says otherwise. The wide boards are D04 and T04 (23 Dec 2026), see "Desktop and tablet".
 - Harga terkini and Kelola aset become one pushed screen, "Harga aset". The tab stays "Aset". Each screen answers one question and shows only the numbers for it, so a unit price is never read as a holding:
   - **Aset** = "how much do we own". Every row carries the amount with its unit ("0,02342 BTC · Milik 4 anggota"; several members are summed), the value is short ("Rp 34,0 jt"), the group header is tinted and carries the total.
@@ -291,8 +292,8 @@ Import flow (10 and Setup step 4 are the same: File · Periksa · Simpan):
 - Beranda: the total counts up once (`@property --n`), the chart line draws in with a soft area fill, each donut segment grows from its own start, member rows rise one after another. Tapping a member row highlights its segment (others drop to 22% opacity, the selected one thickens) and the text next to the ring shows name, value and "x% dari total harta"; tap again to clear. The hint "Ketuk baris untuk menyorot" sits next to the ring while nothing is selected.
 - Laporan: bars grow one after another; each bar is a button. The selected bar is full strength, the others 55%; the card head shows that month's value and change.
 - Harga mini rows: a 24-hour sparkline per asset and a short flash when a price changes. Only one looping animation per screen (the live dot).
-- Search results (Kelola aset › Tambah aset, Catat › Tambah aset): crypto tokens that copy a stock or ETF price (Ondo, xStock, Robinhood, Dinari, Backed) keep the "Crypto" badge on the right, move below the ordinary crypto results, and get their own line under the description: a soft gold pill `.hf-badge.hf-badge-gold.hf-badge-warn` with a 12 px warning icon, text "Bukan saham/ETF asli" (decided by Ticon 10 Dec 2026). Board 14-Aset-2w.
-- Search with a chip other than Semua: when the query also matches assets in other chips, a grey box `.hf-cari-lain` sits below the results: "“slv” juga ditemukan di" + one chip per other group with its count ("Perak · 1"); tapping switches chip. When the chosen chip has no match it reads "Tidak ada di Saham. “kinesis” ditemukan di". Hidden while still searching. Boards 14-Aset-2w, 14-Aset-2x.
+- Search results (Kelola aset › Tambah aset, Catat › Tambah aset): crypto tokens that copy a stock or ETF price (Ondo, xStock, Robinhood, Dinari, Backed) keep the "Crypto" badge on the right, move below the ordinary crypto results, and get their own line under the description: a soft gold pill `.hf-badge.hf-badge-gold.hf-badge-warn` with a 12 px warning icon, text "Bukan saham/ETF asli" (decided by Ticon 10 Dec 2026). Board 04.o.
+- Search with a chip other than Semua: when the query also matches assets in other chips, a grey box `.hf-cari-lain` sits below the results: "“slv” juga ditemukan di" + one chip per other group with its count ("Perak · 1"); tapping switches chip. When the chosen chip has no match it reads "Tidak ada di Saham. “kinesis” ditemukan di". Hidden while still searching. Boards 04.o, 04.q.
 - Beranda total card before two months of values exist (all transactions in the current month): a light dashed line `.hf-spark-tunggu` in the chart slot of the green card with "Grafik mulai 1 <next month>" under it, right-aligned. Not shown when older transactions exist (last month's value is recorded on the next price refresh). Board Main-2u/2v/2w.
 - Price rows (Harga terkini and the Beranda Harga terkini card) show the dollar price under the Rupiah price, on the same line as the change: "$ 90.274 · +1,8%" (option B, chosen by Ticon 10 Dec 2026 at the client's request). Dollar text is muted (`.hf-delta-flat`), the change keeps its color. Every asset gets it, Rupiah-priced ones too (Emas per gram "$ 144,95", saham BEI); only Dolar AS itself has none. Decimals: 0 from $ 100, 2 from $ 1, 4 below $ 1. Converted with the latest USD/IDR rate; no rate = no dollar text. `.hf-hsub`. Phone boards 11-Harga* and Main* updated in `reference/mockups/src`; the online mockup artifact is not changed.
 - Asset names in price rows (Harga terkini, Beranda card) stay on one line and end in "…" when they do not fit (`.hf-trunc`, `.br-hname`), so a long name never runs into the price column. Added 10 Dec 2026 after "iShares Silver Trust (Dinari Tokenized ETF)" overlapped the price.
@@ -376,12 +377,12 @@ Grid: 12 columns, gap 24 (PC) / 16 (tablet). Page header: title left, actions ri
 Screens that differ from the phone
 - Beranda: the green total card with the sliding dot, full width (no period picker), its height fixed so it never stretches; ring and Harga terkini side by side; Transaksi terakhir and Zakat mal below (wide only). Tablet: ring full width. Zakat mal card: one ring per metal with how much of the nishob is reached, and the next step under it; when nobody holds gold or silver it says so and offers "Catat saldo awal" (board D02.g). The bell opens a 420 px popover without a dark scrim.
 - Aset: total with a bar of the kinds on top, then a table (aset and lokasi, pemilik as avatars, jumlah, harga sekarang with its 24-hour change, share within its kind as a bar, nilai) grouped by kind, largest value first. Rows are white with hairlines, never tinted. A row opens the 440 px drawer; its button stays in view at the bottom.
-- Detail follows the filter: when the table is filtered to one person, the drawer opens on that person's share, with a segmented control on top ("Milik Azlan" | "Semua anggota") and the share of the whole beside the dollar value (board D03.e). Same for a location. A number in the drawer must match the number in the row that opened it.
+- Detail follows the filter: when the table is filtered to one person, the drawer opens on that person's share, with a segmented control on top ("Milik Azlan" | "Semua anggota") and the share of the whole beside the dollar value (board D03.e). Same for a location. On the phone since 24 Dec 2026 as well (board 03.e, `.hf-toggle.hf-bagian`). The choice only shows when the filter hides part of the asset; opening another asset starts at the filtered part again. A number in the drawer must match the number in the row that opened it.
 - Harga aset: full-width table; "Ubah", "Isi harga" and "Tambah aset" open in the right drawer with the phone sheet's content. No permanent second card.
 - Riwayat: grouped per month with the month's total, a date block (day number and weekday) for each day, avatars for people, additions in green with "+"; filters in the header; a row opens the drawer with Hapus | Ubah. No Export button here (Export lives in Laporan and Import / Export).
-- Riwayat detail reads like a receipt (`.wx-struk`): the amount on top, a dashed line, then the lines in order, the total last.
-- Laporan: Bulanan | Triwulan. One diagram with the change per period as bars above and below a zero line, value labels on the bars, the running period tinted; the asset kinds beside it. Bulanan shows 6 months, Triwulan the 4 quarters of the year (board D08.b; the phone shows 2 because of its width).
-- Laporan › Rincian satu bulan: total and change on top, small month bars to switch month, Per anggota with avatars, the ring per kind.
+- Riwayat detail is a printed receipt (`.wx-cetak`, 24 Dec 2026), not a box with a receipt in it: the paper itself is the background. A long dark slot (`.wx-celah`, 424 x 14) sits on the line under the page header, at the right; the paper (400 px) comes out of it in three short feeds with a pause between them, like a till printer. Three parts: title, X, icon and amount; the lines in order; Ubah and Hapus with the brand mark. Between the parts the paper is really cut: half circles of 10 px are masked out of both edges (`.wx-ruas-a/b/c`), so the table shows through them, never a circle drawn on top. The bottom edge is a zigzag. Closing tears it off: pulled down 6 px, tilted, falls and fades while the slot closes. A receipt longer than the window scrolls in its middle part only. No scrim; a click outside closes it. `--kop` is the height of the page header.
+- Laporan: Bulanan | Triwulan. One diagram with the change per period as bars above and below a zero line, value labels on the bars, the running period tinted with at least 18 px between its top edge and the label chip; the asset kinds beside it. Bulanan shows 6 months, Triwulan the 4 quarters of the year (board D08.b; the phone shows 2 because of its width).
+- Laporan › Rincian satu bulan: one card in two halves. Left (320 px): total 40 px and its change on top, then Bulan sebelumnya, Perubahan, and Tercatat as rows at the foot of the card, so the height is used. Right: the months as slender bars (28 px wide, 112 px tall) to switch month. Below: Per anggota with avatars, the ring per kind.
 - Zakat mal: the metal cards, Pengingat zakat and Harga acuan in one view, Riwayat haul as a table on the same page, and the nishob values as one card with an Ubah dialog. Nishob has no page of its own on wide screens; on the phone it stays a small separate screen, because Zakat mal is already long there.
 - Piutang: the same table as Aset and Riwayat (peminjam with avatar, aset dipinjamkan, "Sudah kembali" bar, jatuh tempo, status, nilai sisa); the chosen loan opens in the drawer with its schedule as a timeline (board D16.b).
 - Anggota dan lokasi: one page, two columns, one menu entry, member avatars as in the tables.
@@ -393,9 +394,9 @@ Screens that differ from the phone
 
 Overlays
 - Scrim: token `--scrim`, a dark layer in both themes (light `rgba(20,32,27,.42)`, dark `rgba(0,0,0,.64)`). Before 24 Dec 2026 the dark theme mixed the ink colour, which is light there, so the page behind a dialog turned pale grey. Same token on the phone.
-- Bottom sheets become a centred dialog: `.hf-sheet.wx-dlg`, radius 20, max height 86%, no handle, round close button 40 px at 16/16 (it does not scroll away), body padding 24, footer with a top border, primary action right. Widths: 520 (default), 560 (Zakat, Nishob, form with long notes), 960 in two columns (Catat, so the whole form fits a 900 px window). A dialog whose content is still taller shows its scrollbar and a shadow above the footer while there is more below. A sheet opened from a dialog is a second dialog on top.
+- Bottom sheets become a centred dialog: `.hf-sheet.wx-dlg`, radius 20, max height 86%, no handle, round close button 40 px at 16/16 (it does not scroll away), body padding 24, footer with a top border, primary action right. Widths: 520 (default), 560 (Zakat, Nishob, form with long notes), 960 in two columns (Catat, so the whole form fits a 900 px window). A dialog whose content is still taller shows a shadow above the footer while there is more below. Two save buttons sit together at the right: the second one ("Simpan & tambah aset lain") directly left of the primary, never floating in the middle of the footer. A sheet opened from a dialog is a second dialog on top.
 - Catat is a 960 px dialog over the screen it was opened from, two columns: who and what on the left (the photo below it), the numbers on the right.
-- Drawer `.wx-laci`: 440 px, full height, no scrim, for reading one row of a table.
+- Drawer `.wx-laci`: 440 px, always from the top edge to the bottom edge of the window, no scrim, for reading one row of a table. Boards taller than a window: the drawer still runs the full board; only its content is placed at the part you are looking at (`--la`, `--lb`).
 - Menus stay anchored under their field, as on the phone.
 - Toast: bottom centre of the content column (not of the window), 440 px wide, 24 px from the bottom, no dimming. It confirms what was just done and must not block the next action; the bell is for things that wait, so a toast never sits next to it.
 
@@ -539,7 +540,7 @@ Setiap board di kanvas bernomor `NN.l`: dua angka untuk layar, satu huruf kecil 
 | 01 | Setup awal (akun, anggota, lokasi, import) |
 | 02 | Beranda |
 | 03 | Aset |
-| 04 | Kelola aset (digantikan board "Harga aset A" sampai "L", 23 Des 2026) |
+| 04 | Harga aset (menggantikan Kelola aset, 23 Des 2026; Kelola aset ada di Arsip) |
 | 05 | Catat |
 | 06 | Riwayat |
 | 07 | Alat |
@@ -547,7 +548,7 @@ Setiap board di kanvas bernomor `NN.l`: dua angka untuk layar, satu huruf kecil 
 | 09 | Hasil export (PDF, Excel, Data lengkap) |
 | 10 | Zakat mal |
 | 11 | Nishob |
-| 12 | Harga terkini (digantikan board "Harga aset A" sampai "L", 23 Des 2026) |
+| 12 | (kosong; Harga terkini lama ada di Arsip, digantikan 04 Harga aset) |
 | 13 | Import / Export |
 | 14 | Anggota |
 | 15 | Lokasi |
