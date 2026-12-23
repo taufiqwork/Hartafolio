@@ -746,3 +746,12 @@
 - **Keputusan Ticon:** ikon `notebook-pen` diganti Lucide `clipboard-pen`. Ukuran, posisi, dan tulisan "Catat" tetap.
 - Aplikasi, halaman contoh komponen, dan 50 board HP diperbarui bersamaan.
 - Bukti: `npm test` 221 lulus; piksel layar HP 349/350 (tetap 12-Anggota@ke-hapus@120ms); tema gelap dilihat. BELUM TERVERIFIKASI di HP.
+
+## 23 Des 2026 · Tab Aset tidak lagi diam soal aset yang belum tampil (belum dirilis)
+- **Laporan Ticon:** Reksa dana, Saham, dan Properti tidak muncul di tab Aset pada Hartafolio Uji.
+- **Sebab:** Sheet uji tidak punya transaksi aktif untuk ketiga jenis itu, jadi saldonya nol; aset Properti belum ada sama sekali. Tab Aset hanya menampilkan yang bersaldo, tetapi tidak mengatakannya. Diperiksa dengan menjalankan kode pada salinan data uji (Sheet tidak diubah).
+- **Celah yang ikut ditemukan:** aset yang dimiliki tetapi belum punya harga dihilangkan dari tab tanpa keterangan.
+- **Perbaikan:** aset tanpa harga tampil dengan "Perlu diisi" dan pemberitahuan bahwa nilainya belum masuk total. Di bawah daftar ada baris "n aset belum punya saldo" yang menyebut namanya. Keduanya menuju Kelola aset. Total tidak berubah.
+- Board baru: 03.f · Aset · Aset tanpa harga dan aset belum punya saldo.
+- Skema Sheet, `ledger.js`, `zakat.js`, dan antrean tidak berubah.
+- Bukti: `npm test` 223 lulus (2 uji baru). Piksel layar HP 351/352 (tetap 12-Anggota@ke-hapus@120ms). Dilihat dengan salinan data uji, lebar 390 dan 360, dan tema gelap. BELUM TERVERIFIKASI di Google sungguhan.

@@ -127,10 +127,12 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Tombol tengah: ikon papan jepit dan pena (`clipboard-pen`), label "Catat" segaris dengan label tab lain; mengetuk ikon maupun label membuka Catat. Toast di Beranda, Aset, Riwayat, Alat berjarak 16 px dari lingkaran.
 
 ## Aset (tab)
-- [ ] `npm run pixel`: 03-Aset (5 state) dan 03-Aset@buka-lokasi, @pilih-anggota, @pilih-lokasi lulus.
+- [ ] `npm run pixel`: 03-Aset (6 state, 03.f juga digulir ke bawah) dan 03-Aset@buka-lokasi, @pilih-anggota, @pilih-lokasi lulus.
 - [ ] `npm test` (`aset.test.js`): demo = board (9 posisi, Rp 174,2 jt, urutan kelas), filter, data nyata (saldo x harga, satuan, tanpa harga).
 - [ ] Semua jenis di skema (termasuk Reksa dana, Properti, Lainnya) tampil di Aset dan masuk totalnya. Uji: `aset.test.js` "semua jenis di skema".
-- [ ] Tanpa `?demo`: total Aset = total Beranda untuk aset yang punya harga; aset tanpa harga tidak ditampilkan dan memberi titik merah di Kelola.
+- [ ] Tanpa `?demo`: total Aset = total Beranda untuk aset yang punya harga.
+- [ ] Aset yang dimiliki tetapi belum punya harga tetap tampil dengan "Perlu diisi", tidak masuk total, dan pemberitahuan emas menuju Kelola aset; kelompok yang isinya hanya itu menulis "—" dan "belum dihitung". Titik merah di Kelola tetap ada. Uji: `aset.test.js` "dimiliki tetapi tanpa harga".
+- [ ] Baris "n aset belum punya saldo" di bawah daftar menyebut aset aktif bersaldo nol, jenis yang belum tampil lebih dulu; hilang saat difilter dan saat tab kosong. Uji: `aset.test.js` "aset di daftar tanpa saldo".
 - [ ] Toast "tersimpan" setelah Catat dari tab Aset tampil di Aset. BELUM TERVERIFIKASI di Google sungguhan.
 
 

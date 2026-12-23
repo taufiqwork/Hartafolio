@@ -8,7 +8,7 @@ const A = globalThis.HF.aset, D = globalThis.HF.asetDemo;
 test('demo default = board: 9 posisi, Rp 174,2 jt; kategori urut nilai; Milik N anggota digabung', () => {
   const g = D.get('default'), v = A.view(g.data, g.ui);
   assert.equal(v.count, 9); assert.equal(v.total, 'Rp 174,2 jt');
-  assert.deepEqual(v.groups.map((x) => x.k + ' ' + x.share), ['Emas 52%', 'Crypto 27%', 'Perak 9%', 'Saham 8%', 'Mata uang 4%']);
+  assert.deepEqual(v.groups.map((x) => x.k + ' ' + x.share), ['Emas 52% dari total', 'Crypto 27% dari total', 'Perak 9% dari total', 'Saham 8% dari total', 'Mata uang 4% dari total']);
   const paxg = v.groups[0].rows[0]; assert.equal(paxg.a, 'PAXG'); assert.equal(paxg.p, 'Milik 4 anggota'); assert.equal(paxg.q, ''); assert.equal(paxg.v, 'Rp 71,6 jt');
   assert.equal(v.pills.map((p) => p.l).join(','), 'Semua,Azlan,Al Ghafiqi,M. Yahya,Yumna');
 });
@@ -29,7 +29,7 @@ test('fromState: saldo x harga (harga transaksi terakhir sebagai perkiraan), sat
       T({ trx_id: 'c', tanggal: '2026-11-03', jenis: 'Saldo awal', aset_id: 'AS-IDR', jumlah: 4300000 }), T({ trx_id: 'd', tanggal: '2026-11-03', jenis: 'Saldo awal', aset_id: 'AS-BTC', jumlah: 0.01 })] };
   const d = A.fromState(state, {}), v = A.view(d, {});
   assert.equal(d.tanpaHarga, 1); // BTC tanpa harga
-  assert.equal(v.count, 2); assert.equal(v.total, 'Rp 28,3 jt');
+  assert.equal(v.count, 3); assert.equal(v.total, 'Rp 28,3 jt'); // BTC tampil tanpa nilai, total tidak berubah
   const emas = v.groups.find((g) => g.k === 'Emas').rows[0]; assert.equal(emas.a, 'Emas fisik'); assert.equal(emas.p, 'Azlan'); assert.equal(emas.q, '10 g · '); assert.equal(emas.v, 'Rp 24,0 jt');
   assert.equal(v.groups.find((g) => g.k === 'Mata uang').rows[0].q, 'tunai · ');
   assert.equal(v.perluHarga, 1);
@@ -61,4 +61,25 @@ test('semua jenis di skema tampil di Aset; total Aset = total Beranda (Reksa dan
   v.groups.forEach((g) => { assert.equal(g.rows.length, 1, g.k); assert.ok(g.paths && g.paths.length, 'ikon ' + g.k); });
   assert.equal(v.groups.find((g) => g.k === 'Reksa dana').rows[0].q, '10 unit · ');
   assert.equal(v.groups.find((g) => g.k === 'Properti').rows[0].q, '10 m² · ');
+});
+
+test('dimiliki tetapi tanpa harga: tetap tampil "Perlu diisi", tidak masuk total; jenis yang isinya hanya itu tidak menulis Rp 0', () => {
+  const T = (o) => Object.assign({ status: 'aktif', anggota_id: 'PM-001', lokasi_id: 'LK-001', jam: '09:00', sumber: 'manual', tanggal: '2026-12-01', jenis: 'Saldo awal' }, o);
+  const motor = { aset_id: 'M', simbol: 'Motor', nama: 'Motor', kelas: 'Lainnya', satuan: 'unit', sumber_harga: 'manual', status: 'aktif' };
+  const state = { aset: HF.catalog.all().concat([motor, { ...motor, aset_id: 'H', nama: 'Lama', status: 'dihapus' }]), anggota: [{ anggota_id: 'PM-001', nama: 'Azlan', aktif: true }], lokasi: [{ lokasi_id: 'LK-001', nama: 'Rumah' }], harga: {},
+    transaksi: [T({ trx_id: 'a', aset_id: 'AS-IDR', jumlah: 5000000 }), T({ trx_id: 'b', aset_id: 'M', jumlah: 1 })] };
+  const v = A.view(A.fromState(state, {}), {}), g = v.groups.find((x) => x.k === 'Lainnya');
+  assert.equal(v.total, 'Rp 5,0 jt'); assert.equal(v.count, 2); assert.equal(v.perlu, 'Motor belum punya harga, jadi belum masuk total.');
+  assert.equal(g.v, '—'); assert.equal(g.share, 'belum dihitung'); assert.equal(g.rows[0].perlu, true); assert.equal(g.rows[0].v, ''); assert.equal(g.rows[0].manual, false);
+});
+
+test('aset di daftar tanpa saldo disebut di bawah daftar, jenis yang belum tampil lebih dulu; hilang saat difilter atau semua dimiliki', () => {
+  const state = { aset: HF.catalog.all(), anggota: [{ anggota_id: 'PM-001', nama: 'Azlan', aktif: true }], lokasi: [{ lokasi_id: 'LK-001', nama: 'Rumah' }], harga: {},
+    transaksi: [{ trx_id: 'a', status: 'aktif', tanggal: '2026-12-01', jam: '09:00', jenis: 'Saldo awal', anggota_id: 'PM-001', lokasi_id: 'LK-001', aset_id: 'AS-BTC', jumlah: 1 }] };
+  const d = A.fromState(state, {}), v = A.view(d, {});
+  assert.equal(d.tanpaSaldo.length, state.aset.filter((a) => a.status === 'aktif').length - 1); assert.ok(!d.tanpaSaldo.includes('BTC'));
+  assert.ok(d.tanpaSaldo.indexOf('BBRI') < d.tanpaSaldo.indexOf('ETH'), 'Saham (belum tampil) sebelum Crypto (sudah tampil)');
+  assert.match(v.saldo.t, /^\d+ aset belum punya saldo$/); assert.match(v.saldo.s, /, dan \d+ lainnya\. Tampil/);
+  assert.equal(A.view(d, { aM: 'Azlan' }).saldo, null); assert.equal(A.view(Object.assign({}, d, { tanpaSaldo: [] }), {}).saldo, null);
+  assert.equal(A.view(Object.assign({}, d, { tanpaSaldo: ['A', 'B', 'C', 'D'] }), {}).saldo.s.split('.')[0], 'A, B, C, D', 'bukan "dan 1 lainnya"');
 });
