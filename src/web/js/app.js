@@ -24,7 +24,7 @@
 
   function nav(current) {
     return '<nav class="hf-nav" aria-label="Menu utama">' + TABS.map(function (t) {
-      if (t.add) return '<a href="#/catat" aria-label="' + t.label + '"><span class="hf-add">' + ic('notebookPen') + '</span>Catat</a>';
+      if (t.add) return '<a href="#/catat" aria-label="' + t.label + '"><span class="hf-add">' + ic('clipboardPen') + '</span>Catat</a>';
       return '<a href="#/' + t.id + '"' + (t.id === current ? ' aria-current="page"' : '') + '>' + ic(t.icon) + t.label + '</a>';
     }).join('') + '</nav>';
   }
