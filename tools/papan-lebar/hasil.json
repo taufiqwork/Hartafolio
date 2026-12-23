@@ -518,13 +518,13 @@
  "WD-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1440,
-  "h": 1324,
+  "h": 1336,
   "uk": "d"
  },
  "WD-Laporan-Triwulan": {
   "judul": "08.b · Laporan · Triwulan",
   "w": 1440,
-  "h": 1268,
+  "h": 1280,
   "uk": "d"
  },
  "WD-Laporan-Export": {
@@ -536,19 +536,19 @@
  "WD-Laporan-Bulan": {
   "judul": "08.d · Laporan · Rincian satu bulan",
   "w": 1440,
-  "h": 900,
+  "h": 972,
   "uk": "d"
  },
  "WT-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1024,
-  "h": 1688,
+  "h": 1700,
   "uk": "t"
  },
  "WT-Laporan-Triwulan": {
   "judul": "08.b · Laporan · Triwulan",
   "w": 1024,
-  "h": 1632,
+  "h": 1644,
   "uk": "t"
  },
  "WT-Laporan-Export": {
@@ -560,7 +560,7 @@
  "WT-Laporan-Bulan": {
   "judul": "08.d · Laporan · Rincian satu bulan",
   "w": 1024,
-  "h": 988,
+  "h": 1056,
   "uk": "t"
  },
  "WD-Zakat": {

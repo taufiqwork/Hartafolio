@@ -1,7 +1,7 @@
 from inti import *
 from inti import _p
 
-HP = Hp('Usulan-Harga-Aset-A-Utama')
+HP = Hp('14-Harga-Aset')
 _plus = '<path d="M5 12h14"></path><path d="M12 5v14"></path>'
 CEK = '<sc-if value="{{ r.cek }}"><span class="hf-ha-cek" role="img" aria-label="dimiliki">%s</span></sc-if>' % svg('<path d="M20 6 9 17l-5-5"></path>', 11).replace('stroke-width="2"', 'stroke-width="3"')
 PENA = svg(_p('M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z', 'm15 5 4 4'), 12)

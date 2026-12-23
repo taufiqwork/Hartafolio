@@ -2,7 +2,7 @@
 
 1. Token --gerak-* dan blok GERAK di docs/design disalin ke runtime board (tokens.css, bundle.css).
 2. Lama animasi yang masih ditulis sebagai angka di helmet board HP diganti token yang sama.
-3. src/web/js/gerak.js ditanam di tiap board layar HP (halaman Phone dan Harga aset). Board PC dan tablet mendapatnya dari tools/papan-lebar.
+3. src/web/js/gerak.js dan gulir.js (batang gulir mengambang) ditanam di tiap board layar HP (halaman Phone). Board PC dan tablet mendapatnya dari tools/papan-lebar.
 Aman dijalankan berkali-kali: python3 tools/gerak_papan.py
 """
 import json
@@ -62,8 +62,8 @@ def seragam(css):
 
 
 def kode():
-    """gerak.js tanpa komentar dan spasi awal baris, dalam penanda."""
-    s = open(os.path.join(AKAR, 'src/web/js/gerak.js')).read()
+    """gerak.js dan gulir.js tanpa komentar dan spasi awal baris, dalam penanda."""
+    s = '\n'.join(open(os.path.join(AKAR, 'src/web/js/' + f)).read() for f in ('gerak.js', 'gulir.js'))
     s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
     baris = [re.sub(r'(?<=[;{}),]) // .*$', '', b).strip() for b in s.split('\n')]
     return BUKA + '\n'.join(b for b in baris if b and not b.startswith('//')) + TUTUP
@@ -93,7 +93,7 @@ def papan_hp():
     c = json.load(open(os.path.join(AKAR, 'reference/mockups/canvas.json')))
     n = 0
     for f, v in c['boards'].items():
-        if v.get('page', 'layar') not in ('layar', 'harga-aset') or re.match(r'07-Export|10-Import-Template', f) or not os.path.exists(SRC + f):
+        if v.get('page', 'layar') != 'layar' or re.match(r'07-Export|10-Import-Template', f) or not os.path.exists(SRC + f):
             continue
         s = open(SRC + f).read()
         a, b = s.index('<helmet>'), s.index('</helmet>')

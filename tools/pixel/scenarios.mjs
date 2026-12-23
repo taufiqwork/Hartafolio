@@ -109,56 +109,57 @@ export const catatFrames = [
   CTF('buka-bayar', 'beli', KLIK('Aset lain…'), [0, 100, 250, 450]), CTF('buka-aset', 'beli', KLIK('Aset lain'), [0, 100, 250, 450])
 ];
 
-// Tab Aset (?demo=<keadaan>#/aset: data contoh src/demo/aset-demo.js). Board Harga aset H (daftar) dan I (rincian BTC); keadaan lain = prop `mulai` atau klik pada board H.
+// Tab Aset (?demo=<keadaan>#/aset: data contoh src/demo/aset-demo.js). Board 03.a sampai 03.h: satu board per keadaan; sisanya klik yang sama di board 03.a dan aplikasi.
 const BAWAH = `const m=document.querySelector('main');m.scrollTop=m.scrollHeight;`;
-const HH = 'Usulan-Harga-Aset-H-Tab-Aset', HA = 'Usulan-Harga-Aset-A-Utama', T80 = `await new Promise(r=>setTimeout(r,80));`;
+const HH = '03-Aset', HA = '14-Harga-Aset', T80 = `await new Promise(r=>setTimeout(r,80));`;
 /** Keadaan yang tidak punya board sendiri: salinan board induk dengan nilai awal `mulai` diganti (fungsi yang sama yang menggambar board induknya). */
 const mulaiB = (m) => [["?? 'default'", `?? '${m}'`], ['"default":"default"}', `"default":"${m}"}`], ['"default": "default"}', `"default": "${m}"}`]];
-const AS = (id, mulai, x) => Object.assign({ id: 'Aset' + id, board: HH, query: 'demo=' + mulai, hash: '#/aset' }, mulai === 'default' ? {} : { patch: mulaiB(mulai) }, x || {});
-const ASK = (id, act) => AS('@' + id, 'default', { js: act + T80, boardJs: act + T80 }); // klik yang sama di board dan aplikasi
-const ASF = (id, act, at) => ({ id: 'Aset@' + id, board: HH, query: 'demo=default', hash: '#/aset', frames: { act, at } });
+const AS = (id, mulai, board, x) => Object.assign({ id: 'Aset' + id, board: board || HH, query: 'demo=' + mulai, hash: '#/aset' }, x || {});
+const ASK = (id, act) => AS('@' + id, 'default', HH, { js: act + T80, boardJs: act + T80 }); // klik yang sama di board dan aplikasi
+/** Klik yang sama, mulai dari rincian yang sudah terbuka saat daftar disaring ke Azlan (03.e). */
+const SARING = '03-Aset-2h-Rincian-Disaring', ASR = (id, act) => AS('@' + id, 'rincian-satu', SARING, { js: act + T80, boardJs: act + T80 });
+const ANGGOTA = (i) => `document.querySelectorAll('[role=group][aria-label="Anggota"] .hf-chip')[${i}].click();`;
+const ASF = (id, act, at, mulai, board) => ({ id: 'Aset@' + id, board: board || HH, query: 'demo=' + (mulai || 'default'), hash: '#/aset', frames: { act, at } });
+/** Lembar sudah terbuka dan klik hanya mengganti isinya: animasi buka lembar yang sudah selesai tidak diputar ulang (lihat run.mjs). */
+const lanjut = (s) => Object.assign(s, { frames: Object.assign(s.frames, { lanjut: true }) });
 const BARIS = (n) => `[...document.querySelectorAll('button.hf-detail')].find(b=>b.textContent.trim().startsWith('${n}')).click();`;
-/** Pemberitahuan GFI di board H selalu digambar; di aplikasi hanya bila aset itu ada di daftar yang disaring ("belum masuk total" menyebut total itu). Hanya menyentuh board. */
-const TANPA_GFI = `[...document.querySelectorAll('main > a[href^="Usulan"]')].forEach(a=>a.remove());`;
 const LEMBAR_BAWAH = `const k=document.querySelector('.hf-sheet > div');k.scrollTop=k.scrollHeight;`;
-export const aset = [AS('', 'default'), AS('-Satu-Anggota', 'satu'), AS('-Lokasi-Menu', 'lokasi'), AS('-Tersimpan', 'tersimpan'),
-  { id: 'Aset-Kosong', board: '03-Aset-2c-Kosong', query: 'demo=kosong', hash: '#/aset' }, // board H menggambar pemberitahuan GFI juga saat kosong (tidak mungkin terjadi): keadaan kosong tetap memakai board 03-Aset-2c
-  { id: 'Aset-Rincian', board: 'Usulan-Harga-Aset-I-Tab-Aset-Rincian', query: 'demo=rincian', hash: '#/aset' },
-  AS('-Pilih-Saldo', 'pilih-saldo', { patch: undefined, boardJs: BAWAH + `document.querySelector('button.hf-card').click();` + T80 + `document.querySelector('main').scrollTop=0;` }),
-  ASK('tengah', `document.querySelector('main').scrollTop=520;`), ASK('bawah', BAWAH), ASK('pilih-lokasi-bybit', `document.querySelector('.hf-chip[aria-haspopup]').click();` + T80 + `document.querySelectorAll('.hf-select-opt')[2].click();` + T80 + TANPA_GFI),
+export const aset = [AS('', 'default'), AS('-Satu-Anggota', 'satu', '03-Aset-2a-Satu-Anggota'), AS('-Lokasi-Menu', 'lokasi', '03-Aset-2b-Lokasi-Menu'), AS('-Rincian', 'rincian', '03-Aset-2g-Rincian'),
+  AS('-Rincian-Disaring', 'rincian-satu', SARING), AS('-Pilih-Saldo', 'pilih-saldo', '03-Aset-2f-Pilih-Saldo'), AS('-Tersimpan', 'tersimpan', '03-Aset-2d-Tersimpan'), AS('-Kosong', 'kosong', '03-Aset-2c-Kosong'),
+  ASR('bagian-semua', KLIK('Semua anggota')), ASR('bagian-bolak-balik', KLIK('Semua anggota') + T80 + KLIK('Milik Azlan')),
+  ASK('rincian-panjang', ANGGOTA(2) + T80 + `document.querySelector('.hf-chip[aria-haspopup]').click();` + T80 + `document.querySelectorAll('.hf-select-opt')[2].click();` + T80 + BARIS('BTC')),
+  ASK('tengah', `document.querySelector('main').scrollTop=520;`), ASK('bawah', BAWAH), ASK('pilih-lokasi-bybit', `document.querySelector('.hf-chip[aria-haspopup]').click();` + T80 + `document.querySelectorAll('.hf-select-opt')[2].click();`),
   ASK('rincian-perlu-harga', BARIS('GFI')), ASK('rincian-rupiah', BARIS('IDR')), ASK('rincian-properti', BARIS('Rumah Depok')), ASK('rincian-turun', BARIS('Perak fisik')), ASK('rincian-paxg-bawah', BARIS('PAXG') + T80 + LEMBAR_BAWAH)];
 export const asetFrames = [
   ASF('buka-lokasi', `document.querySelector('.hf-chip[aria-haspopup]').click();`, [0, 100, 300]), ASF('pilih-anggota', `document.querySelectorAll('[role=group] .hf-chip')[1].click();`, [0, 150, 400]),
-  ASF('pilih-lokasi', `document.querySelector('.hf-chip[aria-haspopup]').click();` + T80 + `document.querySelectorAll('.hf-select-opt')[1].click();` + TANPA_GFI, [0, 150, 400]),
-  ASF('buka-rincian', BARIS('BTC'), [0, 100, 250, 450, 700, 1000]), ASF('buka-pilih-saldo', BAWAH + `document.querySelector('button.hf-card').click();`, [0, 100, 300])];
+  ASF('pilih-lokasi', `document.querySelector('.hf-chip[aria-haspopup]').click();` + T80 + `document.querySelectorAll('.hf-select-opt')[1].click();`, [0, 150, 400]),
+  ASF('buka-rincian', BARIS('BTC'), [0, 100, 250, 450, 700, 1000]), ASF('buka-pilih-saldo', BAWAH + `document.querySelector('button.hf-card').click();`, [0, 100, 300]), lanjut(ASF('ganti-bagian', KLIK('Semua anggota'), [0, 80, 150, 300], 'rincian-satu', SARING))];
 
-// Harga aset (?demo=<keadaan>#/harga: data contoh src/demo/harga-aset-demo.js). Board Harga aset A sampai G, K, L; lembar tanpa board sendiri digambar board A dengan `mulai` lain.
+// Harga aset (?demo=<keadaan>#/harga: data contoh src/demo/harga-aset-demo.js). Board 04.a sampai 04.r; lembar tanpa board sendiri digambar board 04.a dengan `mulai` lain.
 const HR = (id, mulai, board, x) => Object.assign({ id: 'Harga-Aset' + id, board: board || HA, query: 'demo=' + mulai, hash: '#/harga' }, board || mulai === 'default' ? {} : { patch: mulaiB(mulai) }, x || {});
-/** Board menggulir baris chip (dan lembar K, L) sebelum font selesai dimuat, jadi meleset 2 sampai 3 px: digulir ulang dengan rumus yang sama di kedua sisi. */
+/** Board menggulir baris chip (dan lembar 04.f, 04.g) sebelum font selesai dimuat, jadi meleset 2 sampai 3 px: digulir ulang dengan rumus yang sama di kedua sisi. */
 const CHIP = `const c=document.querySelector('[aria-label="Jenis aset"] [aria-pressed="true"]');c.parentElement.scrollLeft=c.offsetLeft-160;`, GC = { js: CHIP, boardJs: CHIP }, GB = { js: LEMBAR_BAWAH, boardJs: LEMBAR_BAWAH };
 const HRK = (id, act, mulai, board) => HR('@' + id, mulai || 'default', board, { js: act + T80, boardJs: act + T80 });
-/* Lembar pencarian Tambah aset hanya digambar board 14-Aset-2q sampai 2y (isi lembarnya tidak berubah); daftar di belakang lembar kini Harga aset, jadi bagian di atas lembar dikecualikan. */
-const CARI = (id, mulai, y) => ({ id: '14-Aset' + id, board: '14-Aset' + id, query: 'demo=' + mulai, hash: '#/harga', deviasi: [{ box: [0, 0, 390, y], alasan: 'latar di belakang lembar: Kelola aset lama di board, Harga aset di aplikasi' }] });
-export const harga = [HR('', 'default'), HR('-B-Crypto', 'semua-crypto', 'Usulan-Harga-Aset-B-Semua-Aset', GC), HR('-C-Properti', 'properti', 'Usulan-Harga-Aset-C-Properti', GC), HR('-D-Offline', 'offline', 'Usulan-Harga-Aset-D-Offline'),
-  HR('-E-Ubah', 'ubah-otomatis', 'Usulan-Harga-Aset-E-Ubah'), HR('-F-Belum-Dimiliki', 'ubah-belum', 'Usulan-Harga-Aset-F-Belum-Dimiliki'), HR('-G-Tersimpan', 'harga-tersimpan', 'Usulan-Harga-Aset-G-Tersimpan', GC),
-  HR('-K-Jenis-Emas', 'ubah-emas', 'Usulan-Harga-Aset-K-Jenis-Emas', GB), HR('-L-Jenis-Crypto', 'ubah-crypto', 'Usulan-Harga-Aset-L-Jenis-Crypto', GB),
-  HR('-Ubah-Manual', 'ubah-manual'), HR('-Isi-Harga', 'isi-harga'), HR('-Tambah', 'tambah'), HR('-Tambah-Manual', 'tambah-manual'), HR('-Tambah-Digital', 'tambah-digital'), HR('-Tanya-Saldo', 'tanya-saldo'),
+/** Lembar pencarian Tambah aset (04.k sampai 04.r). */
+const CARI = (id, mulai) => HR(id, mulai, '14-Harga-Aset' + id);
+export const harga = [HR('', 'default'), HR('-B-Crypto', 'semua-crypto', '14-Harga-Aset-2a-Crypto', GC), HR('-C-Properti', 'properti', '14-Harga-Aset-2b-Properti', GC), HR('-D-Offline', 'offline', '14-Harga-Aset-2c-Tidak-Terhubung'),
+  HR('-E-Ubah', 'ubah-otomatis', '14-Harga-Aset-2d-Otomatis'), HR('-F-Belum-Dimiliki', 'ubah-belum', '14-Harga-Aset-2g-Belum-Dimiliki'), HR('-G-Tersimpan', 'harga-tersimpan', '14-Harga-Aset-2i-Tersimpan', GC),
+  HR('-K-Jenis-Emas', 'ubah-emas', '14-Harga-Aset-2e-Jenis-Emas', GB), HR('-L-Jenis-Crypto', 'ubah-crypto', '14-Harga-Aset-2f-Jenis-Crypto', GB),
+  HR('-Ubah-Manual', 'ubah-manual'), HR('-Isi-Harga', 'isi-harga', '14-Harga-Aset-2h-Isi-Harga'), HR('-Tambah', 'tambah'), HR('-Tambah-Manual', 'tambah-manual'), HR('-Tambah-Digital', 'tambah-digital'), HR('-Tanya-Saldo', 'tanya-saldo'),
   HR('-Hapus-Ditolak', 'hapus-ditolak'), HR('-Hapus-Sembunyikan', 'hapus-sembunyikan'), HR('-Hapus-Konfirmasi', 'hapus-konfirmasi'), HR('-Tersembunyi', 'tersembunyi'), HR('-Ditampilkan', 'ditampilkan'), HR('-Saldo-Tersimpan', 'saldo-tersimpan'),
   HR('-Dari-Aset', 'default', null, { query: 'demo=default&dari=aset', patch: [['</svg>Alat</a>', '</svg>Aset</a>']] }),
-  CARI('-2q-Tambah-Teratas', 'tambah-teratas', 101), CARI('-2r-Cari-Crypto', 'cari-crypto', 101), CARI('-2s-Cari-Saham', 'cari-saham', 317), CARI('-2t-Cari-Gagal', 'cari-gagal', 421), CARI('-2v-Mencari', 'cari-mencari', 485), CARI('-2w-Cari-Token', 'cari-token', 101), CARI('-2x-Cari-Chip-Lain', 'cari-lain', 445), CARI('-2y-Nama-Lengkap', 'nama-lengkap', 101)];
-const SEMUA = KLIK('Semua aset'); // lembar Rupiah tidak dibandingkan: board A menggambar lembar umum (ada pilihan Manual), aplikasi memakai aturan Rupiah yang sudah ada (selalu Rp 1)
+CARI('-3a-Populer', 'tambah-teratas'), CARI('-3b-Mencari', 'cari-mencari'), CARI('-3c-Cari-Crypto', 'cari-crypto'), CARI('-3d-Cari-Saham', 'cari-saham'), CARI('-3e-Cari-Token', 'cari-token'), CARI('-3f-Nama-Lengkap', 'nama-lengkap'), CARI('-3g-Chip-Lain', 'cari-lain'), CARI('-3h-Tidak-Tersambung', 'cari-gagal')];
+const SEMUA = KLIK('Semua aset'); // lembar Rupiah tidak dibandingkan: board 04.a menggambar lembar umum (ada pilihan Manual), aplikasi memakai aturan Rupiah yang sudah ada (selalu Rp 1)
 export const hargaAksi = [HRK('tengah', `document.querySelector('main').scrollTop=420;`), HRK('bawah', BAWAH), HRK('semua-aset', SEMUA), HRK('semua-aset-tengah', SEMUA + T80 + `document.querySelector('main').scrollTop=560;`), HRK('semua-aset-bawah', SEMUA + `await new Promise(r=>setTimeout(r,400));` + BAWAH),
-  HRK('chip-emas', KLIK('Emas')), HRK('chip-saham', KLIK('Saham')), HRK('chip-reksa-semua', SEMUA + T80 + KLIK('Reksa dana')), HRK('offline-semua', SEMUA, 'offline', 'Usulan-Harga-Aset-D-Offline'), HRK('coba-lagi', KLIK('Coba lagi'), 'offline', 'Usulan-Harga-Aset-D-Offline'),
-  HRK('ubah-otomatis-bawah', LEMBAR_BAWAH, 'ubah-otomatis', 'Usulan-Harga-Aset-E-Ubah'), HRK('ubah-paxg', KLIKI('PAX Gold')), HRK('ubah-paxg-bawah', KLIKI('PAX Gold') + T80 + LEMBAR_BAWAH), HRK('ubah-rumah-bawah', KLIKI('Rumah Depok') + T80 + LEMBAR_BAWAH),
-  HR('@simpan-harga-hasil', 'isi-harga', 'Usulan-Harga-Aset-G-Tersimpan', { js: KLIK('Simpan harga') + `await new Promise(r=>setTimeout(r,700));` + KLIK('Saham') + T80 + CHIP, boardJs: CHIP })];
-/** Lembar sudah terbuka dan klik hanya mengganti isinya: animasi buka lembar yang sudah selesai tidak diputar ulang (lihat run.mjs). */
-const lanjut = (s) => Object.assign(s, { frames: Object.assign(s.frames, { lanjut: true }) });
+  HRK('chip-emas', KLIK('Emas')), HRK('chip-saham', KLIK('Saham')), HRK('chip-reksa-semua', SEMUA + T80 + KLIK('Reksa dana')), HRK('offline-semua', SEMUA, 'offline', '14-Harga-Aset-2c-Tidak-Terhubung'), HRK('coba-lagi', KLIK('Coba lagi'), 'offline', '14-Harga-Aset-2c-Tidak-Terhubung'),
+  HRK('ubah-otomatis-bawah', LEMBAR_BAWAH, 'ubah-otomatis', '14-Harga-Aset-2d-Otomatis'), HRK('ubah-paxg', KLIKI('PAX Gold')), HRK('ubah-paxg-bawah', KLIKI('PAX Gold') + T80 + LEMBAR_BAWAH), HRK('ubah-rumah-bawah', KLIKI('Rumah Depok') + T80 + LEMBAR_BAWAH),
+  HR('@simpan-harga-hasil', 'isi-harga', '14-Harga-Aset-2i-Tersimpan', { js: KLIK('Simpan harga') + `await new Promise(r=>setTimeout(r,700));` + KLIK('Saham') + T80 + CHIP, boardJs: CHIP })];
 const HRF = (id, act, at, mulai, board) => ({ id: 'Harga-Aset@' + id, board: board || HA, query: 'demo=' + (mulai || 'default'), hash: '#/harga', frames: { act, at } });
 export const hargaFrames = [
   HRF('buka-ubah', KLIKI('Bitcoin'), [0, 100, 250, 450]), HRF('buka-tambah', KLIK('Tambah aset'), [0, 100, 250, 450]), HRF('saklar', SEMUA, [0, 80, 150, 300]), HRF('chip', KLIK('Saham'), [0, 80, 150, 300]),
-  lanjut(HRF('ke-hapus', KLIK('Hapus aset'), [0, 120, 300], 'ubah-otomatis', 'Usulan-Harga-Aset-E-Ubah')), lanjut(HRF('pilih-manual', KLIKI('Anda isi sendiri'), [0, 150, 400], 'ubah-otomatis', 'Usulan-Harga-Aset-E-Ubah')),
-  HRF('tutup', `document.querySelector('.hf-scrim').click();`, [0, 100, 300], 'ubah-otomatis', 'Usulan-Harga-Aset-E-Ubah')];
-export const alat = [{ id: '09-Lainnya', board: 'Usulan-Harga-Aset-J-Alat', query: 'demo=default', hash: '#/alat' }];
+  lanjut(HRF('ke-hapus', KLIK('Hapus aset'), [0, 120, 300], 'ubah-otomatis', '14-Harga-Aset-2d-Otomatis')), lanjut(HRF('pilih-manual', KLIKI('Anda isi sendiri'), [0, 150, 400], 'ubah-otomatis', '14-Harga-Aset-2d-Otomatis')),
+  HRF('tutup', `document.querySelector('.hf-scrim').click();`, [0, 100, 300], 'ubah-otomatis', '14-Harga-Aset-2d-Otomatis')];
+export const alat = [{ id: '09-Lainnya', board: '09-Lainnya', query: 'demo=default', hash: '#/alat' }];
 // Anggota dan Lokasi (boards 12-Anggota*, 13-Lokasi*): enam keadaan tiap layar.
 const MS = [['', 'default'], ['-2a-Tambah', 'tambah'], ['-2b-Ubah', 'ubah'], ['-2c-Hapus-Ditolak', 'hapus-ditolak'], ['-2d-Hapus-Konfirmasi', 'hapus-konfirmasi'], ['-2e-Tambah-Selesai', 'tambah-selesai']];
 const MF = (b, h, id, act, at, mulai, board) => ({ id: b + '@' + id, board: board || b, query: 'demo=' + (mulai || 'default'), hash: '#/' + h, frames: { act, at } });
@@ -168,9 +169,9 @@ export const masterFrames = [MF('12-Anggota', 'anggota', 'buka-ubah', KLIKI('Al 
 // Nishob (16-Nishob*) dan lembar Alat (09-Lainnya-2a, 2c, 2d).
 export const pengaturan = [['', 'default'], ['-2a-Ubah-Emas', 'ubah-emas'], ['-2b-Ubah-Perak', 'ubah-perak'], ['-2c-Diubah', 'diubah']].map(([id, m]) => ({ id: '16-Nishob' + id, board: '16-Nishob' + id, query: 'demo=' + m, hash: '#/nishob' }))
   .concat([{ id: '16-Nishob-2d-Dari-Zakat', board: '16-Nishob-2d-Dari-Zakat', query: 'demo=default&dari=zakat', hash: '#/nishob' },
-    { id: '09-Lainnya-2a-Mata-Uang', board: 'Usulan-Harga-Aset-J-Alat', patch: mulaiB('sheet-mata-uang'), query: 'demo=sheet-mata-uang', hash: '#/alat' }, { id: '09-Lainnya-2c-Pasang-Di-HP', board: 'Usulan-Harga-Aset-J-Alat', patch: mulaiB('sheet-pwa'), query: 'demo=sheet-pwa', hash: '#/alat' },
-    { id: '09-Lainnya-2d-Tersimpan', board: 'Usulan-Harga-Aset-J-Alat', patch: mulaiB('tersimpan'), query: 'demo=tersimpan', hash: '#/alat' }]);
-export const pengaturanFrames = [MF('16-Nishob', 'nishob', 'buka-emas', KLIKI('Nishob emas'), [0, 100, 250, 450]), { ...MF('Usulan-Harga-Aset-J-Alat', 'alat', 'x', KLIKI('Mata uang utama'), [0, 100, 250, 450]), id: '09-Lainnya@buka-mata-uang' }, { ...MF('Usulan-Harga-Aset-J-Alat', 'alat', 'x', KLIKI('Pasang di layar HP'), [0, 100, 250, 450]), id: '09-Lainnya@buka-pwa' }];
+    { id: '09-Lainnya-2a-Mata-Uang', board: '09-Lainnya-2a-Mata-Uang', query: 'demo=sheet-mata-uang', hash: '#/alat' }, { id: '09-Lainnya-2c-Pasang-Di-HP', board: '09-Lainnya-2c-Pasang-Di-HP', query: 'demo=sheet-pwa', hash: '#/alat' },
+    { id: '09-Lainnya-2d-Tersimpan', board: '09-Lainnya-2d-Tersimpan', query: 'demo=tersimpan', hash: '#/alat' }]);
+export const pengaturanFrames = [MF('16-Nishob', 'nishob', 'buka-emas', KLIKI('Nishob emas'), [0, 100, 250, 450]), { ...MF('09-Lainnya', 'alat', 'x', KLIKI('Mata uang utama'), [0, 100, 250, 450]), id: '09-Lainnya@buka-mata-uang' }, { ...MF('09-Lainnya', 'alat', 'x', KLIKI('Pasang di layar HP'), [0, 100, 250, 450]), id: '09-Lainnya@buka-pwa' }];
 export const master = [['12-Anggota', 'anggota'], ['13-Lokasi', 'lokasi']].flatMap(([b, h]) => MS.map(([id, m]) => ({ id: b + id, board: b + id, query: 'demo=' + m, hash: '#/' + h })));
 
 
