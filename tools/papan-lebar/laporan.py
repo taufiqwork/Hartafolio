@@ -3,40 +3,87 @@ from inti import *
 HP = Hp('07-Laporan')
 BL = Hp('07-Laporan-3-Bulan')
 
+# Gaya cincin ada di helmet board Beranda; dipinjam supaya cincinnya sama persis.
+DONUT_CSS = '\n'.join(b for b in Hp('Main').css.split('\n') if 'hf-donut' in b or 'hfTumbuh' in b)
+
+# ---------- diagram batang ----------
+# DIAG(data, dipilih, tulisan, tinggi, satuan, saatKetuk, teksSumbu): data = [[label, nilai, keterangan]].
+# Naik dan turun memakai skala yang sama, garis bantu di angka bulat.
+DIAG_JS = """const DIAG = (data, sel, tulis, H, U, tap, sumbu) => {
+  const atas = Math.max(...data.map(d => d[1]), 0), turun = Math.max(...data.map(d => -d[1]), 0), max = Math.max(atas, turun) || 1, k = H / max;
+  const m = max * U / 2, p = Math.pow(10, Math.floor(Math.log10(m))), langkah = [1, 2, 5].map(x => x * p).filter(x => x <= m * 1.05).pop() || p;
+  const bawah = turun ? Math.round(turun * k) + 28 : 0, garis = [];
+  for (let v = 0; v <= max * U + 1e-9; v += langkah) garis.push({ b: 'calc(var(--kaki) + ' + (bawah + v / U * k).toFixed(1) + 'px)', l: sumbu(v), cls: 'wx-diag-g' + (v ? '' : ' is-nol') });
+  return { garis, atas: Math.round(atas * k) + 32 + 'px', bawah: bawah + 'px', kol: data.map(([l, v, sub], i) => ({ i, l, sub: sub || '', hasSub: !!sub, pressed: String(i === sel), aria: l + ' ' + tulis(v), tap: () => tap(i), naik: v >= 0, turun: v < 0, t: tulis(v), up: (v > 0 ? Math.round(v * k) : 0) + 'px', down: (v < 0 ? Math.round(-v * k) : 0) + 'px' })) };
+};
+"""
+
+
+def diagram(d, label):
+    return ('<div class="wx-diag" role="group" aria-label="%s" style="--atas: {{ %s.atas }}; --bawah: {{ %s.bawah }};"><sc-for list="{{ %s.garis }}" as="g"><span class="{{ g.cls }}" style="bottom: {{ g.b }};" aria-hidden="true"><i>{{ g.l }}</i></span></sc-for>'
+            '<sc-for list="{{ %s.kol }}" as="b"><button type="button" class="hf-barcol wx-kol" aria-pressed="{{ b.pressed }}" aria-label="{{ b.aria }}" onClick="{{ b.tap }}" style="--i: {{ b.i }};">'
+            '<span class="wx-kol-a"><sc-if value="{{ b.naik }}"><span class="wx-kol-n">{{ b.t }}</span></sc-if><span class="hf-bar" style="height: {{ b.up }};"></span></span>'
+            '<span class="wx-kol-b"><span class="hf-bar hf-bar-neg" style="height: {{ b.down }};"></span><sc-if value="{{ b.turun }}"><span class="wx-kol-n is-turun">{{ b.t }}</span></sc-if></span>'
+            '<span class="wx-kol-l">{{ b.l }}<sc-if value="{{ b.hasSub }}"><small>{{ b.sub }}</small></sc-if></span></button></sc-for></div>' % (label, d, d, d, d))
+
+
+def blok_bulan(isi='m'):
+    return '<span class="{{ %s.tgl }}"><b>{{ %s.bl }}</b><span>{{ %s.th }}</span></span>' % (isi, isi, isi)
+
 
 def buat(uk):
-    t = HP.t
     ekspor = HP.ambil(r'<button class="hf-btn hf-btn-sm"[^>]*onClick="\{\{ openExport \}\}"')
     periode = re.sub(r'class="hf-toggle"', 'class="hf-toggle wx-saklar"', HP.ambil(r'<div class="hf-toggle"[^>]*aria-label="Periode"'), count=1)
     anggota = HP.ambil(r'<div class="hf-select" style="position: relative; z-index: \{\{ memZ')
     usd = HP.ambil(r'<button class="hf-chip"[^>]*onClick="\{\{ toggleUsd \}\}"')
-    grafik = HP.ambil(r'<section class="hf-card" aria-label="Perubahan nilai"')
-    grafik = ganti(ganti(grafik, 'height: 84px;', 'height: 152px;'), '<section class="hf-card"', '<section class="hf-card wx-lap d7"')
-    jenis = HP.ambil(r'<section class="hf-card"[^>]*aria-label="Per jenis aset"')
-    jenis = re.sub(r'class="hf-card" style="[^"]*"', 'class="hf-card d5" style="gap: 0; align-content: start;"', jenis, count=1)
+    grafik = ('<section class="hf-card wx-lap d7" aria-label="Perubahan nilai"><div class="wx-lap-k"><div><span class="label wx-muted">{{ headLabel }}</span><div class="wx-lap-n"><span class="wx-lap-q">{{ headValue }}</span><span class="{{ headPctCls }}">{{ headPct }}</span></div></div>'
+              '<div class="wx-lap-j"><span class="label wx-muted">{{ jmlLabel }}</span><b>{{ jmlNilai }}</b></div></div>' + diagram('diag', '{{ chartLabel }}') +
+              '<span class="caption" style="color: var(--ink-muted);">{{ chartCaption }}</span></section>')
+    jenis = ('<section class="hf-card d5 wx-jenis" aria-label="Per jenis aset"><div class="wx-jenis-k"><span class="label wx-muted">Jenis aset</span><span class="label wx-muted wx-r">Nilai</span><span class="label wx-muted wx-r">Perubahan</span></div>'
+             '<div class="wx-batang" aria-hidden="true"><sc-for list="{{ rows }}" as="r"><span style="width: {{ r.p }}; background: {{ r.c }};"></span></sc-for></div>'
+             '<sc-for list="{{ rows }}" as="r"><div class="hf-detail wx-jenis-b"><span class="wx-2"><span class="wx-jenis-n"><span class="hf-swatch" style="background: {{ r.c }};"></span>{{ r.k }}</span><small>{{ r.p }} dari total</small></span><span class="hf-detail-amount">{{ r.v }}</span><span class="{{ r.cls }}">{{ r.ch }}</span></div></sc-for></section>')
     bulan = ('<section class="hf-card wx-tabel" aria-label="Riwayat bulanan"><div class="wx-kartu-judul"><span class="heading">Riwayat bulanan</span><span class="caption" style="color: var(--ink-muted);">Dicatat otomatis tiap tanggal 1. Pilih bulan untuk rincian.</span></div>'
-             '<div class="wx-th kb"><span>Bulan</span><span>Dicatat</span><span class="wx-r">Total</span><span class="wx-r">Perubahan</span><span></span></div>'
-             '<div class="wx-brs kb" style="cursor: default; min-height: 52px;"><span class="wx-brs-n">Nov 2026</span><span class="wx-sel">berjalan · dicatat 1 Des</span><span class="wx-ang" style="color: var(--ink-muted);">Rp 174,2 jt</span><span></span><span></span></div>'
-             '<sc-for list="{{ months }}" as="m"><a class="wx-brs wx-tr kb" href="{{ m.href }}" style="min-height: 52px;"><span class="wx-brs-n">{{ m.m }}</span><span class="wx-sel">{{ m.rec }}</span><span class="wx-ang" style="font-weight: 600;">{{ m.v }}</span><span class="{{ m.cls }}" style="text-align: right; justify-self: end;">{{ m.c }}</span>' + svg(IKON['kanan'], 16, ' style="color: var(--ink-muted);"') + '</a></sc-for></section>')
+             '<div class="wx-th kb"><span>Bulan</span><span></span><span></span><span class="wx-r">Perubahan</span><span class="wx-r">Total</span><span></span></div>'
+             '<div class="wx-brs kb" style="cursor: default;"><span class="wx-tgl is-kini"><b>Nov</b><span>2026</span></span><span class="wx-sel">berjalan · dicatat 1 Des</span><span></span><span></span><span class="wx-ang" style="color: var(--ink-muted);">Rp 174,2 jt</span><span></span></div>'
+             '<sc-for list="{{ months }}" as="m"><a class="wx-brs wx-tr kb" href="{{ m.href }}">' + blok_bulan() + '<span class="wx-sel">{{ m.rec }}</span><span class="wx-arah" aria-hidden="true"><b class="{{ m.arah }}" style="width: {{ m.lb }};"></b></span><span class="wx-r"><span class="{{ m.cls }}">{{ m.c }}</span></span><span class="wx-ang" style="font-weight: 600;">{{ m.v }}</span>' + svg(IKON['kanan'], 16, ' style="color: var(--ink-muted);"') + '</a></sc-for></section>')
     kosong = ganti(HP.ambil(r'<section class="hf-card"[^>]*aria-label="Belum ada laporan"'), 'hf-btn-primary hf-btn-block', 'hf-btn-primary')
     kosong = re.sub(r'class="hf-card" style="[^"]*"', 'class="hf-card wx-kosong"', kosong, count=1)
     bilah = '<sc-if value="{{ hasData }}"><div class="wx-bilah">%s<div class="wx-chips">%s%s</div></div></sc-if>' % (periode, anggota, usd)
     badan = kepala('Laporan', '<sc-if value="{{ hasData }}">%s</sc-if>' % ekspor, None, bilah) + '\n<sc-if value="{{ hasData }}"><div class="wx-g wx-rata">\n%s\n%s\n%s\n</div></sc-if>\n<sc-if value="{{ kosong }}">%s</sc-if>' % (grafik, jenis, bulan, kosong)
     layang = dialog(bening(HP.setelah_nav(), 'closeAll'), 520)
-    js = ganti(HP.js, '/ max * 64', '/ max * 128', 2)
-    js = ganti(js, '* 128 * 0.4', '* 64 * 0.4')
-    js = ganti(js, "'40px' : '0px'", "'48px' : '0px'")
-    for berkas, judul, mulai in (('Laporan', 'a · Laporan · Utama', 'default'), ('Laporan-Export', 'b · Laporan · Export', 'export')):
+    js = ganti(HP.js, 'class Component', DIAG_JS + 'class Component')
+    # triwulan: layar lebar muat empat triwulan, bukan dua
+    js = ganti(js, "const quarterly = [['Q3', 5.8], ['Q4', 7.6]];", "const quarterly = [['Q1', 3.1, 'Jan–Mar'], ['Q2', 1.1, 'Apr–Jun'], ['Q3', 5.8, 'Jul–Sep'], ['Q4', 7.6, 'Okt–Des']];")
+    js = ganti(js, 'quarterly[1][1]', 'quarterly[3][1]')
+    js = ganti(js, '.map(([l, v]) => [l, v * share])', '.map(([l, v, sub]) => [l, v * share, sub])')
+    js = ganti(js, "'Perubahan nilai per triwulan, Q3 dan Q4'", "'Perubahan nilai per triwulan, Q1 sampai Q4 2026'")
+    js = ganti(js, "headPctCls: 'hf-delta ' + (", "headPctCls: 'wx-ubah ' + (")
+    js = ganti(js, "'hf-delta-up' : 'hf-delta-down'),", "'is-naik' : 'is-turun'),")
+    js = ganti(js, 'k: c, v: money(val(c)), ch: CH[c][0], cls: cls[CH[c][1]],', "k: c, v: money(val(c)), p: Math.round(val(c) / cats.reduce((a, x) => a + val(x), 0) * 100) + '%', ch: CH[c][0], cls: 'wx-ubah ' + ({ up: 'is-naik', down: 'is-turun' }[CH[c][1]] || ''),")
+    js = ganti(js, "c: x[2] === null ? 'import'", "bl: x[0].split(' ')[0], th: x[0].split(' ')[1], tgl: 'wx-tgl', arah: x[2] > 0 ? 'is-naik' : 'is-turun', lb: Math.abs(x[2] || 0) / 2.1 * 50 + '%', c: x[2] === null ? 'import'")
+    js = ganti(js, "cls: x[2] === null ? 'hf-delta hf-delta-flat' : (x[2] >= 0 ? 'hf-delta hf-delta-up' : 'hf-delta hf-delta-down')", "cls: 'wx-ubah ' + (x[2] === null ? '' : x[2] >= 0 ? 'is-naik' : 'is-turun')")
+    js = ganti(js, 'n: data.length, bars, rows,', "rows, jmlLabel: per === 'bulan' ? '6 bulan terakhir' : 'Sepanjang 2026', jmlNilai: delta(rawSum * share), diag: DIAG(data, bsel, fmt, 140, usd ? PER_JT : 1, i => this.setState({ bsel: i }), dot),")
+    js = ganti(js, "[['bulan', 'Bulanan'], ['triwulan', 'Triwulan']].map(([v, l]) => ({ l, pressed: String(per === v), on: () => this.setState({ per: v }) }))", "[['bulan', 'Bulanan'], ['triwulan', 'Triwulan']].map(([v, l]) => ({ l, pressed: String(per === v), on: () => this.setState({ per: v, bsel: undefined }) }))")
+    for berkas, judul, mulai in (('Laporan', 'a · Laporan · Utama', 'default'), ('Laporan-Triwulan', 'b · Laporan · Triwulan', 'triwulan'), ('Laporan-Export', 'c · Laporan · Export', 'export')):
         tulis(berkas, uk, '08.' + judul, HP.css, badan, layang, js, mulai, 'laporan')
-    # rincian satu bulan
-    kartu = BL.ambil(r'<section class="hf-card" aria-label="Snapshot \{\{ cur.m \}\}"')
-    a, b, rinci = elemen(kartu, r'<sc-if value="\{\{ rinci \}\}"')
-    _, _, tombol = elemen(kartu, r'<button[^>]*onClick="\{\{ toggleRinci \}\}"')
-    kiri = kartu[:a].replace(tombol, '') + kartu[b:]
-    kiri = ganti(kiri, '<section class="hf-card"', '<section class="hf-card d7"')
-    isi = dalam(rinci)
-    isi = ganti(isi, 'flex-direction: column; border-top: 1px solid var(--line);', 'flex-direction: column;')
-    isi = re.sub(r'<span class="label" style="color: var\(--ink-muted\); padding: 12px[^"]*"', '<span class="heading" style="padding-bottom: 8px;"', isi)
-    kanan = '<sc-if value="{{ cur.full }}"><section class="hf-card d5" aria-label="Per kategori aset" style="align-content: start;">%s</section></sc-if>' % isi
-    badan = kepala('{{ cur.title }}', '', ('Laporan', 'Laporan'), '', re.sub(r'<[^>]+>', '', BL.ambil(r'<p style="margin: 0; font-size: 14px'))) + '\n<sc-if value="{{ hasCur }}"><div class="wx-g wx-rata">\n%s\n%s\n</div></sc-if>' % (kiri, kanan)
-    tulis('Laporan-Bulan', uk, '08.c · Laporan · Rincian satu bulan', BL.css, badan, '', BL.js, 'default', 'laporan')
+
+    # rincian satu bulan: nilai dan perbandingan bulan di atas, anggota dan jenis aset di bawahnya
+    atas = ('<section class="hf-card d12 t12 wx-bln" aria-label="Snapshot {{ cur.m }}"><div class="wx-bln-k"><span class="label wx-muted">Total keluarga</span><span class="wx-bln-q">{{ cur.v }}</span><div class="wx-bln-p"><sc-if value="{{ cur.hasDelta }}"><span class="{{ cur.dCls }}">{{ cur.delta }}</span></sc-if><span class="wx-ubah">{{ cur.rec }}</span></div></div>'
+            '<div class="wx-bln-d"><span class="label wx-muted">Perubahan tiap bulan (juta Rp)</span>' + diagram('diag', 'Perubahan tiap bulan') + '</div></section>')
+    imp = '<sc-if value="{{ cur.imp }}">%s</sc-if>' % ganti(BL.ambil(r'<p style="margin: 0; padding: 12px 16px; border-radius: 12px'), '<p style="', '<p class="d12 t12" style="')
+    milik = ('<section class="hf-card d6 t6 wx-bagian" aria-label="Per anggota"><span class="heading">Per anggota</span><sc-for list="{{ owners }}" as="o"><div class="wx-bagian-b"><span class="wx-av" aria-hidden="true"><span style="--mc: {{ o.c }};">{{ o.i }}</span></span><span class="wx-bagian-t"><span><b>{{ o.n }}</b><span class="hf-detail-amount">{{ o.v }}</span></span><span class="wx-porsi"><i><b style="width: {{ o.p }}; background: {{ o.c }};"></b></i><span>{{ o.p }}</span></span></span></div></sc-for></section>')
+    jenis = ('<section class="hf-card d6 t6 wx-bagian" aria-label="Per kategori aset"><span class="heading">Per kategori aset</span><div class="wx-bagian-d"><div class="hf-donut"><svg viewBox="0 0 200 200" aria-hidden="true"><sc-for list="{{ assets }}" as="a"><circle class="{{ a.s }}" cx="100" cy="100" r="86" stroke-dasharray="{{ a.da }}" stroke-dashoffset="{{ a.off }}" style="stroke-width: 24;"></circle></sc-for></svg><div class="hf-donut-center"><span>{{ juara.k }}</span><span>{{ juara.p }}</span></div></div>'
+             '<div><sc-for list="{{ assets }}" as="a"><div class="hf-detail wx-jenis-b"><span class="wx-jenis-n"><span class="hf-swatch" style="background: {{ a.c }};"></span>{{ a.k }}</span><span class="hf-detail-amount">{{ a.v }}</span><span class="hf-share">{{ a.p }}</span></div></sc-for></div></div></section>')
+    badan = kepala('{{ cur.title }}', '', ('Laporan', 'Laporan'), '', re.sub(r'<[^>]+>', '', BL.ambil(r'<p style="margin: 0; font-size: 14px'))) + '\n<sc-if value="{{ hasCur }}"><div class="wx-g wx-rata">\n%s\n%s\n<sc-if value="{{ cur.full }}">%s</sc-if>\n<sc-if value="{{ cur.full }}">%s</sc-if>\n</div></sc-if>' % (atas, imp, milik, jenis)
+    js = ganti(BL.js, 'class Component', AV_JS + DIAG_JS + 'class Component')
+    js = ganti(js, "{ 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0]", "({ Mei: 'Mei', Jun: 'Juni', Jul: 'Juli', Agu: 'Agustus', Sep: 'September', Okt: 'Oktober' })[c[0].split(' ')[0]] + ' 2026'")
+    js = ganti(js, "' dari ' + c[4],", "' dari ' + c[4], dCls: 'wx-ubah ' + (c[2] >= 0 ? 'is-naik' : 'is-turun'),")
+    js = ganti(js, '    return {\n      theme:', """    owners.forEach(o => { const a = AV(o.n); o.i = a.t; o.c = a.c; });
+    let acc = 0; const C = 2 * Math.PI * 86;
+    assets.forEach((a, i) => { const L = parseInt(a.p) / 100 * C, dash = Math.max(L - 32, 0.01); a.s = 's' + (i + 1); a.c = 'var(--chart-' + (i + 1) + ')'; a.da = dash.toFixed(1) + ' ' + (C - dash).toFixed(1); a.off = (-acc).toFixed(1); acc += L; });
+    // bulan yang bisa dibandingkan: semua yang punya bulan sebelumnya, terlama di kiri
+    const urut = CLOSED.filter(x => x[2] !== null).reverse(), naik = urut.map((x, i) => [x[0].split(' ')[0], Math.round((x[1] - CLOSED[CLOSED.indexOf(x) + 1][1]) * 10) / 10]);
+    return {
+      juara: assets[0], diag: DIAG(naik, urut.indexOf(c), v => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ','), 72, 1, i => this.setState({ pick: urut[i][0] }), v => String(v)),
+      theme:""")
+    tulis('Laporan-Bulan', uk, '08.d · Laporan · Rincian satu bulan', BL.css + '\n' + HP.css + '\n' + DONUT_CSS, badan, '', js, 'default', 'laporan')

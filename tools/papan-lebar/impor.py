@@ -46,7 +46,12 @@ def buat(uk):
     a, b, form = elemen(ek, r'<sc-if value="\{\{ exForm \}\}"')
     f = dalam(form)
     x, y, fmt = elemen(f, r'<div role="radiogroup" aria-label="Format"')
-    form = '<sc-if value="{{ exForm }}"><section class="hf-card" aria-label="Export" style="padding: 24px;"><div class="wx-ekspor"><div>%s</div><div>%s%s</div></div></section></sc-if>' % (f[:x], fmt, f[y:])
+    # Jenis export satu baris sendiri di atas, dipisah garis; di bawahnya dua kolom: apa yang ikut, lalu formatnya
+    _, k, jenis = elemen(f, r'<div class="hf-toggle"[^>]*aria-label="Jenis export"')
+    _, m, ket = elemen(f, r'<span style="font-size: 13px; line-height: 20px; color: var\(--ink-muted\); margin-top: -4px;"')
+    jenis = re.sub(r'class="hf-toggle"', 'class="hf-toggle wx-saklar"', jenis, count=1)
+    ikut = '<div class="wx-isi"><span class="label wx-muted">Isi file</span><div><sc-for list="{{ exIsi }}" as="r"><div class="wx-kv"><span>{{ r.a }}</span><span>{{ r.b }}</span></div></sc-for></div></div>'
+    form = '<sc-if value="{{ exForm }}"><section class="hf-card wx-ek" aria-label="Export"><div class="wx-ek-j">%s<span class="wx-muted">{{ exJenisDesc }}</span></div><div class="wx-ekspor"><div>%s%s</div><div>%s%s</div></div></section></sc-if>' % (jenis, f[m:x], ikut, fmt, f[y:])
     ek = ek[:a] + form + '<div class="wx-tengah wx-ek-hasil">' + ek[b:] + '</div>'
     # toast yang di HP menempel ke footer dilepas ke layar
     a, b, tst = elemen(kaki, r'<sc-if value="\{\{ toastOn \}\}"')

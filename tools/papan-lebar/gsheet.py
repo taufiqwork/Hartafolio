@@ -7,7 +7,8 @@ def buat(uk):
     t = HP.t
     grup = HP.ambil(r'<sc-for list="\{\{ groups \}\}"')
     grup = ganti(grup, '<div class="hf-card" style="padding: 0 16px; gap: 0;">', '<div class="hf-card wx-daftar" style="gap: 0;">')
-    beda = HP.ambil(r'<section class="hf-card"[^>]*aria-label="Bedanya dengan data lengkap"').replace('class="hf-card" style="gap: 12px;"', 'class="hf-card d5 t5" style="gap: 16px; align-content: start;"')
+    beda = HP.ambil(r'<section class="hf-card"[^>]*aria-label="Bedanya dengan data lengkap"')
+    beda = bagian(ganti(ganti(beda, 'class="hf-card" style="gap: 12px;"', 'class="hf-card" style="gap: 16px;"'), '<span class="heading">Bedanya dengan data lengkap</span>', ''), 'Bedanya dengan data lengkap', 'd5 t5')
     pengantar = re.search(r"intro: '([^']*)'", HP.js).group(1)
     ada = HP.ambil(r'<sc-if value="\{\{ hasNotice \}\}"')
     kaki = HP.ambil(r'<sc-if value="\{\{ hasFooter \}\}"')

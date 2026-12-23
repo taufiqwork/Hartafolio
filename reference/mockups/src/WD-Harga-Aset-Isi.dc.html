@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PC · 04.c · Harga aset · Isi harga yang kosong</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hartafolio/tokens.css">
+<link rel="stylesheet" href="ds/hartafolio/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:var(--brand)}a:hover{color:var(--ink)}
+.hf-row-btn{font:inherit;color:inherit;background:transparent;border:0;text-align:left;cursor:pointer;width:100%}
+.hf-row-btn+.hf-row-btn,.hf-row-btn+a,a+.hf-row-btn,a+a{border-top:1px solid var(--line)}
+/* ===== KOMPONEN BOARD LEBAR (23 Des 2026). Sumber CSS semua board WD-* (PC 1440) dan WT-* (tablet 1024); disalin ke helmet board oleh tools/papan-lebar. Dipasang ke bundle.css saat layar lebar dibangun. ===== */
+body{margin:0}
+a{color:var(--brand)}
+.wx{--safe-top:0px;--safe-bottom:0px;position:relative;overflow:hidden;background:var(--surface);color:var(--ink);font-family:var(--font-sans);box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr)}
+.wx *{box-sizing:border-box}
+.wd{grid-template-columns:248px minmax(0,1fr)}
+.wt{grid-template-columns:88px minmax(0,1fr)}
+.wx-satu{grid-template-columns:minmax(0,1fr)}
+/* Menu samping PC dan rel tablet */
+.wd-side{display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px;background:var(--surface-raised);border-right:1px solid var(--line);min-height:0}
+.wd-logo{display:flex;align-items:center;gap:8px;padding:0 8px;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.wd-logo b{color:var(--brand);font-weight:700}
+.wd-nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.wd-nav-a{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 12px;border-radius:var(--radius-md);font-size:14px;line-height:20px;font-weight:500;color:var(--ink-muted);text-decoration:none;transition:background-color var(--gerak-cepat) ease,color var(--gerak-cepat) ease}
+.wd-nav-a:hover{background:var(--surface-sunken);color:var(--ink)}
+.wd-nav-a[aria-current="page"]{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.wx [aria-current="page"] .hf-ico-fill{fill:var(--brand-soft)}
+.wd-nav-a svg{flex:none}
+.wd-n{margin-left:auto}
+.wd-nav-a .hf-attn-count{min-width:20px;height:20px;font-size:11px}
+.wd-sec{padding:16px 12px 4px;font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted)}
+.wd-acct{display:flex;align-items:center;gap:12px;padding:12px 8px 0;border-top:1px solid var(--line)}
+.wd-av{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;flex:none;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:14px}
+.wd-acct-t{display:flex;flex-direction:column;min-width:0;font-size:12px;line-height:18px;color:var(--ink-muted)}
+.wd-acct-t>:first-child{font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
+.wt-rail{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 8px;background:var(--surface-raised);border-right:1px solid var(--line)}
+.wt-logo{padding:4px 0 8px}
+.wt-nav{display:flex;flex-direction:column;gap:4px;width:100%}
+.wt-rail-a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:var(--radius-md);font-size:11px;line-height:16px;font-weight:500;color:var(--ink-muted);text-decoration:none}
+.wt-rail-a svg{width:44px;height:28px;padding:2px 10px;border-radius:999px;transition:background-color var(--gerak-cepat) ease}
+.wt-rail-a:hover{color:var(--ink)}
+.wt-rail-a[aria-current="page"]{color:var(--brand);font-weight:600}
+.wt-rail-a[aria-current="page"] svg{background:var(--brand-soft)}
+.wt-add{width:64px;height:60px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:16px;font-weight:600;text-decoration:none;color:var(--on-brand);background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 78%,#fff) 0%,var(--brand) 70%);box-shadow:0 6px 16px color-mix(in srgb,var(--brand) 32%,transparent);margin-bottom:8px}
+.wt-add:hover{color:var(--on-brand)}
+/* Kolom isi: judul lengket, lebar isi paling besar 1120 px, 12 kolom */
+.wx-main{overflow:auto;min-height:0;min-width:0}
+.wd .wx-main{padding:0 40px 40px}
+.wt .wx-main{padding:0 24px 32px}
+.wx-satu .wx-main{padding:0}
+.wx-stick{position:sticky;top:0;z-index:8;display:flex;flex-direction:column;gap:12px;background:var(--surface);border-bottom:1px solid var(--line);padding:32px 40px 12px;margin:0 -40px}
+.wt .wx-stick{padding:24px 24px 12px;margin:0 -24px}
+.wx-in{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+.wt .wx-in{gap:16px}
+.wx-head{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.wx-h1{margin:0;min-height:44px;display:flex;align-items:center}
+.wx-head-act{display:flex;align-items:center;gap:8px;flex:none}
+.wx-sub{margin:0;font-size:14px;line-height:20px;color:var(--ink-muted);max-width:768px}
+.wx-back{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:24px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+.wx-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.wt .wx-g{gap:16px}
+.wx-g>*{grid-column:span 12;min-width:0}
+.wx-kol{display:flex;flex-direction:column;gap:24px;min-width:0}
+.wt .wx-kol{gap:16px}
+.wd .d3{grid-column:span 3}.wd .d4{grid-column:span 4}.wd .d5{grid-column:span 5}.wd .d6{grid-column:span 6}.wd .d7{grid-column:span 7}.wd .d8{grid-column:span 8}.wd .d9{grid-column:span 9}.wd .d12{grid-column:span 12}
+.wt .t4{grid-column:span 4}.wt .t5{grid-column:span 5}.wt .t6{grid-column:span 6}.wt .t7{grid-column:span 7}.wt .t8{grid-column:span 8}.wt .t12{grid-column:span 12}
+.wx-lengket{position:sticky;top:24px}
+.wx .hf-card{padding:20px 24px}
+.wt .hf-card{padding:16px 20px}
+.wx-muted{margin:0;font-size:13px;line-height:20px;color:var(--ink-muted)}
+/* Tabel */
+.wx-row{display:grid;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.wx-row:first-child{border-top:0}
+.wx-th{display:grid;align-items:center;gap:16px;padding:0 0 8px;font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted);border-bottom:1px solid var(--line)}
+.wx-th + .wx-row{border-top:0}
+.wx-num{font-size:15px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wx-r{text-align:right;justify-self:end}
+.wx-tr{transition:background-color var(--gerak-cepat) ease}
+@media (hover:hover){.wx-tr:hover{background:color-mix(in srgb,var(--surface-sunken) 60%,transparent)}}
+/* Dialog: sheet HP jadi kotak di tengah dengan tombol tutup dan kaki satu baris */
+/* --lt dan --lh = letak dan tinggi bagian halaman yang terlihat (di board yang digambar panjang diisi jendela.js; di aplikasi selalu satu layar penuh) */
+.wx .wx-dlg.hf-sheet{inset:var(--lt,0px) 0 calc(100% - var(--lt,0px) - var(--lh,100%));margin:auto;width:var(--dlg,520px);max-width:calc(100% - 48px);height:fit-content;max-height:min(calc(var(--lh,100%) * .86),900px);padding:0;gap:0;border-radius:var(--radius-lg);overflow:hidden}
+.wx-x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:999px;border:0;display:grid;place-items:center;background:var(--surface-sunken);color:var(--ink);cursor:pointer}
+.wx-x:hover{background:var(--line)}
+/* Isi yang masih bisa digulir selalu terlihat tandanya: batang gulir tipis dan bayangan di atas kaki dialog (hilang saat sudah di ujung) */
+.wx-db,.wx .wx-dlg-isi,.wx-main{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 24%,transparent) transparent}
+.wx-db{background:linear-gradient(var(--surface-raised) 40%,transparent) center top/100% 48px no-repeat local,linear-gradient(transparent,var(--surface-raised) 60%) center bottom/100% 48px no-repeat local,linear-gradient(color-mix(in srgb,#000 12%,transparent),transparent) center top/100% 12px no-repeat scroll,linear-gradient(transparent,color-mix(in srgb,#000 12%,transparent)) center bottom/100% 12px no-repeat scroll}
+.wx-db{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px;display:flex;flex-direction:column;gap:20px}
+.wx-db>*{flex-shrink:0}
+.wx-db>:first-child{padding-right:48px}
+.wx-df{flex:none;display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;padding:16px 24px;border-top:1px solid var(--line);background:var(--surface-raised)}
+.wx-df>.hf-btn-block{width:auto}
+.wx-df>.hf-btn-primary{min-width:160px}
+.wx-df>.hf-btn-ghost{margin-right:auto;margin-left:-12px;padding:0 12px}
+.wx .wx-dlg-pop{padding:20px 12px 12px!important;gap:4px!important}
+.wx .wx-dlg-pop>.heading{padding:4px 56px 8px 12px!important}
+/* Lembar kecil yang menempel di tombolnya (lonceng) */
+.wx-scrim-bening{background:transparent!important}
+.wx .wx-pop.hf-sheet{inset:auto;top:88px;right:40px;width:420px;max-height:min(70%,640px);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 8px 8px}
+.wt .wx-pop.hf-sheet{top:80px;right:24px}
+/* Panel samping: rincian di sebelah daftar */
+.wx-panel{display:flex;flex-direction:column;min-height:0;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;position:relative}
+.wx-panel-b{display:flex;flex-direction:column;gap:20px;padding:24px}
+.wt .wx-panel-b{padding:20px;gap:16px}
+.wx-panel>.wx-df{padding:16px 24px}
+.wt .wx-panel>.wx-df{padding:16px 20px}
+/* Pemberitahuan: tengah bawah kolom isi (menu samping tidak dihitung), latar tidak digelapkan. Satu aturan untuk semua toast. */
+.wx .hf-toast{left:248px;right:0;bottom:calc(100% - var(--lt,0px) - var(--lh,100%) + 24px);margin-inline:auto;width:440px}
+.wt .hf-toast{left:88px}
+@media (prefers-reduced-motion: reduce){.wx *{animation:none!important}}
+/* Beranda lebar */
+.wx .hf-total.br-hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;padding:24px 24px 16px;min-height:336px;align-items:stretch}
+.wt .hf-total.br-hero{padding:20px 20px 16px;min-height:320px}
+.wx .br-hero>*,.wx .br-hero>sc-if>*{grid-area:1/1}
+.wx .br-hero>div:first-child{position:relative;z-index:2;align-self:start;pointer-events:none}
+.wx .br-hero>div:first-child a{pointer-events:auto;align-self:flex-start}
+.wx .br-hero .hf-total-amount{font-size:44px;line-height:52px}
+.wt .br-hero .hf-total-amount{font-size:36px;line-height:44px}
+.wx .br-tren{grid-template-rows:24px minmax(0,1fr) auto}
+.wx .br-tren-tag{z-index:3}
+.wx .br-tren-usap{inset:124px -12px -12px}
+.wx .br-tren-bulan .is-off,.wx .br-tren-bulan>span:not(.is-on){opacity:1}
+.wx .br-tren-plot{margin-top:112px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.09) 0 1px,transparent 1px 33.33%)}
+.wt .br-tren-plot{margin-top:104px}
+.wx-spanduk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 16px;align-items:center;padding:16px 24px;border-radius:20px;border:1.5px solid}
+.wt .wx-spanduk{padding:16px 20px}
+.wx-spanduk>:first-child{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--surface-raised);grid-row:span 2}
+.wx-spanduk>a{grid-column:3;grid-row:1/span 2;width:auto;min-width:200px}
+.wx-spanduk-t{font-size:15px;line-height:22px;font-weight:600}
+.wx .hf-card.br-bagi{grid-template-columns:200px minmax(0,1fr);gap:12px 32px;align-items:center}
+.wx .br-bagi>.hf-card-head,.wx .br-bagi>p{grid-column:1/-1}
+.wx .br-ring{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px;margin:0}
+.wx .br-ring .hf-donut{width:176px;height:176px}
+.wx .br-ring-tx{align-items:center}
+.wx .br-bagi .hf-detail{padding:12px 0}
+.wx-kepala{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+.wx-lihat{display:inline-flex;align-items:center;gap:2px;min-height:36px;font-size:14px;line-height:20px;font-weight:600;text-decoration:none}
+.wx-trx{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.3fr) 72px 112px 112px;gap:16px;align-items:center;padding:10px 12px;margin:0 -12px;border-radius:12px;color:var(--ink);text-decoration:none}
+.wt .wx-trx{grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.1fr) 64px 88px 96px}
+/* Zakat mal di Beranda: cincin menuju nishob dan 12 ruas haul */
+.wx .hf-card.wx-zk{align-content:start;gap:8px}
+.wx-zkt{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.wx-kepala+sc-if>sc-for:first-child>.wx-zkt:first-child,.wx-kepala+.wx-zkt{border-top:0}
+.wx-ring{position:relative;width:84px;height:84px;display:grid;place-items:center;font-size:16px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.wx-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.wx-ring circle{fill:none;stroke-width:4}
+.wx-ring-rel{stroke:var(--gold-soft)}
+.wx-ring-isi{stroke:var(--gold-fill);stroke-linecap:round;animation:hfCincin var(--gerak-grafik) var(--gerak-kurva) backwards;animation-delay:calc(var(--i,0)*var(--gerak-urut) + var(--gerak-tekan))}
+.wx-zkt-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wx-zkt-n{font-size:14px;line-height:20px;font-weight:500;color:var(--ink-muted)}
+.wx-zkt-g{font-size:20px;line-height:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.wx-zkt-g small{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}
+.wx-zkt .caption{color:var(--ink-muted)}
+.wx-haul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:4px 0}
+.wx-haul i{height:6px;border-radius:999px;background:var(--gold-soft);overflow:hidden}
+.wx-haul b{display:block;height:100%;border-radius:999px;background:var(--gold-fill);transform-origin:left;animation:hfGrowX var(--gerak-grafik) var(--gerak-kurva) backwards}
+/* Keadaan kosong di dalam kartu */
+.wx-nol{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px 24px 24px;min-height:240px}
+.wx-nol-ring{width:84px;height:84px;border-radius:999px;border:2px dashed var(--gold-fill);display:grid;place-items:center;color:var(--gold);background:var(--gold-soft);margin-bottom:8px}
+.wx-nol .hf-btn{margin-top:8px}
+/* Angka bertambah hijau, berkurang tetap hitam: warna dipakai untuk arah, bukan hiasan */
+.wx-num.is-tambah{color:var(--gain,var(--brand))}
+.wx-rata{align-items:stretch}
+.wx-rata>.hf-card,.wx-rata>sc-if>.hf-card{align-content:start}
+.wd .hf-total.br-hero:not(:has(.br-tren)),.wt .hf-total.br-hero:not(:has(.br-tren)){min-height:0;grid-column:span 5}
+/* Laci: rincian satu baris di tepi kanan, daftar di kiri tetap terbaca */
+.wx .wx-laci.hf-sheet{inset:var(--lt,0px) 0 auto auto;margin:0;width:var(--laci,440px);max-width:calc(100% - 88px);height:var(--lh,100%);max-height:none;padding:0;gap:0;border-radius:0;border-left:1px solid var(--line);overflow:hidden;animation-name:wxLaci}
+.wx[data-jendela] .wx-laci.hf-sheet{border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+@keyframes wxLaci{from{transform:translateX(100%)}}
+/* Gerak buka dan tutup di layar lebar: dialog membesar sedikit dari tengah, laci masuk dari kanan, jendela kecil turun dari tombolnya. Lama dan iramanya sama dengan HP (token --gerak-*). */
+.wx .wx-dlg.hf-sheet{animation-name:wxDlg}
+.wx .wx-pop.hf-sheet{animation-name:wxPop;transform-origin:calc(100% - 24px) 0}
+@keyframes wxDlg{from{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes wxPop{from{opacity:0;transform:scale(.96)}}
+.hf-pergi.wx-dlg.hf-sheet{animation-name:wxDlgOut}
+.hf-pergi.wx-laci.hf-sheet{animation-name:wxLaciOut}
+.hf-pergi.wx-pop.hf-sheet{animation-name:wxPopOut}
+@keyframes wxDlgOut{to{opacity:0;transform:translateY(12px) scale(.98)}}
+@keyframes wxLaciOut{to{transform:translateX(100%)}}
+@keyframes wxPopOut{to{opacity:0;transform:scale(.96)}}
+/* Aset: ringkasan dengan batang jenis aset, lalu tabel per jenis */
+.wx-bilah{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.wx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.wx-batang{display:flex;gap:3px;height:12px;border-radius:999px;overflow:hidden}
+.wx-batang>span{min-width:4px}
+.wx-ket{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.wx-ket>span{display:inline-flex;align-items:center;gap:8px}
+.wx-ket b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wx-ket i{width:10px;height:10px;border-radius:3px}
+.wx .hf-card.wx-tabel{padding:0;gap:0;overflow:hidden}
+.wx-tabel .wx-th{padding:12px 24px;border-bottom:1px solid var(--line)}
+.wx-tabel .wx-kel{display:grid;align-items:center;gap:16px;padding:10px 24px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface-sunken) 45%,transparent)}
+.wx-tabel .wx-th+section .wx-kel{border-top:0}
+.wx-kel-n{display:flex;align-items:center;gap:12px;min-width:0;font-size:15px;line-height:22px;font-weight:600}
+.wx-kel-n>:first-child{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.wx-kel .wx-num{font-size:14px;line-height:20px}
+.wx-kel-n small{font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted)}
+.wx-brs{font:inherit;color:var(--ink);background:transparent;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;align-items:center;gap:16px;padding:12px 24px;min-height:60px;text-decoration:none}
+.wx-th+.wx-brs{border-top:0}
+.wx-brs[aria-current="true"]{background:var(--brand-soft)}
+.wx-brs-n{font-size:15px;line-height:22px;font-weight:600;min-width:0}
+.wx .wx-brs-n small{font-size:inherit;line-height:inherit;font-weight:500;color:var(--ink-muted)}
+.wx-2{display:flex;flex-direction:column;min-width:0}
+.wx-2>.hf-badge{align-self:flex-end}
+.wx-2 small{font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.wx-sel{font-size:14px;line-height:20px;color:var(--ink-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wx-ang{font-size:14px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wx-ang small{font-size:12px;font-weight:500;color:var(--ink-muted)}
+.wt .wx-tabel .wx-th,.wt .wx-tabel .wx-kel,.wt .wx-brs{padding-left:20px;padding-right:20px}
+.wd .ka{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 112px 176px 140px 104px 16px}
+.wt .ka{grid-template-columns:minmax(0,1fr) 112px 160px 88px 96px 16px}
+/* Baris aset masuk 44 px, sejajar dengan nama jenisnya; tiap angka utama punya satu baris keterangan di bawahnya */
+.wx-anak{padding-left:44px}
+.wt .wx-anak{padding-left:16px}
+/* Lingkaran inisial pemilik, warnanya sama dengan cincin di rincian */
+.wx-milik{display:flex;align-items:center;gap:8px;min-width:0}
+.wx-av{display:flex;flex:none}
+.wx-av>span{width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:10px;line-height:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--mc) 24%,var(--surface-raised));box-shadow:0 0 0 2px var(--surface-raised)}
+.wx-av>span+span{margin-left:-3px}
+/* Porsi: batang kecil dengan warna jenisnya */
+.wx-porsi{display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;font-weight:500;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.wx-porsi,.wx-porsi-j{padding-left:12px}
+.wt .wx-porsi,.wt .wx-porsi-j{padding-left:4px}
+.wx-porsi>i{flex:1;height:6px;border-radius:999px;background:var(--surface-sunken);overflow:hidden}
+.wx-porsi>i>b{display:block;height:100%;border-radius:999px;transform-origin:left;animation:hfGrowX var(--gerak-grafik) var(--gerak-kurva) backwards;transition:width var(--gerak-isi) var(--gerak-kurva)}
+.wx-porsi>span{width:36px;text-align:right}
+.wx-pil{display:inline-block;padding:0 8px;border-radius:999px;background:var(--surface-raised);border:1px solid var(--line);font-size:12px;line-height:20px;font-weight:600;color:var(--ink-muted);font-variant-numeric:tabular-nums;margin-left:8px}
+/* Kepala rincian (aset, harga, piutang): kotak ikon, nama, angka besar, lalu dua angka pendamping di antara garis tipis */
+.wx-rk{display:flex;align-items:center;gap:12px;min-width:0}
+.wx-rk-ik{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.wx-rk-t{display:flex;flex-direction:column;min-width:0}
+.wx-rk-n{display:flex;flex-direction:column;gap:2px}
+.wx-rk-n>.amount-lg{font-size:32px;line-height:40px}
+.wx-rk-n small,.wx-rk-n>.caption{font-size:13px;line-height:20px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.wx-rk-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wx-rk-2>div{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:15px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.wx-rk-2>div+div{padding-left:16px;border-left:1px solid var(--line)}
+.wx-rk-2 .caption{font-weight:500;color:var(--ink-muted)}
+.wx-rk-2 small{font-size:12px;font-weight:500;color:var(--ink-muted)}
+.wx-rk-2 .hf-badge{align-self:flex-start}
+.wx .hf-toggle.wx-penuh{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}
+.wx .hf-toggle.wx-penuh button{width:auto;height:36px;font:inherit;font-size:14px;line-height:20px;font-weight:600}
+/* Pemilik di rincian: putih dengan garis tipis; warna hanya di cincinnya */
+.wx .hf-milik{padding:16px 0;border:0;border-radius:0;background:transparent}
+.wx .hf-milik+.hf-milik,.wx sc-for>.hf-milik:not(:first-child){border-top:1px solid var(--line)}
+.wx .hf-milik-l{background:var(--surface-sunken)}
+.wd .ka2{grid-template-columns:minmax(0,1fr) auto 16px}
+.wt .ka2{grid-template-columns:minmax(0,1fr) auto 16px}
+.wt .hanya-pc{display:none}
+.wd .hanya-tb{display:none}
+.wx-kosong{padding:48px 24px!important;gap:12px;justify-items:center;text-align:center}
+.wx-catatan{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:12px;align-items:center;min-height:48px;padding:12px 24px;border-radius:12px;background:var(--gold-soft);color:var(--ink);font-size:14px;line-height:20px;text-decoration:none}
+.wx-catatan b{font-weight:600}
+.wx .wx-dlg-isi{padding:24px!important;gap:20px!important;overflow-y:auto!important}
+.wx-dlg-isi>.heading:first-of-type{padding-right:48px}
+.wx-df-tx{display:block}
+.wx-brs-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Harga aset: satu tabel selebar halaman, formulir di laci kanan */
+.wx-saklar{width:300px}
+.wt .wx-saklar{width:264px}
+.wx .wx-saklar button{height:36px}
+.wd .hf-toggle.wx-saklar{width:300px!important}
+.wt .hf-toggle.wx-saklar{width:264px!important}
+.wd .kp{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 120px 88px 216px 16px}
+.wt .kp{grid-template-columns:minmax(0,1fr) 96px 80px 200px 16px}
+.wx-sumber{display:flex;align-items:center;gap:6px;min-width:0;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wx-tren{display:block;height:28px}
+.wx-tren svg{display:block;width:100%;height:28px}
+.wx-tren polyline{animation:hfWipe var(--gerak-grafik) var(--gerak-kurva) both}
+.wx-tren polygon{animation:hfFade var(--gerak-buka) calc(var(--gerak-grafik) * .5) ease-out both}
+/* Perubahan 24 jam: pil berwarna, satu-satunya warna di baris itu selain garis tren */
+.wx-ubah{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-sunken);color:var(--ink-muted);font-size:12px;line-height:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wx-ubah.is-naik{background:var(--brand-soft);color:var(--gain)}
+.wx-ubah.is-turun{background:var(--loss-soft);color:var(--loss)}
+.wx-tabel-ha .wx-num .hf-ha-per{font-size:12px}
+.wx .hf-scrim{transition:background-color var(--gerak-buka) var(--gerak-kurva)}
+.wx .wx-laci [role="radiogroup"]{flex-direction:row!important;flex-wrap:wrap}
+.wx .wx-laci [role="radiogroup"]>*{flex:1 1 184px}
+.wx .wx-laci [role="radiogroup"]>.label{flex-basis:100%}
+.wx-panel .hf-btn-danger{color:var(--loss)}
+.wx .hf-ha-lama{padding:16px 24px}
+.wx .hf-ha-segar{min-height:24px}
+.wx .wd-nav-a,.wx .wt-rail-a{border-top:0}
+.wx-df-tx,.wx-df>div:has(>.caption){flex:1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px!important}
+/* Riwayat: satu tabel per bulan; tanggal jadi blok di kiri, transaksi hari itu di kanannya */
+.wx-cari{width:360px;max-width:100%}
+.wd .kr{grid-template-columns:56px 36px minmax(0,1.3fr) minmax(0,1fr) 112px 112px 16px}
+.wd .kr2{grid-template-columns:36px minmax(0,1.3fr) minmax(0,1fr) 112px 112px 16px}
+.wt .kr{grid-template-columns:56px 36px minmax(0,1.3fr) minmax(0,1fr) 88px 88px 16px}
+.wt .kr2{grid-template-columns:36px minmax(0,1.3fr) minmax(0,1fr) 88px 88px 16px}
+.wd .kh{grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.3fr) 120px 144px 104px}
+.wt .kh{grid-template-columns:36px minmax(0,1.2fr) minmax(0,1fr) 88px 104px 104px}
+.wx-riwayat .wx-th+section .wx-kel{border-top:0}
+.wx-kel-n>.wx-kel-t{width:auto;height:auto;display:block;border-radius:0}
+.wx-hr{display:grid;grid-template-columns:56px minmax(0,1fr);padding-left:24px;border-top:1px solid var(--line)}
+.wt .wx-hr{padding-left:20px}
+.wx-hr-isi{min-width:0}
+.wx-hr .wx-brs{padding-left:16px}
+.wx-hr-isi>.wx-brs:first-child,.wx-hr-isi>sc-for>.wx-brs:first-child{border-top:0}
+.wx-tgl{align-self:start;margin-top:8px;height:48px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface-sunken);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-muted)}
+.wx-tgl>b{font-size:18px;line-height:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.wx-tgl.is-kini{background:var(--brand);color:color-mix(in srgb,var(--on-brand) 88%,transparent)}
+.wx-tgl.is-kini>b{color:var(--on-brand)}
+.wx-2 small .wx-pil{margin-left:4px;line-height:16px}
+/* Struk: kertas dengan tepi bawah bergerigi; dua garis putus memisahkan jumlah, perincian, dan nama aplikasi */
+.wx .wx-db-struk{background-color:var(--surface)}
+.wx-struk-l{filter:drop-shadow(0 1px 2px rgba(20,32,27,.08)) drop-shadow(0 8px 24px rgba(20,32,27,.08))}
+.wx-struk{--gigi:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--gigi);mask:var(--gigi);background:var(--surface-raised);border-radius:20px 20px 0 0;padding:28px 0 32px;display:flex;flex-direction:column;gap:20px;animation:wxStruk var(--gerak-buka) var(--gerak-tekan) var(--gerak-kurva) backwards}
+@keyframes wxStruk{from{clip-path:inset(0 0 100%);transform:translateY(-12px)}to{clip-path:inset(0 0 0);transform:none}}
+.wx-struk-k{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:0 24px}
+.wx-struk-ik{width:56px;height:56px;border-radius:999px;display:grid;place-items:center;margin-bottom:8px}
+.wx-struk-q{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.wx-struk-n{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wx-struk-n b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wx-struk-p{position:relative;height:0;border-top:2px dashed var(--line);margin:0 20px}
+.wx-struk-p::before,.wx-struk-p::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:999px;background:var(--surface)}
+.wx-struk-p::before{left:-30px}
+.wx-struk-p::after{right:-30px}
+.wx-struk-d{display:flex;flex-direction:column;gap:14px;padding:0 24px}
+.wx-struk-b{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:24px;font-size:14px;line-height:20px}
+.wx-struk-b>:first-child{color:var(--ink-muted);flex:none}
+.wx-struk-v{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.wx-struk-v .wx-av:not(:has(*)){display:none}
+.wx-struk-v .wx-av>span{width:24px;height:24px}
+.wx-struk-m{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;line-height:20px;font-weight:700}
+.wx-struk-m b{color:var(--brand)}
+.wx-ik{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
+.wx-back-b{font-family:inherit;border:0;padding:0;background:transparent;color:var(--brand);cursor:pointer}
+/* Alat: kelompok dua kolom */
+.wx-daftar{padding:0 24px!important}
+.wt .wx-daftar{padding:0 20px!important}
+.wx-daftar .hf-detail{min-height:60px}
+/* Laporan: diagram batang dengan garis bantu. Naik dan turun memakai skala yang sama; batang terpilih penuh warnanya dan angkanya jadi balon */
+.wx-lap{gap:20px}
+.wx-lap-k{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.wx-lap-k>div{display:flex;flex-direction:column;gap:4px}
+.wx-lap-n{display:flex;align-items:center;gap:12px}
+.wx-lap-q,.wx-bln-q{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wx-lap .wx-lap-j{align-items:flex-end;text-align:right}
+.wx-lap-j b{font-size:18px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.wx-diag{--kaki:40px;position:relative;display:flex;gap:8px;padding-left:28px}
+.wx-diag:has(small){--kaki:56px}
+.wx-diag-g{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--line);pointer-events:none;transition:bottom var(--gerak-isi) var(--gerak-kurva)}
+.wx-diag-g.is-nol{border-top:1px solid var(--line-strong)}
+.wx-diag-g>i{position:absolute;left:0;top:-20px;font-style:normal;font-size:12px;line-height:18px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.wx-kol.hf-barcol{position:relative;flex:1 1 0;min-width:0;gap:0;border-radius:16px;opacity:1;transition:background-color var(--gerak-tekan) var(--gerak-kurva)}
+.wx-kol:hover{background:color-mix(in srgb,var(--brand-soft) 40%,transparent)}
+.wx-kol[aria-pressed="true"]{background:color-mix(in srgb,var(--brand-soft) 72%,transparent)}
+.wx-kol-a,.wx-kol-b{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.wx-kol-a{height:var(--atas);justify-content:flex-end}
+.wx-kol-b{height:var(--bawah);justify-content:flex-start;transition:height var(--gerak-isi) var(--gerak-kurva)}
+.wx-kol .hf-bar{position:relative;display:block;width:56%;max-width:64px;border-radius:12px 12px 0 0;overflow:hidden;background:color-mix(in srgb,var(--brand) 32%,var(--surface-raised))}
+.wx-kol .hf-bar-neg{border-radius:0 0 12px 12px;background:color-mix(in srgb,var(--loss) 32%,var(--surface-raised))}
+.wx-kol .hf-bar::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 64%,#fff),var(--brand));transition:opacity var(--gerak-isi) var(--gerak-kurva)}
+.wx-kol .hf-bar-neg::after{background:linear-gradient(0deg,color-mix(in srgb,var(--loss) 64%,#fff),var(--loss))}
+.wx-kol[aria-pressed="true"] .hf-bar::after{opacity:1}
+.wx-kol-n{padding:0 8px;border-radius:999px;font-size:12px;line-height:20px;font-weight:600;color:var(--gain);font-variant-numeric:tabular-nums;white-space:nowrap;transition:background-color var(--gerak-tekan) var(--gerak-kurva),color var(--gerak-tekan) var(--gerak-kurva)}
+.wx-kol-n.is-turun{color:var(--loss)}
+.wx-kol[aria-pressed="true"] .wx-kol-n{background:var(--brand);color:var(--on-brand)}
+.wx-kol[aria-pressed="true"] .wx-kol-n.is-turun{background:var(--loss);color:var(--surface-raised)}
+.wx-kol-l{height:var(--kaki);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:20px;font-weight:500;color:var(--ink-muted)}
+.wx-kol-l small{font-size:12px;line-height:16px;font-weight:500}
+.wx-kol[aria-pressed="true"] .wx-kol-l{color:var(--ink);font-weight:700}
+/* Jenis aset: batang pembagian di atas, lalu satu baris per jenis */
+.wx-jenis{gap:0;align-content:start}
+.wx-jenis-k,.wx .hf-detail.wx-jenis-b{display:grid;grid-template-columns:minmax(0,1fr) auto 72px;gap:12px;align-items:center}
+.wx-jenis-k{padding-bottom:12px}
+.wx .hf-detail.wx-jenis-b{padding:10px 0;min-height:56px;box-sizing:border-box}
+.wx .wx-batang+sc-for>.wx-jenis-b:first-child,.wx-batang+.wx-jenis-b{border-top:0;margin-top:8px}
+.wx-jenis-n{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px;font-weight:600}
+.wx-jenis .wx-2 small{padding-left:20px}
+.wx-jenis-b>.wx-ubah{justify-self:end}
+.wd .kb{grid-template-columns:56px minmax(0,1fr) 240px 88px 144px 16px}
+.wt .kb{grid-template-columns:56px minmax(0,1fr) 144px 88px 128px 16px}
+.kb>.wx-tgl{margin-top:0}
+/* Naik ke kanan, turun ke kiri, titik nol di tengah */
+.wx-arah{position:relative;height:8px;border-radius:999px;background:var(--surface-sunken)}
+.wx-arah::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line-strong)}
+.wx-arah>b{position:absolute;top:0;bottom:0;border-radius:999px;animation:hfGrowX var(--gerak-grafik) var(--gerak-kurva) backwards}
+.wx-arah>b.is-naik{left:50%;background:var(--gain);transform-origin:left}
+.wx-arah>b.is-turun{right:50%;background:var(--loss);transform-origin:right}
+/* Rincian satu bulan */
+.wx .hf-card.wx-bln{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.wx-bln-k,.wx-bln-d{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wx-bln-p{display:flex;flex-wrap:wrap;gap:8px}
+.wx-bln-d .wx-diag{--kaki:32px}
+.wx-bagian{gap:8px}
+.wx-bagian-b{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.wx-bagian .heading+sc-for>.wx-bagian-b:first-child,.wx-bagian .heading+.wx-bagian-b{border-top:0}
+.wx-bagian-b .wx-av>span{width:36px;height:36px;font-size:12px}
+.wx-bagian-t{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:15px;line-height:22px}
+.wx-bagian-t>span:first-child{display:flex;justify-content:space-between;gap:12px}
+.wx-bagian-t b{font-weight:600}
+.wx-bagian-t .wx-porsi{padding:0}
+.wx-bagian-d{display:grid;grid-template-columns:176px minmax(0,1fr);gap:32px;align-items:center}
+.wx .wx-bagian-d .hf-donut{width:176px;height:176px}
+.wt .wx-bagian-d{grid-template-columns:minmax(0,1fr);gap:16px}
+.wt .wx-bagian-d .hf-donut{width:160px;height:160px}
+.wx .wx-bagian-d .hf-detail.wx-jenis-b{grid-template-columns:minmax(0,1fr) auto 40px;min-height:56px}
+.wx-bagian-d .hf-share{text-align:right}
+.wx-kartu-judul{display:flex;flex-direction:column;gap:4px;padding:20px 24px 12px}
+.wt .wx-kartu-judul{padding:20px 20px 12px}
+.wx-kolom2{columns:2;column-gap:24px}
+.wx-kolom2>*{break-inside:avoid;margin-bottom:24px}
+.wt .wx-kolom2{column-gap:20px}
+.wt .wx-kolom2>*{margin-bottom:20px}
+.wx-df>.hf-btn-danger{margin-right:auto}
+/* Zakat: kartu logam berdampingan, riwayat haul di halaman yang sama */
+.wd .wx-dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.wt .wx-dua{display:flex;flex-direction:column;gap:20px}
+.wx-dua>.hf-card{align-content:start}
+.wd .kz{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 160px 128px}
+.wt .kz{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) 112px 120px}
+.wx-nihil{margin:0;padding:16px 24px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wt .wx-nihil{padding:16px 20px}
+/* Kartu logam: cincin menuju nishob di kiri, 12 ruas haul di bawahnya; sama dengan kartu Zakat mal di Beranda */
+.wx-lgm{gap:20px}
+.wx-lgm-k{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;line-height:20px}
+.wx-lgm-k b{font-weight:600}
+.wx-lgm-r{display:flex;align-items:center;gap:20px}
+.wx-lgm .wx-ring{flex:none;width:104px;height:104px;font-size:20px;line-height:28px}
+.wx-lgm-g{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.wx-lgm-h{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.wx-lgm-p{margin:0;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wx-ring-isi{transition:stroke-dasharray var(--gerak-isi) var(--gerak-kurva),opacity var(--gerak-isi) var(--gerak-kurva)}
+.wx-awas{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:12px 16px;border-radius:12px;background:var(--gold-soft);font-size:13px;line-height:20px;color:var(--ink)}
+.wx-awas>svg{color:var(--gold)}
+/* Nishob: dua angka di kartu sendiri, diubah lewat dialog */
+.wx-nis{gap:4px}
+.wx .wx-nis .hf-detail{font:inherit;color:var(--ink);background:transparent;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;grid-template-columns:minmax(0,1fr) auto 16px;gap:12px;align-items:center;min-height:60px;padding:8px 0;box-sizing:border-box}
+.wx .wx-nis .hf-detail:first-child,.wx .wx-nis sc-for>.hf-detail:first-child{border-top:0}
+.wx-nis-n{font-size:15px;line-height:22px;font-weight:600}
+.wx-nis-k,.wx-nis-i{display:flex;flex-direction:column;gap:8px}
+.wx-nis-k .wx-muted{font-size:14px;line-height:20px}
+.wx-nis-l{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.wx-nis-l>span,.wx-nis-l sc-for>span{display:block;padding:12px 16px}
+.wx-nis-l>span+span,.wx-nis-l sc-for>span+span{border-top:1px solid var(--line)}
+/* Piutang: tabel yang sama dengan Aset dan Riwayat; yang khas hanya batang "sudah kembali" dan jadwal bertitik di laci */
+.wd .kt{grid-template-columns:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,1fr) 152px 136px 120px 16px}
+.wt .kt{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 144px 128px 104px 16px;gap:12px}
+.wx-pt-i{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;flex:none;font-size:13px;line-height:20px;font-weight:700;color:var(--brand);background:var(--brand-soft)}
+.wx-rk-ik.wx-pt-ik{border-radius:999px;font-size:15px;font-weight:700;color:var(--brand);background:var(--brand-soft)}
+.wx-pt-a{font-size:14px;line-height:20px;font-weight:500}
+.wx-tr .wx-pt-p{gap:4px}
+.wx .wx-pt-p .wx-porsi,.wx .wx-pt-maju .wx-porsi{padding:0}
+.wx-pt-p .wx-porsi>i>b,.wx-pt-maju .wx-porsi>i>b{background:var(--brand)}
+.wx-porsi.is-telat>i>b{background:var(--loss)}
+.wx-pt-maju .wx-porsi>i{height:10px}
+.wx-pt-maju+.wx-rk-2{border-top:0;padding-top:0}
+.wx-ubah.is-tunggu{background:var(--gold-soft);color:var(--gold)}
+.wx-rk-2 .wx-ubah{align-self:flex-start;margin-top:2px}
+.wx-awas.is-rugi{grid-template-columns:minmax(0,1fr);background:var(--loss-soft)}
+.wx-awas.is-rugi b{display:block;font-size:14px;color:var(--loss)}
+.wx-pt-j,.wx-pt-r{display:flex;flex-direction:column;gap:8px}
+/* Dua tombol laci tidak muat berdampingan, jadi bertumpuk penuh seperti di HP */
+.wx-pt-df{flex-direction:column;align-items:stretch;gap:4px}
+.wx-pt-df>.hf-btn-ghost{margin:0}
+.wx-pt-tot{display:flex;align-items:center;justify-content:space-between;gap:16px 40px}
+.wx-pt-tot>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wx-pt-tot .wx-awas{flex:none;padding:12px 16px}
+/* Jadwal: titik dan garis dari atas ke bawah; yang sudah diterima terisi penuh */
+.wx-jad{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px}
+.wx-jad-t{position:relative;z-index:1;width:28px;height:28px;border-radius:999px;box-sizing:border-box;display:grid;place-items:center;border:2px solid var(--line-strong);background:var(--surface-raised);color:transparent}
+.wx-jad::before{content:"";position:absolute;left:13px;top:50%;height:100%;width:2px;background:var(--line)}
+.wx-jad:last-child::before{display:none}
+.wx-jad.is-terima::before{background:var(--brand)}
+.wx-jad.is-terima .wx-jad-t{border-color:var(--brand);background:var(--brand);color:var(--on-brand)}
+.wx-jad.is-berikut .wx-jad-t{border-color:var(--gold-fill);background:var(--gold-soft)}
+.wx-jad.is-telat .wx-jad-t{border-color:var(--loss);background:var(--loss-soft)}
+.wx-jad-d{font-size:15px;line-height:22px;font-weight:600}
+/* Anggota dan lokasi: dua daftar berdampingan */
+.wx-al-kop{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wx-al-aksi{display:flex;padding:16px 0 20px;border-top:1px solid var(--line)}
+/* Import: tahap, dua kolom, kaki halaman */
+.wx-tahap{display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px}
+.wx-jatuh{border:1.5px dashed var(--line-strong);border-radius:12px;padding:24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--surface-sunken);font-size:14px;line-height:20px}
+.wx-jatuh>.hf-btn-block{width:auto}
+.wx-ik-besar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.wx-kv{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px}
+.wx-kv>:first-child{color:var(--ink-muted)}
+.wx-kv>:last-child{font-weight:500;text-align:right;max-width:60%}
+.wx-kaki{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px 16px}
+.wx-kaki .hf-btn-block{width:auto;min-width:200px}
+.wx-kaki .hf-btn-ghost.hf-btn-block{min-width:0}
+.wx-kaki .hf-progress{flex:1 1 100%;order:-1}
+.wx-tengah{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.wx .hf-card.wx-ek{padding:0;gap:0}
+.wx-ek-j{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--line)}
+.wx-ek-j>.wx-muted{font-size:14px;line-height:20px;flex:1 1 280px}
+.wx-ekspor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;align-items:start;padding:24px}
+.wx-isi{display:flex;flex-direction:column;gap:4px}
+.wx-isi sc-for>.wx-kv:first-child,.wx-isi>div>.wx-kv:first-child{border-top:0}
+.wx-samp{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wx-langkah-aksi{display:flex;padding-top:16px;border-top:1px solid var(--line)}
+.wt .wx-ekspor{gap:20px 24px;padding:20px}
+.wt .wx-ek-j{padding:16px 20px}
+.wx-ekspor>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.wx-kaki.wx-kaki-t{flex-direction:row-reverse;gap:12px 16px}
+.wx-kaki-t .hf-btn-ghost.hf-btn-block{margin-right:auto}
+.wx-kaki-t>span{flex:1 1 100%;text-align:right!important}
+/* Setup: panel merek di kiri (PC), satu kolom 560 px di kanan; tablet satu kolom */
+.wd.wx-setup{grid-template-columns:480px minmax(0,1fr)}
+.wt.wx-setup{grid-template-columns:minmax(0,1fr)}
+.wx-merek{display:flex;flex-direction:column;justify-content:space-between;padding:40px;background:linear-gradient(160deg,color-mix(in srgb,var(--brand-soft) 90%,var(--surface-raised)),var(--surface) 70%);border-right:1px solid var(--line)}
+.wx-merek .wd-logo{padding:0}
+.wx-merek-t{font-size:24px;line-height:32px;font-weight:700;max-width:360px}
+.wx-merek-l{display:flex;gap:12px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wx-merek-l>span{color:var(--brand);display:grid}
+.wx-setup .wx-main{padding:0 40px}
+.wx-langkah{width:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:24px;padding:0 0 48px}
+.wx-langkah-k{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:8;background:var(--surface);padding:48px 0 12px;border-bottom:1px solid var(--line)}
+.wt .wx-langkah-k{padding-top:40px}
+.wx-langkah-f{display:flex;flex-direction:column;gap:12px}
+/* Layar pembuka: isi di tengah layar */
+.wx-buka{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;height:100%;text-decoration:none;color:inherit}
+.wx-buka .title{font-size:28px;line-height:36px}
+.wx-buka-b{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:280px}
+/* Catat: dialog 960 px di atas layar terakhir. Kiri: siapa dan apa; kanan: angka; bukti di bawah kolom kiri */
+.wx .wx-catat.hf-sheet{max-height:calc(var(--lh,100%) - 32px)}
+.wx-form2.wx-form-k{gap:16px 32px;grid-auto-flow:row dense;padding-top:20px;padding-bottom:20px}
+.wx-form2.wx-form-k>.wx-ck,.wx-form2.wx-form-k>.wx-cb{grid-column:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.wx-form2.wx-form-k>.wx-cn{grid-column:2;grid-row:span 2;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0}
+.wx-form-k>.wx-ck:not(:has(*)){display:none}
+/* Pindah: dua kartu berdampingan, di bawahnya tanggal, jumlah, dan biaya sebaris */
+.wx-form2.wx-form-k>.wx-ck:not(:has(*))~.wx-cn{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+.wx-form2.wx-form-k>.wx-ck:not(:has(*))~.wx-cn>*{grid-column:auto;align-self:start}
+.wx-form2.wx-form-k>.wx-ck:not(:has(*))~.wx-cn .label{min-height:36px;display:flex;align-items:flex-end}
+.wx-form2.wx-form-k>.wx-ck:not(:has(*))~.wx-cb{grid-column:1/-1}
+.wx-form-k>.wx-tg-jenis:has(~.wx-tg-ke){grid-column:1}
+.wx-form-k>.wx-tg-ke{grid-column:2}
+.wx-form-k .wx-cb>.hf-btn-ghost{margin-left:-12px}
+.wx-catat-h{flex:none;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.wx-catat-h .heading{margin:0}
+.wx-form2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;align-content:start}
+.wx-form2>*{grid-column:1/-1;margin:0!important}
+.wx-form2>.wx-f1{grid-column:auto}
+.wx-form2>:first-child{padding-right:0}
+.wx-f1 .label:is(label){min-height:32px;display:flex;align-items:flex-end}
+.wx-f1:has(>#jml) .label:is(label){min-height:0}
+.wx-pindah{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:12px;align-items:center}
+.wx-pindah>.hf-card{height:100%;box-sizing:border-box;align-content:start}
+.wx-pindah>div svg{transform:rotate(-90deg)}
+.wx-df-catat{flex-direction:row;gap:12px}
+.wx-df-catat>div{margin-right:auto;flex:none!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+.wx-df-catat>div:has(>div){flex:1 1 0!important;max-width:400px;gap:4px!important}
+.wx-df-catat>div>div{width:100%}
+.wx-df-catat>.hf-btn-primary{order:3;margin-left:auto}
+.wx-df-catat>.hf-btn-ghost{order:2;margin:0}
+.wx-df-catat>.hf-btn-danger{order:1;margin:0 auto 0 -12px}
+.wx-df-ket{flex-direction:row;justify-content:space-between}
+.wx-df-ket>.hf-btn-ghost{margin:0 -12px 0 0;align-self:center!important}
+.wx-atas{display:contents}
+.wx-atas .hf-scrim{z-index:30}
+.wx-atas .hf-sheet{z-index:31}
+
+</style>
+</helmet>
+<div data-theme="{{ theme }}" class="wx wd" style="width: 1440px; height: 900px;">
+<aside class="wd-side" aria-label="Menu utama"><a class="wd-logo" href="WD-Beranda.dc.html"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><circle cx="24" cy="30" r="14" fill="var(--gold-fill)"></circle><circle cx="24" cy="30" r="9" fill="none" stroke="var(--gold-soft)" stroke-width="2.5"></circle><path d="M24 16V9" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"></path><path d="M23.07 11.75 C22.76 4.56 28 2 34 2 C34 8 30.04 13 23.07 11.75 Z" fill="var(--brand)"></path><path d="M24.89 12.197 C25.511 6.488 21 5 16 5 C16 10 19.89 12.197 24.89 12.197 Z" fill="var(--brand)"></path></svg><span>Harta<b>folio</b></span></a><a class="hf-btn hf-btn-primary hf-btn-block" href="WD-Catat.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M16 4h2a2 2 0 0 1 2 2v2"></path><path d="M21.34 15.664a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path><path d="M8 22H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg>Catat transaksi</a><nav class="wd-nav">
+<a class="wd-nav-a" href="WD-Beranda.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path class="hf-ico-fill" d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path class="hf-ico-cut" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path></svg><span>Beranda</span></a>
+<a class="wd-nav-a" href="WD-Aset.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><rect class="hf-ico-fill" width="7" height="7" x="3" y="3" rx="1"></rect><rect class="hf-ico-fill" width="7" height="7" x="14" y="3" rx="1"></rect><rect class="hf-ico-fill" width="7" height="7" x="14" y="14" rx="1"></rect><rect class="hf-ico-fill" width="7" height="7" x="3" y="14" rx="1"></rect></svg><span>Aset</span></a>
+<a class="wd-nav-a" href="WD-Riwayat.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path class="hf-ico-fill" d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path class="hf-ico-cut" d="M14 8H8"></path><path class="hf-ico-cut" d="M16 12H8"></path><path class="hf-ico-cut" d="M13 16H8"></path></svg><span>Riwayat</span></a>
+<a class="wd-nav-a" href="WD-Laporan.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><rect class="hf-ico-fill" width="18" height="18" x="3" y="3" rx="2"></rect><path class="hf-ico-cut" d="M8 17v-3"></path><path class="hf-ico-cut" d="M12 17V9"></path><path class="hf-ico-cut" d="M16 17v-6"></path></svg><span>Laporan</span></a>
+<a class="wd-nav-a" href="WD-Zakat.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><circle class="hf-ico-fill" cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="m16.71 13.88.7.71-2.82 2.82"></path></svg><span>Zakat mal</span><span class="hf-attn-count wd-n" aria-label="1 hal perlu perhatian">1</span></a>
+<a class="wd-nav-a" href="WD-Piutang.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"></path><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"></path><path d="m2 16 6 6"></path><circle cx="16" cy="9" r="2.9"></circle><circle cx="6" cy="5" r="3"></circle></svg><span>Piutang</span></a>
+<span class="wd-sec">Data</span>
+<a class="wd-nav-a" href="WD-Harga-Aset.dc.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span>Harga aset</span><span class="hf-badge hf-badge-loss wd-n" aria-label="1 aset belum punya harga">1</span></a>
+<a class="wd-nav-a" href="WD-Anggota.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg><span>Anggota dan lokasi</span></a>
+<a class="wd-nav-a" href="WD-Import.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg><span>Import / Export</span></a>
+<a class="wd-nav-a" href="WD-Lainnya.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path class="hf-ico-fill" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg><span>Alat</span></a>
+</nav><div class="wd-acct"><span class="wd-av">A</span><span class="wd-acct-t"><span>Azlan</span><span>Tersinkron 14.32</span></span></div></aside>
+<main class="wx-main"><div class="wx-in">
+<div class="wx-stick"><header class="wx-head"><h1 class="title wx-h1">Harga aset</h1><div class="wx-head-act"><button class="hf-btn hf-btn-primary" type="button" onClick="{{ ctaOn }}" style="min-height: 44px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>{{ ctaLabel }}</button></div></header><div class="wx-bilah"><div class="wx-chips" role="group" aria-label="Jenis aset">
+<sc-for list="{{ hChips }}" as="c" hint-placeholder-count="5"><button class="hf-chip" type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.on }}" style="flex: none;">{{ c.l }}</button></sc-for>
+</div><div class="hf-toggle hf-ha-saklar wx-saklar" role="group" aria-label="Aset yang tampil"><button type="button" aria-pressed="{{ ownStr }}" onClick="{{ ownOn }}"><span class="hf-ha-cek" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Dimiliki</button><button type="button" aria-pressed="{{ allStr }}" onClick="{{ allOn }}">Semua aset</button></div></div></div>
+<sc-if value="{{ hasStatus }}"><div class="hf-ha-segar"><span class="hf-ha-segar-t">Harga otomatis diperbarui 14.32</span><button class="hf-btn hf-btn-ghost hf-btn-sm" type="button" onClick="{{ refresh }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>Segarkan</button></div></sc-if><sc-if value="{{ stale }}"><div class="hf-ha-lama" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg><div class="hf-ha-lama-isi"><span class="hf-ha-lama-t">Harga belum diperbarui sejak 14.10</span><ul><li>Cek internet, lalu coba lagi.</li><li>Masih gagal? Pilih aset, isi harganya.</li></ul><button class="hf-btn hf-btn-sm" type="button" onClick="{{ refresh }}">Coba lagi</button></div></div></sc-if>
+<sc-if value="{{ adaBaris }}"><section class="hf-card wx-tabel wx-tabel-ha" aria-label="Daftar harga aset"><div class="wx-th kp"><span class="wx-anak">Aset</span><span class="hanya-pc">Sumber harga</span><span>Tren</span><span class="wx-r">24 jam</span><span class="wx-r">Harga satuan</span><span></span></div><sc-for list="{{ hGroups }}" as="g"><section aria-label="{{ g.t }}"><sc-if value="{{ g.hasT }}"><header class="wx-kel ka2"><span class="wx-kel-n"><span style="background: {{ g.tint }}; color: {{ g.ink }};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><sc-for list="{{ g.icon }}" as="ic"><path d="{{ ic.d }}"></path></sc-for></svg></span><span>{{ g.t }}<span class="wx-pil">{{ g.jml }}</span></span></span><span></span><span></span></header></sc-if><sc-for list="{{ g.rows }}" as="r"><button type="button" class="wx-brs wx-tr kp" aria-current="{{ r.kini }}" onClick="{{ r.on }}"><span class="wx-2 wx-anak"><span class="wx-brs-n"><span class="hf-ha-nama">{{ r.n }}<sc-if value="{{ r.cek }}"><span class="hf-ha-cek" role="img" aria-label="dimiliki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="11" height="11"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if></span></span><small>{{ r.sub }}<span class="hanya-tb">{{ r.sumT }}</span></small></span><span class="wx-sumber hanya-pc"><sc-if value="{{ r.isi }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="12" height="12"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg></sc-if>{{ r.sum }}</span><span class="wx-tren"><sc-if value="{{ r.tren }}"><svg viewBox="0 0 52 20" preserveAspectRatio="none" aria-hidden="true" style="color: {{ r.col }};"><polygon points="{{ r.luas }}" fill="currentColor" opacity=".1"></polygon><polyline points="{{ r.pts }}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"></polyline></svg></sc-if></span><span class="wx-r"><sc-if value="{{ r.hasCh }}"><span class="{{ r.pil }}">{{ r.panah }}{{ r.ch }}</span></sc-if></span><span class="wx-2 wx-num"><sc-if value="{{ r.perlu }}"><span class="hf-badge hf-badge-loss">Perlu diisi</span></sc-if><sc-if value="{{ r.ada }}"><span>{{ r.p }}<span class="hf-ha-per">{{ r.per }}</span></span></sc-if><small>{{ r.us }}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16" style="color: var(--ink-muted);"><path d="m9 18 6-6-6-6"></path></svg></button></sc-for></section></sc-for></section></sc-if>
+<sc-if value="{{ noRows }}"><p class="hf-ha-kosong">Belum ada aset di jenis ini.</p></sc-if>
+</div></main>
+<sc-if value="{{ sheetOn }}" hint-placeholder-val="{{ false }}"><div class="{{ sLatar }}" onClick="{{ closeSheet }}"></div>
+<section class="{{ sKelas }} hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ sTitle }}" style="--dlg: 520px;">
+<button class="wx-x" type="button" aria-label="Tutup" onClick="{{ closeSheet }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<div class="wx-db">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">{{ sTitle }}</span><sc-if value="{{ sHasDesc }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted); white-space: pre-line;">{{ sDesc }}</span></sc-if></div>
+<sc-if value="{{ belumPunya }}" hint-placeholder-val="{{ false }}"><a class="hf-ha-awal" href="WD-Catat-Saldo-Awal.dc.html"><span>{{ belumTxt }} <span class="hf-ha-awal-l">Catat saldo awal</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
+<sc-if value="{{ sPick }}" hint-placeholder-val="{{ false }}"><label class="hf-search" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--surface-sunken); color: var(--ink-muted); flex: none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><input type="search" value="{{ pkQ }}" placeholder="{{ pkPh }}" aria-label="{{ pkPh }}" style="flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--ink); line-height: 24px;"></label>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; flex: none; "><sc-for list="{{ pkChips }}" as="p" hint-placeholder-count="5"><button class="hf-chip" type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.on }}" style="flex: none;">{{ p.l }}</button></sc-for></div>
+<div style="display: flex; flex-direction: column;"><sc-for list="{{ pkSecs }}" as="sc" hint-placeholder-count="1"><span class="label" style="color: var(--ink-muted); padding: 8px 0 4px;">{{ sc.t }}</span><sc-for list="{{ sc.items }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.on }}" style="font: inherit; color: var(--ink); text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: transparent; cursor: pointer;"><span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">{{ k.n }}</span><sc-if value="{{ k.hasNm }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 20px; color: var(--ink);">{{ k.nm }}</span></sc-if><span class="caption" style="color: var(--ink-muted);">{{ k.f }}</span><sc-if value="{{ k.hasP }}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 4px 8px;"><sc-if value="{{ k.hasW }}" hint-placeholder-val="{{ false }}"><span class="hf-badge hf-badge-gold hf-badge-warn"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>{{ k.w }}</span></sc-if><sc-if value="{{ k.hasH }}" hint-placeholder-val="{{ false }}"><span class="hf-badge">{{ k.h }}</span></sc-if></span></sc-if></span><span class="hf-badge">{{ k.c }}</span></button></sc-for></sc-for></div>
+<sc-if value="{{ pkHasLain }}" hint-placeholder-val="{{ false }}"><div class="hf-cari-lain" role="status"><span>{{ pkLainT }}</span><div class="hf-cari-lain-chips"><sc-for list="{{ pkLain }}" as="x" hint-placeholder-count="2"><button class="hf-chip" type="button" onClick="{{ x.on }}">{{ x.l }}</button></sc-for></div></div></sc-if></sc-if>
+<sc-if value="{{ sHasOpts }}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="{{ sOptLabel }}" style="display: flex; flex-direction: column; gap: 8px;"><sc-if value="{{ sHasOptLabel }}" hint-placeholder-val="{{ false }}"><span class="label" style="color: var(--ink-muted);">{{ sOptLabel }}</span></sc-if>
+<sc-for list="{{ sOpts }}" as="o" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="font: inherit; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 16px; border-radius: 12px; border: 1.5px solid {{ o.bd }}; background: {{ o.bg }}; color: var(--ink); text-align: left; cursor: pointer;"><span style="width: 22px; height: 22px; min-width: 22px; flex: none; aspect-ratio: 1 / 1; margin-top: 1px; border-radius: 999px; border: 2px solid {{ o.ring }}; box-sizing: border-box; display: grid; place-items: center;"><span style="width: 10px; height: 10px; border-radius: 999px; background: {{ o.dot }};"></span></span><span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">{{ o.l }}</span><sc-if value="{{ o.hasD }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">{{ o.d }}</span></sc-if></span></button></sc-for></div></sc-if>
+<sc-for list="{{ sFields2 }}" as="f" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var(--ink-muted);">{{ f.l }}</span>
+<sc-if value="{{ f.isIn }}" hint-placeholder-val="{{ true }}"><input class="hf-input hf-input-num" type="text" value="{{ f.v }}" aria-label="{{ f.l }}"></sc-if>
+<sc-if value="{{ f.isRo }}" hint-placeholder-val="{{ false }}"><span style="min-height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: var(--surface-sunken); color: var(--ink-muted); font-size: 16px; line-height: 24px;">{{ f.v }}</span></sc-if>
+<sc-if value="{{ f.isChips }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{ f.l }}" style="display: flex; gap: 8px; flex-wrap: wrap; "><sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="6"><button class="hf-chip" type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.on }}" style="flex: none;">{{ c.l }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.isSeg }}" hint-placeholder-val="{{ false }}"><div class="hf-toggle" role="group" aria-label="{{ f.l }}" style="display: grid; grid-template-columns: {{ f.segCols }}; width: 100%; box-sizing: border-box;"><sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.on }}" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">{{ c.l }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.hasHint }}" hint-placeholder-val="{{ false }}"><span class="caption" style="color: var(--ink-muted);">{{ f.hint }}</span></sc-if></div></sc-for>
+<sc-for list="{{ sFields }}" as="f" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var(--ink-muted);">{{ f.l }}</span>
+<sc-if value="{{ f.isIn }}" hint-placeholder-val="{{ true }}"><input class="hf-input hf-input-num" type="text" value="{{ f.v }}" aria-label="{{ f.l }}"></sc-if>
+<sc-if value="{{ f.isRo }}" hint-placeholder-val="{{ false }}"><span style="min-height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: var(--surface-sunken); color: var(--ink-muted); font-size: 16px; line-height: 24px;">{{ f.v }}</span></sc-if>
+<sc-if value="{{ f.isChips }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="{{ f.l }}" style="display: flex; gap: 8px; flex-wrap: wrap; "><sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="6"><button class="hf-chip" type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.on }}" style="flex: none;">{{ c.l }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.isSeg }}" hint-placeholder-val="{{ false }}"><div class="hf-toggle" role="group" aria-label="{{ f.l }}" style="display: grid; grid-template-columns: {{ f.segCols }}; width: 100%; box-sizing: border-box;"><sc-for list="{{ f.chips }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.on }}" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">{{ c.l }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.hasHint }}" hint-placeholder-val="{{ false }}"><span class="caption" style="color: var(--ink-muted);">{{ f.hint }}</span></sc-if></div></sc-for>
+<sc-if value="{{ sHasLines }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;"><sc-for list="{{ sLines }}" as="l" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: {{ l.c }}; gap: 12px; padding: 12px; border-top: 1px solid var(--line);"><sc-if value="{{ l.hasH }}" hint-placeholder-val="{{ true }}"><span class="label" style="color: var(--ink);">{{ l.h }}</span></sc-if><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">{{ l.t }}</span></div></sc-for></div></sc-if>
+</div>
+<div class="wx-df"><sc-if value="{{ sPick }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px;"><span class="caption" style="color: var(--ink-muted);">{{ pkNote }}</span><button class="hf-btn hf-btn-ghost" type="button" onClick="{{ pkLinkOn }}" style="align-self: flex-start;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>{{ pkLink }}</button></div></sc-if><sc-if value="{{ pIsBtn }}" hint-placeholder-val="{{ true }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" onClick="{{ pOn }}" style="{{ pStyle }}">{{ pLabel }}</button></sc-if><sc-if value="{{ pIsLink }}" hint-placeholder-val="{{ false }}"><a class="hf-btn hf-btn-primary hf-btn-block" href="{{ pHref }}" style="{{ pStyle }}">{{ pLabel }}</a></sc-if>
+<sc-if value="{{ sHasSec }}" hint-placeholder-val="{{ false }}"><button class="hf-btn hf-btn-ghost hf-btn-block" type="button" onClick="{{ secOn }}" style="color: {{ secColor }};">{{ secLabel }}</button></sc-if>
+</div>
+</section></sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style="--toast-bottom: {{ toastB }};"><span>{{ toast }}</span><button class="hf-toast-x" type="button" aria-label="Tutup pemberitahuan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></sc-if>
+<sc-if value="{{ hasSaved }}" hint-placeholder-val="{{ false }}"><div class="hf-toast" role="status" style="--toast-bottom: calc(0px + 89px);"><span>{{ savedToast }}</span><sc-if value="{{ savedAct }}" hint-placeholder-val="{{ true }}"><a class="hf-btn hf-btn-sm hf-btn-on-ink" href="WD-Riwayat-Detail.dc.html" style="flex: none;">Lihat</a></sc-if><button class="hf-toast-x" type="button" aria-label="Tutup pemberitahuan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></sc-if>
+<!-- ===== hfForm: form bersama tambah/ubah anggota, lokasi, aset manual (satu sumber) ===== -->
+<sc-if value="{{ fmOn }}" hint-placeholder-val="{{ false }}"><div class="hf-scrim" onClick="{{ fmClose }}"></div>
+<section class="wx-dlg hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ fmTitle }}" style="--dlg: 520px;">
+<button class="wx-x" type="button" aria-label="Tutup" onClick="{{ fmClose }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<div class="wx-db">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">{{ fmTitle }}</span><sc-if value="{{ fmHasDesc }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">{{ fmDesc }}</span></sc-if></div>
+<sc-for list="{{ fmFields }}" as="f" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var(--ink-muted);">{{ f.l }}</span>
+<sc-if value="{{ f.isIn }}" hint-placeholder-val="{{ true }}"><input class="hf-input" type="text" inputmode="{{ f.im }}" value="{{ f.v }}" placeholder="{{ f.ph }}" aria-label="{{ f.l }}" onInput="{{ f.onIn }}"></sc-if>
+<sc-if value="{{ f.isRo }}" hint-placeholder-val="{{ false }}"><span style="min-height: 48px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; background: var(--surface-sunken); color: var(--ink-muted); font-size: 16px; line-height: 24px;">{{ f.v }}</span></sc-if>
+<sc-if value="{{ f.isSel }}" hint-placeholder-val="{{ false }}"><button class="hf-select-btn" type="button" aria-haspopup="listbox" aria-expanded="{{ f.openStr }}" onClick="{{ f.open }}" style="min-height: 48px; font-size: 16px;"><span style="color: {{ f.vc }};">{{ f.sv }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="hf-collapse" data-open="{{ f.openStr }}"><div class="hf-collapse-in"><div role="listbox" aria-label="{{ f.l }}" style="display: flex; flex-direction: column; gap: 2px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-raised);">
+<sc-for list="{{ f.selOpts }}" as="o" hint-placeholder-count="5"><button type="button" role="option" aria-selected="{{ o.sel }}" onClick="{{ o.on }}" style="font: inherit; display: grid; grid-template-columns: {{ o.cols }}; gap: 12px; align-items: center; min-height: 48px; padding: 4px {{ o.px }}; border: 0; border-radius: 8px; background: {{ o.bg }}; color: var(--ink); text-align: left; cursor: pointer;">
+<sc-if value="{{ o.hasIcon }}" hint-placeholder-val="{{ true }}"><span style="width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: {{ o.ibg }}; color: {{ o.ifg }};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><sc-for list="{{ o.icon }}" as="ic" hint-placeholder-count="2"><path d="{{ ic.d }}"></path></sc-for></svg></span></sc-if>
+<span style="display: flex; flex-direction: column; gap: 0; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">{{ o.l }}</span><sc-if value="{{ o.hasSub }}" hint-placeholder-val="{{ true }}"><span class="caption" style="color: var(--ink-muted);">{{ o.sub }}</span></sc-if></span>
+<span style="color: var(--brand); display: grid; visibility: {{ o.vis }};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M20 6 9 17l-5-5"></path></svg></span>
+</button></sc-for>
+</div></div></div></sc-if>
+<sc-if value="{{ f.isSeg }}" hint-placeholder-val="{{ false }}"><div class="hf-toggle" role="group" aria-label="{{ f.l }}" style="display: grid; grid-template-columns: {{ f.segCols }}; width: 100%; box-sizing: border-box;"><sc-for list="{{ f.opts }}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{ c.pressed }}" onClick="{{ c.on }}" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">{{ c.l }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.hasHint }}" hint-placeholder-val="{{ false }}"><span class="caption" style="color: var(--ink-muted);">{{ f.hint }}</span></sc-if>
+</div></sc-for>
+</div>
+<div class="wx-df">
+<sc-if value="{{ fmOk }}" hint-placeholder-val="{{ true }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" onClick="{{ fmSave }}">{{ fmPrimary }}</button></sc-if>
+<sc-if value="{{ fmNotOk }}" hint-placeholder-val="{{ false }}"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" disabled="">{{ fmPrimary }}</button></sc-if>
+<sc-if value="{{ fmHasSec }}" hint-placeholder-val="{{ false }}"><button class="{{ fmSecCls }}" type="button" onClick="{{ fmSecOn }}">{{ fmSec }}</button></sc-if>
+</div>
+</section></sc-if>
+<!-- ===== /hfForm ===== -->
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "mulai": {"editor": "enum", "options": ["default", "ubah-otomatis", "ubah-manual", "isi-harga", "harga-tersimpan", "tambah", "tambah-manual", "tambah-digital", "tanya-saldo", "default", "isi-harga-beranda", "hapus-ditolak", "hapus-sembunyikan", "tersembunyi", "ditampilkan", "hapus-konfirmasi", "cari-token", "cari-lain", "semua-crypto", "properti", "offline", "ubah-belum", "ubah-emas", "ubah-crypto"], "default":"isi-harga"}, "$preview":{"width":1440,"height":900}}'>
+/*gerak:mulai*/(function (root) {
+'use strict';
+var doc = root.document;
+if (!doc || doc.hfGerak || !root.MutationObserver || !root.Element || !root.Element.prototype.animate) return;
+doc.hfGerak = true;
+var LAYANG = '.hf-sheet,.hf-scrim,.hf-toast,.hf-select-menu', KOTAK = '.hf-card,.hf-sheet,.wx-panel',
+BARIS = '.hf-detail,.wx-brs,.wx-trx,.hf-ha,.hf-legend,.hf-milik,.hf-attn-item,.wx-hari,.wx-kel,section>.label', GULIR = '.wx-db,.ct-main,.wx-main,main,.hf-sheet,[data-theme]';
+var SATU = 600, foto = null, gulir = new WeakMap(), tinggi = new WeakMap();
+function diam() { return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function token(n, bawaan) { return root.getComputedStyle(doc.documentElement).getPropertyValue('--gerak-' + n).trim() || bawaan; }
+function lama(n, bawaan) { var v = token(n, ''); return v ? parseFloat(v) * (/[^m]s$/.test(v) ? 1000 : 1) : bawaan; }
+function opsi(tunda) { return { duration: lama('isi', 240), easing: token('kurva', 'cubic-bezier(.2,.8,.2,1)'), delay: tunda || 0, fill: 'backwards' }; }
+function tiap(sel, f) { Array.prototype.forEach.call(doc.querySelectorAll(sel), function (el) { if (!el.closest('.hf-keluar,[inert]')) f(el); }); }
+function teks(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+function wadah(el) { return (el.parentElement && el.parentElement.closest(GULIR)) || doc.body; }
+function letak(el) { var r = el.getBoundingClientRect(), g = wadah(el), b = g.getBoundingClientRect(); return { g: g, x: r.left - b.left, y: r.top - b.top + g.scrollTop, w: r.width, h: r.height, t: r.top }; }
+function jenisLembar(el) { return /wx-laci|wx-pop|wx-dlg/.exec(el.className) || 'bawah'; }
+function kunciWadah(g) { return g.matches('.hf-sheet') ? 'lembar ' + jenisLembar(g) : g.nodeName + '.' + (g.getAttribute('aria-label') || g.className); }
+function kunciKotak(el, urut) { var k = el.matches('.hf-sheet') ? kunciWadah(el) : kunciWadah(wadah(el)) + '|' + (el.getAttribute('aria-label') || el.className); urut[k] = (urut[k] || 0) + 1; return k + '#' + urut[k]; }
+function potret(e) {
+foto = null; if (diam() || !e.target || !e.target.closest) return;
+var cari = e.type !== 'input' || e.target.type === 'search' || /^cari/i.test(e.target.id || '') || /^cari/i.test(e.target.placeholder || ''), urut = {};
+var f = { sasaran: e.target, cari: cari, kotak: new Map(), baris: new Map(), teks: new Map(), pilihan: new Map(), saat: Date.now() };
+tiap(KOTAK, function (el) { var k = kunciKotak(el, urut), p = letak(el); if (!p.h) return; p.tinggi = el.offsetHeight; f.kotak.set(k, p); });
+if (cari) {
+tiap(BARIS, function (el) { var p = letak(el), k = kunciWadah(p.g), t = teks(el), m = f.baris.get(k); if (!p.h) return; if (!m) f.baris.set(k, m = new Map()); if (!m.has(t)) m.set(t, []); m.get(t).push(p); });
+tiap(GULIR, function (el) { f.teks.set(kunciWadah(el), teks(el)); });
+}
+tiap('.hf-toggle', function (el) { var b = el.querySelector('[aria-pressed="true"]'); if (b) f.pilihan.set(el, { b: b, r: b.getBoundingClientRect() }); });
+foto = f;
+}
+function bergerak(el) { return el.getAnimations().some(function (a) { return a.animationName && a.playState !== 'finished'; }); }
+function masuk(el, tunda) { if (!bergerak(el)) el.animate([{ opacity: 0, transform: 'translateY(6px)', offset: 0 }], opsi(tunda)); }
+function geserDari(el, x, y) { el.animate([{ transform: 'translate(' + x + 'px,' + y + 'px)', offset: 0 }], opsi()); }
+function saklar(f) {
+f.pilihan.forEach(function (p, el) {
+var b = el.isConnected && el.querySelector('[aria-pressed="true"]'); if (!b || b === p.b) return;
+var r = b.getBoundingClientRect();
+try { b.animate([{ left: p.r.left - r.left + 'px', right: r.right - p.r.right + 'px', offset: 0 }], Object.assign(opsi(), { pseudoElement: '::before' })); } catch (x) {  }
+});
+}
+function isiBerubah(f, baru, berubah, ganti) {
+var segar = baru.filter(function (n) { return n !== ganti && !(ganti && n.contains(ganti)) && (n.matches(GULIR) || n.querySelector(GULIR)); }), tugas = [], pindah = new Map(), datang = new Set(), urutK = {}, urutB = new Map();
+function lewati(el) { return segar.some(function (n) { return n.contains(el); }); }
+function diDatang(el) { for (var n = el; n; n = n.parentElement) if (datang.has(n)) return true; return false; }
+tiap(KOTAK, function (el) {
+var a = tinggi.get(el); if (a) { a.cancel(); tinggi.delete(el); }
+var k = kunciKotak(el, urutK), p = f.kotak.get(k), atas = el.parentElement.closest(KOTAK), n = atas && pindah.get(atas) || { x: 0, y: 0 };
+if (lewati(el)) return;
+if (!p) { if (!diDatang(el) && !el.matches('.hf-sheet')) { datang.add(el); tugas.push(function () { masuk(el); }); } return; }
+var q = letak(el), y = p.y - q.y - n.y, x = Math.abs(p.w - q.w) < 1 ? p.x - q.x - n.x : 0, h = el.offsetHeight;
+if (h && Math.abs(h - p.tinggi) > 1 && Math.abs(q.w - p.w) < 1) tugas.push(function () {
+var c = root.getComputedStyle(el), b = c.boxSizing === 'border-box' ? 0 : ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce(function (s, v) { return s + parseFloat(c[v]); }, 0);
+var g = el.animate([{ height: p.tinggi - b + 'px', overflow: 'hidden', alignContent: 'start' }, { height: h - b + 'px', overflow: 'hidden', alignContent: 'start' }], opsi());
+tinggi.set(el, g); g.onfinish = function () { if (tinggi.get(el) === g) tinggi.delete(el); };
+});
+if (el.matches('.hf-sheet')) return;
+if ((Math.abs(y) > 1 || Math.abs(x) > 1) && Math.abs(y) < SATU) { pindah.set(el, { x: x + n.x, y: y + n.y }); tugas.push(function () { geserDari(el, x, y); }); } else pindah.set(el, n);
+});
+if (f.cari) tiap(BARIS, function (el) {
+if (lewati(el) || diDatang(el)) return;
+var q = letak(el), atas = el.parentElement.closest(KOTAK), n = atas && pindah.get(atas) || { x: 0, y: 0 }, m = f.baris.get(kunciWadah(q.g)), l = m && m.get(teks(el)), p = l && l.shift(), y = p && p.y - q.y - n.y;
+if (!q.h || q.t > root.innerHeight || q.t + q.h < 0) return;
+if (p && Math.abs(y) < SATU) { if (Math.abs(y) > 1) tugas.push(function () { geserDari(el, 0, y); }); return; }
+if (el.contains(f.sasaran)) return;
+var i = urutB.get(atas) || 0; urutB.set(atas, i + 1); datang.add(el);
+tugas.push(function () { masuk(el, Math.min(i, 6) * lama('urut', 60) / 2); });
+});
+function lain(el) {
+while (el.localName === 'sc-interp') el = el.parentElement;
+if (!el.isConnected || el.closest('svg,.hf-chip,.hf-btn,.hf-toggle,.hf-nav,.hf-toast,.hf-select-menu,.hf-keluar,' + BARIS) || lewati(el) || diDatang(el)) return;
+if (el.matches(KOTAK) || el.querySelector(KOTAK + ',' + BARIS + ',.hf-btn,.hf-chip')) { Array.prototype.forEach.call(el.children, lain); return; }
+var polos = Array.prototype.some.call(el.childNodes, function (n) { return (n.nodeType === 3 || n.localName === 'sc-interp') && n.textContent.trim(); });
+if (!polos && el.children.length) { Array.prototype.forEach.call(el.children, lain); return; }
+var t = teks(el), lamaT = f.teks.get(kunciWadah(wadah(el))); if (!t || !el.offsetHeight || lamaT === undefined || lamaT.indexOf(t) >= 0 || el.contains(f.sasaran)) return;
+datang.add(el); tugas.push(function () { masuk(el); });
+}
+if (f.cari) baru.concat(berubah).forEach(lain);
+tugas.forEach(function (t) { t(); });
+}
+function keluar(daftar) {
+var app = doc.getElementById('app'), di = daftar[0].dari, bingkai = app && app.contains(di) ? app : di.closest('[data-theme]'); if (!bingkai) return;
+var b = bingkai.getBoundingClientRect(), skala = b.width / bingkai.offsetWidth || 1, lapis = doc.createElement('div'), sisa = daftar.length;
+lapis.className = bingkai.className + ' hf-keluar'; lapis.setAttribute('aria-hidden', 'true'); lapis.setAttribute('inert', '');
+lapis.style.cssText = 'display:block;padding:0;border:0;margin:0;background:none;max-width:none;' + (bingkai === app ? 'position:fixed;left:' + b.left + 'px;top:' + b.top + 'px;' : 'position:absolute;left:0;top:0;') + 'width:' + bingkai.offsetWidth + 'px;height:' + bingkai.offsetHeight + 'px';
+daftar.forEach(function (d) {
+var acuan = d.dari; while (acuan !== bingkai && root.getComputedStyle(acuan).position === 'static') acuan = acuan.parentElement;
+var r = acuan.getBoundingClientRect(), kotak = doc.createElement('div'), isi = d.el, kelas = d.kelas.slice(), x = d.dari;
+while (x && x !== bingkai) { kelas.push(x.className); x = x.parentElement; }
+kelas.forEach(function (k) { if (!k || typeof k !== 'string') return; var t = doc.createElement('div'); t.className = k; t.style.cssText = 'display:contents!important'; t.appendChild(isi); isi = t; });
+kotak.style.cssText = 'position:absolute;left:' + ((r.left - b.left) / skala + (acuan === bingkai ? 0 : acuan.clientLeft)) + 'px;top:' + ((r.top - b.top) / skala + (acuan === bingkai ? 0 : acuan.clientTop)) + 'px;width:' + acuan.clientWidth + 'px;height:' + acuan.clientHeight + 'px';
+d.el.classList.add('hf-pergi'); kotak.appendChild(isi); lapis.appendChild(kotak);
+});
+(bingkai === app ? doc.body : bingkai).appendChild(lapis);
+daftar.forEach(function (d) { [d.el].concat(Array.prototype.slice.call(d.el.querySelectorAll('*'))).forEach(function (n) { if (gulir.get(n)) n.scrollTop = gulir.get(n); }); });
+function buang() { if (lapis.parentNode) lapis.parentNode.removeChild(lapis); }
+lapis.addEventListener('animationend', function (e) { if (daftar.some(function (d) { return d.el === e.target; }) && --sisa <= 0) buang(); });
+setTimeout(buang, 1200);
+}
+function layang(n) { return n.matches(LAYANG) ? [n] : Array.prototype.filter.call(n.querySelectorAll(LAYANG), function (x) { return !x.parentElement.closest(LAYANG); }); }
+new root.MutationObserver(function (catatan) {
+var f = foto && Date.now() - foto.saat < 400 ? foto : null, buang = [], baru = [], berubah = [], latarBaru = [], lembarBaru = [], latarLama = false;
+if (diam()) { foto = null; return; }
+catatan = catatan.filter(function (m) { var t = m.target.nodeType === 1 ? m.target : m.target.parentElement; return t && !t.closest('.hf-keluar'); });
+catatan.forEach(function (m) {
+if (m.type === 'characterData') { if (m.target.isConnected && berubah.indexOf(m.target.parentElement) < 0) berubah.push(m.target.parentElement); return; }
+if (m.type !== 'childList') return;
+Array.prototype.forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1 && !n.isConnected && m.target.isConnected && !n.matches('.hf-keluar')) layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarLama = true;
+var kelas = [], x = el.parentElement; while (x) { kelas.push(x.className); x = x.parentElement; }
+buang.push({ el: el, dari: m.target, kelas: kelas });
+}); });
+Array.prototype.forEach.call(m.addedNodes, function (n) {
+if (!n.isConnected || n.nodeType === 1 && n.matches('.hf-keluar')) return;
+if (n.nodeType === 3) { if (n.data.trim() && berubah.indexOf(n.parentElement) < 0) berubah.push(n.parentElement); return; }
+if (n.nodeType !== 1 || n.closest('svg')) return;
+baru.push(n); layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarBaru.push(el); if (el.matches('.hf-sheet')) lembarBaru.push(el); });
+});
+});
+var lembarLama = buang.filter(function (d) { return d.el.matches('.hf-sheet'); })[0], ganti = lembarLama && lembarBaru.filter(function (n) { return String(jenisLembar(n)) === String(jenisLembar(lembarLama.el)); })[0];
+if (ganti) { ganti.getAnimations().forEach(function (a) { a.finish(); }); buang.splice(buang.indexOf(lembarLama), 1); }
+if (latarBaru.length && latarLama) latarBaru.forEach(function (n) { n.getAnimations().forEach(function (a) { a.finish(); }); });
+buang = buang.filter(function (d) {
+if (d.el.matches('.wx-scrim-bening') || d.el.style.transform || d.el.style.opacity === '0' || d.el.style.display === 'none') return false;
+return !(d.el.matches('.hf-scrim') && latarBaru.length);
+});
+if (buang.length) keluar(buang);
+if (!f || !catatan.length) return;
+foto = null; saklar(f);
+isiBerubah(f, baru.filter(function (n) { return n.isConnected && !baru.some(function (l) { return l !== n && l.contains(n); }); }), berubah, ganti);
+}).observe(doc.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-label'] });
+['click', 'input', 'change'].forEach(function (n) { doc.addEventListener(n, potret, true); });
+doc.addEventListener('scroll', function (e) { if (e.target && e.target.nodeType === 1) gulir.set(e.target, e.target.scrollTop); }, true);
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+if (!document.hfJendela) {
+  document.hfJendela = 1;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('.wx');
+    if (!a || [...a.querySelectorAll('.hf-sheet')].some((s) => !s.closest('.hf-keluar'))) return;
+    const H = a.offsetHeight, L = a.classList.contains('wd') ? 900 : 768;
+    if (H <= L + 4) return;
+    const k = a.getBoundingClientRect(), t = e.target.getBoundingClientRect(), s = k.height / H || 1, v = innerHeight / s, penuh = v >= H - 4, h = penuh ? L : v;
+    const y = penuh ? ((e.clientY || t.top + t.height / 2) - k.top) / s - h / 2 : -k.top / s;
+    a.style.setProperty('--lt', Math.round(Math.max(0, Math.min(H - h, y))) + 'px');
+    a.style.setProperty('--lh', Math.round(h) + 'px');
+    a.dataset.jendela = '';
+  }, true);
+}/*gerak:selesai*/
+/* ===== hfForm: satu sumber untuk form tambah/ubah anggota, lokasi, aset manual ===== */
+const HF_IC = {
+  exchange: ['M3 3v16a2 2 0 0 0 2 2h16', 'm19 9-5 5-4-4-3 3'],
+  wallet: ['M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z', 'M16.5 7.5h.01'],
+  sekuritas: ['M16 7h6v6', 'm22 7-8.5 8.5-5-5L2 17'],
+  app: ['M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z', 'M12 18h.01'],
+  coin: ['M13.744 17.736a6 6 0 1 1-7.48-7.48', 'M15 6h1v4', 'm6.134 14.768.866-.5 2 3.464', 'M22 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0'],
+  bank: ['M10 18v-7', 'M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z', 'M14 18v-7', 'M18 18v-7', 'M3 22h18', 'M6 18v-7'],
+  ewallet: ['M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1', 'M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4'],
+  vault: ['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2', 'M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0', 'M7 7h.01', 'M17 7h.01', 'M7 17h.01', 'M17 17h.01'],
+  btc: ['M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727'],
+  pie: ['M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z', 'M21.21 15.89A10 10 0 1 1 8 2.83'],
+  cash: ['M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2', 'M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'M6 12h.01', 'M18 12h.01'],
+  home: ['M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8', 'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+  dots: ['M12 12h.01', 'M19 12h.01', 'M5 12h.01']
+};
+const HF_LOK = [['exchange', 'Exchange crypto', 'Binance, Indodax'], ['wallet', 'Wallet crypto', 'Ledger, MetaMask'], ['sekuritas', 'Sekuritas saham', 'Ajaib, IPOT'], ['app', 'Aplikasi investasi', 'Pluang, Bibit'], ['coin', 'Emas digital', 'Pegadaian, Treasury'], ['bank', 'Bank atau deposito', 'Rekening, deposito, safe deposit'], ['ewallet', 'Dompet digital', 'GoPay, OVO'], ['vault', 'Simpanan fisik', 'Brankas, laci, lemari di rumah'], ['dots', 'Lainnya', 'Tempat lain yang tidak ada di daftar']];
+const HF_LOK_GOLD = ['coin', 'vault'];
+const HF_REL = ['Pasangan', 'Anak', 'Orang tua', 'Saudara', 'Lainnya'];
+const HF_JA = [['coin', 'Emas', 'Zakat mal, nishob 85 g · logam mulia, perhiasan, token emas'], ['coin', 'Perak', 'Zakat mal, nishob 595 g · fisik maupun digital'], ['btc', 'Crypto', 'BTC, ETH, stablecoin'], ['sekuritas', 'Saham', 'Saham dan ETF'], ['pie', 'Reksa dana', 'Pasar uang, obligasi, saham'], ['cash', 'Mata uang', 'Tunai dan tabungan valas'], ['home', 'Properti', 'Rumah, tanah, ruko'], ['dots', 'Lainnya', 'Aset lain dengan harga sendiri']];
+const HF_MU = { 'Emas': ['gram', 'oz', 'token', 'lembar'], 'Perak': ['gram', 'oz', 'token', 'lembar'], 'Crypto': ['koin', 'token'], 'Saham': ['lot', 'lembar'], 'Reksa dana': ['unit'], 'Mata uang': ['nominal'], 'Properti': ['unit', 'm²'], 'Lainnya': ['unit', 'gram', 'lot', 'lembar'] };
+function hfForm(self, F) {
+  const off = { fmOn: false, fmTitle: '', fmHasDesc: false, fmDesc: '', fmFields: [], fmOk: false, fmNotOk: false, fmPrimary: '', fmSave: undefined, fmHasSec: false, fmSec: '', fmSecCls: '', fmSecOn: undefined, fmClose: undefined, pkOn: false, pkTitle: '', pkOpts: [], pkClose: undefined };
+  if (!F) return off;
+  const st = self.state || {};
+  const id = F.id || (F.k + '-' + F.mode);
+  const V = Object.assign({}, F.val || {}, (st.fmv && st.fmv.id === id) ? st.fmv.v : {});
+  const put = (patch, extra) => self.setState(Object.assign({ fmv: { id, v: Object.assign({}, V, patch) } }, extra || {}));
+  const pk = (st.fmPk && st.fmPk.id === id) ? st.fmPk.f : (F.pk || null);
+  const ubah = F.mode === 'ubah';
+  const B = { l: '', v: '', ph: '', im: 'text', onIn: undefined, isIn: false, isRo: false, isSel: false, isOpenSel: false, selOpts: [], k: '', isSeg: false, sv: '', vc: 'var(--ink)', open: undefined, openStr: 'false', opts: [], segCols: '', hint: '', hasHint: false };
+  const H = h => ({ hint: h || '', hasHint: !!h });
+  const inF = (key, l, ph, h, im) => Object.assign({}, B, { l, isIn: true, v: V[key] == null ? '' : V[key], ph: ph || '', im: im || 'text', onIn: e => put({ [key]: e.target.value }) }, H(h));
+  const roF = (l, v, h) => Object.assign({}, B, { l, isRo: true, v }, H(h));
+  const selF = (key, l, ph, h) => Object.assign({}, B, { l, isSel: true, k: key, sv: V[key] || ph, vc: V[key] ? 'var(--ink)' : 'var(--ink-muted)', open: () => self.setState({ fmPk: { id, f: pk === key ? null : key } }), openStr: String(pk === key) }, H(h));
+  const segF = (key, l, opts, cur, h) => Object.assign({}, B, { l, isSeg: true, segCols: 'repeat(' + opts.length + ', minmax(0, 1fr))', opts: opts.map(o => ({ l: o, pressed: String(o === cur), on: () => put({ [key]: o }) })) }, H(h));
+  let title = '', desc = '', primary = 'Simpan', fields = [], ok = true, pkTitle = '', pkList = [];
+  const nama = String(V.nama == null ? '' : V.nama).trim();
+  if (F.k === 'anggota') {
+    title = ubah ? 'Ubah ' + (F.name || nama) : (F.owner ? 'Tambah diri Anda' : 'Tambah anggota');
+    desc = ubah ? '' : (F.owner ? 'Anda pengelola akun ini. Anggota lain ditambahkan setelah ini.' : 'Mulai tanpa aset. Saldo awalnya bisa dicatat setelah ini.');
+    primary = ubah ? 'Simpan' : 'Tambah anggota';
+    fields = [inF('nama', 'Nama', 'Nama panggilan', ubah ? 'Mengganti nama tidak mengubah riwayat. Nama baru muncul di semua laporan.' : '')];
+    fields.push(F.owner ? roF('Hubungan dengan Anda', 'Diri sendiri', ubah ? 'Pengelola akun selalu Diri sendiri.' : '') : selF('rel', 'Hubungan dengan Anda', 'Pilih hubungan', ubah ? 'Hanya label. Tidak mengubah aset maupun riwayat.' : ''));
+    ok = !!nama && (F.owner || !!V.rel);
+    pkTitle = 'Hubungan dengan Anda';
+    pkList = HF_REL.map(l => ({ l, sub: '', icon: null, gold: false }));
+  } else if (F.k === 'lokasi') {
+    title = ubah ? 'Ubah ' + (F.name || nama) : 'Tambah lokasi';
+    desc = ubah ? '' : 'Lokasi baru langsung bisa dipilih saat mencatat transaksi.';
+    primary = ubah ? 'Simpan' : 'Tambah lokasi';
+    fields = [inF('nama', 'Nama lokasi', 'Contoh: Tokopedia Emas', ubah ? 'Mengganti nama tidak mengubah riwayat.' : ''), selF('jenis', 'Jenis', 'Pilih jenis lokasi', ubah ? 'Hanya pengelompokan. Bisa diubah kapan saja.' : '')];
+    ok = !!nama && !!V.jenis;
+    pkTitle = 'Jenis lokasi';
+    pkList = HF_LOK.map(([k, l, sub]) => ({ l, sub, icon: HF_IC[k], gold: HF_LOK_GOLD.includes(k) }));
+  } else {
+    const j = V.jenis || null, units = j ? HF_MU[j] : [], sat = units.includes(V.sat) ? V.sat : (units[0] || null);
+    const zak = j === 'Emas' || j === 'Perak';
+    title = F.title || 'Aset manual';
+    desc = F.desc || 'Untuk aset tanpa harga pasar, misalnya emas perhiasan. Harganya Anda isi sendiri.';
+    primary = F.primary || 'Tambah aset';
+    fields = [inF('nama', 'Nama', 'Misalnya Emas perhiasan'),
+      selF('jenis', 'Jenis', 'Pilih jenis aset', !j ? 'Menentukan cara aset ini dihitung untuk zakat mal.' : (zak ? j + ' dihitung untuk zakat mal dengan nishob ' + (j === 'Emas' ? '85' : '595') + ' g, fisik maupun digital.' : 'Tidak dihitung untuk zakat mal. Zakat hanya dari emas dan perak.'))];
+    if (j) fields.push(segF('sat', 'Satuan', units, sat, 'Jenis dan satuan tidak bisa diubah setelah aset dipakai.'));
+    if (zak && sat !== 'gram') fields.push(inF('gram', 'Berat per 1 satuan (gram)', 'Contoh: 31,1035', 'Untuk nishob zakat. Contoh: 1 oz atau 1 token PAXG = 31,1035 g.', 'decimal'));
+    fields.push(inF('harga', 'Harga per satuan (Rp)', '0', 'Harga per ' + (sat || 'satuan') + ' hari ini. Bisa diubah kapan saja.', 'decimal'));
+    ok = !!nama && !!j;
+    pkTitle = 'Jenis aset';
+    pkList = HF_JA.map(([k, l, sub]) => ({ l, sub, icon: HF_IC[k], gold: k === 'coin' }));
+    V.sat = sat;
+  }
+  if (F.title) title = F.title;
+  if (F.desc !== undefined) desc = F.desc;
+  if (F.primary) primary = F.primary;
+  const pkKey = F.k === 'anggota' ? 'rel' : 'jenis';
+  const selOpts = pkList.map(o => {
+    const on = V[pkKey] === o.l;
+    return { l: o.l, sub: o.sub, hasSub: !!o.sub, hasIcon: !!o.icon, icon: (o.icon || []).map(d => ({ d })), ibg: o.gold ? 'var(--gold-soft)' : 'var(--brand-soft)', ifg: o.gold ? 'var(--gold)' : 'var(--brand)',
+      cols: o.icon ? '36px minmax(0, 1fr) 20px' : 'minmax(0, 1fr) 20px', px: o.icon ? '8px' : '12px',
+      sel: String(on), vis: on ? 'visible' : 'hidden', bg: on ? 'var(--brand-soft)' : 'transparent',
+      on: () => put(pkKey === 'jenis' && F.k === 'aset' ? { jenis: o.l, sat: null } : { [pkKey]: o.l }, { fmPk: { id, f: null } }) };
+  });
+  /* Pilihan terbuka INLINE di bawah field (bukan sheet kedua di atas sheet form). */
+  fields = fields.map(f => f.isSel ? Object.assign({}, f, { selOpts }) : f);
+  return {
+    fmOn: true, fmTitle: title, fmHasDesc: !!desc, fmDesc: desc, fmFields: fields,
+    fmOk: ok, fmNotOk: !ok, fmPrimary: primary,
+    fmSave: () => { if (F.onSave) F.onSave(Object.assign({}, V, { nama })); },
+    fmHasSec: !!F.sec, fmSec: F.sec ? F.sec.l : '', fmSecCls: 'hf-btn hf-btn-ghost hf-btn-block' + (F.sec && F.sec.danger ? ' hf-btn-danger' : ''), fmSecOn: F.sec ? F.sec.on : undefined,
+    fmClose: F.onClose,
+    pkOn: false, pkTitle, pkClose: undefined, pkOpts: []
+  };
+}
+/* ===== /hfForm ===== */
+
+
+
+function CFG(m) {
+  const saved = m === 'harga-tersimpan';
+  const usdB = b => { const m = /^Rp ([\d.]+)$/.exec(b || ''); if (!m) return ''; const d = +m[1].replace(/\./g, '') / 16250; return '$ ' + (d >= 100 ? String(Math.round(d)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : d.toFixed(d >= 1 ? 2 : 4).replace('.', ',')); };
+  const IA = { PAXG: ['PAX Gold', 'Token emas · harga CoinGecko'], XAUT: ['Tether Gold', 'Token emas · harga CoinGecko'], KAU: ['Kinesis Gold', 'Token emas · harga CoinGecko'], XAUM: ['Matrixdock Gold', 'Token emas · harga CoinGecko'], KAG: ['Kinesis Silver', 'Token perak · harga CoinGecko'], DGLD: ['', 'Token emas · harga CoinGecko'], 'Emas fisik': ['', 'Logam fisik · harga Gold-API'], 'Perak fisik': ['', 'Logam fisik · harga Gold-API'], 'Emas Antam': ['Logam mulia', 'Logam fisik · harga Gold-API'], 'SLV (Perak)': ['iShares Silver Trust', 'ETF BlackRock · bursa AS · harga Yahoo Finance'], 'Rumah Depok': ['', 'Properti · harga manual'], 'Reksa dana Bibit': ['', 'Reksa dana · harga manual'], BBCA: ['Bank BCA', 'Saham · BEI · harga Yahoo Finance'], BBRI: ['Bank BRI', 'Saham · BEI · harga Yahoo Finance'], BMRI: ['Bank Mandiri', 'Saham · BEI · harga Yahoo Finance'], ANTM: ['Aneka Tambang', 'Saham · BEI · harga Yahoo Finance'], TLKM: ['Telkom Indonesia', 'Saham · BEI · harga Yahoo Finance'], GFI: ['Gold Fields', 'Saham · bursa AS · harga Yahoo Finance'], IDR: ['Rupiah', 'Mata uang · selalu 1 Rupiah'], USD: ['Dolar AS', 'Mata uang · kurs ExchangeRate-API'], SGD: ['Dolar Singapura', 'Mata uang · kurs ExchangeRate-API'], BTC: ['Bitcoin', 'Crypto · harga CoinGecko'], ETH: ['Ethereum', 'Crypto · harga CoinGecko'], USDT: ['Tether', 'Crypto · harga CoinGecko'], SOL: ['Solana', 'Crypto · harga CoinGecko'], BNB: ['BNB', 'Crypto · harga CoinGecko'], USDC: ['USD Coin', 'Crypto · harga CoinGecko'], XRP: ['XRP', 'Crypto · harga CoinGecko'], TRX: ['TRON', 'Crypto · harga CoinGecko'], DOGE: ['Dogecoin', 'Crypto · harga CoinGecko'], ADA: ['Cardano', 'Crypto · harga CoinGecko'], LINK: ['Chainlink', 'Crypto · harga CoinGecko'], XLM: ['Stellar', 'Crypto · harga CoinGecko'], AVAX: ['Avalanche', 'Crypto · harga CoinGecko'], SHIB: ['Shiba Inu', 'Crypto · harga CoinGecko'], TON: ['Toncoin', 'Crypto · harga CoinGecko'], DOT: ['Polkadot', 'Crypto · harga CoinGecko'], LTC: ['Litecoin', 'Crypto · harga CoinGecko'], BCH: ['Bitcoin Cash', 'Crypto · harga CoinGecko'], XMR: ['Monero', 'Crypto · harga CoinGecko'], GGBR: ['Goldfish Gold', 'Crypto · harga CoinGecko'], PGOLD: ['Pleasing Gold', 'Crypto · harga CoinGecko'], GPT: ['Gold Park', 'Crypto · harga CoinGecko'], AGLD: ['Adventure Gold', 'Crypto · harga CoinGecko'], KVT: ['Kinesis Velocity Token', 'Crypto · harga CoinGecko'] }; // nama lengkap, lalu jenis dan sumber harga
+  const it = (n, c) => ({ n, nm: IA[n][0], f: IA[n][1], c, next: 'saldo' });
+  const A = [['PAXG', 'Emas', 'per oz', 1, 'Rp 74.120.000'], ['Emas fisik', 'Emas', 'per gram', 1, 'Rp 2.380.000'], ['BTC', 'Crypto', 'per BTC', 1, 'Rp 1.452.000.000'], ['ETH', 'Crypto', 'per ETH', 1, 'Rp 52.300.000'], ['USDT', 'Crypto', 'per USDT', 1, 'Rp 16.250'], ['SOL', 'Crypto', 'per SOL', 1, 'Rp 2.890.000'], ['Perak fisik', 'Perak', 'per gram', 1, 'Rp 31.400'], ['BBCA', 'Saham', 'per lot', 1, 'Rp 960.000'], ['BBRI', 'Saham', 'per lot', 1, 'Rp 420.000'], ['BMRI', 'Saham', 'per lot', 1, 'Rp 580.000'], ['GFI', 'Saham', 'per lembar · US$', 0, saved ? 'US$ 33,10' : 'Perlu diisi', saved ? 'diisi 10 Nov' : 'harga kemarin US$ 32,92'], ['Reksa dana Bibit', 'Reksa dana', 'per unit', 0, 'Rp 1.450', 'diisi 2 Nov'], ['IDR', 'Mata uang', 'Rupiah', 1, ''], ['USD', 'Mata uang', 'Dolar AS', 1, 'Rp 16.250'], ['SGD', 'Mata uang', 'Dolar Singapura', 1, 'Rp 12.180'], ['Rumah Depok', 'Properti', 'per unit', 0, 'Rp 850.000.000', 'diisi 2 Nov']];
+  const J = ['Emas', 'Perak', 'Crypto', 'Saham', 'Reksa dana', 'Mata uang', 'Properti'];
+  const T = { 'ubah-belum': 5, 'ubah-emas': 5, 'ubah-crypto': 0, 'ubah-otomatis': 2, 'ubah-manual': 2, 'isi-harga': 10, 'isi-harga-beranda': 10 };
+  const SH = { 'tambah': 'tambah', 'tambah-manual': 'manual', 'tambah-digital': 'manual', 'tanya-saldo': 'saldo' };
+  const dig = m === 'tambah-digital';
+  const HAP = { 'hapus-ditolak': 0, 'hapus-sembunyikan': 3, 'hapus-konfirmasi': 5 };
+  const SOLD = { 'ETH': 'terjual habis Agu 2026' };
+  const shown = m === 'ditampilkan';
+  const HID = [['DOGE', 'Crypto', 'per DOGE', 1, 'Rp 2.100', 'Terjual habis Jun 2026 · 4 transaksi'], ['Emas UBS', 'Emas', 'per gram', 0, 'Rp 2.310.000', 'Terjual habis Mar 2026 · 2 transaksi · harga manual']];
+  if (shown) A.splice(6, 0, ['DOGE', 'Crypto', 'per DOGE', 1, 'Rp 2.100']);
+  const hidN = HID.length - (shown ? 1 : 0);
+  const OWN = ['PAXG', 'Emas fisik', 'BTC', 'USDT', 'Perak fisik', 'BBCA', 'GFI', 'IDR', 'Reksa dana Bibit', 'Rumah Depok'];
+  const added = m === 'tanya-saldo';
+  if (added) A.splice(10, 0, ['ANTM', 'Saham', 'per lot', 1, 'Rp 158.000']);
+  const need = !saved, this0 = T[m] !== undefined ? 'ubah' : null;
+  return {
+    cta: { l: 'Tambah aset', sheet: 'tambah' }, title: 'Kelola aset', intro: 'Aset keluarga dan sumber harganya: otomatis dari pasar, atau diisi sendiri.',
+    notice: need ? { t: 'GFI belum punya harga hari ini. Pilih untuk mengisi.', tone: 'gold' } : null,
+    sheet0: m === 'tersembunyi' ? 'tersembunyi' : (HAP[m] !== undefined ? 'hapus' : (T[m] !== undefined ? 'ubah' : (SH[m] || null))), sel0: HAP[m] !== undefined ? HAP[m] : (T[m] || 0), toast0: saved ? 'Harga GFI disimpan' : (shown ? 'DOGE tampil lagi di daftar' : ''),
+    groups: J.map(j => ({ t: j, rows: A.map((x, i) => ({ x, i })).filter(o => o.x[1] === j).map(o => ({ a: o.x[0], sub: o.x[2] + ' · ' + (o.x[3] ? 'otomatis' : (o.x[5] || 'manual')) + (OWN.includes(o.x[0]) ? '' : (SOLD[o.x[0]] ? ' · ' + SOLD[o.x[0]] : (o.x[0] === 'DOGE' && shown ? ' · terjual habis Jun 2026' : ' · belum dimiliki'))), b: o.x[4], u: o.x[0] === 'USD' ? '' : usdB(o.x[4]), bcls: o.x[4] === 'Perlu diisi' ? 'hf-badge hf-badge-loss' : 'hf-share', sheet: 'ubah', sel: o.i })) })).concat([{ t: 'Lainnya', rows: [{ a: 'Aset tersembunyi', sub: 'Tidak muncul di daftar dan pilihan Catat', b: String(hidN), sheet: 'tersembunyi' }] }]),
+    // Daftar Harga aset: satu baris per aset, harga dan tren dari pasar atau diisi sendiri
+    extra: function (st, mulai, sel) {
+      const TR = { PAXG: [0.4, [8, 8, 7, 8, 7, 6, 6, 5]], 'Emas fisik': [0.3, [9, 9, 8, 8, 7, 7, 6, 6]], BTC: [1.8, [9, 8, 10, 7, 8, 5, 6, 3]], ETH: [-0.6, [4, 5, 4, 6, 5, 7, 8, 9]], USDT: [0, [6, 6, 6, 6, 6, 6, 6, 6]], SOL: [2.1, [9, 9, 8, 8, 6, 7, 4, 4]], 'Perak fisik': [-0.2, [5, 6, 6, 5, 7, 7, 8, 8]], BBCA: [0.5, [7, 8, 7, 6, 7, 6, 5, 5]], BBRI: [1.2, [9, 8, 9, 7, 6, 6, 4, 3]], BMRI: [-0.4, [5, 5, 6, 5, 6, 7, 6, 7]], USD: [0.1, [7, 7, 6, 7, 6, 6, 5, 5]], SGD: [0, [6, 6, 5, 6, 6, 6, 6, 6]] };
+      const grp = st.grp || ({ 'semua-crypto': 'Crypto', properti: 'Properti', 'harga-tersimpan': 'Saham' })[mulai] || 'Semua';
+      const own = st.own === undefined ? !['semua-crypto', 'ubah-belum', 'ubah-emas'].includes(mulai) : !!st.own;
+      const stale = st.stale === undefined ? mulai === 'offline' : !!st.stale;
+      // Baris: kode dan harga beserta satuannya; di bawahnya nama lengkap dan sumber harga, lalu tren, dolar, dan perubahan 24 jam
+      const row = o => {
+        const x = o.x, t = TR[x[0]], perlu = x[4] === 'Perlu diisi', usd = x[0] === 'GFI' && saved, up = t && t[0] > 0, dn = t && t[0] < 0, isi = !perlu && !x[3], inf = IA[x[0]] || ['', ''], src = inf[1].split(' · ');
+        const us = perlu ? 'terakhir $ 32,92' : usd ? '$ 33,10' : x[0] === 'IDR' || x[0] === 'USD' ? '' : usdB(x[4]);
+        const kini = String((st.sheet === undefined ? this0 : st.sheet) === 'ubah' && o.i === sel), sum = isi ? 'Diisi sendiri · ' + x[5].replace('diisi ', '') : src[src.length - 1].replace(/^(harga|kurs) /, '');
+        return { kini, sub: inf[0] || src[0], sum: sum[0].toUpperCase() + sum.slice(1), sumT: ' · ' + sum, panah: up ? '↑ ' : dn ? '↓ ' : '', pil: 'wx-ubah ' + (stale ? '' : dn ? 'is-turun' : up ? 'is-naik' : ''), luas: t ? t[1].map((v, k) => (k * 52 / 7).toFixed(1) + ',' + (v * 1.7 + 1.5).toFixed(1)).join(' ') + ' 52,20 0,20' : '', n: x[0], s: isi ? 'Diisi sendiri · ' + x[5].replace('diisi ', '') : (inf[0] || src[0]) + ' · ' + src[src.length - 1].replace(/^(harga|kurs) /, ''), isi, cek: !own && OWN.includes(x[0]), perlu, ada: !perlu, p: usd ? 'Rp 537.875' : x[0] === 'IDR' ? 'Rp 1' : x[4], per: x[0] === 'IDR' ? '' : ' /' + (x[1] === 'Mata uang' ? x[0] : x[2].replace('per ', '').replace(' · US$', '')), us, hasUs: !!us, hasCh: !!t, tren: !!t,
+          col: stale || !t || !t[0] ? 'var(--ink-muted)' : dn ? 'var(--loss)' : 'var(--gain)', cls: 'hf-delta ' + (stale ? 'hf-delta-flat' : dn ? 'hf-delta-down' : up ? 'hf-delta-up' : 'hf-delta-flat'), ch: t ? (up ? '+' : dn ? '−' : '') + Math.abs(t[0]).toFixed(1).replace('.', ',') + '%' : '', pts: t ? t[1].map((v, k) => (k * 52 / 7).toFixed(1) + ',' + (v * 1.7 + 1.5).toFixed(1)).join(' ') : '', on: () => this.setState({ sheet: 'ubah', sel: o.i, toast: '' }) };
+      };
+      const KLS = r => { const dua = !!(r.tren || r.hasUs || r.hasCh); return { ...r, dua, satu: !dua, kls: 'hf-ha' + (dua ? '' : ' hf-ha-satu') }; }; // hanya satu nilai di kanan: nilai segaris dengan panah
+      const IK = { 'Emas': ['M6 3h12l4 6-10 13L2 9Z', 'M11 3 8 9l4 13 4-13-3-6', 'M2 9h20'], 'Crypto': ['M11.767 19.089c4.924.868 6.14-6.025 1.216-6.894m-1.216 6.894L5.86 18.047m5.908 1.042-.347 1.97m1.563-8.864c4.924.869 6.14-6.025 1.215-6.893m-1.215 6.893-3.94-.694m5.155-6.2L8.29 4.26m5.908 1.042.348-1.97M7.48 20.364l3.126-17.727'], 'Perak': ['M14 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0', 'M18.09 10.37A6 6 0 1 1 10.34 18', 'M7 6h1v4', 'm16.71 13.88.7.71-2.82 2.82'], 'Saham': ['M9 5v4', 'M7 10a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z', 'M9 15v2', 'M17 3v2', 'M15 6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z', 'M17 13v3', 'M3 3v16a2 2 0 0 0 2 2h16'], 'Mata uang': ['M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2', 'M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0', 'M6 12h.01M18 12h.01'] };
+      Object.assign(IK, { 'Reksa dana': HF_IC.pie, 'Properti': HF_IC.home, 'Belum punya harga': ['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3', 'M12 9v4', 'M12 17h.01'] });
+      const has = o => OWN.includes(o.x[0]);
+      const L = A.map((x, i) => ({ x, i })).filter(o => (grp === 'Semua' || o.x[1] === grp) && (!own || has(o))).sort((a, b) => has(b) - has(a) || a.i - b.i); // yang dimiliki lebih dulu
+      const need1 = L.filter(o => o.x[4] === 'Perlu diisi');
+      const G = [{ t: 'Belum punya harga', L: need1 }].concat(J.map(j => ({ t: j, L: L.filter(o => o.x[1] === j && !need1.includes(o)) }))).filter(g => g.L.length).map(g => ({ t: g.t, hasT: true, h: g.L === need1 ? g.L.length + ' aset' : g.L.some(o => TR[o.x[0]]) ? 'Harga satuan · 24 jam' : 'Harga satuan', ink: g.L === need1 || g.t === 'Emas' || g.t === 'Perak' ? 'var(--gold)' : 'var(--brand)', jml: g.L.length + ' aset', tint: g.L === need1 || g.t === 'Emas' || g.t === 'Perak' ? 'var(--gold-soft)' : 'var(--brand-soft)', icon: IK[g.t].map(d => ({ d })), rows: g.L.map(row).map(KLS) }));
+      const auto = L.some(o => TR[o.x[0]]);
+      if (!own) G.push({ t: 'Aset tersembunyi', hasT: false, h: '', ink: '', icon: [], rows: [KLS({ kini: 'false', sub: 'Tidak muncul di daftar dan pilihan Catat', sum: '', sumT: '', panah: '', pil: '', luas: '', n: 'Aset tersembunyi', s: 'Tidak muncul di daftar dan pilihan Catat', isi: false, cek: false, perlu: false, ada: true, p: String(hidN), per: '', us: '', ch: '', hasUs: false, hasCh: false, cls: 'hf-delta', tren: false, col: '', pts: '', on: () => this.setState({ sheet: 'tersembunyi', sel: 0, toast: '' }) })] });
+      const sheet = st.sheet === undefined ? this0 : st.sheet, belum = sheet === 'ubah' && !OWN.includes(A[sel][0]);
+      return { hGroups: G, adaBaris: G.length > 0, noRows: !L.length, stale: stale && auto, hasStatus: auto && !stale, refresh: () => this.setState({ stale: false }),
+        hChips: ['Semua'].concat(J).map(l => ({ l, pressed: String(grp === l), on: () => this.setState({ grp: l }) })), ownStr: String(own), allStr: String(!own), ownOn: () => this.setState({ own: true }), allOn: () => this.setState({ own: false }),
+        belumPunya: belum, belumTxt: belum && SOLD[A[sel][0]] ? 'Terjual habis Agu 2026.' : 'Belum dimiliki, jadi belum tampil di Aset.' };
+    },
+    form: function (id, i, go) {
+      if (id === 'manual') return { id: 'aset-manual', k: 'aset', mode: 'tambah', val: { nama: dig ? 'GLD · ETF emas' : 'Emas perhiasan', jenis: 'Emas', sat: dig ? 'lembar' : 'gram', gram: dig ? '2,88' : '31,1035', harga: dig ? '6.950.000' : '1.900.000' }, onSave: go('saldo-manual'), onClose: go(null, ''), sec: { l: 'Kembali ke daftar', on: go('tambah') } };
+      return null;
+    },
+    sheets: {
+      tambah: () => ({ title: 'Tambah aset', picker: { ph: 'Nama atau kode aset', chips: ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'], sections: [{ t: 'Katalog harga otomatis', items: [it('ANTM', 'Saham'), it('BNB', 'Crypto'), it('XAUT', 'Emas'), it('Emas Antam', 'Emas'), it('TLKM', 'Saham')] }], note: 'Tidak ada di daftar? Tambahkan dengan harga sendiri.', link: { l: 'Tambah aset baru', next: 'manual' } } }),
+      'saldo-manual': () => ({ title: (dig ? 'GLD · ETF emas' : 'Emas perhiasan') + ' ditambahkan', desc: 'Belum dimiliki siapa pun. Catat jumlah yang sudah ada sekarang?', lines: [['Harga', 'Manual · Rp ' + (dig ? '6.950.000 per lembar' : '1.900.000 per gram')], ['Di daftar', 'Emas · belum dimiliki']], primary: { l: 'Catat saldo awal', href: 'WD-Catat-Saldo-Awal.dc.html' }, secondary: { l: 'Nanti saja', next: null, toast: (dig ? 'GLD · ETF emas' : 'Emas perhiasan') + ' ditambahkan · belum dimiliki' } }),
+      tersembunyi: (i, opt) => { const L = HID.slice(shown ? 1 : 0); const o = opt || 0; return { title: 'Aset tersembunyi', desc: 'Aset terjual habis yang disembunyikan. Riwayatnya tetap dihitung.', opts: L.map(x => ({ l: x[0], d: x[1] + ' · ' + x[5] })), optDef: 0, primary: { l: 'Tampilkan ' + (L[o] ? L[o][0] : '') + ' lagi', toast: (L[o] ? L[o][0] : '') + ' tampil lagi di daftar' }, secondary: { l: 'Tutup' } }; },
+      saldo: () => ({ title: 'ANTM ditambahkan', desc: 'Belum dimiliki siapa pun. Catat jumlah yang sudah ada sekarang?', lines: [['Harga', 'Otomatis · Rp 158.000 per lot'], ['Di daftar', 'Saham · belum dimiliki']], primary: { l: 'Catat saldo awal', href: 'WD-Catat-Saldo-Awal.dc.html' }, secondary: { l: 'Nanti saja', next: null, toast: 'ANTM ditambahkan · belum dimiliki' } }),
+      ubah: (i, opt) => {
+        const x = A[i], auto = x[3] === 1, manual = auto ? (opt === undefined ? (m === 'ubah-manual' ? 1 : 0) : opt) === 1 : true;
+        const unit = x[2].replace('per ', ''), inf = IA[x[0]];
+        const TOK = ['PAXG', 'BTC', 'ETH', 'USDT', 'SOL'];
+        const fields = TOK.includes(x[0]) ? [{ l: 'Nama', v: x[0] }, { l: 'Jenis aset', v: x[1] === 'Emas' ? 'Emas' : 'Crypto', cur: { 'ubah-emas': 'Emas', 'ubah-crypto': 'Crypto' }[m], kind: 'seg', opts: ['Crypto', 'Emas', 'Perak'], hint: cur => { const logam = j => j === 'Emas' || j === 'Perak'; return cur === x[1] || (!logam(cur) && !logam(x[1])) ? '' : 'Sebagai ' + cur.toLowerCase() + (logam(cur) ? ', aset ini ikut' : ', aset ini tidak lagi') + ' dihitung zakat mulai hitungan berikutnya. Zakat yang sudah dibayar tidak berubah.'; } }, { l: 'Berat per 1 token (gram)', v: x[0] === 'PAXG' ? '31,1035' : '', hint: 'Isi berat emas atau perak dalam 1 token, mis. 1 PAXG = 31,1035 gram. Dipakai untuk hitung zakat.', when: fv => fv['Jenis aset'] !== 'Crypto' }, { l: 'Satuan', v: unit, kind: 'readonly', hint: 'Satuan tidak bisa diubah setelah aset dipakai.' }] : [{ l: 'Nama', v: x[0] }, { l: 'Jenis', v: x[1], kind: 'readonly' }, { l: 'Satuan', v: unit, kind: 'readonly', hint: 'Jenis dan satuan tidak bisa diubah setelah aset dipakai.' }];
+        const price = manual
+          ? [{ l: 'Harga manual per ' + unit.replace(' · US$', '') + (x[0] === 'GFI' ? ' (US$)' : ' (Rp)'), v: x[0] === 'GFI' ? (saved ? '33,10' : '32,92') : x[4].replace('Rp ', ''), hint: auto ? 'Dipakai sampai Anda menyalakan harga otomatis lagi. Harga pasar tidak dipakai selama mode manual.' : (x[0] === 'GFI' ? 'Harga otomatis GFI gagal diambil. Isi harga hari ini.' : 'Aset ini tidak punya harga otomatis. Terakhir diisi 2 Nov.') }]
+          : [{ l: 'Harga otomatis sekarang', v: x[4] + ' per ' + unit, kind: 'readonly', hint: 'Harga perkiraan dari ' + inf[1].split(' · ').pop().replace(/^(harga|kurs) /, '') + ', diperbarui 14.32. Harga saat dijual bisa sedikit berbeda.' }];
+        return { title: 'Ubah ' + x[0], desc: (inf[0] ? inf[0] + '\n' : '') + (manual ? inf[1].replace(/ · (harga|kurs) .*$/, ' · harga manual') : inf[1]), fields, fields2: price, optLabel: 'Sumber harga', opts: auto ? [{ l: 'Otomatis', d: 'Harga pasar, diperbarui otomatis' }, { l: 'Manual', d: 'Anda isi sendiri harganya' }] : [{ l: 'Manual', d: 'Aset ini tidak punya sumber harga otomatis' }], optDef: auto ? (m === 'ubah-manual' ? 1 : 0) : 0, primary: { l: manual && x[0] === 'GFI' ? 'Simpan harga' : 'Simpan', toast: manual && x[0] === 'GFI' ? 'Harga GFI disimpan' : 'Aset diperbarui' }, secondary: { l: 'Hapus aset', danger: true, next: 'hapus' } };
+      },
+      hapus: (i) => {
+        const x = A[i], used = OWN.includes(x[0]), sold = !!SOLD[x[0]];
+        if (used) return { title: x[0] + ' belum bisa dihapus', desc: x[0] + ' masih dimiliki. Menghapus atau menyembunyikannya akan membuat total harta salah. Jual atau pindahkan dulu sampai saldonya nol.', lines: [['Saldo', x[0] === 'PAXG' ? '0,966 token · 4 anggota' : 'masih ada'], ['Riwayat', x[0] === 'PAXG' ? '12 transaksi' : 'ada']], primary: { l: 'Mengerti', next: 'ubah' } };
+        if (sold) return { title: x[0] + ' tidak bisa dihapus', desc: x[0] + ' ' + SOLD[x[0]] + ', tapi riwayatnya dipakai untuk nilai bulan-bulan yang sudah tercatat. Sembunyikan saja: aset hilang dari daftar dan pilihan Catat, riwayatnya tetap.', primary: { l: 'Sembunyikan dari daftar', toast: x[0] + ' disembunyikan · lihat di Aset tersembunyi' }, secondary: { l: 'Batal', next: 'ubah' } };
+        return { title: 'Hapus ' + x[0] + '?', desc: x[0] + ' belum dimiliki siapa pun dan tidak punya riwayat, jadi aman dihapus. Bisa ditambahkan lagi kapan saja dari katalog.', primary: { l: 'Hapus aset', danger: true, toast: x[0] + ' dihapus' }, secondary: { l: 'Batal', next: 'ubah' } };
+      }
+    }
+  };
+}
+class Component extends DCLogic {
+  componentDidMount() { setTimeout(() => { const c = document.querySelector('[aria-label="Jenis aset"] [aria-pressed="true"]'); if (c) c.parentElement.scrollLeft = c.offsetLeft - 160; if (['ubah-emas', 'ubah-crypto'].includes(this.props.mulai ?? 'isi-harga')) { const k = document.querySelector('.hf-sheet > div'); k.scrollTop = k.scrollHeight; } }, 0); }
+  renderVals() {
+    const __t = ({'saldo-tersimpan': ['Saldo awal ANTM tersimpan', true]})[this.props.mulai ?? 'isi-harga'] || null;
+    return Object.assign({}, this.renderVals0(), { hasSaved: !!__t, savedToast: __t ? __t[0] : '', savedAct: !!(__t && __t[1]) });
+  }
+  renderVals0() {
+    const st = this.state || {};
+    const mulai = this.props.mulai ?? 'isi-harga';
+    const C = CFG(mulai);
+    const sheetId = st.sheet === undefined ? (C.sheet0 || null) : st.sheet;
+    const sel = st.sel === undefined ? (C.sel0 || 0) : st.sel;
+    const toast = st.toast === undefined ? (C.toast0 || '') : st.toast;
+    const S0 = sheetId && C.sheets && C.sheets[sheetId] ? C.sheets[sheetId](sel, undefined) : null;
+    const oKey = 'opt_' + sheetId;
+    const optI = st[oKey] === undefined ? ((S0 && S0.optDef) || 0) : st[oKey];
+    const S = sheetId && C.sheets && C.sheets[sheetId] ? C.sheets[sheetId](sel, optI) : null;
+    const hasFooter = !!C.cta;
+    const tones = { brand: 'var(--brand-soft)', gold: 'var(--gold-soft)', loss: 'var(--loss-soft)' };
+    const P = (S && S.primary) || { l: 'Simpan' };
+    const Q = S && S.secondary;
+    const fval = {};
+    const fmapAll = fs => fs.map(f => [f, fmap1(f)]).filter(([f]) => !f.when || f.when(fval)).map(x => x[1]);
+    const fmap1 = f => {
+      const key = 'fv_' + sheetId + '_' + f.l;
+      const opts = f.optsBy ? (f.optsBy[fval[f.by]] || f.optsBy._) : (f.opts || []);
+      let cur = st[key] === undefined ? (f.cur || f.v) : st[key];
+      if ((f.kind === 'chips' || f.kind === 'seg') && !opts.includes(cur)) cur = opts[0];
+      fval[f.l] = cur;
+      const h = typeof f.hint === 'function' ? f.hint(cur, fval) : f.hint;
+      return { l: f.l, v: cur, isIn: !f.kind, isRo: f.kind === 'readonly', isChips: f.kind === 'chips', isSeg: f.kind === 'seg', segCols: 'repeat(' + opts.length + ', minmax(0, 1fr))', chips: opts.map(o => ({ l: o, pressed: String(cur === o), on: () => this.setState({ [key]: o }) })), hint: h || '', hasHint: !!h };
+    };
+    const go = (id, t, s2) => () => this.setState({ sheet: id, toast: t || '', sel: s2 === undefined ? sel : s2 });
+    const FMc = C.form ? C.form.call(this, sheetId, sel, go) : null;
+    const RB = k => ({ n: k.n, nm: k.nm || '', hasNm: !!k.nm && k.nm !== k.n, f: k.f, c: k.c, w: k.w || '', hasW: !!k.w, h: k.h || '', hasH: !!k.h, hasP: !!(k.w || k.h) });
+    const PK = S && S.picker;
+    const pkCat = st['pk_' + sheetId] || 'Semua';
+    const pkVals = PK ? {
+      sPick: true, pkPh: PK.ph, pkQ: PK.q || '', pkNote: PK.note, pkLink: PK.link.l, pkLinkOn: go(PK.link.next, ''),
+      pkChips: PK.chips.map(l => ({ l, pressed: String(pkCat === l), on: () => this.setState({ ['pk_' + sheetId]: l }) })),
+      ...(() => { const all = PK.q && pkCat !== 'Semua' ? [].concat(...PK.sections.map(sc => sc.items)) : [], cnt = {}; all.forEach(x => { if (x.c !== pkCat) cnt[x.c] = (cnt[x.c] || 0) + 1; }); const L = PK.chips.filter(l => cnt[l]); const here = all.some(x => x.c === pkCat); return { pkHasLain: L.length > 0, pkLainT: (here ? '' : 'Tidak ada di ' + pkCat + '. ') + '“' + PK.q + '” ' + (here ? 'juga ' : '') + 'ditemukan di', pkLain: L.map(l => ({ l: l + ' · ' + cnt[l], on: () => this.setState({ ['pk_' + sheetId]: l }) })) }; })(),
+      pkSecs: PK.sections.map(sc => ({ t: sc.t, items: sc.items.filter(k => pkCat === 'Semua' || k.c === pkCat).map(k => ({ ...RB(k), on: go(k.next === undefined ? null : k.next, k.toast || '') })) })).filter(sc => sc.items.length)
+    } : { sPick: false, pkPh: '', pkQ: '', pkNote: '', pkLink: '', pkLinkOn: undefined, pkChips: [], pkSecs: [], pkHasLain: false, pkLain: [] };
+    return {
+      theme: this.props.theme ?? 'light', ...(() => { const r = decodeURIComponent((document.referrer || '').split('/').pop() || ''), b = [[/^Main/, 'WD-Beranda.dc.html', 'Beranda'], [/^(03-Aset|Usulan-Harga-Aset-[HI])/, 'WD-Aset.dc.html', 'Aset'], [/^08-Zakat/, 'WD-Zakat.dc.html', 'Zakat mal']].find(x => x[0].test(r)) || [0, 'WD-Lainnya.dc.html', 'Alat']; return { balikHref: b[1], balikT: b[2] }; })(),
+      title: C.title, hasIntro: !!C.intro, intro: C.intro || '',
+      hasNotice: !!C.notice, noticeTxt: C.notice ? C.notice.t : '', noticeBg: C.notice ? tones[C.notice.tone || 'brand'] : '',
+      groups: C.groups.map(g => ({ t: g.t || '', hasT: !!g.t, rows: g.rows.map((r, i) => ({ a: r.a, sub: r.sub || '', hasSub: !!r.sub, b: r.b || '', u: r.u || '', hasU: !!r.u, noU: !r.u, bcls: r.b ? (r.bcls || 'hf-share') : 'hf-share', href: r.href || '#', isLink: !!r.href, isBtn: !r.href, tone: r.danger ? 'var(--loss)' : 'var(--ink)', bt: i ? '1px solid var(--line)' : 'none', on: go(r.sheet || null, '', r.sel || 0) })) })),
+      hasCta: !!C.cta, ctaLabel: C.cta ? C.cta.l : '', ctaLink: !!(C.cta && C.cta.href), ctaBtn: !!(C.cta && !C.cta.href), ctaHref: C.cta && C.cta.href ? C.cta.href : '#', ctaOn: C.cta ? go(C.cta.sheet || null, '', 0) : undefined,
+      hasFoot: !!C.foot, hasFooter, mainPb: hasFooter || false ? '24px' : 'calc(var(--safe-bottom) + 24px)', toastB: hasFooter || false ? 'calc(var(--safe-bottom) + 89px)' : 'calc(var(--safe-bottom) + 16px)',
+      ...pkVals,
+      sheetOn: !!S, sKelas: sheetId === 'ubah' ? 'wx-laci' : 'wx-dlg', sLatar: 'hf-scrim' + (sheetId === 'ubah' ? ' wx-scrim-bening' : ''), closeSheet: go(null, ''),
+      sTitle: S ? S.title : '', sHasDesc: !!(S && S.desc), sDesc: S && S.desc ? S.desc : '',
+      sFields: fmapAll((S && S.fields) || []),
+      sFields2: fmapAll((S && S.fields2) || []),
+      sHasOpts: !!(S && S.opts), sOptLabel: S && S.optLabel ? S.optLabel : '', sHasOptLabel: !!(S && S.optLabel),
+      sOpts: ((S && S.opts) || []).map((o, i) => ({ l: o.l, d: o.d || '', hasD: !!o.d, on: String(optI === i), bd: optI === i ? 'var(--brand)' : 'var(--line)', bg: optI === i ? 'var(--brand-soft)' : 'var(--surface-raised)', ring: optI === i ? 'var(--brand)' : 'var(--line-strong)', dot: optI === i ? 'var(--brand)' : 'transparent', pick: () => this.setState({ [oKey]: i }) })),
+      sHasLines: !!(S && S.lines), sLines: ((S && S.lines) || []).map(l => Array.isArray(l) ? ({ h: l[0], hasH: true, t: l[1], c: '84px minmax(0, 1fr)' }) : ({ h: '', hasH: false, t: l, c: 'minmax(0, 1fr)' })),
+      pLabel: P.l, pIsBtn: !P.href && !(S && S.picker), pIsLink: !!P.href, pHref: P.href || '#', pOn: go(P.next || null, P.toast || '', P.sel), pStyle: P.danger ? 'background: var(--loss); border-color: var(--loss); color: var(--surface);' : '',
+      sHasSec: !!Q, secLabel: Q ? Q.l : '', secColor: Q && Q.danger ? 'var(--loss)' : 'var(--brand)', secOn: Q ? go(Q.next || null, Q.toast || '', Q.sel) : undefined,
+      ...hfForm(this, FMc),
+      hasToast: !!toast, toast,
+      ...(C.extra ? C.extra.call(this, st, mulai, sel) : {})
+    };
+  }
+}
+</script>
+</body>
+</html>

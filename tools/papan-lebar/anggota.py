@@ -19,12 +19,12 @@ def gabung_js():
     const sisi = st.sisi === undefined ? (awalL ? 'l' : 'a') : st.sisi;
     const A = this.isiDaftar('a', awalL ? 'default' : m0), L = this.isiDaftar('l', awalL ? m0.slice(7) : 'default');
     const pakai = (V, s) => V.groups.map(g => Object.assign({}, g, { rows: g.rows.map(r => Object.assign({}, r, { on: () => { this.setState({ sisi: s }); r.on(); } })) }));
-    return Object.assign({}, sisi === 'l' ? L : A, { grupA: pakai(A, 'a'), grupL: pakai(L, 'l'), introA: A.intro, introL: L.intro, ctaA: A.ctaLabel, ctaL: L.ctaLabel, tambahA: () => { this.setState({ sisi: 'a' }); A.ctaOn(); }, tambahL: () => { this.setState({ sisi: 'l' }); L.ctaOn(); } });
+    return Object.assign({}, sisi === 'l' ? L : A, { grupA: pakai(A, 'a').map(g => Object.assign(g, { rows: g.rows.map(r => Object.assign(r, { av: [AV(r.a)] })) })), grupL: pakai(L, 'l'), introA: A.intro, introL: L.intro, ctaA: A.ctaLabel, ctaL: L.ctaLabel, tambahA: () => { this.setState({ sisi: 'a' }); A.ctaOn(); }, tambahL: () => { this.setState({ sisi: 'l' }); L.ctaOn(); } });
   }
   isiDaftar(sisi, mulai) {
     const st = this.state || {};
     const C = sisi === 'l' ? CFG_LOKASI(mulai) : CFG(mulai);""")
-    return js
+    return ganti(js, 'class Component', AV_JS + 'class Component')
 
 
 def buat(uk):
@@ -33,6 +33,11 @@ def buat(uk):
 
     def kolom(nama, g, intro, cta, on):
         d = dalam(daftar)
+        if g == 'grupA':  # avatar yang sama dengan Aset, Riwayat, dan Laporan
+            a, b, tb = elemen(d, r'<button type="button" class="hf-detail"')
+            tb = ganti(tb, 'grid-template-columns: minmax(0, 1fr) auto 16px;', 'grid-template-columns: auto minmax(0, 1fr) auto 16px;')
+            i = tb.index('>') + 1
+            d = d[:a] + tb[:i] + avatar('r.av') + tb[i:] + d[b:]
         return ('<section class="hf-card wx-daftar d6 t6" aria-label="%s" style="gap: 0; align-content: start;"><div class="wx-al-kop" style="padding: 20px 0 12px;"><span class="heading">%s</span><span class="caption" style="color: var(--ink-muted);">{{ %s }}</span></div>'
                 '<sc-for list="{{ %s }}" as="g">%s</sc-for><div class="wx-al-aksi"><button class="hf-btn hf-btn-primary" type="button" onClick="{{ %s }}">%s{{ %s }}</button></div></section>'
                 % (nama, nama, intro, g, d.replace('{{ r.bt }}', '1px solid var(--line)'), on, plus, cta))
