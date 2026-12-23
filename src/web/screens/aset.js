@@ -36,12 +36,12 @@
   function main(v) {
     var h = '<main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 16px;">';
     h += '<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span class="hf-tot"><span class="label" style="color: var(--ink-muted);">' + v.count + ' posisi · ' + esc(v.total) + '</span>' + (v.totalU ? '<span class="hf-tot-usd">' + esc(v.totalU) + '</span>' : '') + '</span>' +
-      '<div class="hf-select" style="position: relative; z-index: 30; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="' + v.lokOpen + '" data-act="lok">Lokasi: <span class="sc-interp">' + esc(v.lokLabel) + '</span>' + CHEV + '</button>' +
+      '<div class="hf-select" style="position: relative; z-index: ' + (v.lokOpen ? 30 : 'auto') + '; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="' + v.lokOpen + '" data-act="lok">Lokasi: <span class="sc-interp">' + esc(v.lokLabel) + '</span>' + CHEV + '</button>' +
       (v.lokOpen ? '<ul class="hf-select-menu" role="listbox" aria-label="Lokasi" style="left: auto; right: 0; min-width: 230px; box-sizing: content-box;">' + v.lokOpts.map(function (o) {
         return '<li><button class="hf-select-opt" type="button" role="option" aria-selected="' + o.sel + '" data-act="opt" data-v="' + esc(o.val || '') + '"><span><span class="sc-interp">' + esc(o.l) + '</span></span></button></li>'; }).join('') + '</ul>' : '') + '</div></div>';
     if (v.perlu) h += '<a href="#/kelola" style="display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 12px; align-items: center; min-height: 44px; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; background: var(--gold-soft); color: var(--ink); font-size: 14px; line-height: 20px; text-decoration: none;"><span>' + esc(v.perlu) + ' <span style="font-weight: 600;">Isi harga</span></span>' + CHEVR + '</a>';
     h += v.groups.map(group).join('');
-    if (v.saldo) h += '<a class="hf-card" href="#/kelola" style="padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 12px; align-items: center; text-decoration: none; color: var(--ink);"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">' + esc(v.saldo.t) + '</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(v.saldo.s) + '</span></span>' + CHEVR + '</a>';
+    if (v.saldo) h += '<button type="button" class="hf-card" data-act="saldo"' + (v.saldo.satu ? '' : ' aria-haspopup="dialog"') + ' style="font: inherit; text-align: left; cursor: pointer; width: 100%; box-sizing: border-box; padding: 12px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 12px; align-items: center; color: var(--ink);"><span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">' + esc(v.saldo.t) + '</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(v.saldo.s) + (v.saldo.s ? ' ' : '') + '<span style="font-weight: 600; color: var(--ink);">Catat saldo</span></span></span>' + CHEVR + '</button>';
     if (v.hasRows) h += '<p style="margin: 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--ink-muted);">Ada aset lama yang belum tercatat? <a href="#/saldo-awal" style="font-weight: 600;">Catat saldo awal</a>.</p>';
     if (v.empty) h += '<section class="hf-card" style="padding: 24px 16px; gap: 12px; justify-items: center; text-align: center;" aria-label="Belum ada aset"><span style="width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);">' + STACK + '</span>' +
       '<span class="heading">Belum ada aset</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Catat saldo awal tiap aset, satu per satu.</span>' +
@@ -49,19 +49,30 @@
     return h + '</main>';
   }
 
+  /* Lembar pilihan aset tanpa saldo (board 03.g): memilih satu membuka Catat saldo awal dengan aset itu sudah terpilih. Daftarnya bisa belasan aset,
+     jadi tidak ditaruh di kartu: tab Aset tetap berisi yang dimiliki. */
+  function pilihSaldo(s) {
+    return '<div class="hf-scrim" data-act="close"></div><section class="hf-sheet hf-sheet-flush" role="dialog" aria-label="Catat saldo awal"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span>' +
+      '<div style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 16px;">' +
+      '<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Catat saldo awal</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">Pilih aset yang sudah Anda miliki. Setelah saldonya dicatat, aset itu muncul di tab Aset.</span></div>' +
+      '<div style="display: flex; flex-direction: column;">' + s.list.map(function (k) { return root.HF.asetBaris(k, 'pilih-saldo', k.n); }).join('') + '</div></div>' +
+      '<div style="flex: none; padding: 12px 16px calc(var(--safe-bottom) + 12px); border-top: 1px solid var(--line); background: var(--surface-raised); font-size: 13px; line-height: 20px; color: var(--ink-muted);">Bukan milik Anda? <a href="#/kelola" style="font-weight: 600;">Atur di Kelola aset</a></div></section>';
+  }
+
   /* Dua slot tetap (scrim, toast) supaya animasi masuk toast jalan: HF.morph tidak mengubah satu elemen jadi elemen lain. */
   function overlays(v) {
-    var scrim = v.lokOpen ? '<div class="hf-scrim" data-act="close"></div>' : '', ts = '';
+    var scrim = v.pilihSaldo ? pilihSaldo(v.saldo) : (v.lokOpen ? '<div class="hf-scrim" data-act="close"></div>' : ''), ts = '';
     if (saved) ts = '<div class="hf-toast" role="status" style="--toast-bottom: calc(var(--safe-bottom) + 96px);"><span>' + esc(saved.text) + '</span>' + (saved.act ? '<a class="hf-btn hf-btn-sm hf-btn-on-ink" href="#/riwayat" style="flex: none;">' + esc(saved.act) + '</a>' : '') + '</div>';
     return '<div class="rw-slot">' + scrim + '</div><div class="rw-slot">' + ts + '</div>';
   }
 
   function html(m) { model = m; var v = A.view(m.data, ui); return head(v) + main(v) + nav + overlays(v); }
 
-  /** m = { data, ui?, saved?, real }. navHtml = menu bawah (dari app.js). */
+  /** m = { data, ui?, saved?, real, on: { saldoAwal(nama aset) } }. navHtml = menu bawah (dari app.js). */
   function mount(el, m, navHtml) {
     nav = navHtml; model = m; elRef = el; if (m.saved) saved = m.saved;
-    ui = Object.assign({ aM: null, aL: null, lokOpen: false }, m.ui || {});
+    ui = Object.assign({ aM: null, aL: null, lokOpen: false, pilihSaldo: false }, m.ui || {});
+    function saldoAwal(n) { ui.pilihSaldo = false; if (m.on && m.on.saldoAwal) m.on.saldoAwal(n); }
     function paint() { if (root.HF.listen.mine(el, tok)) root.HF.morph(el, html(model)); }
     el.innerHTML = html(m); tok = root.HF.listen.own(el);
     el.onclick = function (e) {
@@ -70,7 +81,9 @@
       if (a === 'pill') ui.aM = v || null;
       else if (a === 'lok') ui.lokOpen = !ui.lokOpen;
       else if (a === 'opt') { ui.aL = v || null; ui.lokOpen = false; }
-      else if (a === 'close') ui.lokOpen = false;
+      else if (a === 'close') { ui.lokOpen = false; ui.pilihSaldo = false; }
+      else if (a === 'saldo') { var s = A.view(model.data, ui).saldo; if (s && s.satu) return saldoAwal(s.satu); ui.pilihSaldo = true; }
+      else if (a === 'pilih-saldo') return saldoAwal(v);
       else return;
       paint();
     };

@@ -10,7 +10,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **SLV lama klien: selesai.** Hasil Jual-nya keluar dari Hartafolio, jadi tidak ada saldo lain yang ikut bertambah (konfirmasi Ticon 22 Des).
 - **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
-- **Menunggu persetujuan Ticon:** board "Harga aset A" sampai "J" (gabungan Harga terkini dan Kelola aset). Kode baru ditulis setelah disetujui, lalu board PC dan tablet mengikutinya.
+- **Menunggu persetujuan Ticon:** board "Harga aset A" sampai "K" (gabungan Harga terkini dan Kelola aset; putaran kedua, 14 komentar Ticon sudah dikerjakan). Kode baru ditulis setelah disetujui, lalu board PC dan tablet mengikutinya.
 - **Pekerjaan berikutnya: board dan tampilan PC serta tablet** (sesi baru, diminta Ticon 22 Des). Mulai dari bagian "Berikutnya: tablet dan PC" di bawah.
 
 ## Yang terpasang

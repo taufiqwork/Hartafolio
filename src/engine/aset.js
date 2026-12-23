@@ -27,7 +27,7 @@
   }
   function numStr(n) { return root.HF.format.number(Math.round(n * 1e8) / 1e8); }
 
-  /** Posisi dari data Sheet. Aset tanpa harga: nilai null dan dihitung di `tanpaHarga`. `tanpaSaldo` = aset aktif di daftar yang saldonya nol, jenis yang belum tampil lebih dulu. */
+  /** Posisi dari data Sheet. Aset tanpa harga: nilai null dan dihitung di `tanpaHarga`. `tanpaSaldo` = aset aktif di daftar yang saldonya nol { n: nama di Catat, nm: nama lengkap, c: jenis }, jenis yang belum tampil lebih dulu. */
   function fromState(state, o) {
     var Lg = root.HF.ledger, B = root.HF.beranda, V = root.HF.valuation;
     var trx = ((state && state.transaksi) || []).filter(function (t) { return !t.status || t.status === 'aktif'; });
@@ -46,12 +46,12 @@
       AR.push([lab(a), a.kelas, Lk[p.lokasi_id], M[p.anggota_id], q, h === null ? null : bal[k] * h / 1e6, a.sumber_harga === 'manual']);
     });
     var sisa = (state.aset || []).filter(function (a) { return a.status === 'aktif' && !punya[a.aset_id]; })
-      .map(function (a, i) { return { n: lab(a), r: (jenis[a.kelas] ? 100 : 0) + CLS.indexOf(a.kelas), i: i }; }).sort(function (x, y) { return x.r - y.r || x.i - y.i; }).map(function (x) { return x.n; });
+      .map(function (a, i) { return { n: lab(a), nm: root.HF.asetInfo.dariAset(a, lab(a)).nm, c: a.kelas, r: (jenis[a.kelas] ? 100 : 0) + CLS.indexOf(a.kelas), i: i }; }).sort(function (x, y) { return x.r - y.r || x.i - y.i; }).map(function (x) { return { n: x.n, nm: x.nm, c: x.c }; });
     return { real: true, MEM: anggota.map(function (m) { return m.nama; }), AR: AR, tanpaHarga: tanpa.length, tanpaSaldo: sisa, kurs: hp.kurs };
   }
 
   /**
-   * Model tampilan. ui = { aM: anggota|null, aL: lokasi|null, lokOpen: bool }. Tanpa anggota dipilih, aset yang sama di lokasi yang sama
+   * Model tampilan. ui = { aM: anggota|null, aL: lokasi|null, lokOpen: bool, pilihSaldo: bool (lembar pilihan aset tanpa saldo) }. Tanpa anggota dipilih, aset yang sama di lokasi yang sama
    * dari beberapa anggota digabung ("Milik 3 anggota"); dengan anggota dipilih, jumlahnya tampil.
    */
   function view(d, ui) {
@@ -76,9 +76,9 @@
     }).filter(function (g) { return g.rows.length; }).sort(function (x, y) { return y.gv - x.gv; });
     groups.forEach(function (g) { g.rows.sort(function (x, y) { return x.num === y.num ? 0 : y.num - x.num; }); g.share = g.ada ? Math.round(g.gv / all * 100) + '% dari total' : 'belum dihitung'; });
     var lokOpts = [null].concat(LOK).map(function (l) { return { l: l || 'Semua', sel: String(aL === l), val: l }; });
-    var ts = !empty && !aM && !aL ? d.tanpaSaldo || [] : [], sisa = ts.length - 3; // saldo dihitung sekeluarga: baris ini tidak ikut filter
+    var ts = !empty && !aM && !aL ? d.tanpaSaldo || [] : [], tn = ts.map(function (x) { return x.n; }), sisa = ts.length - 3; // saldo dihitung sekeluarga: baris ini tidak ikut filter
     return { perlu: tanpaNilai.length ? (tanpaNilai.length === 1 ? tanpaNilai[0] : tanpaNilai.length + ' aset') + ' belum punya harga, jadi belum masuk total.' : '',
-      saldo: ts.length ? { t: ts.length + ' aset belum punya saldo', s: (sisa > 1 ? ts.slice(0, 3).join(', ') + ', dan ' + sisa + ' lainnya' : ts.join(', ')) + '. Tampil di sini setelah saldonya dicatat.' } : null,
+      saldo: ts.length ? { t: (ts.length === 1 ? tn[0] : ts.length + ' aset') + ' belum punya saldo', s: ts.length === 1 ? '' : (sisa > 1 ? tn.slice(0, 3).join(', ') + ', dan ' + sisa + ' lainnya' : tn.join(', ')) + '.', satu: ts.length === 1 ? tn[0] : '', list: ts } : null, pilihSaldo: !!ui.pilihSaldo && ts.length > 1,
       hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: all > 0 ? usdJt(all, d.kurs) : '', lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0 };
   }
 

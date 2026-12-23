@@ -66,6 +66,7 @@ Sumber: mockup hi-fi (kanvas) dan prototype. Nama file mengikuti `reference/mock
 - `03-Aset-2c-Kosong.dc.html` — Aset kosong (dari nol)
 - `03-Aset-2d-Tersimpan.dc.html` — Transaksi tersimpan (toast)
 - `03-Aset-2e-Perlu-Harga.dc.html` — Aset tanpa harga dan aset belum punya saldo
+- `03-Aset-2f-Pilih-Saldo.dc.html` — Pilih aset untuk dicatat saldonya
 
 ## 04 Kelola aset (17 layar)
 - `14-Aset.dc.html` — Utama

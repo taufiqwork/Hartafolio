@@ -104,8 +104,8 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface); col
 .hf-attn-desc { font-size: 12px; line-height: 18px; color: var(--ink-muted); }
 .hf-attn a { font-size: 13px; font-weight: 600; color: var(--brand); text-decoration: none; padding: var(--space-2) 0; }
 
-/* Bottom navigation */
-.hf-nav { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: var(--surface-raised); border-top: 1px solid var(--line); padding: var(--space-2) var(--space-1) calc(var(--space-2) + var(--safe-bottom, env(safe-area-inset-bottom, 0px))); }
+/* Bottom navigation. z-index: selama animasi masuk, isi layar (main.hf-scroll) digambar di atas elemen biasa dan menutup bagian tombol Catat yang menonjol; bilah harus di atasnya, di bawah scrim (20). */
+.hf-nav { position: relative; z-index: 8; display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; background: var(--surface-raised); border-top: 1px solid var(--line); padding: var(--space-2) var(--space-1) calc(var(--space-2) + var(--safe-bottom, env(safe-area-inset-bottom, 0px))); }
 .hf-nav a { display: grid; justify-items: center; gap: 2px; font-size: 11px; line-height: 16px; font-weight: 500; color: var(--ink-muted); text-decoration: none; padding: var(--space-1) 0; }
 .hf-nav a svg { width: 24px; height: 24px; }
 /* Active tab: duotone. Outer shape filled brand-soft, every line stays brand. */
@@ -717,3 +717,21 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 @media (max-width: 374px){.hf-total.br-hero{grid-template-columns:minmax(0,1fr) 104px;gap:8px}.br-hero .hf-total-link{font-size:12px}.br-tren-usap{left:-4px}}
 @media (max-width: 340px){.br-hero .hf-total-amount{font-size:26px}}
 @media (prefers-reduced-motion: reduce){.br-tren-tag,.br-tren-kurva,.br-tren-area,.br-tren-tik{animation:none}}
+/* Pemilik aset di lembar rincian tab Aset (usulan, board "Harga aset I"): satu kartu per anggota. Cincin = bagiannya dari aset itu, warnanya sama dengan anggota itu di Beranda (--mc). */
+.hf-milik { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px; border-radius: 16px; background: color-mix(in srgb, var(--mc) 9%, var(--surface-raised)); border: 1px solid color-mix(in srgb, var(--mc) 24%, var(--surface-raised)); animation: hfMilik .4s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 120ms); }
+.hf-milik-av { position: relative; width: 48px; height: 48px; display: grid; place-items: center; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink); }
+.hf-milik-av svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.hf-milik-av circle { fill: none; stroke-width: 5; }
+.hf-milik-rel { stroke: color-mix(in srgb, var(--mc) 20%, var(--surface-raised)); }
+.hf-milik-isi { stroke: var(--mc); stroke-linecap: round; animation: hfCincin .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 200ms); }
+.hf-milik-t, .hf-milik-v { display: flex; flex-direction: column; min-width: 0; }
+.hf-milik-n { font-size: 15px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hf-milik-s, .hf-milik-u { font-size: 12px; line-height: 18px; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hf-milik-v { align-items: flex-end; }
+.hf-milik-rp { font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hf-milik-lok { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.hf-milik-l { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--surface-raised); font-size: 12px; line-height: 18px; font-weight: 600; }
+.hf-milik-l svg { flex: none; color: var(--ink-muted); }
+.hf-milik-lq { font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+@keyframes hfMilik { from { opacity: 0; transform: translateY(8px); } }
+@keyframes hfCincin { from { stroke-dasharray: 0 100; } }

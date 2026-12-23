@@ -116,10 +116,11 @@ const ASF = (id, act, at, mulai, board) => ({ id: '03-Aset@' + id, board: board 
 export const asetFrames = [
   ASF('buka-lokasi', `document.querySelector('.hf-chip[aria-haspopup]').click();`, [0, 100, 300]),
   ASF('pilih-anggota', `document.querySelectorAll('[role=group] .hf-chip')[1].click();`, [0, 150, 400]),
-  ASF('pilih-lokasi', `document.querySelectorAll('.hf-select-opt')[1].click();`, [0, 150, 400], 'lokasi', '03-Aset-2b-Lokasi-Menu')
+  ASF('pilih-lokasi', `document.querySelectorAll('.hf-select-opt')[1].click();`, [0, 150, 400], 'lokasi', '03-Aset-2b-Lokasi-Menu'),
+  { ...ASF('x', BAWAH + `document.querySelector('button.hf-card').click();`, [0, 100, 300], 'belum', '03-Aset-2e-Perlu-Harga'), id: '03-Aset-2e@buka-pilih-saldo' }
 ];
 export const aset = [AS('', 'default'), AS('-2a-Satu-Anggota', 'satu'), AS('-2b-Lokasi-Menu', 'lokasi'), AS('-2c-Kosong', 'kosong'), AS('-2d-Tersimpan', 'tersimpan'), AS('-2e-Perlu-Harga', 'belum'),
-  { id: '03-Aset-2e-Perlu-Harga@bawah', board: '03-Aset-2e-Perlu-Harga', query: 'demo=belum', hash: '#/aset', js: BAWAH, boardJs: BAWAH }];
+  { id: '03-Aset-2e-Perlu-Harga@bawah', board: '03-Aset-2e-Perlu-Harga', query: 'demo=belum', hash: '#/aset', js: BAWAH, boardJs: BAWAH }, AS('-2f-Pilih-Saldo', 'pilih-saldo')];
 
 // Kelola aset (?demo=<keadaan>#/kelola: data contoh src/demo/kelola-demo.js; keadaan = prop `mulai` board 14-Aset*).
 const KE = (id, mulai) => ({ id: '14-Aset' + id, board: '14-Aset' + id, query: 'demo=' + mulai, hash: '#/kelola' });

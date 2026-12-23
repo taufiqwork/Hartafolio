@@ -125,14 +125,16 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 
 ## Menu bawah
 - [ ] Tombol tengah: ikon papan jepit dan pena (`clipboard-pen`), label "Catat" segaris dengan label tab lain; mengetuk ikon maupun label membuka Catat. Toast di Beranda, Aset, Riwayat, Alat berjarak 16 px dari lingkaran.
+- [ ] Selama layar berganti (animasi masuk 0,24 detik) lingkaran Catat tetap utuh di atas isi layar. Uji: `aset.test.js` "menu bawah di atas isi layar".
 
 ## Aset (tab)
-- [ ] `npm run pixel`: 03-Aset (6 state, 03.f juga digulir ke bawah) dan 03-Aset@buka-lokasi, @pilih-anggota, @pilih-lokasi lulus.
+- [ ] `npm run pixel`: 03-Aset (7 state, 03.f juga digulir ke bawah), 03-Aset@buka-lokasi, @pilih-anggota, @pilih-lokasi, dan 03-Aset-2e@buka-pilih-saldo lulus.
 - [ ] `npm test` (`aset.test.js`): demo = board (9 posisi, Rp 174,2 jt, urutan kelas), filter, data nyata (saldo x harga, satuan, tanpa harga).
 - [ ] Semua jenis di skema (termasuk Reksa dana, Properti, Lainnya) tampil di Aset dan masuk totalnya. Uji: `aset.test.js` "semua jenis di skema".
 - [ ] Tanpa `?demo`: total Aset = total Beranda untuk aset yang punya harga.
 - [ ] Aset yang dimiliki tetapi belum punya harga tetap tampil dengan "Perlu diisi", tidak masuk total, dan pemberitahuan emas menuju Kelola aset; kelompok yang isinya hanya itu menulis "—" dan "belum dihitung". Titik merah di Kelola tetap ada. Uji: `aset.test.js` "dimiliki tetapi tanpa harga".
 - [ ] Baris "n aset belum punya saldo" di bawah daftar menyebut aset aktif bersaldo nol, jenis yang belum tampil lebih dulu; hilang saat difilter dan saat tab kosong. Uji: `aset.test.js` "aset di daftar tanpa saldo".
+- [ ] Mengetuk baris itu membuka lembar pilihan (03.g), bukan Kelola aset; memilih aset membuka Catat saldo awal dengan aset itu terpilih; bila hanya satu aset, langsung ke Catat. Uji: `aset.test.js` "kartu belum punya saldo", piksel 03-Aset-2f dan `03-Aset-2e@buka-pilih-saldo`.
 - [ ] Toast "tersimpan" setelah Catat dari tab Aset tampil di Aset. BELUM TERVERIFIKASI di Google sungguhan.
 
 

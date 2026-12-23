@@ -161,11 +161,12 @@
   function renderAset() {
     var el = document.getElementById('app'), seq = ++loadSeq;
     document.title = 'Aset · Hartafolio';
-    if (demoParam !== null) { var g = HF.asetDemo.get(demoParam); return HF.asetScreen.mount(el, { data: g.data, ui: g.ui, saved: g.saved, real: false }, nav('aset')); }
+    var on = { saldoAwal: function (n) { catatMulai = 'awal'; catatAset = n; location.hash = '#/catat'; } }; // kartu "belum punya saldo": Catat saldo awal dengan aset itu terpilih
+    if (demoParam !== null) { var g = HF.asetDemo.get(demoParam); return HF.asetScreen.mount(el, { data: g.data, ui: g.ui, saved: g.saved, real: false, on: on }, nav('aset')); }
     var ready = function (s) {
       appState = s;
       if (route() !== 'aset' || seq !== loadSeq) return;
-      HF.asetScreen.mount(el, { data: HF.aset.fromState(s, {}), real: true }, nav('aset'));
+      HF.asetScreen.mount(el, { data: HF.aset.fromState(s, {}), real: true, on: on }, nav('aset'));
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
