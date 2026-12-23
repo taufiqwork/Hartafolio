@@ -378,6 +378,14 @@ main.hf-scroll { animation: hfPageIn var(--gerak-isi) var(--gerak-kurva) backwar
 .hf-milik-lq { font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 @keyframes hfMilik { from { opacity: 0; transform: translateY(8px); } }
 @keyframes hfCincin { from { stroke-dasharray: 0 100; } }
+/* Batang bertumpuk (hasil pemeriksaan impor): tiap potongan membulat di kedua ujungnya, paling kecil berupa titik */
+.hf-batang{display:flex;gap:3px;height:8px}
+.hf-batang>span{min-width:8px;border-radius:999px}
+/* Pilihan bagian di lembar rincian: "Milik Azlan | Semua anggota", hanya saat tab Aset disaring. Teks panjang ("Milik Al Ghafiqi di Binance") mengambil sisa lebar dan dipotong dengan titik tiga. */
+.hf-toggle.hf-bagian { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box; }
+.hf-toggle.hf-bagian.is-panjang { grid-template-columns: minmax(0, 1fr) auto; }
+.hf-bagian button { width: auto; min-width: 0; height: 40px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px; }
+.hf-bagian button > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Harga aset (gabungan Kelola aset dan Harga terkini, board "Harga aset A" sampai "L"). Dua baris teks, tiap baris membagi ruangnya sendiri supaya nama panjang tetap terbaca.
    Baris yang nilainya hanya satu (Rupiah, Aset tersembunyi, belum pernah ada harga) memakai .hf-ha-satu: nilai jadi kolom sendiri, segaris dengan panah. */
 .hf-ha { font: inherit; color: var(--ink); background: transparent; border: 0; text-align: left; cursor: pointer; width: 100%; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 8px; align-items: center; min-height: 64px; padding: 10px 0; }
@@ -457,4 +465,12 @@ main.hf-scroll { animation: hfPageIn var(--gerak-isi) var(--gerak-kurva) backwar
 /* Menu yang aktif: warnanya mengalir, tidak langsung menyala. */
 @keyframes hfMenuAktif{from{color:var(--ink-muted)}}
 .hf-nav a[aria-current="page"]:not(:has(.hf-add)){animation:hfMenuAktif var(--gerak-buka) ease backwards}
+/* Batang gulir mengambang (src/web/js/gulir.js): kelas hf-gulir hanya dipasang bila batang gulir bawaan peramban memakan lebar. Lebar isi tidak berubah saat batangnya muncul. */
+.hf-gulir,.hf-gulir :not(.hf-gulir-ukur){scrollbar-width:none}
+.hf-gulir::-webkit-scrollbar,.hf-gulir :not(.hf-gulir-ukur)::-webkit-scrollbar{display:none}
+.hf-gulir-ukur{position:absolute;top:-99px;left:0;width:50px;height:50px;overflow:scroll;visibility:hidden}
+.hf-gulir-t{z-index:60;width:14px;opacity:0;pointer-events:none;touch-action:none;transition:opacity var(--gerak-cepat) ease}
+.hf-gulir-t::after{content:"";position:absolute;top:0;bottom:0;right:4px;width:6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 36%,transparent);transition:width var(--gerak-tekan) ease,background-color var(--gerak-tekan) ease}
+.hf-gulir-t.is-tampil{opacity:1;pointer-events:auto}
+.hf-gulir-t:hover::after,.hf-gulir-t.is-tarik::after{width:8px;background:color-mix(in srgb,var(--ink) 56%,transparent)}
 /* ===== akhir GERAK ===== */

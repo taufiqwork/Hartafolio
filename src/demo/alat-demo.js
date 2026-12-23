@@ -1,5 +1,5 @@
 /**
- * DATA CONTOH (demo) untuk Alat, disalin dari board Harga aset J (Alat, satu menu). Dipakai dengan `?demo=default#/alat`.
+ * DATA CONTOH (demo) untuk Alat, disalin dari board 07.a. Dipakai dengan `?demo=default#/alat`.
  * Bisa dihapus bersama src/demo/ (lihat catatan di demo.js).
  */
 (function (root) {

@@ -14,7 +14,7 @@ DIAG_JS = """const DIAG = (data, sel, tulis, H, U, tap, sumbu) => {
   const m = max * U / 2, p = Math.pow(10, Math.floor(Math.log10(m))), langkah = [1, 2, 5].map(x => x * p).filter(x => x <= m * 1.05).pop() || p;
   const bawah = turun ? Math.round(turun * k) + 28 : 0, garis = [];
   for (let v = 0; v <= max * U + 1e-9; v += langkah) garis.push({ b: 'calc(var(--kaki) + ' + (bawah + v / U * k).toFixed(1) + 'px)', l: sumbu(v), cls: 'wx-diag-g' + (v ? '' : ' is-nol') });
-  return { garis, atas: Math.round(atas * k) + 32 + 'px', bawah: bawah + 'px', kol: data.map(([l, v, sub], i) => ({ i, l, sub: sub || '', hasSub: !!sub, pressed: String(i === sel), aria: l + ' ' + tulis(v), tap: () => tap(i), naik: v >= 0, turun: v < 0, t: tulis(v), up: (v > 0 ? Math.round(v * k) : 0) + 'px', down: (v < 0 ? Math.round(-v * k) : 0) + 'px' })) };
+  return { garis, atas: Math.round(atas * k) + 44 + 'px', bawah: bawah + 'px', kol: data.map(([l, v, sub], i) => ({ i, l, sub: sub || '', hasSub: !!sub, pressed: String(i === sel), aria: l + ' ' + tulis(v), tap: () => tap(i), naik: v >= 0, turun: v < 0, t: tulis(v), up: (v > 0 ? Math.round(v * k) : 0) + 'px', down: (v < 0 ? Math.round(-v * k) : 0) + 'px' })) };
 };
 """
 
@@ -68,7 +68,7 @@ def buat(uk):
         tulis(berkas, uk, '08.' + judul, HP.css, badan, layang, js, mulai, 'laporan')
 
     # rincian satu bulan: nilai dan perbandingan bulan di atas, anggota dan jenis aset di bawahnya
-    atas = ('<section class="hf-card d12 t12 wx-bln" aria-label="Snapshot {{ cur.m }}"><div class="wx-bln-k"><span class="label wx-muted">Total keluarga</span><span class="wx-bln-q">{{ cur.v }}</span><div class="wx-bln-p"><sc-if value="{{ cur.hasDelta }}"><span class="{{ cur.dCls }}">{{ cur.delta }}</span></sc-if><span class="wx-ubah">{{ cur.rec }}</span></div></div>'
+    atas = ('<section class="hf-card d12 t12 wx-bln" aria-label="Snapshot {{ cur.m }}"><div class="wx-bln-k"><span class="label wx-muted">Total keluarga</span><span class="wx-bln-q">{{ cur.v }}</span><div class="wx-bln-p"><sc-if value="{{ cur.hasDelta }}"><span class="{{ cur.dCls }}">{{ cur.naik }}</span></sc-if></div><div class="wx-bln-s"><sc-if value="{{ cur.hasDelta }}"><div><span>{{ cur.lalu }}</span><b>{{ cur.lalV }}</b></div><div><span>Perubahan</span><b>{{ cur.beda }}</b></div></sc-if><div><span>{{ cur.asal }}</span><b>{{ cur.asalV }}</b></div></div></div>'
             '<div class="wx-bln-d"><span class="label wx-muted">Perubahan tiap bulan (juta Rp)</span>' + diagram('diag', 'Perubahan tiap bulan') + '</div></section>')
     imp = '<sc-if value="{{ cur.imp }}">%s</sc-if>' % ganti(BL.ambil(r'<p style="margin: 0; padding: 12px 16px; border-radius: 12px'), '<p style="', '<p class="d12 t12" style="')
     milik = ('<section class="hf-card d6 t6 wx-bagian" aria-label="Per anggota"><span class="heading">Per anggota</span><sc-for list="{{ owners }}" as="o"><div class="wx-bagian-b"><span class="wx-av" aria-hidden="true"><span style="--mc: {{ o.c }};">{{ o.i }}</span></span><span class="wx-bagian-t"><span><b>{{ o.n }}</b><span class="hf-detail-amount">{{ o.v }}</span></span><span class="wx-porsi"><i><b style="width: {{ o.p }}; background: {{ o.c }};"></b></i><span>{{ o.p }}</span></span></span></div></sc-for></section>')
@@ -76,14 +76,15 @@ def buat(uk):
              '<div><sc-for list="{{ assets }}" as="a"><div class="hf-detail wx-jenis-b"><span class="wx-jenis-n"><span class="hf-swatch" style="background: {{ a.c }};"></span>{{ a.k }}</span><span class="hf-detail-amount">{{ a.v }}</span><span class="hf-share">{{ a.p }}</span></div></sc-for></div></div></section>')
     badan = kepala('{{ cur.title }}', '', ('Laporan', 'Laporan'), '', re.sub(r'<[^>]+>', '', BL.ambil(r'<p style="margin: 0; font-size: 14px'))) + '\n<sc-if value="{{ hasCur }}"><div class="wx-g wx-rata">\n%s\n%s\n<sc-if value="{{ cur.full }}">%s</sc-if>\n<sc-if value="{{ cur.full }}">%s</sc-if>\n</div></sc-if>' % (atas, imp, milik, jenis)
     js = ganti(BL.js, 'class Component', AV_JS + DIAG_JS + 'class Component')
-    js = ganti(js, "{ 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0]", "({ Mei: 'Mei', Jun: 'Juni', Jul: 'Juli', Agu: 'Agustus', Sep: 'September', Okt: 'Oktober' })[c[0].split(' ')[0]] + ' 2026'")
-    js = ganti(js, "' dari ' + c[4],", "' dari ' + c[4], dCls: 'wx-ubah ' + (c[2] >= 0 ? 'is-naik' : 'is-turun'),")
+    js = ganti(js, "{ 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0]", "PJG[c[0].split(' ')[0]] + ' 2026'")
+    js = ganti(js, '    const CLOSED = [', "    const PJG = { Mei: 'Mei', Jun: 'Juni', Jul: 'Juli', Agu: 'Agustus', Sep: 'September', Okt: 'Oktober' };\n    const CLOSED = [")
+    js = ganti(js, "' dari ' + c[4],", "' dari ' + c[4], naik: c[2] === null ? '' : (c[2] >= 0 ? '↑ ' : '↓ ') + pc(c[2]) + ' dari bulan sebelumnya', lalu: c[4] ? PJG[c[4]] + ' 2026' : '', lalV: c[4] ? fmt(CLOSED.find(x => x[0].startsWith(c[4]))[1]) : '', beda: c[4] ? (c[2] >= 0 ? '+' : '−') + fmt(Math.abs(c[1] - CLOSED.find(x => x[0].startsWith(c[4]))[1])) : '', asal: c[3].replace(/ \\d.*/, ''), asalV: c[3].split(' ').slice(1).join(' ') || 'dari file', dCls: 'wx-ubah ' + (c[2] >= 0 ? 'is-naik' : 'is-turun'),")
     js = ganti(js, '    return {\n      theme:', """    owners.forEach(o => { const a = AV(o.n); o.i = a.t; o.c = a.c; });
     let acc = 0; const C = 2 * Math.PI * 86;
     assets.forEach((a, i) => { const L = parseInt(a.p) / 100 * C, dash = Math.max(L - 32, 0.01); a.s = 's' + (i + 1); a.c = 'var(--chart-' + (i + 1) + ')'; a.da = dash.toFixed(1) + ' ' + (C - dash).toFixed(1); a.off = (-acc).toFixed(1); acc += L; });
     // bulan yang bisa dibandingkan: semua yang punya bulan sebelumnya, terlama di kiri
     const urut = CLOSED.filter(x => x[2] !== null).reverse(), naik = urut.map((x, i) => [x[0].split(' ')[0], Math.round((x[1] - CLOSED[CLOSED.indexOf(x) + 1][1]) * 10) / 10]);
     return {
-      juara: assets[0], diag: DIAG(naik, urut.indexOf(c), v => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ','), 72, 1, i => this.setState({ pick: urut[i][0] }), v => String(v)),
+      juara: assets[0], diag: DIAG(naik, urut.indexOf(c), v => (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1).replace('.', ','), 112, 1, i => this.setState({ pick: urut[i][0] }), v => String(v)),
       theme:""")
     tulis('Laporan-Bulan', uk, '08.d · Laporan · Rincian satu bulan', BL.css + '\n' + HP.css + '\n' + DONUT_CSS, badan, '', js, 'default', 'laporan')

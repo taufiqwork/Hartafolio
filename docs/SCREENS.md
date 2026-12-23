@@ -59,31 +59,37 @@ Sumber: mockup hi-fi (kanvas) dan prototype. Nama file mengikuti `reference/mock
 - `Main-2m-Satu-Anggota-Pilih.dc.html` — Azlan, Emas dipilih
 - `Main-2n-Per-Aset-Pilih.dc.html` — Per jenis aset, Emas dipilih
 
-## 03 Aset (5 layar)
+## 03 Aset (8 layar)
 - `03-Aset.dc.html` — Utama
 - `03-Aset-2a-Satu-Anggota.dc.html` — Satu anggota dipilih
 - `03-Aset-2b-Lokasi-Menu.dc.html` — Filter lokasi terbuka
-- `03-Aset-2c-Kosong.dc.html` — Aset kosong (dari nol)
-- `03-Aset-2d-Tersimpan.dc.html` — Transaksi tersimpan (toast)
-- `03-Aset-2e-Perlu-Harga.dc.html` — Aset tanpa harga dan aset belum punya saldo
+- `03-Aset-2g-Rincian.dc.html` — Rincian aset, semua anggota
+- `03-Aset-2h-Rincian-Disaring.dc.html` — Rincian aset saat disaring ke Azlan
 - `03-Aset-2f-Pilih-Saldo.dc.html` — Pilih aset untuk dicatat saldonya
+- `03-Aset-2d-Tersimpan.dc.html` — Transaksi tersimpan (toast)
+- `03-Aset-2c-Kosong.dc.html` — Aset kosong (dari nol)
 
-## Harga aset (12 layar; gabungan 04 Kelola aset dan 12 Harga terkini, sudah ada di aplikasi)
-- `Usulan-Harga-Aset-A-Utama.dc.html` — Utama, yang dimiliki
-- `Usulan-Harga-Aset-B-Semua-Aset.dc.html` — Crypto, termasuk yang belum dimiliki
-- `Usulan-Harga-Aset-C-Properti.dc.html` — Properti, harga diisi sendiri
-- `Usulan-Harga-Aset-D-Offline.dc.html` — Tidak terhubung
-- `Usulan-Harga-Aset-E-Ubah.dc.html` — Aset diketuk, harga otomatis
-- `Usulan-Harga-Aset-F-Belum-Dimiliki.dc.html` — Aset belum dimiliki diketuk
-- `Usulan-Harga-Aset-G-Tersimpan.dc.html` — Harga tersimpan
-- `Usulan-Harga-Aset-H-Tab-Aset.dc.html` — Tab Aset, baris bisa diketuk
-- `Usulan-Harga-Aset-I-Tab-Aset-Rincian.dc.html` — Tab Aset, BTC diketuk
-- `Usulan-Harga-Aset-J-Alat.dc.html` — Alat, satu menu
-- `Usulan-Harga-Aset-K-Jenis-Emas.dc.html` — Jenis diganti ke Emas
-- `Usulan-Harga-Aset-L-Jenis-Crypto.dc.html` — Jenis diganti ke Crypto
-Board H dan I = tab Aset yang berlaku (menggantikan 03.a, 03.b, 03.c, 03.e, 03.f), board J = Alat yang berlaku (menggantikan 07.a).
+## 04 Harga aset (18 layar; gabungan Kelola aset lama dan 12 Harga terkini, sudah ada di aplikasi)
+- `14-Harga-Aset.dc.html` — Utama, yang dimiliki
+- `14-Harga-Aset-2a-Crypto.dc.html` — Crypto, termasuk yang belum dimiliki
+- `14-Harga-Aset-2b-Properti.dc.html` — Properti, harga diisi sendiri
+- `14-Harga-Aset-2c-Tidak-Terhubung.dc.html` — Tidak terhubung
+- `14-Harga-Aset-2d-Otomatis.dc.html` — Ubah aset, harga otomatis
+- `14-Harga-Aset-2e-Jenis-Emas.dc.html` — Ubah aset, jenis diganti ke Emas
+- `14-Harga-Aset-2f-Jenis-Crypto.dc.html` — Ubah aset, jenis diganti ke Crypto
+- `14-Harga-Aset-2g-Belum-Dimiliki.dc.html` — Ubah aset yang belum dimiliki
+- `14-Harga-Aset-2h-Isi-Harga.dc.html` — Isi harga yang kosong
+- `14-Harga-Aset-2i-Tersimpan.dc.html` — Harga tersimpan
+- `14-Harga-Aset-3a-Populer.dc.html` — Tambah aset, crypto populer
+- `14-Harga-Aset-3b-Mencari.dc.html` — Tambah aset, sedang mencari
+- `14-Harga-Aset-3c-Cari-Crypto.dc.html` — Tambah aset, hasil crypto
+- `14-Harga-Aset-3d-Cari-Saham.dc.html` — Tambah aset, hasil saham
+- `14-Harga-Aset-3e-Cari-Token.dc.html` — Tambah aset, token saham tiruan
+- `14-Harga-Aset-3f-Nama-Lengkap.dc.html` — Tambah aset, nama lengkap dan aset tersembunyi
+- `14-Harga-Aset-3g-Chip-Lain.dc.html` — Tambah aset, ditemukan di chip lain
+- `14-Harga-Aset-3h-Tidak-Tersambung.dc.html` — Tambah aset, pencarian tidak tersambung
 
-## 04 Kelola aset (17 layar; digantikan "Harga aset" 23 Des 2026, board tetap disimpan)
+## Arsip: Kelola aset lama (17 layar; digantikan 04 Harga aset 23 Des 2026, board tetap disimpan)
 - `14-Aset.dc.html` — Utama
 - `14-Aset-2a-Ubah-Otomatis.dc.html` — Ubah, harga otomatis
 - `14-Aset-2b-Ubah-Manual.dc.html` — Pilih harga manual

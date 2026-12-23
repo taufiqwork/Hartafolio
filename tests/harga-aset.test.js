@@ -14,7 +14,7 @@ const state = (extra) => Object.assign({ aset: HF.catalog.all().concat([{ aset_i
 const SERI = { 'AS-BTC': [['2026-11-29 14:00', 59000], ['2026-11-30 14:32', 60000]] };
 const semua = (v) => [].concat(...v.groups.map((g) => g.rows));
 
-test('demo = board Harga aset A dan B: Belum punya harga paling atas, lalu urutan chip; yang dimiliki lebih dulu; Aset tersembunyi hanya di Semua aset', () => {
+test('demo = board 04.a dan 04.b: Belum punya harga paling atas, lalu urutan chip; yang dimiliki lebih dulu; Aset tersembunyi hanya di Semua aset', () => {
   const g = D.get('default'), v = H.view(g.data, g.ui);
   assert.deepEqual(v.groups.map((x) => x.t), ['Belum punya harga', 'Emas', 'Perak', 'Crypto', 'Saham', 'Reksa dana', 'Mata uang', 'Properti']);
   assert.deepEqual(v.chips.map((c) => c.l), ['Semua', 'Emas', 'Perak', 'Crypto', 'Saham', 'Reksa dana', 'Mata uang', 'Properti']);

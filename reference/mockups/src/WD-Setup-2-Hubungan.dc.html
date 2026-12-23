@@ -89,8 +89,7 @@ a{color:var(--brand)}
 .wx .wx-dlg.hf-sheet{inset:var(--lt,0px) 0 calc(100% - var(--lt,0px) - var(--lh,100%));margin:auto;width:var(--dlg,520px);max-width:calc(100% - 48px);height:fit-content;max-height:min(calc(var(--lh,100%) * .86),900px);padding:0;gap:0;border-radius:var(--radius-lg);overflow:hidden}
 .wx-x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:999px;border:0;display:grid;place-items:center;background:var(--surface-sunken);color:var(--ink);cursor:pointer}
 .wx-x:hover{background:var(--line)}
-/* Isi yang masih bisa digulir selalu terlihat tandanya: batang gulir tipis dan bayangan di atas kaki dialog (hilang saat sudah di ujung) */
-.wx-db,.wx .wx-dlg-isi,.wx-main{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 24%,transparent) transparent}
+/* Isi yang masih bisa digulir selalu terlihat tandanya: bayangan di atas kaki dialog (hilang saat sudah di ujung). Batang gulirnya mengambang di atas isi (gulir.js), tidak pernah mengubah lebar. */
 .wx-db{background:linear-gradient(var(--surface-raised) 40%,transparent) center top/100% 48px no-repeat local,linear-gradient(transparent,var(--surface-raised) 60%) center bottom/100% 48px no-repeat local,linear-gradient(color-mix(in srgb,#000 12%,transparent),transparent) center top/100% 12px no-repeat scroll,linear-gradient(transparent,color-mix(in srgb,#000 12%,transparent)) center bottom/100% 12px no-repeat scroll}
 .wx-db{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px;display:flex;flex-direction:column;gap:20px}
 .wx-db>*{flex-shrink:0}
@@ -170,9 +169,9 @@ a{color:var(--brand)}
 .wx-rata{align-items:stretch}
 .wx-rata>.hf-card,.wx-rata>sc-if>.hf-card{align-content:start}
 .wd .hf-total.br-hero:not(:has(.br-tren)),.wt .hf-total.br-hero:not(:has(.br-tren)){min-height:0;grid-column:span 5}
-/* Laci: rincian satu baris di tepi kanan, daftar di kiri tetap terbaca */
-.wx .wx-laci.hf-sheet{inset:var(--lt,0px) 0 auto auto;margin:0;width:var(--laci,440px);max-width:calc(100% - 88px);height:var(--lh,100%);max-height:none;padding:0;gap:0;border-radius:0;border-left:1px solid var(--line);overflow:hidden;animation-name:wxLaci}
-.wx[data-jendela] .wx-laci.hf-sheet{border-radius:var(--radius-lg) 0 0 var(--radius-lg)}
+/* Laci: rincian satu baris di tepi kanan, daftar di kiri tetap terbaca. Selalu menempel di tepi atas dan bawah layar; --la dan --lb hanya menggeser isinya ke bagian board yang sedang dilihat (jendela.js). */
+.wx .wx-laci.hf-sheet{inset:0 0 0 auto;margin:0;width:var(--laci,440px);max-width:calc(100% - 88px);height:auto;max-height:none;padding:var(--la,0px) 0 var(--lb,0px);gap:0;border-radius:0;border-left:1px solid var(--line);overflow:hidden;animation-name:wxLaci}
+.wx-laci>.wx-x{top:calc(16px + var(--la,0px))}
 @keyframes wxLaci{from{transform:translateX(100%)}}
 /* Gerak buka dan tutup di layar lebar: dialog membesar sedikit dari tengah, laci masuk dari kanan, jendela kecil turun dari tombolnya. Lama dan iramanya sama dengan HP (token --gerak-*). */
 .wx .wx-dlg.hf-sheet{animation-name:wxDlg}
@@ -188,8 +187,9 @@ a{color:var(--brand)}
 /* Aset: ringkasan dengan batang jenis aset, lalu tabel per jenis */
 .wx-bilah{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .wx-chips{display:flex;flex-wrap:wrap;gap:8px}
-.wx-batang{display:flex;gap:3px;height:12px;border-radius:999px;overflow:hidden}
-.wx-batang>span{min-width:4px}
+/* Tiap potongan membulat di kedua ujungnya; paling kecil berupa titik, jadi tidak pernah tampak terpotong */
+.wx-batang{display:flex;gap:4px;height:12px}
+.wx-batang>span{min-width:12px;border-radius:999px}
 .wx-ket{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;line-height:20px;color:var(--ink-muted)}
 .wx-ket>span{display:inline-flex;align-items:center;gap:8px}
 .wx-ket b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -245,8 +245,6 @@ a{color:var(--brand)}
 .wx-rk-2 .caption{font-weight:500;color:var(--ink-muted)}
 .wx-rk-2 small{font-size:12px;font-weight:500;color:var(--ink-muted)}
 .wx-rk-2 .hf-badge{align-self:flex-start}
-.wx .hf-toggle.wx-penuh{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%}
-.wx .hf-toggle.wx-penuh button{width:auto;height:36px;font:inherit;font-size:14px;line-height:20px;font-weight:600}
 /* Pemilik di rincian: putih dengan garis tipis; warna hanya di cincinnya */
 .wx .hf-milik{padding:16px 0;border:0;border-radius:0;background:transparent}
 .wx .hf-milik+.hf-milik,.wx sc-for>.hf-milik:not(:first-child){border-top:1px solid var(--line)}
@@ -314,21 +312,46 @@ a{color:var(--brand)}
 .wx-tgl.is-kini{background:var(--brand);color:color-mix(in srgb,var(--on-brand) 88%,transparent)}
 .wx-tgl.is-kini>b{color:var(--on-brand)}
 .wx-2 small .wx-pil{margin-left:4px;line-height:16px}
-/* Struk: kertas dengan tepi bawah bergerigi; dua garis putus memisahkan jumlah, perincian, dan nama aplikasi */
-.wx .wx-db-struk{background-color:var(--surface)}
-.wx-struk-l{filter:drop-shadow(0 1px 2px rgba(20,32,27,.08)) drop-shadow(0 8px 24px rgba(20,32,27,.08))}
-.wx-struk{--gigi:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--gigi);mask:var(--gigi);background:var(--surface-raised);border-radius:20px 20px 0 0;padding:28px 0 32px;display:flex;flex-direction:column;gap:20px;animation:wxStruk var(--gerak-buka) var(--gerak-tekan) var(--gerak-kurva) backwards}
-@keyframes wxStruk{from{clip-path:inset(0 0 100%);transform:translateY(-12px)}to{clip-path:inset(0 0 0);transform:none}}
-.wx-struk-k{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:0 24px}
-.wx-struk-ik{width:56px;height:56px;border-radius:999px;display:grid;place-items:center;margin-bottom:8px}
+/* Struk: kertasnya sendiri yang jadi latar rincian, tanpa kotak. Keluar dari celah di garis bawah judul Riwayat seperti sedang dicetak, dan disobek saat ditutup.
+   Tiap ruas kertas dipotong sungguhan di sudutnya (mask), jadi tabel di belakangnya terlihat di lubang sobekan. --kop = letak garis bawah judul halaman. */
+.wd{--kop:143px}
+.wt{--kop:135px}
+.wx .wx-cetak.hf-sheet{inset:calc(var(--la,0px) + var(--kop) - 7px) 40px auto auto;width:424px;max-width:none;max-height:calc(100% - var(--la,0px) - var(--lb,0px) - var(--kop) - 9px);padding:0;gap:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;animation:none}
+.wt .wx-cetak.hf-sheet{right:24px}
+.wx:has(.wx-cetak:not(.hf-pergi)) .wx-stick{transform:translateY(var(--la,0px));animation:none}
+.wx-celah{flex:none;height:14px;border-radius:999px;background:linear-gradient(#0b110e,#1d2822);border:1px solid color-mix(in srgb,#000 60%,var(--line-strong));box-shadow:inset 0 2px 4px #000,0 1px 0 color-mix(in srgb,#fff 60%,transparent);animation:wxCelah var(--gerak-cepat) var(--gerak-kurva) backwards}
+.wx-cetak-j{display:flex;flex-direction:column;min-height:0;margin:-7px 12px 0;clip-path:inset(0 -60px -200px)}
+.wx-kertas{--kertas:var(--surface-raised);display:flex;flex-direction:column;min-height:0;filter:drop-shadow(0 1px 1px rgba(20,32,27,.14)) drop-shadow(0 10px 22px rgba(20,32,27,.12));animation:wxCetak var(--gerak-grafik) var(--gerak-tekan) backwards}
+.wx-ruas{--l:10px;position:relative;flex:none;background:var(--kertas)}
+.wx-ruas+.wx-ruas{margin-top:-.5px}
+.wx-ruas-a{padding:16px 16px 24px 24px;background:linear-gradient(rgba(0,0,0,.2),transparent 14px),var(--kertas);-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% 100% no-repeat}
+.wx-ruas-b{flex:0 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;padding:18px 24px;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 100%/51% 51% no-repeat}
+.wx-ruas-c{padding:18px 24px 24px;display:flex;flex-direction:column;gap:14px;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% calc(100% - 8px) no-repeat,radial-gradient(circle at 100% 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/16px 8.5px repeat-x}
+/* Garis sobek: titik-titik di antara dua lubang */
+.wx-ruas-b::before,.wx-ruas-c::before{content:"";position:absolute;z-index:1;top:0;left:18px;right:18px;border-top:2px dashed var(--line-strong);opacity:.7}
+.wx-ruas-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.wx-ruas-h>.wx-x{position:static;flex:none}
+.wx-struk-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.wx-struk-t>.hf-btn{width:auto;min-width:0}
+.wx-struk-t>.hf-btn-danger{padding:0 20px}
+@keyframes wxCelah{from{opacity:0;transform:scaleX(.2)}}
+/* Mesin cetak: kertas maju tiga kali dengan jeda pendek */
+@keyframes wxCetak{0%{transform:translateY(-101%);animation-timing-function:cubic-bezier(.3,0,.3,1)}30%,38%{transform:translateY(-62%);animation-timing-function:cubic-bezier(.3,0,.3,1)}64%,72%{transform:translateY(-26%);animation-timing-function:var(--gerak-kurva)}100%{transform:none}}
+/* Tutup: ditarik sedikit, lepas dari celah, jatuh miring sambil memudar; celahnya menutup */
+.hf-pergi.wx-cetak.hf-sheet{animation:wxTahan var(--gerak-grafik) linear both}
+.hf-pergi.wx-cetak .wx-cetak-j{clip-path:none}
+.hf-pergi.wx-cetak .wx-kertas{transform-origin:85% 0;animation:wxSobek calc(var(--gerak-grafik) * .75) both!important}
+.hf-pergi.wx-cetak .wx-celah{animation:wxCelahOut var(--gerak-isi) calc(var(--gerak-grafik) * .5) var(--gerak-keluar) both!important}
+@keyframes wxTahan{to{visibility:visible}}
+@keyframes wxSobek{0%{animation-timing-function:ease-out}24%{transform:translateY(6px) rotate(1.4deg);animation-timing-function:var(--gerak-keluar)}60%{opacity:1}100%{opacity:0;transform:translate(16px,240px) rotate(7deg)}}
+@keyframes wxCelahOut{to{opacity:0;transform:scaleX(.2)}}
+[data-theme="dark"] .wx-kertas,[data-theme="dark"].wx .wx-kertas{--kertas:color-mix(in srgb,var(--surface-raised) 90%,#fff)}
+.wx-struk-k{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 8px 0 0}
+.wx-struk-ik{width:52px;height:52px;border-radius:999px;display:grid;place-items:center;margin-bottom:8px}
 .wx-struk-q{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .wx-struk-n{font-size:14px;line-height:20px;color:var(--ink-muted)}
 .wx-struk-n b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.wx-struk-p{position:relative;height:0;border-top:2px dashed var(--line);margin:0 20px}
-.wx-struk-p::before,.wx-struk-p::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:999px;background:var(--surface)}
-.wx-struk-p::before{left:-30px}
-.wx-struk-p::after{right:-30px}
-.wx-struk-d{display:flex;flex-direction:column;gap:14px;padding:0 24px}
+.wx-struk-d{display:flex;flex-direction:column;gap:12px}
 .wx-struk-b{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:24px;font-size:14px;line-height:20px}
 .wx-struk-b>:first-child{color:var(--ink-muted);flex:none}
 .wx-struk-v{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
@@ -392,10 +415,23 @@ a{color:var(--brand)}
 .wx-arah>b.is-naik{left:50%;background:var(--gain);transform-origin:left}
 .wx-arah>b.is-turun{right:50%;background:var(--loss);transform-origin:right}
 /* Rincian satu bulan */
-.wx .hf-card.wx-bln{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
-.wx-bln-k,.wx-bln-d{display:flex;flex-direction:column;gap:8px;min-width:0}
-.wx-bln-p{display:flex;flex-wrap:wrap;gap:8px}
+/* Kiri terisi dari atas sampai bawah: angka besar di atas, dua angka pendamping di dasar kartu. Kanan: batang ramping, jadi yang terbaca tinggi rendahnya, bukan tebalnya */
+.wx .hf-card.wx-bln{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0;align-items:stretch;padding:0}
+.wt .hf-card.wx-bln{grid-template-columns:minmax(0,272px) minmax(0,1fr)}
+.wx-bln-k,.wx-bln-d{display:flex;flex-direction:column;min-width:0;padding:24px}
+.wt .wx-bln-k,.wt .wx-bln-d{padding:20px}
+.wx-bln-k{gap:4px;border-right:1px solid var(--line)}
+.wx-bln-d{gap:0}
+.wx-bln .wx-bln-q{font-size:40px;line-height:48px}
+.wt .wx-bln .wx-bln-q{font-size:32px;line-height:40px}
+.wx-bln-p{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.wx-bln-s{margin-top:auto;display:flex;flex-direction:column}
+.wx-bln-s>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wx-bln-s>div:last-child{padding-bottom:0}
+.wx-bln-s b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .wx-bln-d .wx-diag{--kaki:32px}
+.wx-bln-d .wx-kol .hf-bar{width:28px;border-radius:8px 8px 0 0}
+.wx-bln-d .wx-kol .hf-bar-neg{border-radius:0 0 8px 8px}
 .wx-bagian{gap:8px}
 .wx-bagian-b{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .wx-bagian .heading+sc-for>.wx-bagian-b:first-child,.wx-bagian .heading+.wx-bagian-b{border-top:0}
@@ -556,8 +592,11 @@ a{color:var(--brand)}
 .wx-df-catat>div{margin-right:auto;flex:none!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
 .wx-df-catat>div:has(>div){flex:1 1 0!important;max-width:400px;gap:4px!important}
 .wx-df-catat>div>div{width:100%}
-.wx-df-catat>.hf-btn-primary{order:3;margin-left:auto}
+.wx-df-catat>.hf-btn-primary{order:3}
 .wx-df-catat>.hf-btn-ghost{order:2;margin:0}
+/* Tombol kedua ("Simpan & tambah aset lain") menempel di kiri tombol utama, bukan di tengah kaki dialog */
+.wx-df-catat>:is(.hf-btn-primary,.hf-btn-ghost){margin-left:auto}
+.wx-df-catat>.hf-btn-ghost~.hf-btn-primary,.wx-df-catat>.hf-btn-primary:has(~.hf-btn-ghost){margin-left:0}
 .wx-df-catat>.hf-btn-danger{order:1;margin:0 auto 0 -12px}
 .wx-df-ket{flex-direction:row;justify-content:space-between}
 .wx-df-ket>.hf-btn-ghost{margin:0 -12px 0 0;align-self:center!important}
@@ -637,7 +676,7 @@ function tiap(sel, f) { Array.prototype.forEach.call(doc.querySelectorAll(sel), 
 function teks(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
 function wadah(el) { return (el.parentElement && el.parentElement.closest(GULIR)) || doc.body; }
 function letak(el) { var r = el.getBoundingClientRect(), g = wadah(el), b = g.getBoundingClientRect(); return { g: g, x: r.left - b.left, y: r.top - b.top + g.scrollTop, w: r.width, h: r.height, t: r.top }; }
-function jenisLembar(el) { return /wx-laci|wx-pop|wx-dlg/.exec(el.className) || 'bawah'; }
+function jenisLembar(el) { return /wx-laci|wx-pop|wx-dlg|wx-cetak/.exec(el.className) || 'bawah'; }
 function kunciWadah(g) { return g.matches('.hf-sheet') ? 'lembar ' + jenisLembar(g) : g.nodeName + '.' + (g.getAttribute('aria-label') || g.className); }
 function kunciKotak(el, urut) { var k = el.matches('.hf-sheet') ? kunciWadah(el) : kunciWadah(wadah(el)) + '|' + (el.getAttribute('aria-label') || el.className); urut[k] = (urut[k] || 0) + 1; return k + '#' + urut[k]; }
 function potret(e) {
@@ -728,12 +767,12 @@ catatan = catatan.filter(function (m) { var t = m.target.nodeType === 1 ? m.targ
 catatan.forEach(function (m) {
 if (m.type === 'characterData') { if (m.target.isConnected && berubah.indexOf(m.target.parentElement) < 0) berubah.push(m.target.parentElement); return; }
 if (m.type !== 'childList') return;
-Array.prototype.forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1 && !n.isConnected && m.target.isConnected && !n.matches('.hf-keluar')) layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarLama = true;
+Array.prototype.forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1 && !n.isConnected && m.target.isConnected && !n.matches('.hf-keluar,.hf-gulir-t,.hf-gulir-ukur')) layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarLama = true;
 var kelas = [], x = el.parentElement; while (x) { kelas.push(x.className); x = x.parentElement; }
 buang.push({ el: el, dari: m.target, kelas: kelas });
 }); });
 Array.prototype.forEach.call(m.addedNodes, function (n) {
-if (!n.isConnected || n.nodeType === 1 && n.matches('.hf-keluar')) return;
+if (!n.isConnected || n.nodeType === 1 && n.matches('.hf-keluar,.hf-gulir-t,.hf-gulir-ukur')) return;
 if (n.nodeType === 3) { if (n.data.trim() && berubah.indexOf(n.parentElement) < 0) berubah.push(n.parentElement); return; }
 if (n.nodeType !== 1 || n.closest('svg')) return;
 baru.push(n); layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarBaru.push(el); if (el.matches('.hf-sheet')) lembarBaru.push(el); });
@@ -763,6 +802,49 @@ try { var titip = (root.sessionStorage.getItem('hfArah') || '').split('|'); root
 ['click', 'input', 'change'].forEach(function (n) { doc.addEventListener(n, potret, true); });
 doc.addEventListener('scroll', function (e) { if (e.target && e.target.nodeType === 1) gulir.set(e.target, e.target.scrollTop); }, true);
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+(function (root) {
+'use strict';
+var doc = root.document, akar = doc && doc.documentElement;
+if (!doc || doc.hfGulir || !akar || !akar.addEventListener || !root.getComputedStyle) return;
+doc.hfGulir = true;
+var batang = null, isi = null, jeda = 0, tarik = null, TEPI = 4, MIN = 32;
+function makanTempat() {
+var d = doc.createElement('div'); d.className = 'hf-gulir-ukur'; doc.body.appendChild(d);
+var w = d.offsetWidth - d.clientWidth; doc.body.removeChild(d); return w > 0;
+}
+function periksa() { if (doc.body) akar.classList.toggle('hf-gulir', makanTempat()); }
+function aktif() { return akar.classList.contains('hf-gulir'); }
+function halaman(el) { return el === doc.scrollingElement; }
+function bisa(el) { return el.scrollHeight > el.clientHeight + 1 && (halaman(el) || /auto|scroll/.test(root.getComputedStyle(el).overflowY)); }
+function wadah(el) { for (var n = el; n && n.nodeType === 1; n = n.parentElement) if (n !== akar && n !== doc.body && bisa(n)) return n; return bisa(doc.scrollingElement) ? doc.scrollingElement : null; }
+function letak() {
+if (!isi || !batang) return;
+var app = doc.getElementById('app'), bingkai = halaman(isi) || app && app.contains(isi) ? doc.body : isi.closest('[data-theme]') || doc.body, tetap = bingkai === doc.body;
+if (batang.parentNode !== bingkai) bingkai.appendChild(batang);
+var r = halaman(isi) ? { left: 0, top: 0, right: akar.clientWidth, bottom: root.innerHeight } : isi.getBoundingClientRect(), b = tetap ? { left: 0, top: 0, width: 1 } : bingkai.getBoundingClientRect(), s = tetap ? 1 : b.width / bingkai.offsetWidth || 1;
+var t = (r.bottom - r.top) / s - TEPI * 2, h = Math.max(MIN, t * isi.clientHeight / isi.scrollHeight), y = (t - h) * isi.scrollTop / (isi.scrollHeight - isi.clientHeight || 1);
+batang.style.cssText = 'position:' + (tetap ? 'fixed' : 'absolute') + ';left:' + ((r.right - b.left) / s - 14) + 'px;top:' + ((r.top - b.top) / s + TEPI + y) + 'px;height:' + h + 'px';
+batang.jalur = (t - h) * s;
+}
+function sembunyi() { if (batang && !tarik) { batang.classList.remove('is-tampil'); isi = null; } }
+function tunda() { clearTimeout(jeda); jeda = setTimeout(sembunyi, 1000); }
+function tampil(el) {
+if (!el || tarik) return;
+if (!batang) buat();
+isi = el; letak(); batang.classList.add('is-tampil'); tunda();
+}
+function buat() {
+batang = doc.createElement('div'); batang.className = 'hf-gulir-t'; batang.setAttribute('aria-hidden', 'true');
+batang.addEventListener('pointerdown', function (e) { if (!isi) return; tarik = { y: e.clientY, s: isi.scrollTop }; batang.setPointerCapture(e.pointerId); batang.classList.add('is-tarik'); e.preventDefault(); e.stopPropagation(); });
+batang.addEventListener('pointermove', function (e) { if (tarik && batang.jalur > 0) isi.scrollTop = tarik.s + (e.clientY - tarik.y) / batang.jalur * (isi.scrollHeight - isi.clientHeight); });
+['pointerup', 'pointercancel'].forEach(function (n) { batang.addEventListener(n, function () { tarik = null; batang.classList.remove('is-tarik'); tunda(); }); });
+batang.addEventListener('click', function (e) { e.stopPropagation(); });
+}
+doc.addEventListener('scroll', function (e) { if (!aktif()) return; var el = e.target === doc ? doc.scrollingElement : e.target; if (tarik) letak(); else if (el && bisa(el)) tampil(el); }, true);
+doc.addEventListener('pointermove', function (e) { if (!aktif() || tarik || e.pointerType !== 'mouse' || !e.target.closest) return; if (e.target === batang) { tunda(); return; } var el = wadah(e.target); if (el) tampil(el); else sembunyi(); }, true);
+root.addEventListener('resize', periksa); root.addEventListener('focus', periksa);
+if (doc.body) periksa(); else doc.addEventListener('DOMContentLoaded', periksa);
+})(typeof window !== 'undefined' ? window : globalThis);
 if (!document.hfJendela) {
   document.hfJendela = 1;
   document.addEventListener('click', (e) => {
@@ -771,10 +853,9 @@ if (!document.hfJendela) {
     const H = a.offsetHeight, L = a.classList.contains('wd') ? 900 : 768;
     if (H <= L + 4) return;
     const k = a.getBoundingClientRect(), t = e.target.getBoundingClientRect(), s = k.height / H || 1, v = innerHeight / s, penuh = v >= H - 4, h = penuh ? L : v;
-    const y = penuh ? ((e.clientY || t.top + t.height / 2) - k.top) / s - h / 2 : -k.top / s;
-    a.style.setProperty('--lt', Math.round(Math.max(0, Math.min(H - h, y))) + 'px');
-    a.style.setProperty('--lh', Math.round(h) + 'px');
-    a.dataset.jendela = '';
+    const klik = ((e.clientY || t.top + t.height / 2) - k.top) / s, y = Math.round(Math.max(0, Math.min(H - h, penuh ? klik - h / 2 : -k.top / s)));
+    const set = (n, x) => a.style.setProperty(n, Math.round(x) + 'px');
+    set('--lt', y); set('--lh', h); set('--la', penuh && klik < L ? 0 : y); set('--lb', penuh ? 0 : H - h - y);
   }, true);
 }/*gerak:selesai*/
 /* ===== hfForm: satu sumber untuk form tambah/ubah anggota, lokasi, aset manual ===== */

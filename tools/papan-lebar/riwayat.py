@@ -26,18 +26,19 @@ def buat(uk):
              '<sc-for list="{{ delRows }}" as="r"><div class="wx-brs kh" style="cursor: default;"><span class="wx-ik" style="background: {{ r.ibg }}; color: {{ r.ifg }};">%s</span><span class="wx-2"><span class="wx-brs-n">{{ r.j }} · {{ r.a }}</span><small>{{ r.tg }}</small></span><span class="wx-sel">{{ r.o }}</span><span class="wx-ang" style="font-weight: 600;">{{ r.q }}</span><span class="wx-ang">{{ r.vw }}</span><button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" onClick="{{ r.restore }}" style="justify-self: end;">Pulihkan</button></div></sc-for></section></sc-if>'
              % (kembali, HP.ambil(r'<sc-if value="\{\{ delEmpty \}\}"'), ikon))
     badan = '<sc-if value="{{ listView }}">\n%s\n</sc-if>\n<sc-if value="{{ delView }}">\n%s\n</sc-if>' % (daftar, hapus)
-    # rincian = laci di kanan, isinya seperti struk: jumlah besar di atas, garis putus, lalu perinciannya
+    # rincian = selembar struk yang keluar dari celah di garis bawah judul: tiga ruas (jumlah, perincian, tombol), tanpa kotak di belakangnya
     lay = HP.setelah_nav()
     a, b, sh = elemen(lay, r'<section class="hf-sheet"[^>]*aria-label="Detail transaksi"')
     ik = re.search(r'<svg.*?</svg>', sh, re.S).group(0).replace('width="20" height="20"', 'width="26" height="26"')
     tbl = elemen(sh, r'<sc-for list="\{\{ shDet \}\}"')[2]
     tbl = ganti(tbl, '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px;">', '<div class="wx-struk-b">')
     tbl = ganti(tbl, '<span style="font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;">{{ d.v }}</span>', '<span class="wx-struk-v">' + avatar('d.av') + '{{ d.v }}</span>')
-    laci = ('<section class="wx-laci hf-sheet hf-sheet-flush" role="dialog" aria-label="Detail transaksi">%s<div class="wx-db wx-db-struk"><span class="heading">Detail transaksi</span><div class="wx-struk-l"><div class="wx-struk">'
-            '<div class="wx-struk-k"><span class="wx-struk-ik" style="background: {{ shIbg }}; color: {{ shIfg }};" aria-hidden="true">%s</span><span class="wx-muted">{{ shTitle }}</span><span class="wx-struk-q">{{ shQ }}</span><span class="wx-struk-n">Nilai saat itu <b>{{ shNil }}</b></span></div>'
-            '<span class="wx-struk-p" aria-hidden="true"></span><div class="wx-struk-d">%s</div><span class="wx-struk-p" aria-hidden="true"></span><span class="wx-struk-m" aria-hidden="true">%s<span>Harta<b>folio</b></span></span></div></div></div>'
-            '<div class="wx-df"><a class="hf-btn hf-btn-primary hf-btn-block" href="04-Catat-2l-Ubah.dc.html">Ubah</a><button class="hf-btn hf-btn-block hf-btn-danger" type="button" onClick="{{ doDelete }}">Hapus</button></div></section>' % (tombol_tutup('closeAll'), ik, tbl, LOGO.replace('width="32" height="32"', 'width="20" height="20"')))
-    lay = bening(lay[:a] + laci + lay[b:], 'closeAll')
+    struk = ('<section class="wx-cetak hf-sheet hf-sheet-flush" role="dialog" aria-label="Detail transaksi"><span class="wx-celah" aria-hidden="true"></span><div class="wx-cetak-j"><div class="wx-kertas">'
+             '<div class="wx-ruas wx-ruas-a"><div class="wx-ruas-h"><span class="heading">Detail transaksi</span>%s</div><div class="wx-struk-k"><span class="wx-struk-ik" style="background: {{ shIbg }}; color: {{ shIfg }};" aria-hidden="true">%s</span><span class="wx-muted">{{ shTitle }}</span><span class="wx-struk-q">{{ shQ }}</span><span class="wx-struk-n">Nilai saat itu <b>{{ shNil }}</b></span></div></div>'
+             '<div class="wx-ruas wx-ruas-b"><div class="wx-struk-d">%s</div></div>'
+             '<div class="wx-ruas wx-ruas-c"><div class="wx-struk-t"><a class="hf-btn hf-btn-primary" href="04-Catat-2l-Ubah.dc.html">Ubah</a><button class="hf-btn hf-btn-danger" type="button" onClick="{{ doDelete }}">Hapus</button></div><span class="wx-struk-m" aria-hidden="true">%s<span>Harta<b>folio</b></span></span></div></div></div></section>'
+             % (tombol_tutup('closeAll'), ik, tbl, LOGO.replace('width="32" height="32"', 'width="20" height="20"')))
+    lay = bening(lay[:a] + struk + lay[b:], 'closeAll')
     js = ganti(HP.js, 'v, hasV: !!v', "v, vw: v.split(' · ')[0], hasV: !!v")
     js = ganti(js, 'const o = Object.assign({}, r);', 'const o = Object.assign({ kini: String(r.id === sheetId) }, r);')
     js = ganti(js, 'class Component', AV_JS + "const BLN = { Mei: ['Mei', 4], Sep: ['September', 8], Okt: ['Oktober', 9], Nov: ['November', 10] };\nclass Component")

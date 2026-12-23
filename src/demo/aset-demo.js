@@ -1,6 +1,6 @@
 /**
- * DATA CONTOH (demo) untuk Aset, disalin dari board Harga aset H dan I. Dipakai dengan `?demo=<keadaan>#/aset`.
- * Bisa dihapus bersama src/demo/ (lihat catatan di demo.js). Keadaan: default, satu, lokasi, kosong, tersimpan, pilih-saldo (lembar 6 aset tanpa saldo), rincian (lembar BTC).
+ * DATA CONTOH (demo) untuk Aset, disalin dari board 03.a sampai 03.h. Dipakai dengan `?demo=<keadaan>#/aset`.
+ * Bisa dihapus bersama src/demo/ (lihat catatan di demo.js). Keadaan: default, satu, lokasi, kosong, tersimpan, pilih-saldo (lembar 6 aset tanpa saldo), rincian (lembar BTC), rincian-satu (lembar BTC saat disaring ke Azlan).
  * Posisi = [aset, kelas, lokasi, anggota, teks jumlah, nilai (juta Rp)]; GFI belum punya harga seperti di board. HG = harga satuan untuk lembar rincian.
  */
 (function (root) {
@@ -20,7 +20,7 @@
   function get(mulai) {
     var kosong = mulai === 'kosong';
     return { data: { MEM: ['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'], LOK: ['Binance', 'Bybit', 'Pluang', 'Brankas', 'Bibit', 'Depok'], AR: kosong ? [] : AR, tanpaSaldo: TANPA, kurs: 16250, tanpaHarga: kosong ? 0 : 1, harga: harga },
-      ui: { aM: mulai === 'satu' ? 'Azlan' : null, aL: null, lokOpen: mulai === 'lokasi', pilihSaldo: mulai === 'pilih-saldo', dt: mulai === 'rincian' ? 'BTC' : null }, saved: mulai === 'tersimpan' ? { text: 'Beli PAXG 0,0225 tersimpan', act: 'Lihat' } : null };
+      ui: { aM: mulai === 'satu' || mulai === 'rincian-satu' ? 'Azlan' : null, aL: null, lokOpen: mulai === 'lokasi', pilihSaldo: mulai === 'pilih-saldo', dt: mulai === 'rincian' || mulai === 'rincian-satu' ? 'BTC' : null }, saved: mulai === 'tersimpan' ? { text: 'Beli PAXG 0,0225 tersimpan', act: 'Lihat' } : null };
   }
   root.HF = root.HF || {};
   root.HF.asetDemo = { get: get };

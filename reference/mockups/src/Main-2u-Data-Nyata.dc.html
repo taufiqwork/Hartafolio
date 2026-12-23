@@ -138,7 +138,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 </section></sc-if>
 
 <sc-if value="{{ showHarga }}" hint-placeholder-val="{{ true }}"><section class="hf-card" aria-label="Harga terkini" style="gap: 12px;">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span class="heading">Harga terkini</span><a class="hf-tap" href="Usulan-Harga-Aset-A-Utama.dc.html" style="display: inline-flex; align-items: center; gap: 2px; min-height: 36px; font-size: 14px; font-weight: 600; text-decoration: none; line-height: 20px;">Lihat semua<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span class="heading">Harga terkini</span><a class="hf-tap" href="14-Harga-Aset.dc.html" style="display: inline-flex; align-items: center; gap: 2px; min-height: 36px; font-size: 14px; font-weight: 600; text-decoration: none; line-height: 20px;">Lihat semua<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
 <div style="display: flex; flex-direction: column;">
 <sc-for list="{{ hargaMini }}" as="h" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 36px minmax(0, 1fr) 44px 136px; gap: 12px; align-items: center; padding: 10px 0; border-top: {{ h.bt }};"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: {{ h.bg }}; color: {{ h.fg }}; font-size: 14px; font-weight: 600; line-height: 20px;">{{ h.ic }}</span><span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 600;">{{ h.n }}</span><span class="caption" style="color: var(--ink-muted);">{{ h.u }}</span></span><svg viewBox="0 0 48 18" width="44" height="17" preserveAspectRatio="none" aria-hidden="true" style="display: block;"><polyline points="{{ h.sp }}" fill="none" stroke="{{ h.sc }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></polyline></svg><span style="display: flex; flex-direction: column; align-items: flex-end; min-width: 0;"><span class="{{ h.tk }}" style="font-size: 15px; line-height: 22px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ h.p }}</span><span style="display: flex; align-items: baseline; gap: 4px; white-space: nowrap;"><span class="hf-delta hf-delta-flat">{{ h.us }}</span><span class="{{ h.cls }}">{{ h.c }}</span></span></span></div></sc-for>
 </div>
@@ -191,7 +191,7 @@ function tiap(sel, f) { Array.prototype.forEach.call(doc.querySelectorAll(sel), 
 function teks(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
 function wadah(el) { return (el.parentElement && el.parentElement.closest(GULIR)) || doc.body; }
 function letak(el) { var r = el.getBoundingClientRect(), g = wadah(el), b = g.getBoundingClientRect(); return { g: g, x: r.left - b.left, y: r.top - b.top + g.scrollTop, w: r.width, h: r.height, t: r.top }; }
-function jenisLembar(el) { return /wx-laci|wx-pop|wx-dlg/.exec(el.className) || 'bawah'; }
+function jenisLembar(el) { return /wx-laci|wx-pop|wx-dlg|wx-cetak/.exec(el.className) || 'bawah'; }
 function kunciWadah(g) { return g.matches('.hf-sheet') ? 'lembar ' + jenisLembar(g) : g.nodeName + '.' + (g.getAttribute('aria-label') || g.className); }
 function kunciKotak(el, urut) { var k = el.matches('.hf-sheet') ? kunciWadah(el) : kunciWadah(wadah(el)) + '|' + (el.getAttribute('aria-label') || el.className); urut[k] = (urut[k] || 0) + 1; return k + '#' + urut[k]; }
 function potret(e) {
@@ -282,12 +282,12 @@ catatan = catatan.filter(function (m) { var t = m.target.nodeType === 1 ? m.targ
 catatan.forEach(function (m) {
 if (m.type === 'characterData') { if (m.target.isConnected && berubah.indexOf(m.target.parentElement) < 0) berubah.push(m.target.parentElement); return; }
 if (m.type !== 'childList') return;
-Array.prototype.forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1 && !n.isConnected && m.target.isConnected && !n.matches('.hf-keluar')) layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarLama = true;
+Array.prototype.forEach.call(m.removedNodes, function (n) { if (n.nodeType === 1 && !n.isConnected && m.target.isConnected && !n.matches('.hf-keluar,.hf-gulir-t,.hf-gulir-ukur')) layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarLama = true;
 var kelas = [], x = el.parentElement; while (x) { kelas.push(x.className); x = x.parentElement; }
 buang.push({ el: el, dari: m.target, kelas: kelas });
 }); });
 Array.prototype.forEach.call(m.addedNodes, function (n) {
-if (!n.isConnected || n.nodeType === 1 && n.matches('.hf-keluar')) return;
+if (!n.isConnected || n.nodeType === 1 && n.matches('.hf-keluar,.hf-gulir-t,.hf-gulir-ukur')) return;
 if (n.nodeType === 3) { if (n.data.trim() && berubah.indexOf(n.parentElement) < 0) berubah.push(n.parentElement); return; }
 if (n.nodeType !== 1 || n.closest('svg')) return;
 baru.push(n); layang(n).forEach(function (el) { if (el.matches('.hf-scrim')) latarBaru.push(el); if (el.matches('.hf-sheet')) lembarBaru.push(el); });
@@ -316,7 +316,50 @@ root.addEventListener('hashchange', function () { if (Date.now() - saatArah > 70
 try { var titip = (root.sessionStorage.getItem('hfArah') || '').split('|'); root.sessionStorage.removeItem('hfArah'); if (titip[1] && Date.now() - titip[1] < 8000) arah(titip[0], 2000); } catch (x) {  }
 ['click', 'input', 'change'].forEach(function (n) { doc.addEventListener(n, potret, true); });
 doc.addEventListener('scroll', function (e) { if (e.target && e.target.nodeType === 1) gulir.set(e.target, e.target.scrollTop); }, true);
-})(typeof globalThis !== 'undefined' ? globalThis : this);/*gerak:selesai*/
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+(function (root) {
+'use strict';
+var doc = root.document, akar = doc && doc.documentElement;
+if (!doc || doc.hfGulir || !akar || !akar.addEventListener || !root.getComputedStyle) return;
+doc.hfGulir = true;
+var batang = null, isi = null, jeda = 0, tarik = null, TEPI = 4, MIN = 32;
+function makanTempat() {
+var d = doc.createElement('div'); d.className = 'hf-gulir-ukur'; doc.body.appendChild(d);
+var w = d.offsetWidth - d.clientWidth; doc.body.removeChild(d); return w > 0;
+}
+function periksa() { if (doc.body) akar.classList.toggle('hf-gulir', makanTempat()); }
+function aktif() { return akar.classList.contains('hf-gulir'); }
+function halaman(el) { return el === doc.scrollingElement; }
+function bisa(el) { return el.scrollHeight > el.clientHeight + 1 && (halaman(el) || /auto|scroll/.test(root.getComputedStyle(el).overflowY)); }
+function wadah(el) { for (var n = el; n && n.nodeType === 1; n = n.parentElement) if (n !== akar && n !== doc.body && bisa(n)) return n; return bisa(doc.scrollingElement) ? doc.scrollingElement : null; }
+function letak() {
+if (!isi || !batang) return;
+var app = doc.getElementById('app'), bingkai = halaman(isi) || app && app.contains(isi) ? doc.body : isi.closest('[data-theme]') || doc.body, tetap = bingkai === doc.body;
+if (batang.parentNode !== bingkai) bingkai.appendChild(batang);
+var r = halaman(isi) ? { left: 0, top: 0, right: akar.clientWidth, bottom: root.innerHeight } : isi.getBoundingClientRect(), b = tetap ? { left: 0, top: 0, width: 1 } : bingkai.getBoundingClientRect(), s = tetap ? 1 : b.width / bingkai.offsetWidth || 1;
+var t = (r.bottom - r.top) / s - TEPI * 2, h = Math.max(MIN, t * isi.clientHeight / isi.scrollHeight), y = (t - h) * isi.scrollTop / (isi.scrollHeight - isi.clientHeight || 1);
+batang.style.cssText = 'position:' + (tetap ? 'fixed' : 'absolute') + ';left:' + ((r.right - b.left) / s - 14) + 'px;top:' + ((r.top - b.top) / s + TEPI + y) + 'px;height:' + h + 'px';
+batang.jalur = (t - h) * s;
+}
+function sembunyi() { if (batang && !tarik) { batang.classList.remove('is-tampil'); isi = null; } }
+function tunda() { clearTimeout(jeda); jeda = setTimeout(sembunyi, 1000); }
+function tampil(el) {
+if (!el || tarik) return;
+if (!batang) buat();
+isi = el; letak(); batang.classList.add('is-tampil'); tunda();
+}
+function buat() {
+batang = doc.createElement('div'); batang.className = 'hf-gulir-t'; batang.setAttribute('aria-hidden', 'true');
+batang.addEventListener('pointerdown', function (e) { if (!isi) return; tarik = { y: e.clientY, s: isi.scrollTop }; batang.setPointerCapture(e.pointerId); batang.classList.add('is-tarik'); e.preventDefault(); e.stopPropagation(); });
+batang.addEventListener('pointermove', function (e) { if (tarik && batang.jalur > 0) isi.scrollTop = tarik.s + (e.clientY - tarik.y) / batang.jalur * (isi.scrollHeight - isi.clientHeight); });
+['pointerup', 'pointercancel'].forEach(function (n) { batang.addEventListener(n, function () { tarik = null; batang.classList.remove('is-tarik'); tunda(); }); });
+batang.addEventListener('click', function (e) { e.stopPropagation(); });
+}
+doc.addEventListener('scroll', function (e) { if (!aktif()) return; var el = e.target === doc ? doc.scrollingElement : e.target; if (tarik) letak(); else if (el && bisa(el)) tampil(el); }, true);
+doc.addEventListener('pointermove', function (e) { if (!aktif() || tarik || e.pointerType !== 'mouse' || !e.target.closest) return; if (e.target === batang) { tunda(); return; } var el = wadah(e.target); if (el) tampil(el); else sembunyi(); }, true);
+root.addEventListener('resize', periksa); root.addEventListener('focus', periksa);
+if (doc.body) periksa(); else doc.addEventListener('DOMContentLoaded', periksa);
+})(typeof window !== 'undefined' ? window : globalThis);/*gerak:selesai*/
 class Component extends DCLogic {
   renderVals() {
     const __t = ({'tersimpan': ['Beli PAXG 0,0225 tersimpan', true]})[this.props.mulai] || null;
@@ -427,7 +470,7 @@ class Component extends DCLogic {
     const ICO = { coin: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0', 'M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8', 'M12 18V6'], scale: ['m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z', 'm2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z', 'M7 21h10', 'M12 3v18', 'M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2'], cloud: ['m2 2 20 20', 'M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193', 'M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07'], info: ['M12 16v-4', 'M12 8h.01', 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'], cal: ['M16 14v2.2l1.6 1', 'M16 2v4', 'M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5', 'M3 10h5', 'M8 2v4', 'M22 16a6 6 0 1 1-12 0 6 6 0 0 1 12 0'] };
     const mk = (t, d, href, ic, tcls) => ({ t, d, href, icon: ICO[ic].map(x => ({ d: x })), tcls });
     const pNote = pk === 'late' ? mk('Piutang Bu Rina terlambat 56 hari', '2 cicilan · perak 60 g milik Azlan belum diterima', P[3], 'coin', 'is-loss') : mk('Cicilan Bu Sari jatuh tempo hari ini', 'Perak 50 g milik Azlan · catat bila sudah diterima', P[3], 'coin', '');
-    const notes = real ? REAL.NOTES.map(n => mk(n.t, n.d, 'Usulan-Harga-Aset-M-Isi-Harga.dc.html', n.ic, n.tcls)) : mulai === 'kosong' || mulai === 'perhatian-kosong' ? [] : [].concat(zk === 'none' ? [] : [mk(Z[0], Z[1], Z[3], 'cal', zk === 'late' ? 'is-loss' : '')], pk === 'none' ? [] : [pNote], [mk('Perak Azlan dekat batas nishob', '612 g, hanya 17 g di atas nishob', '08-Zakat-2s-Dari-Beranda.dc.html', 'scale', ''), mk('Harga GFI gagal diambil', 'Memakai harga kemarin · isi manual?', 'Usulan-Harga-Aset-M-Isi-Harga.dc.html', 'cloud', ''), mk('Nilai November dicatat 1 Des', 'Masuk ke riwayat Laporan', '07-Laporan-2g-Dari-Beranda.dc.html', 'info', 'is-info')]);
+    const notes = real ? REAL.NOTES.map(n => mk(n.t, n.d, '14-Harga-Aset-2h-Isi-Harga.dc.html', n.ic, n.tcls)) : mulai === 'kosong' || mulai === 'perhatian-kosong' ? [] : [].concat(zk === 'none' ? [] : [mk(Z[0], Z[1], Z[3], 'cal', zk === 'late' ? 'is-loss' : '')], pk === 'none' ? [] : [pNote], [mk('Perak Azlan dekat batas nishob', '612 g, hanya 17 g di atas nishob', '08-Zakat-2s-Dari-Beranda.dc.html', 'scale', ''), mk('Harga GFI gagal diambil', 'Memakai harga kemarin · isi manual?', '14-Harga-Aset-2h-Isi-Harga.dc.html', 'cloud', ''), mk('Nilai November dicatat 1 Des', 'Masuk ke riwayat Laporan', '07-Laporan-2g-Dari-Beranda.dc.html', 'info', 'is-info')]);
     const perOpen = st.per === undefined ? (mulai === 'perhatian' || mulai === 'perhatian-kosong' || mulai === 'perhatian-zakat-piutang' || mulai === 'data-nyata-lonceng') : !!st.per;
     const SPV = [[3, 5, 4, 7, 6, 9, 12], [5, 5, 6, 6, 7, 7, 8], [8, 7, 7, 8, 6, 6, 5], [5, 6, 5, 6, 6, 7, 7]];
     const spl = v => { const lo = Math.min(...v), hi2 = Math.max(...v); return v.map((y, i) => (2 + i * 44 / (v.length - 1)).toFixed(1) + ',' + (15 - (y - lo) / ((hi2 - lo) || 1) * 12).toFixed(1)).join(' '); };

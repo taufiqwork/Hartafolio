@@ -128,7 +128,8 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Selama layar berganti (animasi masuk 0,24 detik) lingkaran Catat tetap utuh di atas isi layar. Uji: `aset.test.js` "menu bawah di atas isi layar".
 
 ## Aset (tab)
-- [ ] `npm run pixel`: `Aset`, `Aset-*`, `Aset@*` (board Harga aset H dan I; keadaan kosong memakai 03-Aset-2c) lulus, termasuk bingkai animasi buka rincian, menu Lokasi, dan lembar pilih saldo.
+- [ ] Rincian aset mengikuti saringan: saring ke Azlan lalu buka BTC, nilainya sama dengan jumlah baris BTC di daftar, ada "Milik Azlan | Semua anggota", dan "n% dari seluruh BTC". Pindah ke Semua anggota menampilkan semua pemilik; membuka aset lain kembali ke bagian yang disaring. Tanpa saringan, atau bila hanya satu orang yang punya aset itu, pilihan itu tidak ada.
+- [ ] `npm run pixel`: `Aset`, `Aset-*`, `Aset@*` (board 03.a sampai 03.h) lulus, termasuk bingkai animasi buka rincian, menu Lokasi, dan lembar pilih saldo.
 - [ ] `npm test` (`aset.test.js`): demo = board (11 posisi, Rp 1,02 M, urutan kelas), filter, data nyata (saldo x harga, satuan, tanpa harga), rincian per pemilik.
 - [ ] Mengetuk baris membuka lembar rincian: jumlah sekeluarga (bukan hasil saringan), satu kartu per pemilik urut bagian terbesar, "< 1%" bila di bawah satu persen, lokasi beserta jumlahnya bila lebih dari satu. "Atur di Harga aset" membuka lembar Ubah aset itu; tautan kembalinya "Aset". Uji: `aset.test.js` "rincian satu aset".
 - [ ] Semua jenis di skema (termasuk Reksa dana, Properti, Lainnya) tampil di Aset dan masuk totalnya. Uji: `aset.test.js` "semua jenis di skema".
@@ -140,7 +141,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 
 
 ## Harga aset (gabungan Kelola aset dan Harga terkini)
-- [ ] `npm run pixel`: `Harga-Aset*` (board Harga aset A sampai G, K, L, lembar lain, dan animasi) serta `14-Aset-2q` sampai `2y` (lembar pencarian; hanya latar di belakang lembar yang dikecualikan) lulus.
+- [ ] `npm run pixel`: `Harga-Aset*` (board 04.a sampai 04.r, lembar lain, dan animasi) lulus.
 - [ ] `npm test`: `tests/harga-aset.test.js` (urutan kelompok, isi baris, harga lama dengan tanggal, chip "Lainnya", ringkas untuk tab Aset).
 - [ ] Tidak ada aset yang hilang dari daftar: jumlah baris di Semua aset = semua aset aktif; aset manual, terkunci, dan Rupiah ikut tampil; "Belum punya harga" paling atas; "Aset tersembunyi" paling bawah.
 - [ ] Aset manual tidak punya garis tren dan bertanda pensil dengan tanggalnya; aset otomatis tanpa harga kemarin tidak menulis perubahan palsu.
@@ -175,7 +176,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 
 ## Alat, garis tren, dan Segarkan
 - [ ] `npm test`: `tests/harga-terkini.test.js` (perubahan 24 jam, garis tren, jam pembaruan, harga dianggap lama sesudah 4 jam, Alat), `tests/gas.test.js` (`apiHargaSeri`, jeda Segarkan 2 menit dan 30 menit).
-- [ ] Pixel: `09-Lainnya` (board Harga aset J) lulus. Membuka Harga aset dari tab Alat tidak menampilkan splash.
+- [ ] Pixel: `09-Lainnya` (board 07.a) lulus. Membuka Harga aset dari tab Alat tidak menampilkan splash.
 - [ ] Alat: satu baris "Harga aset" (tidak ada lagi kelompok Pasar), lencana "n perlu diisi" hanya bila ada aset dimiliki tanpa harga.
 - [ ] BELUM TERVERIFIKASI di Google sungguhan: `apiHargaSeri` pada Sheet nyata, garis tren dan persen 24 jam dari data nyata, tombol Segarkan (jeda 2 menit, CoinGecko), status "Harga otomatis diperbarui" dan pemberitahuan harga lama, jumlah di Alat.
 - [ ] Pixel Anggota dan Lokasi: `12-Anggota`, `2a` sampai `2e`, `13-Lokasi`, `2a` sampai `2e` dan animasi `12-Anggota@*`, `13-Lokasi@*` lulus. Tambah, ubah, dan hapus (ditolak dan konfirmasi) diuji di dev; di Google Sheet BELUM TERVERIFIKASI sampai Ticon mencoba.
@@ -225,7 +226,8 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 
 ## Gerak (24 Des 2026)
 - [ ] `npm run pixel`: semua skenario ber-`frames` lulus, termasuk `Harga-Aset@tutup` (lembar turun), `07-Laporan@triwulan` (segmented control), `Harga-Aset@chip` dan `05-Riwayat@pilih-filter` (isi berganti), `Aset@pilih-anggota`.
-- [ ] Setelah mengubah `gerak.js`, blok GERAK di `bundle.css`, atau token `--gerak-*`: `python3 tools/gerak_papan.py`, `python3 tools/papan-lebar/buat.py`, `node tools/build.mjs`. Kalau tidak, board dan aplikasi bergerak berbeda.
+- [ ] Batang gulir: di peramban yang batang gulirnya memakan lebar (macOS "Selalu tampilkan", Windows), kelas `hf-gulir` terpasang di `<html>`, lebar isi sebelum dan sesudah digulir sama, batang mengambang muncul saat digulir, bisa ditarik, dan hilang sendiri sekitar 1 detik. Di HP kelas itu tidak ada.
+- [ ] Setelah mengubah `gulir.js`, `gerak.js`, blok GERAK di `bundle.css`, atau token `--gerak-*`: `python3 tools/gerak_papan.py`, `python3 tools/papan-lebar/buat.py`, `node tools/build.mjs`. Kalau tidak, board dan aplikasi bergerak berbeda.
 - [ ] Tombol Catat di menu bawah tetap utuh selama pindah layar.
 - [ ] Tidak ada geser ke samping (lebar halaman tetap 390 px) selama pindah halaman.
 - [ ] Dengan "kurangi gerak" menyala, tidak ada yang bergerak dan tidak ada lapisan tertinggal setelah lembar ditutup.

@@ -1,6 +1,6 @@
 from inti import *
 
-HP = Hp('Usulan-Harga-Aset-J-Alat')
+HP = Hp('09-Lainnya')
 
 
 def buat(uk):

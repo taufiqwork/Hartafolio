@@ -1,4 +1,4 @@
-/* Layar Harga aset (board Harga aset A sampai L): harga tiap aset dengan tren, dan mengatur aset itu sendiri (sumber harga, nama, jenis, tambah, hapus).
+/* Layar Harga aset (board 04.a sampai 04.r): harga tiap aset dengan tren, dan mengatur aset itu sendiri (sumber harga, nama, jenis, tambah, hapus).
    Gabungan layar lama Harga terkini dan Kelola aset. Daftar dari HF.hargaAset, aturan dan isi lembar dari HF.kelola (engine), HTML lembar dari
    HF.hargaAsetLembar; berkas ini hanya HTML daftar dan interaksi. Perubahan tampil seketika (HF.kelola.patch), server menyusul; gagal = kembali ke
    keadaan sebelumnya dan pesan. Pembaruan di tempat lewat HF.morph (lembar masuk memutar animasinya sekali). */
@@ -107,7 +107,7 @@
     grp: function (v) { ui.grp = v; }, own: function (v) { ui.own = !!v; },
     segar: function () {
       if (ui.busySegar) return;
-      if (!M.on || !M.on.segar) { M.data = Object.assign({}, M.data, { live: true }); return; } // data contoh: "Coba lagi" memulihkan (board Harga aset D)
+      if (!M.on || !M.on.segar) { M.data = Object.assign({}, M.data, { live: true }); return; } // data contoh: "Coba lagi" memulihkan (board 04.d)
       ui.busySegar = true;
       Promise.resolve(M.on.segar()).then(function (r) { ui.busySegar = false; if (r && r.data) M.data = r.data; say((r && r.pesan) || 'Harga diperbarui'); paint(); })
         .catch(function (e) { ui.busySegar = false; say((e && e.message) || 'Belum bisa memperbarui harga. Coba lagi.'); paint(); });

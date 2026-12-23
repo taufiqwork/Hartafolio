@@ -1,5 +1,5 @@
 /* Layar Aset: posisi per kelas aset, filter anggota (chip) dan lokasi (menu), keadaan kosong, toast; baris diketuk membuka rincian aset itu
-   (aset-rincian.js). Mengikuti board Harga aset H dan I. Data dan aturan di HF.aset (engine); berkas ini hanya HTML dan interaksi. Pembaruan di
+   (aset-rincian.js). Mengikuti board 03.a sampai 03.h. Data dan aturan di HF.aset (engine); berkas ini hanya HTML dan interaksi. Pembaruan di
    tempat lewat HF.morph (menu, lembar, dan toast hanya muncul/hilang, kartu yang sama tidak digambar ulang). */
 (function (root) {
   'use strict';
@@ -48,7 +48,7 @@
     return h + '</main>';
   }
 
-  /* Lembar pilihan aset tanpa saldo (board 03.g): memilih satu membuka Catat saldo awal dengan aset itu sudah terpilih. Daftarnya bisa belasan aset,
+  /* Lembar pilihan aset tanpa saldo (board 03.f): memilih satu membuka Catat saldo awal dengan aset itu sudah terpilih. Daftarnya bisa belasan aset,
      jadi tidak ditaruh di kartu: tab Aset tetap berisi yang dimiliki. */
   function pilihSaldo(s) {
     return '<div class="hf-scrim" data-act="close"></div><section class="hf-sheet hf-sheet-flush" role="dialog" aria-label="Catat saldo awal"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span>' +
@@ -70,7 +70,7 @@
   /** m = { data, ui?, saved?, real, on: { saldoAwal(nama aset), atur(aset_id, kosong = semua aset) } }. navHtml = menu bawah (dari app.js). */
   function mount(el, m, navHtml) {
     nav = navHtml; model = m; elRef = el; if (m.saved) saved = m.saved;
-    ui = Object.assign({ aM: null, aL: null, lokOpen: false, pilihSaldo: false, dt: null }, m.ui || {});
+    ui = Object.assign({ aM: null, aL: null, lokOpen: false, pilihSaldo: false, dt: null, semua: false }, m.ui || {});
     function saldoAwal(n) { ui.pilihSaldo = false; if (m.on && m.on.saldoAwal) m.on.saldoAwal(n); }
     function paint() { if (root.HF.listen.mine(el, tok)) root.HF.morph(el, html(model)); }
     el.innerHTML = html(m); tok = root.HF.listen.own(el);
@@ -81,7 +81,8 @@
       else if (a === 'lok') ui.lokOpen = !ui.lokOpen;
       else if (a === 'opt') { ui.aL = v || null; ui.lokOpen = false; }
       else if (a === 'close') { ui.lokOpen = false; ui.pilihSaldo = false; ui.dt = null; }
-      else if (a === 'rincian') ui.dt = v;
+      else if (a === 'rincian') { ui.dt = v; ui.semua = false; }
+      else if (a === 'bagian') ui.semua = !!v;
       else if (a === 'atur') { if (!m.on || !m.on.atur) return; e.preventDefault(); ui.dt = null; return m.on.atur(v); }
       else if (a === 'saldo') { var s = A.view(model.data, ui).saldo; if (s && s.satu) return saldoAwal(s.satu); ui.pilihSaldo = true; }
       else if (a === 'pilih-saldo') return saldoAwal(v);
