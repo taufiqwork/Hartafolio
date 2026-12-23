@@ -256,6 +256,11 @@ def taut(t, awal):
     return re.sub(r"([A-Za-z0-9][\w-]*)\.dc\.html", f, t)
 
 
+# 'Ketuk' hanya untuk layar sentuh; di layar lebar 'Pilih'. Petunjuk 'Pasang di layar HP' tetap.
+KATA = [('Ketuk baris untuk menyorot', 'Pilih baris untuk menyorot'), ("includes('Ketuk')", "includes('Pilih')"), ('Masih gagal? Ketuk aset', 'Masih gagal? Pilih aset'),
+        ('Ketuk untuk mengisi', 'Pilih untuk mengisi'), ('lalu ketuk Coba lagi', 'lalu pilih Coba lagi'), ('lalu ketuk lingkaran', 'lalu tekan lingkaran')]
+
+
 def tulis(berkas, uk, judul, css, badan, melayang, js, mulai='default', aktif='beranda', kosong=False, tinggi=None, polos=False, css_tambah='', isi_kelas='', sebelum='', jadi=False):
     """berkas tanpa awalan (mis. 'Beranda'); judul = judul kanvas; badan = isi kolom utama; melayang = scrim, dialog, toast."""
     w, h0, kelas = UKURAN[uk]
@@ -286,6 +291,8 @@ def tulis(berkas, uk, judul, css, badan, melayang, js, mulai='default', aktif='b
          '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">\n'
          '<style>\n%s\n%s\n%s\n</style>\n</helmet>\n%s\n</x-dc>\n%s\n</body>\n</html>\n'
          % (('PC · ' if uk == 'd' else 'Tablet · ') + judul, css.strip(), css_lebar(), css_tambah.strip(), akar, js))
+    for a, b in KATA:
+        s = s.replace(a, b)
     s = taut(s, awal)
     open(SRC + nama + '.dc.html', 'w').write(s)
     HASIL[nama] = {'judul': judul, 'w': w, 'h': h, 'uk': uk}

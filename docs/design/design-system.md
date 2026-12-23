@@ -166,7 +166,7 @@ Snapshot is no longer a menu. The data stays (sheet "Snapshot" in the Google She
 
 
 ## Harga aset (approved by Ticon 23 Dec 2026; boards "Harga aset A" to "L")
-One screen replaces Harga terkini (11) and Kelola aset (14) on the phone, in the app since 23 Dec 2026. Where older sections of this file say "Harga terkini" (the screen) or "Kelola aset", read "Harga aset"; their rules on deleting, hiding, adding and price sources still hold unless this section says otherwise. The wide boards (WD-*, WT-*) follow in the PC and tablet round.
+One screen replaces Harga terkini (11) and Kelola aset (14) on the phone, in the app since 23 Dec 2026. Where older sections of this file say "Harga terkini" (the screen) or "Kelola aset", read "Harga aset"; their rules on deleting, hiding, adding and price sources still hold unless this section says otherwise. The wide boards are D04 and T04 (23 Dec 2026), see "Desktop and tablet".
 - Harga terkini and Kelola aset become one pushed screen, "Harga aset". The tab stays "Aset". Each screen answers one question and shows only the numbers for it, so a unit price is never read as a holding:
   - **Aset** = "how much do we own". Every row carries the amount with its unit ("0,02342 BTC · Milik 4 anggota"; several members are summed), the value is short ("Rp 34,0 jt"), the group header is tinted and carries the total.
   - **Harga aset** = "what is one unit worth". The price is always written in full with its unit attached ("Rp 1.452.000.000 /BTC", unit 12 px muted), the card header is not tinted, says "Harga satuan · 24 jam" where Aset shows a total, and no holding is ever shown.
@@ -362,28 +362,38 @@ Toast (`.hf-toast`): dark ink pill, radius 12, min 52 high, padding 8/8/8/16, te
 Chip "add" (`.hf-chip.hf-chip-add`): the normal 32 px chip with a dashed line-strong border, ink-muted text and a Lucide plus icon. Never a typed "+".
 
 
-## Desktop and tablet (12 Nov 2026, canvas pages "Desktop 1440" and "Tablet 1024")
-Same tokens, type scale and components as mobile; only the shell and the placement of overlays change. 39 boards (WD-*, WT-*): every main screen plus the states whose layout differs on a wide screen.
+## Desktop and tablet (12 Nov 2026, redrawn 23 Dec 2026; canvas pages "Desktop 1440" and "Tablet 1024")
+Status 23 Dec 2026: all boards drawn, waiting for Ticon's comments. No app code yet (the app is still locked to the phone layout).
 
-Breakpoints
-- Mobile < 768: bottom nav with the Catat button (existing boards).
-- Tablet 768–1279 (board 1024×768 landscape): 88 px rail on the left: logo, the Catat button (52×52, radius 16, brand gradient) on top, then Beranda, Aset, Riwayat, Laporan, Zakat, Alat (icon 24 inside a 44×28 pill that turns brand-soft when active, label 11/16). Harga, Kelola aset, Anggota, Lokasi, Import live under Alat as on mobile. Content padding 24, gap 16.
-- Desktop ≥ 1280 (board 1440×900): 248 px sidebar: logo, "Catat transaksi" primary block button, primary items (Beranda, Aset, Riwayat, Laporan, Zakat mal with a count badge, Harga), section "Data" (Kelola aset with a loss count badge, Anggota, Lokasi, Import / Export, Pengaturan), account row at the bottom (Google Sheet sync status). Items 40 high, radius 12, 14/20; active = brand-soft background, brand text 600. Content padding 32/40, max width 1120, centred.
-- Laporan and Zakat are first-level on tablet and desktop (they sit under Alat on mobile only because the bottom bar has five slots).
+Same tokens, type scale, components and copy as the phone; only the shell, the columns and the placement of overlays change. 138 boards: 69 `WD-*` (D00 to D20) and 69 `WT-*` (T00 to T20), one row per section. **Rule for new boards:** draw a wide board only when the screen or its layout differs; any other state uses the phone board's content inside a centred dialog. The boards are generated from the phone boards by `tools/papan-lebar/` (same text, data and behaviour), CSS in `docs/design/lebar.css`, section "KOMPONEN BOARD LEBAR". Change a phone board first, then run the generator; do not edit a `WD-*`/`WT-*` file by hand.
 
-Grid: 12 columns, gap 24 (desktop) / 16 (tablet). Page header: title 22/30 left, actions right (sm buttons, select, Live pill). Desktop Beranda: hero with a 6-month area chart (8) + Perlu perhatian (4); donut with legend beside it (7) + Harga terkini (5); Transaksi terakhir (7) + Zakat mal (5). Tablet stacks hero and donut full width, the rest in two columns.
+Breakpoints (Ticon, 23 Dec 2026)
+- Phone < 744: bottom nav with the Catat button.
+- Tablet 744 to 1199 (board 1024 wide): 88 px rail: logo, Catat (brand gradient, `clipboard-pen` + label), then Beranda, Aset, Riwayat, Laporan, Zakat, Alat. Harga aset, Anggota dan lokasi, Piutang, Import / Export sit under Alat, with a "‹ Alat" back link. Content padding 24, gap 16.
+- PC >= 1200 (board 1440 wide): 248 px sidebar: logo, "Catat transaksi" button, Beranda, Aset, Riwayat, Laporan, Zakat mal (count badge), Piutang; section "Data": Harga aset (badge = assets without a price), Anggota dan lokasi, Import / Export, Alat; account row at the bottom with the sync time ("Tersinkron 14.32"). Content padding 40, max width 1120, centred. Nishob, Google Sheet and Pembaruan aplikasi keep the "‹ Alat" link.
 
-Tables replace stacked rows when there is width: Aset (aset · lokasi, pemilik, jumlah, harga, nilai, perubahan, grouped by jenis with a 12 px allocation bar on top), Riwayat (date groups, jam, jumlah, nilai saat itu), Harga (jenis, 7-day sparkline 110 px, harga, 24 jam), Laporan nilai bulanan, Import Periksa (with the Kurs column). Numbers right-aligned, tabular. Rows highlight on hover (surface-sunken 60%).
+Grid: 12 columns, gap 24 (PC) / 16 (tablet). Page header: title left, actions right, line below.
+
+Screens that differ from the phone
+- Beranda: the green total card with the sliding dot, full width (no period picker); ring and Harga terkini side by side; Transaksi terakhir and Zakat mal below (wide only). Tablet: ring full width. The bell opens a 420 px popover without a dark scrim.
+- Aset: summary bar with the total on top, then a table (aset · lokasi, pemilik, jumlah, harga sekarang, nilai) grouped by kind, largest value first. A row opens a 440 px drawer on the right without a scrim, so the list stays readable.
+- Harga aset: list (6 columns) and the "Ubah" form beside it (6 columns). The form has the phone sheet's content. The selected row is tinted `brand-soft`.
+- Riwayat: table with date rows, filters in the header; a row opens the same drawer with Hapus | Ubah. No Export button here (Export lives in Laporan and Import / Export).
+- Laporan: monthly table and the asset-kind bars side by side.
+- Zakat mal: the metal cards, Pengingat zakat and Harga acuan in one view, Riwayat haul as a table on the same page.
+- Piutang: list left, the chosen loan right.
+- Anggota dan lokasi: one page, two columns, one menu entry.
+- Import / Export: file area (drag and drop) with the template columns beside it; the check step puts Dilewati and Dikenali in the right column.
+- Setup: PC has a 480 px brand panel on the left; tablet shows the form alone, centred.
+- Nishob, Alat, Google Sheet, Pembaruan aplikasi: two columns of cards.
+- Captions that say "Ketuk…" on the phone read "Pilih…" on wide screens.
 
 Overlays
-- Bottom sheets become a centred dialog (`.wx-dialog`: radius 20, max-height 86%, header 20/24 with a 40 px round close button, body padding 24 with gap 20, footer with a top border; actions right-aligned and hug, or total left + actions right in Catat). Widths: Catat 720 (two-column fields: Anggota|Lokasi, Tanggal|Jumlah, Harga|Kurs, Biaya|Bukti), Zakat bayar 600, Export 520.
-- Details open in a right side panel (`.wx-panel`, 420 desktop / 400 tablet) over a light scrim (ink 18%), list stays visible: Riwayat rincian with Hapus | Ubah at the bottom (1 : 1.6).
-- Pickers open as a popover under their field instead of a sheet: Tanggal = month calendar + hour/minute columns side by side, "Sekarang" and "Pakai …" at the bottom.
-- Master–detail instead of a new screen where it saves a step: Harga aset list (6 cols) + edit form (6 cols).
-- Toast: bottom-left of the content area (left = sidebar/rail width + content padding), 440 wide, 24 px from the bottom.
-- Setup on desktop: 480 px brand-tinted side panel (value props) + a 560 px centred form; on tablet the form alone, centred.
-
-Button placement follows the same rules: md block inside cards and side panels; dialogs and page headers use hug buttons aligned right.
+- Bottom sheets become a centred dialog: `.hf-sheet.wx-dlg`, radius 20, max height 86%, no handle, round close button 40 px at 16/16 (it does not scroll away), body padding 24, footer with a top border, primary action right. Widths: 520 (default), 560 (Zakat, Nishob, form with long notes), 720 (Catat). A sheet opened from a dialog is a second dialog on top.
+- Catat is a 720 px dialog over the screen it was opened from, with two-column fields.
+- Drawer `.wx-laci`: 440 px, full height, no scrim, for reading one row of a table.
+- Menus stay anchored under their field, as on the phone.
+- Toast: bottom left of the content (288 px / 112 px from the left), 440 px wide, 24 px from the bottom.
 
 ## Setup updates (Ticon, 13 Nov 2026)
 - Splash (`00-Splash`): one screen before step 1. Plain `--surface` background (no gradient), 96 px mark, "Hartafolio" in `.title`, tagline "Harta keluarga, tercatat rapi.", a 96 px `.hf-track` + caption "Menyiapkan data Anda" at the bottom. Tapping opens step 1.

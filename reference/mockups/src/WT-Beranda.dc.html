@@ -557,7 +557,7 @@ class Component extends DCLogic {
       tekan: e => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} ke(e); }, geser: e => { if (e.buttons || e.pointerType === 'touch') ke(e); } };
     const share = v => (Math.round(v / total * 100) || '< 1') + '%';
     rows.forEach((r, k) => { r.sub = share(items[k][1]) + ' · ' + r.sub; });
-    const ring = hs === null ? { a: 'Paling besar', b: items[0][0], p: share(items[0][1]), c: 'Ketuk baris untuk menyorot' } : { a: items[hs][0], b: jt(items[hs][1]), p: '', c: share(items[hs][1]) + ' dari ' + (s === null ? 'total harta' : short) };
+    const ring = hs === null ? { a: 'Paling besar', b: items[0][0], p: share(items[0][1]), c: 'Pilih baris untuk menyorot' } : { a: items[hs][0], b: jt(items[hs][1]), p: '', c: share(items[hs][1]) + ' dari ' + (s === null ? 'total harta' : short) };
     const ZPI = mulai === 'zakat-dan-piutang' || mulai === 'perhatian-zakat-piutang';
     const zk = mulai === 'zakat-hari-h' || ZPI ? 'due' : (mulai === 'zakat-terlambat' ? 'late' : (mulai === 'zakat-mendekati' ? 'soon' : 'none'));
     const pk = mulai === 'piutang-hari-h' ? 'due' : (mulai === 'piutang-terlambat' || ZPI ? 'late' : 'none');

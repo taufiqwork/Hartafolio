@@ -41,7 +41,6 @@ def buat(uk):
     layang = ganti(layang, 'class="hf-sheet" role="dialog" aria-label="Perlu perhatian" style="gap: 4px; padding-left: 8px; padding-right: 8px;"', 'class="wx-pop hf-sheet" role="dialog" aria-label="Perlu perhatian" style="gap: 4px;"')
     layang = re.sub(r'<span[^>]*class="hf-sheet-handle"[^>]*></span>', '', layang)
     js = ganti(HP.js, 'showZk: mulai', JS_TAMBAH)
-    js = js.replace("c.includes('Ketuk')", "c.includes('Ketuk')")
     for berkas, judul, mulai in (('Beranda', 'a · Beranda · Utama', 'default'), ('Beranda-Aset', 'b · Beranda · Per jenis aset', 'aset'), ('Beranda-Kosong', 'c · Beranda · Kosong', 'kosong'),
                                  ('Beranda-Zakat', 'd · Beranda · Zakat hari H', 'zakat-hari-h'), ('Beranda-Perhatian', 'e · Beranda · Lonceng terbuka', 'perhatian'), ('Beranda-Toast', 'f · Beranda · Transaksi tersimpan', 'tersimpan')):
         tulis(berkas, uk, '02.' + judul, HP.css, badan, layang, js, mulai, 'beranda', kosong=mulai == 'kosong')
