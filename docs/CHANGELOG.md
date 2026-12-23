@@ -755,3 +755,9 @@
 - Board baru: 03.f · Aset · Aset tanpa harga dan aset belum punya saldo.
 - Skema Sheet, `ledger.js`, `zakat.js`, dan antrean tidak berubah.
 - Bukti: `npm test` 223 lulus (2 uji baru). Piksel layar HP 351/352 (tetap 12-Anggota@ke-hapus@120ms). Dilihat dengan salinan data uji, lebar 390 dan 360, dan tema gelap. BELUM TERVERIFIKASI di Google sungguhan.
+
+## 23 Des 2026 · Usulan board "Harga aset" (belum disetujui, belum ada kode)
+- **Permintaan Ticon:** gambarkan gabungan Harga terkini dan Kelola aset dengan nama baru.
+- 10 board HP di halaman kanvas "Usulan Harga aset": Harga aset A sampai G (layar gabungan), H dan I (tab Aset dengan baris yang bisa diketuk), J (Alat dengan satu menu). Aturannya di design-system.md "Harga aset (PROPOSAL)".
+- Board lama 04 Kelola aset dan 12 Harga terkini tidak diubah.
+- Bukti: kesepuluh board dirender dan dilihat; sakelar, ketuk baris, Tambah, dan rincian aset dicoba; tema gelap dilihat pada A dan I.

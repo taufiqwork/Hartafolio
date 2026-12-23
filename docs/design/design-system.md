@@ -165,6 +165,16 @@ Snapshot is no longer a menu. The data stays (sheet "Snapshot" in the Google She
 - Alat shortcuts are Laporan and Zakat mal only.
 
 
+## Harga aset (PROPOSAL, 23 Dec 2026, waiting for Ticon; boards "Harga aset A" to "J", canvas page "Usulan Harga aset")
+Until approved, Harga terkini (11) and Kelola aset (14) stay as described elsewhere in this file.
+- Harga terkini and Kelola aset become one pushed screen, "Harga aset". The tab stays "Aset": the tab answers "what do we own", Harga aset answers "what is each asset worth per unit, and where does that price come from".
+- One row per asset, grouped by kind: name and unit, 44 px trend line, 128 px price with $ and 24 h change, 16 px chevron. Manual prices have no trend line; the date they were entered replaces the 24 h change. Owned assets without a price sit in their own group at the top, "Belum punya harga".
+- "Hanya yang saya miliki" is on by default. Off: assets not owned carry a third line ("Belum dimiliki", "Terjual habis") and "Aset tersembunyi" ends the list.
+- "Tambah" is a small button beside the title, not a sticky footer. Status text is "Diperbarui 14.32", not "Live"; when every visible price is manual it reads "Harga diisi sendiri, terakhir 2 Nov" and Segarkan is hidden.
+- Ubah sheet: price source and price come before name, kind and unit. An asset nobody owns shows a brand-soft row "Belum dimiliki, jadi belum tampil di Aset. Catat saldo awal".
+- Aset tab: header button "Harga" (Lucide `tag`) replaces "Kelola"; rows get a chevron and open a short sheet (value, amount, price now, who holds it where, "Ubah aset"). Group headers keep 44 px right padding so all amounts share one edge.
+- Alat: one row "Harga aset" in Data replaces the "Pasar" group and "Kelola aset".
+
 ## Kelola aset (Ticon, 11 Nov 2026)
 Screen 14 is named "Kelola aset" (subtitle "Daftar aset dan sumber harganya"); the tab stays "Aset". The tab answers "what do we own now", Kelola aset is master data, like Anggota and Lokasi.
 - The Aset tab never hides an asset without saying so (23 Dec 2026, board 03.f). Owned but unpriced: the row stays in its group with a `.hf-badge-loss` "Perlu diisi" instead of a value, is left out of the totals, and a gold-soft notice above the groups says so and links to Kelola aset; a group with no priced row shows "—" and "belum dihitung", never "Rp 0". In the list but with no balance: one card row under the groups, "11 aset belum punya saldo" with three names (kinds not yet visible in the tab first), linking to Kelola aset; it is hidden while a member or location filter is on.
