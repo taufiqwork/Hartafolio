@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Arsip · alasan Harga terkini dan Kelola aset</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hartafolio/tokens.css">
+<link rel="stylesheet" href="ds/hartafolio/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div data-theme="{{ theme }}" style="width: 390px; height: 760px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: var(--surface-raised); color: var(--ink); font-family: var(--font-sans); overflow: hidden; border: 1px solid var(--line);"><span class="hf-badge hf-badge-loss" style="align-self:flex-start;">Diganti</span><h2 class="heading" style="margin:0;">Harga terkini dan Kelola aset menjadi satu layar (12.a sampai 12.f, 04.a sampai 04.q, 04.v, 04.aa)</h2><span style="font-size:12px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted);">Alasan</span><ul style="margin:0;padding-left:20px;font-size:14px;line-height:21px;"><li style="margin:0 0 8px;">Kedua layar memuat daftar aset yang sama. Harga dibaca di satu layar dan diisi di layar lain.</li><li style="margin:0 0 8px;">Nama Kelola aset tertukar dengan tab Aset. Orang mencari jumlah miliknya di sana, padahal isinya harga.</li><li style="margin:0 0 8px;">Angka di Kelola aset adalah harga satu satuan, tetapi mudah terbaca sebagai nilai yang dimiliki.</li></ul><span style="font-size:12px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted);">Diganti dengan</span><span style="font-size:14px;line-height:21px;">Satu layar Harga aset: board A sampai G, K, dan L di halaman Harga aset. Tab Aset menjawab "berapa yang dimiliki", Harga aset menjawab "berapa harga satu satuan". Board pencarian (04.r sampai 04.u, 04.w sampai 04.z) tetap di halaman Phone karena lembarnya masih dipakai. Keputusan Ticon, 23 Des 2026.</span></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>
