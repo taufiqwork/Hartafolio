@@ -72,6 +72,18 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 03.e · Aset · Transaksi tersimpan (toast) | `png/03-Aset-2d-Tersimpan.png` | `src/03-Aset-2d-Tersimpan.dc.html` |
 | 03.f · Aset · Aset tanpa harga dan aset belum punya saldo | `png/03-Aset-2e-Perlu-Harga.png` | `src/03-Aset-2e-Perlu-Harga.dc.html` |
 | 03.g · Aset · Pilih aset untuk dicatat saldonya | `png/03-Aset-2f-Pilih-Saldo.png` | `src/03-Aset-2f-Pilih-Saldo.dc.html` |
+| Harga aset A · Utama, yang dimiliki | `png/Usulan-Harga-Aset-A-Utama.png` | `src/Usulan-Harga-Aset-A-Utama.dc.html` |
+| Harga aset B · Crypto, termasuk yang belum dimiliki | `png/Usulan-Harga-Aset-B-Semua-Aset.png` | `src/Usulan-Harga-Aset-B-Semua-Aset.dc.html` |
+| Harga aset C · Properti, harga diisi sendiri | `png/Usulan-Harga-Aset-C-Properti.png` | `src/Usulan-Harga-Aset-C-Properti.dc.html` |
+| Harga aset D · Tidak terhubung | `png/Usulan-Harga-Aset-D-Offline.png` | `src/Usulan-Harga-Aset-D-Offline.dc.html` |
+| Harga aset E · Aset diketuk, harga otomatis | `png/Usulan-Harga-Aset-E-Ubah.png` | `src/Usulan-Harga-Aset-E-Ubah.dc.html` |
+| Harga aset F · Aset belum dimiliki diketuk | `png/Usulan-Harga-Aset-F-Belum-Dimiliki.png` | `src/Usulan-Harga-Aset-F-Belum-Dimiliki.dc.html` |
+| Harga aset G · Harga tersimpan | `png/Usulan-Harga-Aset-G-Tersimpan.png` | `src/Usulan-Harga-Aset-G-Tersimpan.dc.html` |
+| Harga aset H · Tab Aset, baris bisa diketuk | `png/Usulan-Harga-Aset-H-Tab-Aset.png` | `src/Usulan-Harga-Aset-H-Tab-Aset.dc.html` |
+| Harga aset I · Tab Aset, BTC diketuk | `png/Usulan-Harga-Aset-I-Tab-Aset-Rincian.png` | `src/Usulan-Harga-Aset-I-Tab-Aset-Rincian.dc.html` |
+| Harga aset J · Alat, satu menu | `png/Usulan-Harga-Aset-J-Alat.png` | `src/Usulan-Harga-Aset-J-Alat.dc.html` |
+| Harga aset K · Jenis diganti ke Emas | `png/Usulan-Harga-Aset-K-Jenis-Emas.png` | `src/Usulan-Harga-Aset-K-Jenis-Emas.dc.html` |
+| Harga aset L · Jenis diganti ke Crypto | `png/Usulan-Harga-Aset-L-Jenis-Crypto.png` | `src/Usulan-Harga-Aset-L-Jenis-Crypto.dc.html` |
 | 04.a · Kelola aset · Utama | `png/14-Aset.png` | `src/14-Aset.dc.html` |
 | 04.b · Kelola aset · Ubah, harga otomatis | `png/14-Aset-2a-Ubah-Otomatis.png` | `src/14-Aset-2a-Ubah-Otomatis.dc.html` |
 | 04.c · Kelola aset · Pilih harga manual | `png/14-Aset-2b-Ubah-Manual.png` | `src/14-Aset-2b-Ubah-Manual.dc.html` |

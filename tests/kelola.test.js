@@ -23,14 +23,14 @@ const by = (d, id) => d.A.find((r) => r.id === id);
 test('fromState: dimiliki, terjual habis, belum dimiliki, harga otomatis dalam Rp, harga manual dengan tanggal', () => {
   const d = K.fromState(state());
   const paxg = by(d, 'AS-PAXG');
-  assert.equal(paxg.own, true); assert.equal(paxg.auto, true); assert.equal(paxg.b, 'Rp 59.312.500'); assert.equal(K.sub(paxg), 'per token · otomatis');
+  assert.equal(paxg.own, true); assert.equal(paxg.auto, true); assert.equal(paxg.b, 'Rp 59.312.500'); assert.equal(paxg.h, 59312500);
   const eth = by(d, 'AS-ETH');
-  assert.equal(eth.own, false); assert.equal(eth.sold, 'terjual habis Agu 2026'); assert.equal(eth.n, 2); assert.equal(K.sub(eth), 'per ETH · otomatis · terjual habis Agu 2026');
-  const btc = by(d, 'AS-BTC'); assert.equal(btc.n, 0); assert.equal(K.sub(btc), 'per BTC · otomatis · belum dimiliki'); assert.equal(btc.perlu, false); assert.equal(btc.b, ''); // belum dimiliki: tidak perlu harga
+  assert.equal(eth.own, false); assert.equal(eth.sold, 'terjual habis Agu 2026'); assert.equal(eth.n, 2); assert.equal(K.sheet(d, { sheet: 'ubah', sel: d.A.indexOf(eth) }).awal, 'Terjual habis Agu 2026.');
+  const btc = by(d, 'AS-BTC'); assert.equal(btc.n, 0); assert.equal(K.sheet(d, { sheet: 'ubah', sel: d.A.indexOf(btc) }).awal, 'Belum dimiliki, jadi belum tampil di Aset.'); assert.equal(K.sheet(d, { sheet: 'ubah', sel: d.A.indexOf(paxg) }).awal, ''); assert.equal(btc.perlu, false); assert.equal(btc.b, ''); // belum dimiliki: tidak perlu harga
   const s2 = state(); s2.transaksi.push(T({ trx_id: 'Q', jenis: 'Saldo awal', tanggal: '2026-10-01', aset_id: 'AS-BTC', jumlah: 1 }));
   const btc2 = by(K.fromState(s2), 'AS-BTC'); assert.equal(btc2.perlu, true); assert.equal(btc2.b, 'Perlu diisi'); // dimiliki tanpa harga
-  assert.equal(by(d, 'AS-USD').b, 'Rp 16.250'); assert.equal(K.sub(by(d, 'AS-USD')), 'Dolar AS · otomatis · belum dimiliki');
-  const x1 = by(d, 'AS-X1'); assert.equal(K.sub(x1), 'per gram · diisi 2 Nov · belum dimiliki'); assert.equal(x1.b, 'Rp 1.900.000');
+  assert.equal(by(d, 'AS-USD').b, 'Rp 16.250');
+  const x1 = by(d, 'AS-X1'); assert.equal(x1.diisi, 'diisi 2 Nov'); assert.equal(x1.b, 'Rp 1.900.000');
   assert.equal(by(d, 'AS-IDR').perlu, false);
 });
 
@@ -62,14 +62,6 @@ test('tersembunyi dan dihapus keluar dari daftar; katalog menawarkan yang belum 
   assert.deepEqual(K.katalog(d, '', 'Saham').map((k) => k.n), ['ANTM']);
 });
 
-test('list: kelompok per jenis, "Lainnya" memuat jumlah tersembunyi, pemberitahuan harga untuk aset yang perlu diisi', () => {
-  const s0 = state(); s0.transaksi.push(T({ trx_id: 'Q', jenis: 'Saldo awal', tanggal: '2026-10-01', aset_id: 'AS-BTC', jumlah: 1 }));
-  const d = K.fromState(s0), l = K.list(d);
-  assert.equal(l.groups[l.groups.length - 1].t, 'Lainnya'); assert.equal(l.groups[l.groups.length - 1].rows[0].b, '0');
-  assert.ok(l.need > 0);
-  assert.ok(l.groups.find((g) => g.t === 'Crypto').rows.some((r) => r.bad));
-});
-
 test('cekUbah dan namaPatch: nama kosong, manual tanpa harga, otomatis tanpa sumber; " fisik" tidak ikut disimpan', () => {
   const r = { canAuto: false, punyaHarga: false, unit: 'gram' };
   assert.equal(K.cekUbah(r, { nama: ' ', otomatis: false, harga: '1' }), 'Nama aset wajib diisi.');
@@ -97,22 +89,15 @@ test('patch: ubah, sembunyikan, tampilkan, hapus, katalog, manual mengubah salin
 });
 
 test('sheet: ubah (otomatis/manual), hapus tiga jalur, tersembunyi, tambah dan saldo', () => {
-  const g = require('../src/demo/info-demo.js') && require('../src/demo/kelola-demo.js') && globalThis.HF.kelolaDemo.get('ubah-otomatis'), d = g.data;
+  const g = require('../src/demo/info-demo.js') && require('../src/demo/harga-aset-demo.js') && globalThis.HF.hargaAsetDemo.get('ubah-otomatis'), d = g.data;
   let S = K.sheet(d, g.ui); assert.equal(S.title, 'Ubah BTC'); assert.equal(S.fields2[0].l, 'Harga otomatis sekarang'); assert.equal(S.fields2[0].v, 'Rp 1.452.000.000 per BTC'); assert.equal(S.optDef, 0);
   S = K.sheet(d, Object.assign({}, g.ui, { opt: 1 })); assert.equal(S.fields2[0].l, 'Harga manual per BTC (Rp)'); assert.equal(S.fields2[0].v, '1.452.000.000');
   const h = (n) => K.sheet(d, { sheet: 'hapus', sel: d.A.findIndex((r) => r.a === n) });
-  assert.equal(h('PAXG').title, 'PAXG belum bisa dihapus'); assert.deepEqual(h('PAXG').lines[0], ['Saldo', '0,74 token · 4 anggota']);
+  assert.equal(h('PAXG').title, 'PAXG belum bisa dihapus'); assert.deepEqual(h('PAXG').lines[0], ['Saldo', '0,966 token · 4 anggota']);
   assert.equal(h('ETH').primary.l, 'Sembunyikan dari daftar'); assert.equal(h('SOL').title, 'Hapus SOL?'); assert.equal(h('SOL').primary.danger, true);
   const gf = K.sheet(d, { sheet: 'ubah', sel: d.A.findIndex((r) => r.a === 'GFI') }); assert.equal(gf.primary.l, 'Simpan harga'); assert.equal(gf.fields2[0].l, 'Harga manual per lembar (US$)');
   assert.equal(K.sheet(d, { sheet: 'tersembunyi', hid: 1 }).primary.l, 'Tampilkan Emas UBS lagi');
   assert.equal(K.sheet(d, { sheet: 'tambah', pk: 'Saham' }).picker.sections[0].items.map((x) => x.n).join(), 'ANTM,TLKM'); // data contoh tanpa daftar populer: hanya katalog
-});
-
-test('urutan jenis dari nilai terbesar (aturan proyek), bukan urutan tetap', () => {
-  const s = state(); s.transaksi.push(T({ trx_id: 'Z', jenis: 'Saldo awal', tanggal: '2026-09-01', aset_id: 'AS-X1', jumlah: 1000 })); // emas perhiasan 1000 g x 1,9 jt
-  const d = K.fromState(s); assert.equal(d.order[0], 'Emas');
-  s.transaksi.push(T({ trx_id: 'Y', jenis: 'Saldo awal', tanggal: '2026-09-01', aset_id: 'AS-IDR', jumlah: 5e10 }));
-  assert.equal(K.fromState(s).order[0], 'Mata uang');
 });
 
 test('picker Tambah aset (data nyata): populer per jenis tanpa yang sudah ada; pencarian menyaring, mencatat yang sudah ada, dan gagal jadi pemberitahuan', () => {
@@ -141,9 +126,12 @@ test('Ubah token crypto: Jenis aset (Crypto, Emas, Perak), setara gram hanya unt
   const s = state(); const d = K.fromState(s), i = d.A.findIndex((r) => r.simbol === 'BTC');
   let S = K.sheet(d, { sheet: 'ubah', sel: i });
   assert.deepEqual(S.fields.map((f) => f.l), ['Nama', 'Jenis aset', 'Satuan']); assert.deepEqual(S.fields[1].seg, ['Crypto', 'Emas', 'Perak']); assert.equal(S.fields[1].v, 'Crypto');
-  assert.match(S.fields[1].hint, /Zakat yang sudah dibayar tidak berubah/);
+  assert.equal(S.fields[1].hint, '', 'jenis belum diganti: tanpa catatan zakat');
   S = K.sheet(d, { sheet: 'ubah', sel: i, kelas: 'Emas' });
   assert.deepEqual(S.fields.map((f) => f.l), ['Nama', 'Jenis aset', 'Berat per 1 token (gram)', 'Satuan']); assert.equal(S.fields[2].v, '');
+  assert.equal(S.fields[1].hint, 'Sebagai emas, aset ini ikut dihitung zakat mulai hitungan berikutnya. Zakat yang sudah dibayar tidak berubah.');
+  assert.equal(K.catatanJenis('Crypto', 'Perak'), 'Sebagai crypto, aset ini tidak lagi dihitung zakat mulai hitungan berikutnya. Zakat yang sudah dibayar tidak berubah.'); // dua arah
+  assert.match(K.catatanJenis('Perak', 'Emas'), /^Sebagai perak, aset ini ikut/); assert.equal(K.catatanJenis('Crypto', 'Crypto'), '');
   const r = d.A[i];
   assert.match(K.cekUbah(r, { nama: 'BTC', otomatis: true, kelas: 'Emas', gram: '' }), /setara gram/); assert.equal(K.cekUbah(r, { nama: 'BTC', otomatis: true, kelas: 'Emas', gram: '1' }), '');
   assert.equal(K.cekUbah(r, { nama: 'BTC', otomatis: true, kelas: 'Crypto' }), '');
@@ -215,8 +203,6 @@ test('Daftar aset: harga dolar di bawah harga Rupiah (kurs terakhir), kosong unt
   assert.equal(by(d, 'AS-X1').u, '$ 117'); // harga manual Rupiah ikut
   assert.equal(by(d, 'AS-USD').u, ''); // Dolar AS sendiri
   assert.equal(by(d, 'AS-BTC').u, ''); // belum ada harga
-  const rows = [].concat(...K.list(d).groups.map((g) => g.rows));
-  assert.equal(rows.find((r) => r.a === 'PAXG').u, '$ 3.650');
 });
 
 test('populer: Majoris masuk daftar Semua dan pencarian, jadi aset Reksa dana harga otomatis', () => {

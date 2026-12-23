@@ -10,7 +10,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **SLV lama klien: selesai.** Hasil Jual-nya keluar dari Hartafolio, jadi tidak ada saldo lain yang ikut bertambah (konfirmasi Ticon 22 Des).
 - **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
-- **Menunggu persetujuan Ticon:** board "Harga aset A" sampai "K" (gabungan Harga terkini dan Kelola aset; putaran kedua, 14 komentar Ticon sudah dikerjakan). Kode baru ditulis setelah disetujui, lalu board PC dan tablet mengikutinya.
+- **"Harga aset" sudah menjadi kode (23 Des 2026), belum dirilis:** satu layar menggantikan Harga terkini dan Kelola aset; tab Aset punya lembar rincian per aset. Board: "Harga aset A" sampai "L". Menunggu Ticon mengecek di Hartafolio Uji. Board PC dan tablet untuk Harga dan Kelola aset mengikuti layar baru ini.
 - **Pekerjaan berikutnya: board dan tampilan PC serta tablet** (sesi baru, diminta Ticon 22 Des). Mulai dari bagian "Berikutnya: tablet dan PC" di bawah.
 
 ## Yang terpasang
@@ -25,11 +25,11 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak berubah sendiri; Pengelola memilih versi baru lalu Deploy ulang.
 
 ## Selesai
-- Semua layar HP: Setup, Beranda, Aset, Kelola aset, Catat, Riwayat, Alat, Laporan, Zakat mal, Nishob, Piutang, Harga terkini, Import / Export, Anggota dan lokasi, Google Sheet, Pembaruan aplikasi.
+- Semua layar HP: Setup, Beranda, Aset, Harga aset, Catat, Riwayat, Alat, Laporan, Zakat mal, Nishob, Piutang, Import / Export, Anggota dan lokasi, Google Sheet, Pembaruan aplikasi.
 - Import: Gabungkan / Tambah anggota dan lokasi, Dilewati, Gagal simpan, konfirmasi keluar, Urungkan (1 Des).
 - Harga otomatis, ETF emas/perak dengan gram otomatis, reksa dana Majoris, cadangan mingguan, antrean offline.
 - Serah terima: template induk, panduan (`docs/PANDUAN_KLIEN.md` dan artifact), video (`docs/handoff/hartafolio-handoff.mp4`).
-- Uji: `npm test` 220 lulus. Piksel semua layar HP 489/490 pembandingan lulus (22 Des); jalankan paralel: `PIXEL_BAGIAN=1/6` sampai `6/6 node tools/pixel/run.mjs`.
+- Uji: `npm test` 230 lulus. Piksel semua layar HP 370/371 skenario lulus (23 Des); jalankan paralel: `PIXEL_BAGIAN=1/6` sampai `6/6 node tools/pixel/run.mjs`.
 
 ## Berikutnya: tablet dan PC
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).

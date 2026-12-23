@@ -134,12 +134,12 @@
     ctx.members.filter(function (m) { return m !== fM; }).forEach(function (m) { (FM[m] || []).forEach(function (x) { if (!haveA(x[0])) (famMap[x[0]] = famMap[x[0]] || []).push(m); }); });
     var kat = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]) && okc(c[2]); });
     var seenN = {}; // hasil pencarian internet (diisi layar, hanya data nyata): bukan yang sudah ada di daftar, katalog, atau pemakaian anggota lain
-    var Pop0 = root.HF && root.HF.populer, tetap = sq.trim() && Pop0 && ctx.asetRows ? Pop0.cariTetap(sq.trim(), 'Semua', ctx.asetRows) : []; // daftar tetap (mis. reksa dana) ikut, seperti Kelola aset
+    var Pop0 = root.HF && root.HF.populer, tetap = sq.trim() && Pop0 && ctx.asetRows ? Pop0.cariTetap(sq.trim(), 'Semua', ctx.asetRows) : []; // daftar tetap (mis. reksa dana) ikut, seperti Harga aset
     var adaK = Pop0 && ctx.asetRows ? Pop0.fromAset(ctx.asetRows, true) : null; // data nyata: "sudah ada" dilihat dari sumber harganya, bukan kodenya (token SLV dan ETF SLV berbeda)
     var netAll = (sq.trim() ? (st.nHasil || []).concat(tetap) : (st.nPop || [])).filter(function (i) { var dup = seenN[i.key] || (adaK ? Pop0.sudah(adaK, i.key) : haveA(i.n) || famMap[i.n] || kat.some(function (k) { return k[0] === i.n; })); seenN[i.key] = 1; return !dup; });
     var Pop = root.HF && root.HF.populer, netItems = netAll.filter(function (i) { return okc(i.c); }); if (Pop) netItems = Pop.tandai(Pop.urutTiruan(netItems), ctx.asetRows); // token saham tiruan di bawah; aset tersembunyi diberi pill
     var CHIPS = ['Semua', 'Crypto', 'Saham', 'Emas', 'Perak', 'Mata uang'], katLain = ctx.catalog.filter(function (c) { return bukanKas(c[0]) && !haveA(c[0]) && !famMap[c[0]] && okq(c[0] + ' ' + c[1]); }).map(function (c) { return { c: c[2] }; });
-    var lain = Pop && sq.trim() && !st.nMencari ? Pop.lainChip(sq.trim(), cat, netAll.concat(katLain), CHIPS) : null; // hasil di chip lain (sama dengan Kelola aset)
+    var lain = Pop && sq.trim() && !st.nMencari ? Pop.lainChip(sq.trim(), cat, netAll.concat(katLain), CHIPS) : null; // hasil di chip lain (sama dengan Harga aset)
     var fam = Object.keys(famMap).filter(function (n) { return bukanKas(n) && okq(n + ' ' + ((AS[n] || {}).nm || '')) && okc((AS[n] || {}).cat); }).map(function (n) { var x = AS[n] || {}; return { n: n, nm: x.nm, f: (x.f ? x.f + ' · d' : 'D') + 'ipakai ' + famMap[n].join(', '), c: x.cat, unit: unitOf(n) }; });
     var cal = calendar(st, ctx, { d: dd, m: dm, y: dy });
     var payNote;
@@ -185,7 +185,7 @@
       payLabel: fJ === 'Jual' ? 'Hasilnya masuk ke' : 'Dibayar dengan', payMoreL: fJ === 'Jual' ? 'Ke aset lain…' : 'Aset lain…',
       byTitle: fJ === 'Jual' ? 'Hasil masuk ke aset lain' : 'Bayar dengan aset lain', byDesc: 'Aset milik ' + fM + ' di Hartafolio. Harga ikut aset yang dipilih.',
       curFree: pay === 'luar', curLocked: pay !== 'luar', curTabs: ['IDR', 'USD', 'USDT'], curSel: awal ? avgCur : cur,
-      feeUnits: ['Rp', unit], feeUnit: st.fu || 'Rp', feeNote: feeNoPrice ? 'Harga ' + (fA || 'aset') + ' belum ada, jadi biaya Rupiah belum bisa dihitung. Pilih satuan ' + unit + ' atau isi harga di Kelola aset.' : ((st.fu || 'Rp') === 'Rp' ? 'Dalam Rupiah. Boleh nol.' : 'Dipotong dari aset yang dipindah.'),
+      feeUnits: ['Rp', unit], feeUnit: st.fu || 'Rp', feeNote: feeNoPrice ? 'Harga ' + (fA || 'aset') + ' belum ada, jadi biaya Rupiah belum bisa dihitung. Pilih satuan ' + unit + ' atau isi harga di Harga aset.' : ((st.fu || 'Rp') === 'Rp' ? 'Dalam Rupiah. Boleh nol.' : 'Dipotong dari aset yang dipindah.'),
       asalLabel: isOut ? 'Alasan' : 'Asal', asalList: isOut ? ['Hadiah', 'Sedekah', 'Ke dompet luar', 'Hilang', 'Lainnya'] : ['Hadiah', 'Warisan', 'Dari dompet luar', 'Lainnya'],
       showJenis: !awal && !isUbah, showAsal: (isIn || isOut) && !awal, showSaldoLink: !awal && !isUbah && (fJ === 'Beli' || isIn), showCari: canNew, showPlusLok: canNew,
       title: awal ? 'Saldo awal' : (isUbah ? 'Ubah transaksi' : 'Catat transaksi'), saveLabel: awal ? 'Simpan & selesai' : (isUbah ? 'Simpan perubahan' : 'Simpan transaksi'), hintMt: !awal && !isUbah ? '-14px' : '-8px',

@@ -1,8 +1,8 @@
 /**
- * Harga terkini (layar 11): daftar harga pasar aset otomatis, perubahan 24 jam, garis tren 7 hari, status "Live".
- * Aturan (Ticon, 30 Nov 2026): jam tampil sampai menit ("14.32"); "Live" bila pembaruan terakhir kurang dari 4 jam (jadwal tiap 3 jam),
+ * Harga pasar: perubahan 24 jam, garis tren 7 hari, status pembaruan, harga dolar, dan kartu "Harga terkini" di Beranda. Dipakai juga layar Harga aset (HF.hargaAset).
+ * Aturan (Ticon, 30 Nov 2026): jam tampil sampai menit ("14.32"); harga dianggap segar bila pembaruan terakhir kurang dari 4 jam (jadwal tiap 3 jam),
  * selain itu keadaan gagal dengan "Coba lagi"; perubahan 24 jam butuh harga dari kemarin (aset baru tampil "-"); garis tren dari harga tersimpan 7 hari.
- * Aset manual, terkunci manual, tersembunyi, dihapus, dan Rupiah tidak tampil. Bentuk baris sama dengan data contoh board 11-Harga (src/demo/harga-demo.js).
+ * Kartu Beranda: aset manual, terkunci manual, tersembunyi, dihapus, dan Rupiah tidak tampil.
  */
 (function (root) {
   'use strict';
@@ -88,8 +88,22 @@
     return [a.nama || a.simbol, a.simbol + (oz ? ' · per oz' : '')];
   }
 
+  /** Kapan harga otomatis terakhir masuk: { live: kurang dari 4 jam dan tidak gagal, jam: '14.32', sejak: waktu lengkap terakhir berhasil }. ok = waktu harga terbaru yang tersimpan. */
+  function status(state, ok) {
+    if (ok === undefined) { ok = ''; var T = (state.harga && state.harga.terakhir) || {}; Object.keys(T).forEach(function (k) { if (T[k].sumber !== 'manual' && T[k].status !== 'manual' && T[k].waktu > ok) ok = T[k].waktu; }); }
+    var now = ms(state.serverWaktu), log = String((state.pengaturan || {}).harga_terakhir || ''), m = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})/.exec(log), run = m ? m[1] : '';
+    var live = !!run && !/GAGAL/.test(log) && now !== null && now - ms(run) < LIVE_JAM * 36e5;
+    return { live: live, jam: jam(live ? run : (ok || run)), sejak: ok || run };
+  }
+  /** Tren satu aset otomatis dari riwayatnya: { t: '+1,8%'|'-', k: -1|0|1, pts: 8 titik }. */
+  function trenAset(state, a, seri) {
+    var s = a.sumber_harga === 'kurs' && (a.kode_sumber || 'USD') === 'USD' ? ((state.harga || {}).kursSeries || []).map(function (x) { return [x.waktu, x.harga]; }) : ((seri || {})[a.aset_id] || []);
+    var t = tren(s, ms(state.serverWaktu)), c = chText(t.ch);
+    return { t: c.t, k: c.k, pts: t.pts };
+  }
+
   /**
-   * state: apiState(); seri: { aset_id: [[waktu, harga], ...] } dari apiHargaSeri. Mengembalikan { rows, status, stale, ... }.
+   * state: apiState(); seri: { aset_id: [[waktu, harga], ...] } dari apiHargaSeri. Mengembalikan { rows, live, jam }.
    * Baris: { id, n, s, p, ch, k (-1, 0, 1), pts [8 angka], own, grp }.
    */
   function fromState(state, seri) {
@@ -98,35 +112,19 @@
     var trx = (state.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; });
     var hp = B.hargaPerkiraan(Object.assign({}, state, { transaksi: [] }), []), bal = Lg.balances(trx), dimiliki = {};
     Object.keys(bal).forEach(function (k) { if (bal[k] > 0) dimiliki[Lg.parseKey(k).aset_id] = true; });
-    var now = ms(state.serverWaktu), kursSeri = ((state.harga || {}).kursSeries || []).map(function (x) { return [x.waktu, x.harga]; });
     var rows = [], ok = '';
     (state.aset || []).forEach(function (a) {
       if (!tampil(a)) return;
       var h = V.hargaIdr(a, hp.prices, hp.kurs), p = (state.harga && state.harga.terakhir || {})[a.aset_id];
       if (!(h > 0)) return;
       if (p && p.sumber !== 'manual' && p.waktu > ok) ok = p.waktu;
-      var s = a.sumber_harga === 'kurs' && (a.kode_sumber || 'USD') === 'USD' ? kursSeri : (seri[a.aset_id] || []), t = tren(s, now), c = chText(t.ch);
-      var lb = label(a); rows.push({ h: h, ik: ikon(a), tn: a.kelas === 'Emas' || a.kelas === 'Perak' ? 'gold' : 'brand', id: a.aset_id, n: lb[0], s: lb[1], p: F.rupiah(h), u: dolar(a, h, hp.kurs), ch: c.t, k: c.k, pts: t.pts, own: !!dimiliki[a.aset_id], grp: kelompok(a) });
+      var t = trenAset(state, a, seri), lb = label(a); rows.push({ h: h, ik: ikon(a), tn: a.kelas === 'Emas' || a.kelas === 'Perak' ? 'gold' : 'brand', id: a.aset_id, n: lb[0], s: lb[1], p: F.rupiah(h), u: dolar(a, h, hp.kurs), ch: t.t, k: t.k, pts: t.pts, own: !!dimiliki[a.aset_id], grp: kelompok(a) });
     });
     var urut = CHIPS.slice(1); rows = rows.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return urut.indexOf(a[0].grp) - urut.indexOf(b[0].grp) || a[1] - b[1]; }).map(function (x) { return x[0]; }); // kelompok berurutan seperti chip, di dalamnya urutan katalog
-    var log = String((state.pengaturan || {}).harga_terakhir || ''), m = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2})/.exec(log), run = m ? m[1] : '', gagalTotal = /GAGAL/.test(log);
-    var live = !!run && !gagalTotal && now !== null && now - ms(run) < LIVE_JAM * 36e5;
-    return { rows: rows, live: live, jam: jam(live ? run : (ok || run)), sejak: jam(ok || run), chips: CHIPS, kosong: rows.length === 0 };
+    return Object.assign({ rows: rows }, status(state, ok));
   }
 
-  /** Model tampilan dari data + ui { grp, own }. Sama untuk data contoh dan nyata. */
-  function view(d, ui) {
-    ui = ui || {};
-    var grp = ui.grp || 'Semua', own = !!ui.own;
-    var rows = d.rows.filter(function (r) { return (grp === 'Semua' || r.grp === grp) && (!own || r.own); });
-    return {
-      chips: d.chips.map(function (l) { return { l: l, pressed: grp === l }; }), rows: rows, noRows: rows.length === 0, own: own, stale: !d.live,
-      status: d.live ? 'Live · diperbarui ' + d.jam : 'Terakhir diperbarui ' + d.jam, refresh: d.live ? 'Segarkan' : 'Coba lagi',
-      banner: d.live ? '' : 'Gagal memperbarui sejak ' + d.sejak + '. Nilai aset memakai harga terakhir.'
-    };
-  }
-
-  var api = { kartu: kartu, dolar: dolar, fromState: fromState, view: view, tren: tren, chText: chText, kelompok: kelompok, CHIPS: CHIPS, jam: jam };
+  var api = { kartu: kartu, dolar: dolar, fromState: fromState, status: status, trenAset: trenAset, tren: tren, chText: chText, jam: jam };
   root.HF = root.HF || {};
   root.HF.hargaTerkini = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

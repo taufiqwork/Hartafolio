@@ -1,5 +1,5 @@
 /**
- * Hartafolio — Kelola aset: ubah nama dan sumber harga, simpan harga manual, tambah dari katalog, sembunyikan, tampilkan, hapus.
+ * Hartafolio — aset di layar Harga aset: ubah nama dan sumber harga, simpan harga manual, tambah dari katalog, sembunyikan, tampilkan, hapus.
  * Aturan satu sumber di src/engine/kelola.js (cekStatus, mataManual, namaPatch). Tidak ada hapus fisik: "hapus" mengubah status
  * menjadi dihapus; aset yang sama bisa ditambahkan lagi dari katalog (barisnya dihidupkan, bukan dibuat ganda).
  * Harga manual masuk tab Harga sebagai baris berstatus manual; kolom kunci_manual menandai aset yang tidak diambil otomatis.

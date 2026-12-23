@@ -10,10 +10,9 @@
   /** Baris: { a, b, bcls, href }. href: tautan hash bila layarnya ada, null bila belum. */
   function groups(o) {
     return [
-      { t: 'Pasar', rows: [{ a: 'Harga terkini', b: o.hargaLive ? 'Live' : 'Tertunda', bcls: o.hargaLive ? BAD.brand : BAD.loss, href: '#/harga' }] },
       { t: 'Catatan', rows: [{ a: 'Piutang', b: o.piutang + ' aktif', bcls: BAD.share, href: '#/piutang' }] },
       { t: 'Data', rows: [
-        { a: 'Kelola aset', b: o.perluHarga ? o.perluHarga + ' perlu harga' : '', bcls: o.perluHarga ? BAD.loss : BAD.share, href: '#/kelola' },
+        { a: 'Harga aset', b: o.perluHarga ? o.perluHarga + ' perlu diisi' : '', bcls: o.perluHarga ? BAD.loss : BAD.share, href: '#/harga' },
         { a: 'Anggota', b: String(o.anggota), bcls: BAD.share, href: '#/anggota' }, { a: 'Lokasi', b: String(o.lokasi), bcls: BAD.share, href: '#/lokasi' }] },
       { t: 'Perhitungan', rows: [
         { a: 'Mata uang utama / kedua', b: o.mataUang || 'IDR / USD', bcls: BAD.share, href: null, sheet: 'mata-uang' },
@@ -30,11 +29,10 @@
   /** v = { versi: versi pustaka terpasang, baru: versi lebih baru yang sudah diketahui (0 = belum ada) }. */
   function fromState(s, v) {
     v = v || {};
-    var K = root.HF.kelola, H = root.HF.hargaTerkini, P = s.pengaturan || {};
+    var K = root.HF.kelola, P = s.pengaturan || {};
     var aktif = function (x) { return x.aktif !== false; };
     var perlu = K.fromState(s).A.filter(function (r) { return r.perlu; }).length;
-    var live = H.fromState(s, {}).live;
-    return { groups: groups({ hargaLive: live, piutang: (s.piutang || []).filter(function (p) { return (p.status || 'aktif') === 'aktif'; }).length, perluHarga: perlu,
+    return { groups: groups({ piutang: (s.piutang || []).filter(function (p) { return (p.status || 'aktif') === 'aktif'; }).length, perluHarga: perlu,
       anggota: (s.anggota || []).filter(aktif).length, lokasi: (s.lokasi || []).filter(aktif).length,
       nishob: root.HF.pengaturan.nilai(P, 'emas') + ' / ' + root.HF.pengaturan.nilai(P, 'perak') + ' g', mataUang: root.HF.pengaturan.muLabel(P), pengingat: P.pengingat_zakat !== 'tidak' && P.pengingat_zakat !== '00000', versi: v.versi || 0, baru: v.baru || 0 }) };
   }

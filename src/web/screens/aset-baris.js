@@ -1,4 +1,4 @@
-/* Satu baris pilihan aset, dipakai Catat › Tambah aset dan Kelola aset › Tambah aset (board 05.aj dan 04.z): kode, nama lengkap,
+/* Satu baris pilihan aset, dipakai Catat › Tambah aset, Harga aset › Tambah aset, dan pilihan saldo awal di tab Aset (board 05.aj dan 04.z): kode, nama lengkap,
    jenis dan sumber harga, lalu pill bila ada. k = { n, nm, f, c, w: token tiruan, h: "Tersembunyi" }. Hanya HTML; klik ditangani layarnya. */
 (function (root) {
   'use strict';

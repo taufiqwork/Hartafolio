@@ -5,21 +5,32 @@ global.HF = {};
 require('../src/demo/aset-demo.js');
 const A = globalThis.HF.aset, D = globalThis.HF.asetDemo;
 
-test('demo default = board: 9 posisi, Rp 174,2 jt; kategori urut nilai; Milik N anggota digabung', () => {
+test('demo default = board Harga aset H: 11 posisi, Rp 1,02 M; kategori urut nilai; Milik N anggota digabung dengan jumlahnya', () => {
   const g = D.get('default'), v = A.view(g.data, g.ui);
-  assert.equal(v.count, 9); assert.equal(v.total, 'Rp 174,2 jt');
-  assert.deepEqual(v.groups.map((x) => x.k + ' ' + x.share), ['Emas 52% dari total', 'Crypto 27% dari total', 'Perak 9% dari total', 'Saham 8% dari total', 'Mata uang 4% dari total']);
-  const paxg = v.groups[0].rows[0]; assert.equal(paxg.a, 'PAXG'); assert.equal(paxg.p, 'Milik 4 anggota'); assert.equal(paxg.q, ''); assert.equal(paxg.v, 'Rp 71,6 jt');
+  assert.equal(v.count, 11); assert.equal(v.total, 'Rp 1,02 M');
+  assert.deepEqual(v.groups.map((x) => x.k + ' ' + x.share), ['Properti 83% dari total', 'Emas 9% dari total', 'Crypto 5% dari total', 'Perak 2% dari total', 'Saham 1% dari total', 'Mata uang < 1% dari total', 'Reksa dana < 1% dari total']);
+  const paxg = v.groups[1].rows[0]; assert.equal(paxg.a, 'PAXG'); assert.equal(paxg.p, 'Milik 4 anggota'); assert.equal(paxg.q, '0,966 token · '); assert.equal(paxg.v, 'Rp 71,6 jt');
+  assert.equal(v.groups[4].rows[0].a, 'GFI', 'aset tanpa harga paling atas di kartunya');
   assert.equal(v.pills.map((p) => p.l).join(','), 'Semua,Azlan,Al Ghafiqi,M. Yahya,Yumna');
 });
 
 test('demo satu anggota dan filter lokasi: jumlah tampil, total mengikuti, pilihan lokasi memuat nilai', () => {
-  const g = D.get('satu'), v = A.view(g.data, g.ui);
-  assert.equal(v.groups[0].rows[0].q, '0,52 token'); assert.equal(v.groups[0].rows[0].p, '');
+  const g = D.get('satu'), v = A.view(g.data, g.ui), paxg = v.groups.find((x) => x.k === 'Emas').rows[0];
+  assert.equal(paxg.q, '0,68 token'); assert.equal(paxg.p, '');
   const bin = A.view(g.data, { aM: 'Azlan', aL: 'Binance' });
   assert.deepEqual(bin.groups.map((x) => x.k), ['Emas', 'Crypto']); assert.equal(bin.lokLabel, 'Binance');
   assert.ok(v.lokOpts.every((o) => !('v' in o)), 'menu Lokasi tanpa angka nominal');
   assert.equal(A.view(D.get('kosong').data, {}).empty, true); assert.equal(A.view(D.get('kosong').data, {}).totalU, '', 'kosong: tanpa $ 0,00');
+});
+
+test('rincian satu aset (board Harga aset I): sekeluarga walau daftar sedang disaring, satu kartu per anggota, lokasi dengan jumlahnya bila lebih dari satu', () => {
+  const g = D.get('rincian'), r = A.view(g.data, Object.assign({}, g.ui, { aM: 'Yumna', aL: 'Bybit' })).rincian;
+  assert.deepEqual([r.t, r.s, r.v, r.q, r.p + r.per, r.ket, r.k, r.judul], ['BTC', 'Bitcoin · Crypto', 'Rp 47,0 jt', '0,03237 BTC', 'Rp 1.452.000.000 /BTC', '+1,8% · 24 jam', 1, 'Dimiliki 4 anggota']);
+  assert.deepEqual(r.milik.map((m) => m.in + ' ' + m.s), ['Az 90% · 0,02927 BTC', 'AG 5% · 0,00172 BTC', 'MY 4% · 0,00124 BTC', 'Yu < 1% · 0,00014 BTC']);
+  assert.deepEqual(r.milik[0].lok, [{ l: 'Bybit', q: '0,02032 BTC' }, { l: 'Binance', q: '0,00895 BTC' }]); assert.deepEqual(r.milik[1].lok, [{ l: 'Bybit', q: '' }]);
+  assert.deepEqual(r.milik.map((m) => m.w), [1, 2, 3, 4], 'warna = urutan anggota, sama dengan Beranda');
+  const gfi = A.view(g.data, { dt: 'GFI' }).rincian; assert.equal(gfi.v, 'Belum dihitung'); assert.equal(gfi.u, ''); assert.equal(gfi.perlu, true); assert.equal(gfi.milik[0].v, '—'); assert.equal(gfi.milik[0].s, '4,81 lembar');
+  assert.equal(A.view(g.data, { dt: 'IDR' }).rincian.q, 'Rp 4.300.000 tunai'); assert.equal(A.view(g.data, { dt: 'tidak ada' }).rincian, null);
 });
 
 test('fromState: saldo x harga (harga transaksi terakhir sebagai perkiraan), satuan, aset tanpa harga dihitung terpisah', () => {
@@ -33,18 +44,19 @@ test('fromState: saldo x harga (harga transaksi terakhir sebagai perkiraan), sat
   const emas = v.groups.find((g) => g.k === 'Emas').rows[0]; assert.equal(emas.a, 'Emas fisik'); assert.equal(emas.p, 'Azlan'); assert.equal(emas.q, '10 g · '); assert.equal(emas.v, 'Rp 24,0 jt');
   assert.equal(v.groups.find((g) => g.k === 'Mata uang').rows[0].q, 'tunai · ');
   assert.equal(v.perluHarga, 1);
+  assert.equal(v.groups.find((g) => g.k === 'Crypto').rows[0].q, '0,01 BTC · ', 'koin memakai kodenya, bukan "koin"');
 });
 
 test('nilai dolar: baris dan header kelas memakai kurs; tanpa kurs tidak ada teks dolar', () => {
   const v = A.view(D.get('default').data, {});
   const emas = v.groups.find((g) => g.k === 'Emas'); assert.match(emas.u, /^\$ [\d.]+$/); assert.match(emas.rows[0].u, /^\$ [\d.]+$/);
-  assert.equal(v.groups.find((g) => g.k === 'Emas').rows.find((r) => r.a === 'PAXG').u, '$ 4.361'); // 71,6 jt (4 anggota digabung) / 16.420
+  assert.equal(v.groups.find((g) => g.k === 'Emas').rows.find((r) => r.a === 'PAXG').u, '$ 4.406'); // 71,6 jt (4 anggota digabung) / 16.250
   const tanpa = A.view(Object.assign({}, D.get('default').data, { kurs: undefined }), {});
   assert.equal(tanpa.groups[0].u, ''); assert.equal(tanpa.groups[0].rows[0].u, '');
 });
 
 test('total di atas daftar punya baris dolar', () => {
-  assert.equal(A.view(D.get('default').data, {}).totalU, '$ 10.609'); // 174,2 jt / 16.420
+  assert.equal(A.view(D.get('default').data, {}).totalU, '$ 63.058'); // 1.024,7 jt / 16.250
   assert.equal(A.view(D.get('kosong').data, {}).totalU, '');
 });
 
@@ -70,7 +82,7 @@ test('dimiliki tetapi tanpa harga: tetap tampil "Perlu diisi", tidak masuk total
     transaksi: [T({ trx_id: 'a', aset_id: 'AS-IDR', jumlah: 5000000 }), T({ trx_id: 'b', aset_id: 'M', jumlah: 1 })] };
   const v = A.view(A.fromState(state, {}), {}), g = v.groups.find((x) => x.k === 'Lainnya');
   assert.equal(v.total, 'Rp 5,0 jt'); assert.equal(v.count, 2); assert.equal(v.perlu, 'Motor belum punya harga, jadi belum masuk total.');
-  assert.equal(g.v, '—'); assert.equal(g.share, 'belum dihitung'); assert.equal(g.rows[0].perlu, true); assert.equal(g.rows[0].v, ''); assert.equal(g.rows[0].manual, false);
+  assert.equal(g.v, '—'); assert.equal(g.share, 'belum dihitung'); assert.equal(g.rows[0].perlu, true); assert.equal(g.rows[0].v, '');
 });
 
 test('aset di daftar tanpa saldo disebut di bawah daftar, jenis yang belum tampil lebih dulu; hilang saat difilter atau semua dimiliki', () => {

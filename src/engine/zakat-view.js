@@ -73,7 +73,7 @@
     if ((phase === 'run' || phase === 'none') && lastPay) phase = 'paid';
     var canPay = phase === 'due' || phase === 'late', hgU = u ? X.hg[u.logam] : 0;
     var cutG = u ? u.saldo_akhir_haul * X.tarif : 0, amt = u && u.zakat_idr ? u.zakat_idr : null;
-    var rumus = u ? '2,5% × ' + gram(u.saldo_akhir_haul) + ' = ' + gram(cutG) + ' ' + u.logam + (hgU ? ' × ' + rp(hgU) + ' per gram (harga ' + (X.auto[u.logam] ? 'otomatis' : 'manual') + ').' : '. Harga ' + u.logam + ' belum ada; isi di Kelola aset.') : '';
+    var rumus = u ? '2,5% × ' + gram(u.saldo_akhir_haul) + ' = ' + gram(cutG) + ' ' + u.logam + (hgU ? ' × ' + rp(hgU) + ' per gram (harga ' + (X.auto[u.logam] ? 'otomatis' : 'manual') + ').' : '. Harga ' + u.logam + ' belum ada; isi di Harga aset.') : '';
     var dueNote = { none: 'Belum ada haul yang selesai.', due: rumus + ' Haul selesai hari ini, ' + tgl(hariIni) + '.', late: u && rumus + ' Haul selesai ' + tgl(u.jatuh_tempo) + '. Bila dibayar hari ini, haul berikutnya dihitung dari ' + tgl(hariIni) + '.',
       soon: u && 'Dihitung dengan harga hari ini, dinilai ulang saat jatuh tempo ' + tgl(u.jatuh_tempo) + '.', run: u && 'Belum ada haul yang selesai. Haul ' + u.logam + ' selesai ' + dueOf(u) + '.' }[phase];
     if (phase === 'paid') {

@@ -8,7 +8,7 @@ var HARGA_FUNGSI = 'hargaOtomatis';
 var HARGA_PADAT = 'hargaPadatkan';
 var HARGA_JAM = 3;
 var HARGA_SEGAR_MENIT = 30; // dibuka lagi sebelum ini: pakai harga yang ada, tidak mengambil lagi
-var HARGA_PAKSA_MENIT = 2; // tombol Segarkan di Harga terkini: jeda minimum supaya CoinGecko tidak memblokir
+var HARGA_PAKSA_MENIT = 2; // tombol Segarkan di Harga aset: jeda minimum supaya CoinGecko tidak memblokir
 var HARGA_PADAT_HARI = 7; // baris lebih tua dari ini dipadatkan jadi satu per aset per hari
 
 /** Mengembalikan [{ teks, kode }] searah reqs; teks null bila kode bukan 200 (kode 0 = tidak terjangkau). */
@@ -76,7 +76,7 @@ function apiHargaSegarkan(paksa) {
 }
 
 /**
- * Riwayat harga 8 hari terakhir per aset untuk garis tren dan perubahan 24 jam di Harga terkini. Hanya membaca: { seri: { aset_id: [[waktu, harga], ...] } }
+ * Riwayat harga 8 hari terakhir per aset untuk garis tren dan perubahan 24 jam di Harga aset. Hanya membaca: { seri: { aset_id: [[waktu, harga], ...] } }
  * urut naik, paling banyak 60 titik per aset. Baris gagal tidak ikut.
  */
 function apiHargaSeri() {

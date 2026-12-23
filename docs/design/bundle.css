@@ -487,6 +487,7 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 @keyframes hfRiseA{from{opacity:0;transform:translateY(6px)}}
 @keyframes hfRiseB{from{opacity:0;transform:translateY(6px)}}
 .hf-select-menu{max-height:264px;overflow-y:auto}
+.hf-select-menu-tinggi { max-height: 60vh; } /* menu Lokasi di tab Aset: 7 pilihan tampil penuh seperti board Harga aset H; lebih dari itu digulir */
 .hf-subrows{display:grid;gap:2px;padding:0 0 10px 24px}.hf-subrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:20px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
 .hf-legend{font:inherit;color:inherit;width:100%;text-align:left;background:transparent;border:0;cursor:pointer;transition:opacity .2s}
 .hf-tick{border-radius:8px;padding:0 4px;margin-right:-4px;animation:hfTick 5s ease-in-out 1.5s infinite}

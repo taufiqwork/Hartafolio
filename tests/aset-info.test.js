@@ -22,10 +22,11 @@ test('Hasil cari SLV sama dengan board: kode, nama lengkap, jenis dan sumber; to
 
 test('Baris Aset di Sheet: nama lengkap dan sumber untuk Ubah dan daftar; manual, fisik, dan nama yang pernah tertimpa kodenya', () => {
   const slv = Object.assign(P.jadiAset(P.cariTetap('slv', 'Semua', [])[0]), { simbol: 'SLV (Perak)' });
-  assert.deepEqual(I.dariAset(slv, 'SLV (Perak)'), { nm: 'iShares Silver Trust', f: 'ETF BlackRock · bursa AS · harga Yahoo Finance', fM: 'ETF BlackRock · bursa AS · harga manual' });
+  assert.deepEqual(I.dariAset(slv, 'SLV (Perak)'), { nm: 'iShares Silver Trust', f: 'ETF BlackRock · bursa AS · harga Yahoo Finance', fM: 'ETF BlackRock · bursa AS · harga manual', fA: 'ETF BlackRock · bursa AS · harga Yahoo Finance' });
   assert.equal(I.dariAset(Object.assign({}, slv, { simbol: 'SLV', nama: 'SLV' }), 'SLV').nm, 'iShares Silver Trust'); // tersimpan sebagai "SLV" oleh versi lama
   assert.equal(I.dariAset(Object.assign({}, slv, { kunci_manual: true }), 'SLV').f, 'ETF BlackRock · bursa AS · harga manual');
-  assert.deepEqual(I.dariAset({ simbol: 'X', nama: 'Emas perhiasan', kelas: 'Emas', bentuk: 'Fisik', sumber_harga: 'manual' }, 'Emas perhiasan'), { nm: '', f: 'Emas · harga manual', fM: 'Emas · harga manual' });
+  assert.deepEqual(I.dariAset({ simbol: 'X', nama: 'Emas perhiasan', kelas: 'Emas', bentuk: 'Fisik', sumber_harga: 'manual' }, 'Emas perhiasan'), { nm: '', f: 'Emas · harga manual', fM: 'Emas · harga manual', fA: 'Emas · harga manual' });
+  assert.equal(I.dariAset(Object.assign({}, slv, { kunci_manual: true }), 'SLV').fA, 'ETF BlackRock · bursa AS · harga Yahoo Finance'); // dipakai lembar Ubah saat Manual dipindah ke Otomatis
   assert.equal(I.dariAset({ simbol: 'SLV', nama: 'iShares Silver Trust • Robinhood Token', kelas: 'Crypto', bentuk: 'Token', sumber_harga: 'coingecko', kode_sumber: 'x' }, 'SLV').f, 'Token crypto · harga CoinGecko'); // baris lama klien
 });
 
