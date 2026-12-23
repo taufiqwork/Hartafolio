@@ -1,7 +1,7 @@
 /**
  * Aset (tab): posisi per anggota, aset, dan lokasi, dikelompokkan per kelas aset. JS murni, tanpa DOM. Mengikuti board 03-Aset*.
  * Satu posisi = [nama aset, kelas, lokasi, anggota, teks jumlah, nilai dalam juta Rupiah, manual]. Data contoh (src/demo/aset-demo.js)
- * dan data nyata (fromState) memakai bentuk yang sama.
+ * dan data nyata (fromState) memakai bentuk yang sama. Nilai null = dimiliki tetapi belum punya harga ("Perlu diisi", tidak masuk total).
  */
 (function (root) {
   'use strict';
@@ -27,7 +27,7 @@
   }
   function numStr(n) { return root.HF.format.number(Math.round(n * 1e8) / 1e8); }
 
-  /** Posisi dari data Sheet. Aset tanpa harga tidak punya nilai: dihitung di `tanpaHarga` (titik merah di tombol Kelola). */
+  /** Posisi dari data Sheet. Aset tanpa harga: nilai null dan dihitung di `tanpaHarga`. `tanpaSaldo` = aset aktif di daftar yang saldonya nol, jenis yang belum tampil lebih dulu. */
   function fromState(state, o) {
     var Lg = root.HF.ledger, B = root.HF.beranda, V = root.HF.valuation;
     var trx = ((state && state.transaksi) || []).filter(function (t) { return !t.status || t.status === 'aktif'; });
@@ -35,16 +35,19 @@
     (state.aset || []).forEach(function (a) { A[a.aset_id] = a; });
     anggota.forEach(function (m) { M[m.anggota_id] = m.nama; });
     (state.lokasi || []).forEach(function (l) { Lk[l.lokasi_id] = l.nama; });
-    var hp = B.hargaPerkiraan(state, trx), bal = Lg.balances(trx), AR = [], tanpa = [];
+    var hp = B.hargaPerkiraan(state, trx), bal = Lg.balances(trx), AR = [], tanpa = [], punya = {}, jenis = {};
     Object.keys(bal).forEach(function (k) {
       var p = Lg.parseKey(k), a = A[p.aset_id];
       if (!(bal[k] > 0) || !a || !M[p.anggota_id] || !Lk[p.lokasi_id]) return;
       var h = V.hargaIdr(a, hp.prices, hp.kurs);
-      if (h === null) { if (tanpa.indexOf(a.aset_id) < 0) tanpa.push(a.aset_id); return; }
+      punya[a.aset_id] = jenis[a.kelas] = 1;
+      if (h === null && tanpa.indexOf(a.aset_id) < 0) tanpa.push(a.aset_id);
       var q = a.aset_id === 'AS-IDR' ? 'tunai' : numStr(bal[k]) + (UNIT[a.satuan] || '');
-      AR.push([lab(a), a.kelas, Lk[p.lokasi_id], M[p.anggota_id], q, bal[k] * h / 1e6, a.sumber_harga === 'manual']);
+      AR.push([lab(a), a.kelas, Lk[p.lokasi_id], M[p.anggota_id], q, h === null ? null : bal[k] * h / 1e6, a.sumber_harga === 'manual']);
     });
-    return { real: true, MEM: anggota.map(function (m) { return m.nama; }), AR: AR, tanpaHarga: tanpa.length, kurs: hp.kurs };
+    var sisa = (state.aset || []).filter(function (a) { return a.status === 'aktif' && !punya[a.aset_id]; })
+      .map(function (a, i) { return { n: lab(a), r: (jenis[a.kelas] ? 100 : 0) + CLS.indexOf(a.kelas), i: i }; }).sort(function (x, y) { return x.r - y.r || x.i - y.i; }).map(function (x) { return x.n; });
+    return { real: true, MEM: anggota.map(function (m) { return m.nama; }), AR: AR, tanpaHarga: tanpa.length, tanpaSaldo: sisa, kurs: hp.kurs };
   }
 
   /**
@@ -57,21 +60,26 @@
     var LOK = []; AR.forEach(function (r) { if (LOK.indexOf(r[2]) < 0) LOK.push(r[2]); });
     if (d.LOK) LOK = d.LOK;
     var pills = [null].concat(d.MEM).map(function (m) { return { l: m || 'Semua', pressed: String(aM === m), v: m }; });
+    var tanpaNilai = [];
     var groups = CLS.map(function (k) {
       var rows = AR.filter(function (r) { return r[1] === k && (!aM || r[3] === aM) && (!aL || r[2] === aL); });
       if (!aM) {
         var g = {};
         rows.forEach(function (r) { var key = r[0] + '|' + r[2]; (g[key] = g[key] || []).push(r); });
-        rows = Object.keys(g).map(function (key) { var rs = g[key]; return [rs[0][0], k, rs[0][2], rs.length > 1 ? 'Milik ' + rs.length + ' anggota' : rs[0][3], rs.length > 1 ? '' : rs[0][4], sum(rs.map(function (x) { return x[5]; })), rs.some(function (x) { return x[6]; })]; });
+        rows = Object.keys(g).map(function (key) { var rs = g[key]; return [rs[0][0], k, rs[0][2], rs.length > 1 ? 'Milik ' + rs.length + ' anggota' : rs[0][3], rs.length > 1 ? '' : rs[0][4], rs[0][5] === null ? null : sum(rs.map(function (x) { return x[5]; })), rs.some(function (x) { return x[6]; })]; });
       }
-      count += rows.length; var gv = sum(rows.map(function (r) { return r[5]; })); all += gv;
+      count += rows.length; var gv = sum(rows.map(function (r) { return r[5] || 0; })), adaNilai = rows.some(function (r) { return r[5] !== null; }); all += gv;
+      rows.forEach(function (r) { if (r[5] === null && tanpaNilai.indexOf(r[0]) < 0) tanpaNilai.push(r[0]); });
       var gold = k === 'Emas' || k === 'Perak';
-      return { k: k, gv: gv, n: rows.length, paths: ICON[k], tint: gold ? 'var(--gold-soft)' : 'var(--brand-soft)', ink: gold ? 'var(--gold)' : 'var(--brand)', v: jt(gv), u: usdJt(gv, d.kurs),
-        rows: rows.map(function (r) { return { a: r[0], l: r[2], q: aM ? r[4] : (r[4] ? r[4] + ' · ' : ''), p: aM ? '' : r[3], v: jt(r[5]), u: usdJt(r[5], d.kurs), num: r[5], manual: !!r[6] }; }) };
+      return { k: k, gv: gv, ada: adaNilai, n: rows.length, paths: ICON[k], tint: gold ? 'var(--gold-soft)' : 'var(--brand-soft)', ink: gold ? 'var(--gold)' : 'var(--brand)', v: adaNilai ? jt(gv) : '—', u: adaNilai ? usdJt(gv, d.kurs) : '',
+        rows: rows.map(function (r) { return { a: r[0], l: r[2], q: aM ? r[4] : (r[4] ? r[4] + ' · ' : ''), p: aM ? '' : r[3], v: r[5] === null ? '' : jt(r[5]), u: r[5] === null ? '' : usdJt(r[5], d.kurs), num: r[5] === null ? Infinity : r[5], perlu: r[5] === null, manual: !!r[6] && r[5] !== null }; }) };
     }).filter(function (g) { return g.rows.length; }).sort(function (x, y) { return y.gv - x.gv; });
-    groups.forEach(function (g) { g.rows.sort(function (x, y) { return y.num - x.num; }); g.share = Math.round(g.gv / all * 100) + '%'; });
+    groups.forEach(function (g) { g.rows.sort(function (x, y) { return x.num === y.num ? 0 : y.num - x.num; }); g.share = g.ada ? Math.round(g.gv / all * 100) + '% dari total' : 'belum dihitung'; });
     var lokOpts = [null].concat(LOK).map(function (l) { return { l: l || 'Semua', sel: String(aL === l), val: l }; });
-    return { hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: all > 0 ? usdJt(all, d.kurs) : '', lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0 };
+    var ts = !empty && !aM && !aL ? d.tanpaSaldo || [] : [], sisa = ts.length - 3; // saldo dihitung sekeluarga: baris ini tidak ikut filter
+    return { perlu: tanpaNilai.length ? (tanpaNilai.length === 1 ? tanpaNilai[0] : tanpaNilai.length + ' aset') + ' belum punya harga, jadi belum masuk total.' : '',
+      saldo: ts.length ? { t: ts.length + ' aset belum punya saldo', s: (sisa > 1 ? ts.slice(0, 3).join(', ') + ', dan ' + sisa + ' lainnya' : ts.join(', ')) + '. Tampil di sini setelah saldonya dicatat.' } : null,
+      hasRows: !empty, empty: empty, pills: pills, groups: groups, count: count, total: jt(all), totalU: all > 0 ? usdJt(all, d.kurs) : '', lokOpen: !!ui.lokOpen, lokOpts: lokOpts, lokLabel: aL || 'Semua', perluHarga: d.tanpaHarga || 0 };
   }
 
   var api = { fromState: fromState, view: view, CLS: CLS };

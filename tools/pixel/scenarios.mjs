@@ -110,6 +110,7 @@ export const catatFrames = [
 ];
 
 // Aset (?demo=<keadaan>#/aset: data contoh src/demo/aset-demo.js, keadaan awal sama dengan prop `mulai` board).
+const BAWAH = `const m=document.querySelector('main');m.scrollTop=m.scrollHeight;`;
 const AS = (id, mulai) => ({ id: '03-Aset' + id, board: '03-Aset' + id, query: 'demo=' + mulai, hash: '#/aset' });
 const ASF = (id, act, at, mulai, board) => ({ id: '03-Aset@' + id, board: board || '03-Aset', query: 'demo=' + (mulai || 'default'), hash: '#/aset', frames: { act, at } });
 export const asetFrames = [
@@ -117,7 +118,8 @@ export const asetFrames = [
   ASF('pilih-anggota', `document.querySelectorAll('[role=group] .hf-chip')[1].click();`, [0, 150, 400]),
   ASF('pilih-lokasi', `document.querySelectorAll('.hf-select-opt')[1].click();`, [0, 150, 400], 'lokasi', '03-Aset-2b-Lokasi-Menu')
 ];
-export const aset = [AS('', 'default'), AS('-2a-Satu-Anggota', 'satu'), AS('-2b-Lokasi-Menu', 'lokasi'), AS('-2c-Kosong', 'kosong'), AS('-2d-Tersimpan', 'tersimpan')];
+export const aset = [AS('', 'default'), AS('-2a-Satu-Anggota', 'satu'), AS('-2b-Lokasi-Menu', 'lokasi'), AS('-2c-Kosong', 'kosong'), AS('-2d-Tersimpan', 'tersimpan'), AS('-2e-Perlu-Harga', 'belum'),
+  { id: '03-Aset-2e-Perlu-Harga@bawah', board: '03-Aset-2e-Perlu-Harga', query: 'demo=belum', hash: '#/aset', js: BAWAH, boardJs: BAWAH }];
 
 // Kelola aset (?demo=<keadaan>#/kelola: data contoh src/demo/kelola-demo.js; keadaan = prop `mulai` board 14-Aset*).
 const KE = (id, mulai) => ({ id: '14-Aset' + id, board: '14-Aset' + id, query: 'demo=' + mulai, hash: '#/kelola' });

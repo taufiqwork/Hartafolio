@@ -5,7 +5,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 ## Ringkas
 - **Aplikasi HP selesai dan dipakai klien.** Klien sudah memakai rilis 11 (22 Des 2026).
 - **Desain Beranda baru sudah jadi di board dan kode, BELUM dirilis** (pilihan B variasi 5: kartu hijau dengan titik geser). Menunggu Ticon mengecek di web app uji, lalu keputusan rilis 12.
-- **Juga belum dirilis (23 Des 2026):** perbaikan jenis aset yang hilang di tab Aset (Reksa dana, Properti, Lainnya; rilis 11 terkena) dan tombol tengah "Catat".
+- **Juga belum dirilis (23 Des 2026):** perbaikan jenis aset yang hilang di tab Aset (Reksa dana, Properti, Lainnya; rilis 11 terkena), tab Aset menampilkan aset tanpa harga dan menyebut aset tanpa saldo, dan tombol tengah "Catat".
 - **Garansi bug 30 hari: 22 Des 2026 sampai 21 Jan 2027** (keputusan Ticon 22 Des 2026: dihitung mulai 22 Des).
 - **SLV lama klien: selesai.** Hasil Jual-nya keluar dari Hartafolio, jadi tidak ada saldo lain yang ikut bertambah (konfirmasi Ticon 22 Des).
 - **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).

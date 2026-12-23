@@ -1,6 +1,6 @@
 /**
  * DATA CONTOH (demo) untuk Aset, disalin dari board 03-Aset. Dipakai dengan `?demo=<keadaan>#/aset`.
- * Bisa dihapus bersama src/demo/ (lihat catatan di demo.js). Keadaan: default, satu, lokasi, kosong, tersimpan.
+ * Bisa dihapus bersama src/demo/ (lihat catatan di demo.js). Keadaan: default, satu, lokasi, kosong, tersimpan, belum (GFI tanpa harga, 7 aset tanpa saldo).
  * Posisi = [aset, kelas, lokasi, anggota, jumlah, nilai (juta Rp), manual]; GFI manual seperti di board.
  */
 (function (root) {
@@ -12,8 +12,8 @@
     .map(function (r) { return r.concat([r[0] === 'GFI']); });
 
   function get(mulai) {
-    var kosong = mulai === 'kosong';
-    return { data: { MEM: ['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'], LOK: ['Binance', 'Bybit', 'Pluang', 'Brankas'], AR: kosong ? [] : AR, kurs: 16420, tanpaHarga: kosong ? 0 : 1 },
+    var kosong = mulai === 'kosong', belum = mulai === 'belum', D = belum ? AR.map(function (r) { return r[0] === 'GFI' ? r.slice(0, 5).concat([null, true]) : r; }) : AR;
+    return { data: { MEM: ['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'], LOK: ['Binance', 'Bybit', 'Pluang', 'Brankas'], AR: kosong ? [] : D, tanpaSaldo: belum ? ['Reksa dana Bibit', 'Rumah Depok', 'BBRI', 'BMRI', 'ETH', 'SOL', 'SGD'] : [], kurs: 16420, tanpaHarga: kosong ? 0 : 1 },
       ui: { aM: mulai === 'satu' ? 'Azlan' : null, aL: null, lokOpen: mulai === 'lokasi' }, saved: mulai === 'tersimpan' ? { text: 'Beli PAXG 0,0225 tersimpan', act: 'Lihat' } : null };
   }
   root.HF = root.HF || {};

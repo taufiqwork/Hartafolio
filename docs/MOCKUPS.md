@@ -70,6 +70,7 @@ Ukuran: phone 390x844, desktop 1440x900, tablet 1024x768, board Alur/Arsip lebar
 | 03.c · Aset · Filter lokasi terbuka | `png/03-Aset-2b-Lokasi-Menu.png` | `src/03-Aset-2b-Lokasi-Menu.dc.html` |
 | 03.d · Aset · Aset kosong (dari nol) | `png/03-Aset-2c-Kosong.png` | `src/03-Aset-2c-Kosong.dc.html` |
 | 03.e · Aset · Transaksi tersimpan (toast) | `png/03-Aset-2d-Tersimpan.png` | `src/03-Aset-2d-Tersimpan.dc.html` |
+| 03.f · Aset · Aset tanpa harga dan aset belum punya saldo | `png/03-Aset-2e-Perlu-Harga.png` | `src/03-Aset-2e-Perlu-Harga.dc.html` |
 | 04.a · Kelola aset · Utama | `png/14-Aset.png` | `src/14-Aset.dc.html` |
 | 04.b · Kelola aset · Ubah, harga otomatis | `png/14-Aset-2a-Ubah-Otomatis.png` | `src/14-Aset-2a-Ubah-Otomatis.dc.html` |
 | 04.c · Kelola aset · Pilih harga manual | `png/14-Aset-2b-Ubah-Manual.png` | `src/14-Aset-2b-Ubah-Manual.dc.html` |
