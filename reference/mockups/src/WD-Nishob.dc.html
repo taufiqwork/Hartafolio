@@ -280,6 +280,11 @@ a{color:var(--brand)}
 .wx-ubah.is-naik{background:var(--brand-soft);color:var(--gain)}
 .wx-ubah.is-turun{background:var(--loss-soft);color:var(--loss)}
 .wx-tabel-ha .wx-num .hf-ha-per{font-size:12px}
+/* Pindah halaman: isi dan judul bergerak, menu samping dan garis judul diam. Warna menu yang aktif mengalir. */
+.wx-in>*:not(.wx-stick),.wx-stick>*{animation:hfPageIn var(--gerak-isi) var(--gerak-kurva) backwards}
+@keyframes wxMenuAktif{from{background-color:transparent;color:var(--ink-muted)}}
+.wd-nav-a[aria-current="page"],.wt-rail-a[aria-current="page"] svg{animation:wxMenuAktif var(--gerak-buka) ease backwards}
+.wx-batang>*{transition:flex-grow var(--gerak-isi) var(--gerak-kurva)}
 .wx .hf-scrim{transition:background-color var(--gerak-buka) var(--gerak-kurva)}
 .wx .wx-laci [role="radiogroup"]{flex-direction:row!important;flex-wrap:wrap}
 .wx .wx-laci [role="radiogroup"]>*{flex:1 1 184px}
@@ -656,7 +661,7 @@ var doc = root.document;
 if (!doc || doc.hfGerak || !root.MutationObserver || !root.Element || !root.Element.prototype.animate) return;
 doc.hfGerak = true;
 var LAYANG = '.hf-sheet,.hf-scrim,.hf-toast,.hf-select-menu', KOTAK = '.hf-card,.hf-sheet,.wx-panel',
-BARIS = '.hf-detail,.wx-brs,.wx-trx,.hf-ha,.hf-legend,.hf-milik,.hf-attn-item,.wx-hari,.wx-kel,section>.label', GULIR = '.wx-db,.ct-main,.wx-main,main,.hf-sheet,[data-theme]';
+BARIS = '.hf-detail,.wx-brs,.wx-trx,.hf-ha,.hf-legend,.hf-milik,.hf-attn-item,.wx-kel,.wx-jad,.wx-kv,.wx-bagian-b,section>.label', GULIR = '.wx-db,.ct-main,.wx-main,main,.hf-sheet,[data-theme]';
 var SATU = 600, foto = null, gulir = new WeakMap(), tinggi = new WeakMap();
 function diam() { return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 function token(n, bawaan) { return root.getComputedStyle(doc.documentElement).getPropertyValue('--gerak-' + n).trim() || bawaan; }
@@ -780,6 +785,15 @@ if (!f || !catatan.length) return;
 foto = null; saklar(f);
 isiBerubah(f, baru.filter(function (n) { return n.isConnected && !baru.some(function (l) { return l !== n && l.contains(n); }); }), berubah, ganti);
 }).observe(doc.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-label'] });
+var akar = doc.documentElement, saatArah = 0, hapusArah;
+function arah(a, tahan) { saatArah = Date.now(); akar.setAttribute('data-arah', a); clearTimeout(hapusArah); hapusArah = setTimeout(function () { akar.removeAttribute('data-arah'); }, tahan || 700); }
+doc.addEventListener('click', function (e) {
+var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+var k = a.closest('nav') ? 'sejajar' : a.matches('[data-back]') || a.querySelector('path[d^="m15 18"]') ? 'mundur' : 'maju';
+arah(k); if (/\.dc\.html/.test(a.getAttribute('href'))) try { root.sessionStorage.setItem('hfArah', k + '|' + Date.now()); } catch (x) {  }
+}, true);
+root.addEventListener('hashchange', function () { if (Date.now() - saatArah > 700) arah(/^#?\/?(beranda|aset|riwayat|alat)?$/.test(root.location.hash) ? 'mundur' : 'maju'); });
+try { var titip = (root.sessionStorage.getItem('hfArah') || '').split('|'); root.sessionStorage.removeItem('hfArah'); if (titip[1] && Date.now() - titip[1] < 8000) arah(titip[0], 2000); } catch (x) {  }
 ['click', 'input', 'change'].forEach(function (n) { doc.addEventListener(n, potret, true); });
 doc.addEventListener('scroll', function (e) { if (e.target && e.target.nodeType === 1) gulir.set(e.target, e.target.scrollTop); }, true);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

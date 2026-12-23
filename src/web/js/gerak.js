@@ -4,6 +4,7 @@
       Latar tidak berkedip bila satu lembar diganti lembar lain.
    2. Isi berubah sesudah klik atau pencarian: baris yang tetap ada bergeser ke tempat barunya, yang baru memudar masuk, tinggi kartu dan lembar mengalir.
    3. Pilihan bersegmen (.hf-toggle): kotak pilihannya bergeser ke pilihan baru.
+   4. Pindah halaman: arah gerak (maju, mundur, sejajar) ditulis di <html data-arah>; geraknya di CSS (hfPageIn).
    Semua mati bila perangkat meminta gerak dikurangi. */
 (function (root) {
   'use strict';
@@ -11,7 +12,7 @@
   if (!doc || doc.hfGerak || !root.MutationObserver || !root.Element || !root.Element.prototype.animate) return;
   doc.hfGerak = true;
   var LAYANG = '.hf-sheet,.hf-scrim,.hf-toast,.hf-select-menu', KOTAK = '.hf-card,.hf-sheet,.wx-panel',
-    BARIS = '.hf-detail,.wx-brs,.wx-trx,.hf-ha,.hf-legend,.hf-milik,.hf-attn-item,.wx-hari,.wx-kel,section>.label', GULIR = '.wx-db,.ct-main,.wx-main,main,.hf-sheet,[data-theme]';
+    BARIS = '.hf-detail,.wx-brs,.wx-trx,.hf-ha,.hf-legend,.hf-milik,.hf-attn-item,.wx-kel,.wx-jad,.wx-kv,.wx-bagian-b,section>.label', GULIR = '.wx-db,.ct-main,.wx-main,main,.hf-sheet,[data-theme]';
   var SATU = 600, foto = null, gulir = new WeakMap(), tinggi = new WeakMap();
 
   function diam() { return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -146,6 +147,19 @@
     foto = null; saklar(f);
     isiBerubah(f, baru.filter(function (n) { return n.isConnected && !baru.some(function (l) { return l !== n && l.contains(n); }); }), berubah, ganti);
   }).observe(doc.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-label'] });
+
+  /* ---- 4: arah pindah halaman ----
+     Tautan di menu = sejajar, tautan dengan panah kiri = mundur, tautan lain = maju. Tanpa klik tautan (tombol kembali HP, sesudah menyimpan): ke tab = mundur, ke layar lain = maju.
+     Di board tiap halaman satu berkas, jadi arahnya dititipkan ke halaman berikutnya. */
+  var akar = doc.documentElement, saatArah = 0, hapusArah;
+  function arah(a, tahan) { saatArah = Date.now(); akar.setAttribute('data-arah', a); clearTimeout(hapusArah); hapusArah = setTimeout(function () { akar.removeAttribute('data-arah'); }, tahan || 700); }
+  doc.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+    var k = a.closest('nav') ? 'sejajar' : a.matches('[data-back]') || a.querySelector('path[d^="m15 18"]') ? 'mundur' : 'maju';
+    arah(k); if (/\.dc\.html/.test(a.getAttribute('href'))) try { root.sessionStorage.setItem('hfArah', k + '|' + Date.now()); } catch (x) { /* penyimpanan ditolak: halaman berikutnya naik sedikit seperti biasa */ }
+  }, true);
+  root.addEventListener('hashchange', function () { if (Date.now() - saatArah > 700) arah(/^#?\/?(beranda|aset|riwayat|alat)?$/.test(root.location.hash) ? 'mundur' : 'maju'); });
+  try { var titip = (root.sessionStorage.getItem('hfArah') || '').split('|'); root.sessionStorage.removeItem('hfArah'); if (titip[1] && Date.now() - titip[1] < 8000) arah(titip[0], 2000); } catch (x) { /* sama */ }
 
   ['click', 'input', 'change'].forEach(function (n) { doc.addEventListener(n, potret, true); });
   doc.addEventListener('scroll', function (e) { if (e.target && e.target.nodeType === 1) gulir.set(e.target, e.target.scrollTop); }, true);

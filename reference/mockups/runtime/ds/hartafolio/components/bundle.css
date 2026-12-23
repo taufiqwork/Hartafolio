@@ -448,4 +448,13 @@ main.hf-scroll { animation: hfPageIn var(--gerak-isi) var(--gerak-kurva) backwar
 .hf-pergi.hf-scrim{animation:hfScrimOut var(--gerak-isi) var(--gerak-keluar) both}
 .hf-pergi.hf-toast{animation:hfToastOut var(--gerak-cepat) var(--gerak-keluar) both}
 .hf-pergi.hf-select-menu{animation:hfMenuOut var(--gerak-tekan) var(--gerak-keluar) both}
+/* Pindah halaman: isi, judul, dan bilah tombol bawah bergerak bersama. Membuka halaman lebih dalam datang dari kanan, kembali datang dari kiri,
+   pindah tab naik sedikit. Arahnya ditulis gerak.js di <html data-arah>; tanpa itu (halaman pertama) selalu naik sedikit. */
+@keyframes hfPageIn{from{opacity:0;transform:translate(var(--dari-x,0),var(--dari-y,6px))}}
+[data-arah="maju"]{--dari-x:24px;--dari-y:0}
+[data-arah="mundur"]{--dari-x:-24px;--dari-y:0}
+.hf-head>*,main.hf-scroll~footer{animation:hfPageIn var(--gerak-isi) var(--gerak-kurva) backwards}
+/* Menu yang aktif: warnanya mengalir, tidak langsung menyala. */
+@keyframes hfMenuAktif{from{color:var(--ink-muted)}}
+.hf-nav a[aria-current="page"]:not(:has(.hf-add)){animation:hfMenuAktif var(--gerak-buka) ease backwards}
 /* ===== akhir GERAK ===== */

@@ -222,3 +222,10 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Jangan `clasp push` dari `dist/` ke proyek uji. Pakai `npm run push`.
 - [ ] `npm run pixel` untuk `20-Pembaruan*` (4 board) dan `09-Lainnya*` = 0 px.
 - [ ] Google: Alat › Pembaruan aplikasi menulis versi terpasang; bila web app Hartafolio Rilis menjawab versi lebih tinggi, muncul "Versi N tersedia" dan langkahnya.
+
+## Gerak (24 Des 2026)
+- [ ] `npm run pixel`: semua skenario ber-`frames` lulus, termasuk `Harga-Aset@tutup` (lembar turun), `07-Laporan@triwulan` (segmented control), `Harga-Aset@chip` dan `05-Riwayat@pilih-filter` (isi berganti), `Aset@pilih-anggota`.
+- [ ] Setelah mengubah `gerak.js`, blok GERAK di `bundle.css`, atau token `--gerak-*`: `python3 tools/gerak_papan.py`, `python3 tools/papan-lebar/buat.py`, `node tools/build.mjs`. Kalau tidak, board dan aplikasi bergerak berbeda.
+- [ ] Tombol Catat di menu bawah tetap utuh selama pindah layar.
+- [ ] Tidak ada geser ke samping (lebar halaman tetap 390 px) selama pindah halaman.
+- [ ] Dengan "kurangi gerak" menyala, tidak ada yang bergerak dan tidak ada lapisan tertinggal setelah lembar ditutup.

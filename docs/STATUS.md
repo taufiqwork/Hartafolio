@@ -11,7 +11,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **Batas yang diketahui:** ETF yang sudah ditambah sebagai Saham dan masih aktif (mis. GLDM) tetap Saham. Yang disembunyikan atau dihapus dibetulkan saat ditambah lagi. Membetulkan yang masih aktif perlu keputusan Ticon (belum ada tempatnya di layar Ubah).
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
 - **"Harga aset" sudah menjadi kode (23 Des 2026), belum dirilis:** satu layar menggantikan Harga terkini dan Kelola aset; tab Aset punya lembar rincian per aset. Board: "Harga aset A" sampai "L". Menunggu Ticon mengecek di Hartafolio Uji. Board lama (12 Harga terkini, 04 Kelola aset) ada di halaman Arsip; 8 board pencarian tetap di halaman Phone.
-- **Board PC dan tablet selesai digambar (23 Des 2026), menunggu komentar Ticon.** Belum ada kode layar lebar. Lihat "Berikutnya: tablet dan PC" di bawah.
+- **Board PC dan tablet: 21 komentar Ticon dikerjakan (24 Des 2026), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
 
 ## Yang terpasang
 | Bagian | Keadaan |
@@ -34,11 +34,11 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 ## Berikutnya: tablet dan PC
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).
 - **Urutan kerja (aturan Ticon):** board dulu, disetujui, baru kode, lalu bandingkan piksel semua keadaan.
-- **Bahan:** 138 board (69 `WD-*` PC 1440, 69 `WT-*` tablet 1024) di artifact dan `reference/mockups/src`, dihasilkan `tools/papan-lebar` dari board HP; aturan di `docs/design/design-system.md` bagian "Desktop and tablet"; CSS di `docs/design/lebar.css`; kode menu samping lama di `src/web/js/shell-lebar.js` (isinya belum mengikuti board baru).
-- **Langkah berikutnya:** Ticon memberi komentar di kanvas, board diperbaiki, disetujui, baru kode.
+- **Bahan:** 148 board (74 `WD-*` PC 1440, 74 `WT-*` tablet 1024) di artifact dan `reference/mockups/src`, dihasilkan `tools/papan-lebar` dari board HP; aturan di `docs/design/design-system.md` bagian "Desktop and tablet"; CSS di `docs/design/lebar.css`; kode menu samping lama di `src/web/js/shell-lebar.js` (isinya belum mengikuti board baru).
+- **Langkah berikutnya:** Ticon melihat hasil 21 komentar di kanvas, menyetujui, baru kode. Saat kode dibangun, terapkan juga aturan gerak saat ukuran layar berubah (design-system.md "Gerak" nomor 6); board tidak bisa memperlihatkannya.
 - **Diputuskan Ticon 23 Des:** isi sama dengan HP (tanpa "Ganti sheet" dan "Keluar"); kartu total hijau dengan titik geser, pilihan periode dihapus; tambahan khusus layar lebar tetap (Transaksi terakhir, Zakat mal, batang per jenis aset, seret file, panel kolom template), tombol Export di Riwayat dihapus; menu bernama "Alat", Piutang masuk menu samping PC; Anggota dan Lokasi satu halaman; form Harga aset di samping daftar; tablet mulai 744 px, PC mulai 1200 px; keadaan yang susunannya sama dengan HP tidak digambar ulang.
 - **Alat piksel:** skenario `lebar` (WD-Beranda, WT-Beranda; hanya jalan bila disebut namanya atau `PIXEL_LEBAR=1`) sekarang pasti gagal: board-nya sudah baru, kodenya belum. Ditulis ulang saat kode layar lebar dibangun.
-- **Perlu keputusan nanti:** latar di belakang lembar pada tema gelap menjadi abu-abu terang, bukan lebih gelap, di HP maupun PC (`.hf-scrim` memakai warna tinta 42%). Tautan di board HP (Beranda, Aset, Catat, Alat, Zakat) masih menuju board lama yang kini di Arsip.
+- **Bisa ditawarkan:** di HP, rincian Aset selalu memperlihatkan semua pemilik walau tab Aset sedang disaring ke satu orang; di board PC dan tablet sudah mengikuti saringan (D03.e).
 
 ## Ditutup, tidak dibangun
 - **Ganti sheet, Keluar dari akun Google, Hubungkan ulang**: dihapus dari board dan aplikasi (disetujui Ticon 1 Des 2026). Satu salinan aplikasi terikat ke satu Sheet. Board-nya di halaman Arsip dengan alasannya. Keadaan **Terputus sudah dibangun** (17.f dan 00-Splash-2a, dengan tombol Coba lagi).

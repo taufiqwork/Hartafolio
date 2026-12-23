@@ -314,6 +314,11 @@ a{color:var(--brand)}
 .wx-ubah.is-naik{background:var(--brand-soft);color:var(--gain)}
 .wx-ubah.is-turun{background:var(--loss-soft);color:var(--loss)}
 .wx-tabel-ha .wx-num .hf-ha-per{font-size:12px}
+/* Pindah halaman: isi dan judul bergerak, menu samping dan garis judul diam. Warna menu yang aktif mengalir. */
+.wx-in>*:not(.wx-stick),.wx-stick>*{animation:hfPageIn var(--gerak-isi) var(--gerak-kurva) backwards}
+@keyframes wxMenuAktif{from{background-color:transparent;color:var(--ink-muted)}}
+.wd-nav-a[aria-current="page"],.wt-rail-a[aria-current="page"] svg{animation:wxMenuAktif var(--gerak-buka) ease backwards}
+.wx-batang>*{transition:flex-grow var(--gerak-isi) var(--gerak-kurva)}
 .wx .hf-scrim{transition:background-color var(--gerak-buka) var(--gerak-kurva)}
 .wx .wx-laci [role="radiogroup"]{flex-direction:row!important;flex-wrap:wrap}
 .wx .wx-laci [role="radiogroup"]>*{flex:1 1 184px}
