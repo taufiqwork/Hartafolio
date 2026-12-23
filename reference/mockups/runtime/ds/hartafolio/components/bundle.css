@@ -125,18 +125,18 @@ body { margin: 0; font-family: var(--font-sans); background: var(--surface); col
 .hf-track > span { display: block; height: 100%; border-radius: var(--radius-pill); }
 
 /* Motion and finish (12 Nov 2026). Short, calm, never bouncy. All of it switches off under reduced motion. */
-.hf-btn, .hf-chip, .hf-toggle button, .hf-select-btn, .hf-select-opt, .hf-nav a { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .12s ease; }
+.hf-btn, .hf-chip, .hf-toggle button, .hf-select-btn, .hf-select-opt, .hf-nav a { transition: background-color var(--gerak-cepat) ease, color var(--gerak-cepat) ease, border-color var(--gerak-cepat) ease, box-shadow var(--gerak-cepat) ease, transform var(--gerak-tekan) ease; }
 .hf-btn:active, .hf-chip:active, .hf-select-opt:active, .hf-nav a:active .hf-add { transform: scale(.97); }
 .hf-btn-primary:not([disabled]) { background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 86%, #fff) 0%, var(--brand) 100%); }
 .hf-nav .hf-add { background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 78%, #fff) 0%, var(--brand) 70%); }
 .hf-attn-item.is-urgent { background: linear-gradient(90deg, var(--gold-soft) 0%, color-mix(in srgb, var(--gold-soft) 45%, var(--surface-raised)) 100%); }
-.hf-track > span { transform-origin: left center; animation: hfGrowX .9s cubic-bezier(.2,.8,.2,1) both; }
+.hf-track > span { transform-origin: left center; animation: hfGrowX var(--gerak-grafik) var(--gerak-kurva) both; }
 @keyframes hfGrowX { from { transform: scaleX(0); } }
-[role="dialog"] { animation: hfSheetIn .32s cubic-bezier(.2,.8,.2,1) both; }
+[role="dialog"] { animation: hfSheetIn var(--gerak-buka) var(--gerak-kurva) both; }
 @keyframes hfSheetIn { from { transform: translateY(24px); opacity: 0; } }
-[role="status"][style*="position: absolute"] { animation: hfToastIn .3s cubic-bezier(.2,.8,.2,1) both; }
+[role="status"][style*="position: absolute"] { animation: hfToastIn var(--gerak-buka) var(--gerak-kurva) both; }
 @keyframes hfToastIn { from { transform: translateY(12px); opacity: 0; } }
-.hf-select-menu { animation: hfMenuIn .16s ease-out both; transform-origin: top; }
+.hf-select-menu { animation: hfMenuIn var(--gerak-cepat) var(--gerak-kurva) both; transform-origin: top; }
 @keyframes hfMenuIn { from { transform: scaleY(.96); opacity: 0; } }
 input::placeholder, textarea::placeholder { font-weight: 400; color: var(--ink-muted); opacity: .75; }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
@@ -172,7 +172,7 @@ button.hf-input { display: flex; align-items: center; justify-content: space-bet
 .hf-select-btn, .hf-field-select select { min-height: 48px; font-size: 16px; }
 
 /* Bottom sheet and scrim. */
-.hf-scrim { position: absolute; inset: 0; z-index: 20; background: color-mix(in srgb, var(--ink) 42%, transparent); }
+.hf-scrim { position: absolute; inset: 0; z-index: 20; background: var(--scrim); }
 .hf-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 88%; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-2) var(--space-4) calc(var(--safe-bottom, 0px) + var(--space-3)); background: var(--surface-raised); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-menu); }
 .hf-sheet-flush { padding: var(--space-2) 0 0; gap: 0; overflow: hidden; }
 .hf-sheet-handle { align-self: center; flex: none; width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--line-strong); }
@@ -185,7 +185,7 @@ button.hf-input { display: flex; align-items: center; justify-content: space-bet
 
 /* Dashed "add" chip: one size (32), plus icon, muted. */
 .hf-chip-add { background: transparent; border-style: dashed; border-color: var(--line-strong); color: var(--ink-muted); }
-.hf-toast { animation: hfToastIn .3s cubic-bezier(.2,.8,.2,1) both; }
+.hf-toast { animation: hfToastIn var(--gerak-buka) var(--gerak-kurva) both; }
 
 /* Button states (13 Nov 2026). Text colour is locked per variant for every state, so a page-level `a:hover` can never turn label text dark on a green button. Hover only where a pointer exists; touch uses :active. */
 .hf-btn, .hf-btn:visited { text-decoration: none; }
@@ -284,19 +284,19 @@ nav a, .hf-nav a, .hf-nav > a + a { border-top: 0; }
 .hf-head:has(.hf-select-menu, [role="listbox"], [role="menu"]) { z-index: 22; }
 
 /* Round 10: gerak halus untuk buka/tutup. Tinggi daftar pilihan beranimasi (grid 0fr -> 1fr), chevron berputar, scrim memudar. Tenang, tidak memantul. */
-.hf-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-top: -8px; transition: grid-template-rows .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease, margin-top .28s cubic-bezier(.2,.8,.2,1), visibility 0s linear .28s; }
+.hf-collapse { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-top: -8px; transition: grid-template-rows var(--gerak-isi) var(--gerak-kurva), opacity var(--gerak-cepat) ease, margin-top var(--gerak-isi) var(--gerak-kurva), visibility 0s linear var(--gerak-isi); }
 .hf-collapse[data-open="true"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: 0; transition-delay: 0s; }
 .hf-collapse-in { min-height: 0; overflow: hidden; }
-.hf-select-btn svg { transition: transform .24s cubic-bezier(.2,.8,.2,1); }
+.hf-select-btn svg { transition: transform var(--gerak-isi) var(--gerak-kurva); }
 .hf-select-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.hf-scrim { animation: hfScrimIn .24s ease-out both; }
+.hf-scrim { animation: hfScrimIn var(--gerak-buka) var(--gerak-kurva) both; }
 @keyframes hfScrimIn { from { opacity: 0; } }
 @keyframes hfSheetOut { to { transform: translateY(24px); opacity: 0; } }
 @keyframes hfScrimOut { to { opacity: 0; } }
 @keyframes hfMenuOut { to { transform: scaleY(.96); opacity: 0; } }
 @keyframes hfToastOut { to { transform: translateY(12px); opacity: 0; } }
 /* Isi layar memudar masuk saat pindah layar; header dan menu bawah tetap diam. */
-main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
+main.hf-scroll { animation: hfPageIn var(--gerak-isi) var(--gerak-kurva) backwards; }
 @keyframes hfPageIn { from { opacity: 0; transform: translateY(6px); } }
 
 /* Round 11 · judul layar setinggi tombol aksi.
@@ -361,12 +361,12 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .hf-tot { display: flex; flex-direction: column; min-width: 0; }
 .hf-tot-usd { font-size: 12px; line-height: 18px; color: var(--ink-muted); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Pemilik aset di lembar rincian tab Aset (usulan, board "Harga aset I"): satu kartu per anggota. Cincin = bagiannya dari aset itu, warnanya sama dengan anggota itu di Beranda (--mc). */
-.hf-milik { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px; border-radius: 16px; background: color-mix(in srgb, var(--mc) 9%, var(--surface-raised)); border: 1px solid color-mix(in srgb, var(--mc) 24%, var(--surface-raised)); animation: hfMilik .4s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 120ms); }
+.hf-milik { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px; border-radius: 16px; background: color-mix(in srgb, var(--mc) 9%, var(--surface-raised)); border: 1px solid color-mix(in srgb, var(--mc) 24%, var(--surface-raised)); animation: hfMilik var(--gerak-buka) var(--gerak-kurva) backwards; animation-delay: calc(var(--i,0) * var(--gerak-urut) + var(--gerak-tekan)); }
 .hf-milik-av { position: relative; width: 48px; height: 48px; display: grid; place-items: center; font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink); }
 .hf-milik-av svg { position: absolute; inset: 0; transform: rotate(-90deg); }
 .hf-milik-av circle { fill: none; stroke-width: 5; }
 .hf-milik-rel { stroke: color-mix(in srgb, var(--mc) 20%, var(--surface-raised)); }
-.hf-milik-isi { stroke: var(--mc); stroke-linecap: round; animation: hfCincin .7s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 200ms); }
+.hf-milik-isi { stroke: var(--mc); stroke-linecap: round; animation: hfCincin var(--gerak-grafik) var(--gerak-kurva) backwards; animation-delay: calc(var(--i,0) * var(--gerak-urut) + var(--gerak-tekan)); }
 .hf-milik-t, .hf-milik-v { display: flex; flex-direction: column; min-width: 0; }
 .hf-milik-n { font-size: 15px; line-height: 22px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hf-milik-s, .hf-milik-u { font-size: 12px; line-height: 18px; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -424,3 +424,28 @@ main.hf-scroll { animation: hfPageIn .24s cubic-bezier(.2,.8,.2,1) backwards; }
 .hf-ha-awal { display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 12px; align-items: center; padding: 12px 16px; border-radius: 12px; background: var(--brand-soft); color: var(--ink); font-size: 14px; line-height: 20px; text-decoration: none; }
 .hf-ha-awal-l { font-weight: 600; }
 .hf-ha-awal svg { width: 16px; height: 16px; color: var(--ink-muted); }
+
+/* ===== GERAK (24 Des 2026): lama dan irama dari token --gerak-* (tokens.css); yang butuh skrip ada di src/web/js/gerak.js. Blok ini disalin ke runtime board oleh tools/gerak_papan.py. ===== */
+/* Pilihan bersegmen: kotak pilihan digambar di ::before supaya bisa bergeser dari pilihan lama ke pilihan baru. */
+.hf-toggle{isolation:isolate}
+.hf-toggle button{position:relative}
+.hf-toggle button[aria-pressed="true"]{background:transparent;box-shadow:none}
+.hf-toggle button[aria-pressed="true"]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--surface-raised);box-shadow:var(--shadow-card)}
+/* Keadaan (warna, garis) berubah seirama di semua yang bisa ditekan; baris daftar meredup sebentar saat ditekan. */
+.hf-iconbtn,.hf-day,.hf-wheel,.hf-input,.ct-close,.hf-ha{transition:background-color var(--gerak-cepat) ease,color var(--gerak-cepat) ease,border-color var(--gerak-cepat) ease,box-shadow var(--gerak-cepat) ease,transform var(--gerak-tekan) ease}
+:is(button,a,[role="button"]):is(.hf-detail,.hf-ha,.hf-card){transition:background-color var(--gerak-cepat) ease,opacity var(--gerak-cepat) ease}
+:is(button,a,[role="button"]):is(.hf-detail,.hf-ha,.hf-card):active{opacity:.6;transition-duration:0s}
+/* Grafik mengalir ke angka baru, tidak melompat. */
+.hf-bar{transition:height var(--gerak-isi) var(--gerak-kurva)}
+.hf-track>span{transition:width var(--gerak-isi) var(--gerak-kurva)}
+/* Lembar bawah naik dari tepi bawah layar dan turun lagi saat ditutup, sama arahnya dengan geser jari. */
+@keyframes hfSheetIn{from{transform:translateY(100%)}}
+@keyframes hfSheetOut{to{transform:translateY(100%)}}
+/* Tutup: elemen yang dibuang dipindah gerak.js ke lapisan ini dan bergerak keluar, lebih cepat daripada saat masuk. */
+.hf-keluar{overflow:hidden;pointer-events:none;z-index:40}
+.hf-pergi *{animation:none!important}
+.hf-pergi.hf-sheet{animation:hfSheetOut var(--gerak-isi) var(--gerak-keluar) both}
+.hf-pergi.hf-scrim{animation:hfScrimOut var(--gerak-isi) var(--gerak-keluar) both}
+.hf-pergi.hf-toast{animation:hfToastOut var(--gerak-cepat) var(--gerak-keluar) both}
+.hf-pergi.hf-select-menu{animation:hfMenuOut var(--gerak-tekan) var(--gerak-keluar) both}
+/* ===== akhir GERAK ===== */

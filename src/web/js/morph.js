@@ -10,12 +10,14 @@
     if (a.nodeName === 'INPUT' && a !== document.activeElement && a.value !== b.getAttribute('value')) a.value = b.getAttribute('value') || '';
     if (a.nodeName === 'TEXTAREA' && a !== document.activeElement && a.value !== b.value) a.value = b.value;
   }
+  /** Lembar, latar gelap, toast, dan menu tidak pernah saling dipakai ulang, jadi yang ditutup bisa bergerak keluar (gerak.js). */
+  function jenis(n) { var m = /(?:^| )hf-(scrim|sheet|toast|select-menu)(?: |$)/.exec(n.getAttribute('class') || ''); return (n.getAttribute('data-k') || '') + (m ? '|' + m[1] : ''); }
   function sync(a, b) {
     var ac = [].slice.call(a.childNodes), bc = [].slice.call(b.childNodes), i;
     for (i = 0; i < bc.length; i++) {
       var x = ac[i], y = bc[i];
       if (!x) { a.appendChild(y.cloneNode(true)); continue; }
-      if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || (x.nodeType === 1 && (x.getAttribute('data-k') || '') !== (y.getAttribute('data-k') || ''))) { a.replaceChild(y.cloneNode(true), x); continue; } // data-k beda = elemen baru (animasi masuk diputar, seperti board)
+      if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || (x.nodeType === 1 && jenis(x) !== jenis(y))) { a.replaceChild(y.cloneNode(true), x); continue; } // data-k beda = elemen baru (animasi masuk diputar, seperti board)
       if (x.nodeType === 3) { if (x.data !== y.data) x.data = y.data; continue; }
       if (x.nodeType !== 1) continue;
       attrs(x, y); sync(x, y);

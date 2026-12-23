@@ -129,7 +129,7 @@ export const aset = [AS('', 'default'), AS('-Satu-Anggota', 'satu'), AS('-Lokasi
   ASK('rincian-perlu-harga', BARIS('GFI')), ASK('rincian-rupiah', BARIS('IDR')), ASK('rincian-properti', BARIS('Rumah Depok')), ASK('rincian-turun', BARIS('Perak fisik')), ASK('rincian-paxg-bawah', BARIS('PAXG') + T80 + LEMBAR_BAWAH)];
 export const asetFrames = [
   ASF('buka-lokasi', `document.querySelector('.hf-chip[aria-haspopup]').click();`, [0, 100, 300]), ASF('pilih-anggota', `document.querySelectorAll('[role=group] .hf-chip')[1].click();`, [0, 150, 400]),
-  ASF('pilih-lokasi', TANPA_GFI + `document.querySelector('.hf-chip[aria-haspopup]').click();` + T80 + `document.querySelectorAll('.hf-select-opt')[1].click();`, [0, 150, 400]),
+  ASF('pilih-lokasi', `document.querySelector('.hf-chip[aria-haspopup]').click();` + T80 + `document.querySelectorAll('.hf-select-opt')[1].click();` + TANPA_GFI, [0, 150, 400]),
   ASF('buka-rincian', BARIS('BTC'), [0, 100, 250, 450, 700, 1000]), ASF('buka-pilih-saldo', BAWAH + `document.querySelector('button.hf-card').click();`, [0, 100, 300])];
 
 // Harga aset (?demo=<keadaan>#/harga: data contoh src/demo/harga-aset-demo.js). Board Harga aset A sampai G, K, L; lembar tanpa board sendiri digambar board A dengan `mulai` lain.
@@ -147,7 +147,7 @@ export const harga = [HR('', 'default'), HR('-B-Crypto', 'semua-crypto', 'Usulan
   HR('-Dari-Aset', 'default', null, { query: 'demo=default&dari=aset', patch: [['</svg>Alat</a>', '</svg>Aset</a>']] }),
   CARI('-2q-Tambah-Teratas', 'tambah-teratas', 101), CARI('-2r-Cari-Crypto', 'cari-crypto', 101), CARI('-2s-Cari-Saham', 'cari-saham', 317), CARI('-2t-Cari-Gagal', 'cari-gagal', 421), CARI('-2v-Mencari', 'cari-mencari', 485), CARI('-2w-Cari-Token', 'cari-token', 101), CARI('-2x-Cari-Chip-Lain', 'cari-lain', 445), CARI('-2y-Nama-Lengkap', 'nama-lengkap', 101)];
 const SEMUA = KLIK('Semua aset'); // lembar Rupiah tidak dibandingkan: board A menggambar lembar umum (ada pilihan Manual), aplikasi memakai aturan Rupiah yang sudah ada (selalu Rp 1)
-export const hargaAksi = [HRK('tengah', `document.querySelector('main').scrollTop=420;`), HRK('bawah', BAWAH), HRK('semua-aset', SEMUA), HRK('semua-aset-tengah', SEMUA + T80 + `document.querySelector('main').scrollTop=560;`), HRK('semua-aset-bawah', SEMUA + T80 + BAWAH),
+export const hargaAksi = [HRK('tengah', `document.querySelector('main').scrollTop=420;`), HRK('bawah', BAWAH), HRK('semua-aset', SEMUA), HRK('semua-aset-tengah', SEMUA + T80 + `document.querySelector('main').scrollTop=560;`), HRK('semua-aset-bawah', SEMUA + `await new Promise(r=>setTimeout(r,400));` + BAWAH),
   HRK('chip-emas', KLIK('Emas')), HRK('chip-saham', KLIK('Saham')), HRK('chip-reksa-semua', SEMUA + T80 + KLIK('Reksa dana')), HRK('offline-semua', SEMUA, 'offline', 'Usulan-Harga-Aset-D-Offline'), HRK('coba-lagi', KLIK('Coba lagi'), 'offline', 'Usulan-Harga-Aset-D-Offline'),
   HRK('ubah-otomatis-bawah', LEMBAR_BAWAH, 'ubah-otomatis', 'Usulan-Harga-Aset-E-Ubah'), HRK('ubah-paxg', KLIKI('PAX Gold')), HRK('ubah-paxg-bawah', KLIKI('PAX Gold') + T80 + LEMBAR_BAWAH), HRK('ubah-rumah-bawah', KLIKI('Rumah Depok') + T80 + LEMBAR_BAWAH),
   HR('@simpan-harga-hasil', 'isi-harga', 'Usulan-Harga-Aset-G-Tersimpan', { js: KLIK('Simpan harga') + `await new Promise(r=>setTimeout(r,700));` + KLIK('Saham') + T80 + CHIP, boardJs: CHIP })];
