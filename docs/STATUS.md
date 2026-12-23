@@ -29,7 +29,7 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 - Import: Gabungkan / Tambah anggota dan lokasi, Dilewati, Gagal simpan, konfirmasi keluar, Urungkan (1 Des).
 - Harga otomatis, ETF emas/perak dengan gram otomatis, reksa dana Majoris, cadangan mingguan, antrean offline.
 - Serah terima: template induk, panduan (`docs/PANDUAN_KLIEN.md` dan artifact), video (`docs/handoff/hartafolio-handoff.mp4`).
-- Uji: `npm test` 230 lulus. Piksel semua layar HP 370/371 skenario lulus (23 Des); jalankan paralel: `PIXEL_BAGIAN=1/6` sampai `6/6 node tools/pixel/run.mjs`.
+- Uji: `npm test` 230 lulus. Piksel semua layar HP 369/370 pembandingan lulus (23 Des, diulang setelah board PC dan tablet); jalankan paralel: `PIXEL_BAGIAN=1/6` sampai `6/6 node tools/pixel/run.mjs`.
 
 ## Berikutnya: tablet dan PC
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).
