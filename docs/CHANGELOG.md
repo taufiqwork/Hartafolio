@@ -761,3 +761,16 @@
 - 10 board HP di halaman kanvas "Usulan Harga aset": Harga aset A sampai G (layar gabungan), H dan I (tab Aset dengan baris yang bisa diketuk), J (Alat dengan satu menu). Aturannya di design-system.md "Harga aset (PROPOSAL)".
 - Board lama 04 Kelola aset dan 12 Harga terkini tidak diubah.
 - Bukti: kesepuluh board dirender dan dilihat; sakelar, ketuk baris, Tambah, dan rincian aset dicoba; tema gelap dilihat pada A dan I.
+
+## 23 Des 2026 · Tombol Catat utuh saat pindah layar, kartu "belum punya saldo" membuka Catat (belum dirilis)
+- **Laporan Ticon 1:** tombol Catat tertutup sebagian sesaat waktu pindah layar. **Sebab:** animasi masuk 0,24 detik menjadikan isi layar satu lapisan sendiri, digambar di atas menu bawah; bagian tombol yang menonjol 13 px ikut tertutup. **Perbaikan:** `.hf-nav` punya lapisan sendiri (z-index 8, di bawah scrim). Dicek dengan animasi dibekukan di 120 ms.
+- **Laporan Ticon 2:** kartu "n aset belum punya saldo" menuju Kelola aset, padahal yang dicari adalah tempat mengisi saldo. **Perbaikan:** kartu membuka lembar "Catat saldo awal" berisi aset-aset itu (board baru 03.g); memilih satu membuka Catat dengan aset itu terpilih. Bila hanya satu aset, langsung ke Catat. Jalan ke Kelola aset tetap ada di kaki lembar.
+- Lembar, bukan daftar di dalam kartu: data uji punya 11 aset seperti itu, dan daftar sepanjang itu menenggelamkan aset yang dimiliki.
+- Skema Sheet, `ledger.js`, `zakat.js`, dan antrean tidak berubah.
+- Bukti: `npm test` 225 lulus (2 uji baru; uji menu bawah gagal bila perbaikannya dicabut). Piksel layar HP 353/354 (tetap 12-Anggota@ke-hapus@120ms). Alur dicoba dengan salinan data uji: 11 aset, BBCA dipilih, Catat terbuka dengan BBCA terpilih. BELUM TERVERIFIKASI di Google sungguhan dan di HP.
+
+## 23 Des 2026 · Usulan board "Harga aset", putaran kedua (belum disetujui, belum ada kode)
+- 14 komentar Ticon di artifact dikerjakan pada board A sampai I; board baru K (Jenis diganti ke Emas).
+- Harga aset: "Tambah aset" menjadi tombol lebar di bawah, saringan "Dimiliki | Semua aset" selebar layar, Segarkan menempel pada teks statusnya, judul jenis di dalam kartu, satuan menempel pada harga ("/BTC"), baris kedua berisi nama lengkap dan sumber, tanda centang pada aset yang dimiliki, aset isi sendiri ditandai pensil dan tanggalnya, pemberitahuan gagal memuat menjelaskan langkahnya, catatan kaki dihapus.
+- Tab Aset: jumlah selalu tampil dengan satuan, juga untuk aset milik beberapa anggota. Lembar rincian: satu kartu per pemilik dengan cincin bagian (`.hf-milik`), dolar di atas Rupiah, tombol "Atur di Harga aset".
+- Aturan pembeda dua layar ada di design-system.md "Harga aset (PROPOSAL)": Aset menjawab "berapa yang dimiliki", Harga aset menjawab "berapa harga satu satuan".

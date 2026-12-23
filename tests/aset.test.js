@@ -77,9 +77,30 @@ test('aset di daftar tanpa saldo disebut di bawah daftar, jenis yang belum tampi
   const state = { aset: HF.catalog.all(), anggota: [{ anggota_id: 'PM-001', nama: 'Azlan', aktif: true }], lokasi: [{ lokasi_id: 'LK-001', nama: 'Rumah' }], harga: {},
     transaksi: [{ trx_id: 'a', status: 'aktif', tanggal: '2026-12-01', jam: '09:00', jenis: 'Saldo awal', anggota_id: 'PM-001', lokasi_id: 'LK-001', aset_id: 'AS-BTC', jumlah: 1 }] };
   const d = A.fromState(state, {}), v = A.view(d, {});
-  assert.equal(d.tanpaSaldo.length, state.aset.filter((a) => a.status === 'aktif').length - 1); assert.ok(!d.tanpaSaldo.includes('BTC'));
-  assert.ok(d.tanpaSaldo.indexOf('BBRI') < d.tanpaSaldo.indexOf('ETH'), 'Saham (belum tampil) sebelum Crypto (sudah tampil)');
-  assert.match(v.saldo.t, /^\d+ aset belum punya saldo$/); assert.match(v.saldo.s, /, dan \d+ lainnya\. Tampil/);
+  assert.equal(d.tanpaSaldo.length, state.aset.filter((a) => a.status === 'aktif').length - 1); const nama = d.tanpaSaldo.map((x) => x.n); assert.ok(!nama.includes('BTC'));
+  assert.ok(nama.indexOf('BBRI') < nama.indexOf('ETH'), 'Saham (belum tampil) sebelum Crypto (sudah tampil)');
+  assert.match(v.saldo.t, /^\d+ aset belum punya saldo$/); assert.match(v.saldo.s, /, dan \d+ lainnya\.$/);
   assert.equal(A.view(d, { aM: 'Azlan' }).saldo, null); assert.equal(A.view(Object.assign({}, d, { tanpaSaldo: [] }), {}).saldo, null);
-  assert.equal(A.view(Object.assign({}, d, { tanpaSaldo: ['A', 'B', 'C', 'D'] }), {}).saldo.s.split('.')[0], 'A, B, C, D', 'bukan "dan 1 lainnya"');
+  assert.equal(A.view(Object.assign({}, d, { tanpaSaldo: ['A', 'B', 'C', 'D'].map((n) => ({ n })) }), {}).saldo.s, 'A, B, C, D.', 'bukan "dan 1 lainnya"');
+});
+
+test('kartu belum punya saldo: pilihannya bisa dipilih di Catat (nama sama), satu aset langsung tanpa lembar', () => {
+  require('../src/engine/catat-ctx.js');
+  const state = { aset: HF.catalog.all().concat([{ aset_id: 'R', simbol: 'RUMAH', nama: 'Rumah Depok', kelas: 'Properti', satuan: 'unit', sumber_harga: 'manual', status: 'aktif' }]), anggota: [{ anggota_id: 'PM-001', nama: 'Azlan', aktif: true }], lokasi: [{ lokasi_id: 'LK-001', nama: 'Rumah' }], harga: {},
+    transaksi: [{ trx_id: 'a', status: 'aktif', tanggal: '2026-12-01', jam: '09:00', jenis: 'Saldo awal', anggota_id: 'PM-001', lokasi_id: 'LK-001', aset_id: 'AS-BTC', jumlah: 1 }] };
+  const d = A.fromState(state, {}), ctx = HF.catatCtx.fromState(state, HF.catatCtx.nowOf());
+  d.tanpaSaldo.forEach((x) => assert.ok(ctx.assets[x.n], x.n + ' dikenal Catat'));
+  assert.deepEqual(d.tanpaSaldo.find((x) => x.n === 'Rumah Depok'), { n: 'Rumah Depok', nm: '', c: 'Properti' });
+  assert.equal(d.tanpaSaldo.find((x) => x.n === 'BBRI').c, 'Saham');
+  assert.equal(A.view(d, {}).pilihSaldo, false); assert.equal(A.view(d, { pilihSaldo: true }).pilihSaldo, true);
+  const satu = A.view(Object.assign({}, d, { tanpaSaldo: [{ n: 'BBRI', nm: 'Bank BRI', c: 'Saham' }] }), { pilihSaldo: true });
+  assert.equal(satu.saldo.t, 'BBRI belum punya saldo'); assert.equal(satu.saldo.satu, 'BBRI'); assert.equal(satu.pilihSaldo, false);
+});
+
+test('menu bawah di atas isi layar yang sedang bergerak masuk, di bawah scrim: tombol Catat tidak tertutup saat pindah layar', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '../docs/design/bundle.css'), 'utf8');
+  const z = (sel) => { let v = 0; for (const m of css.matchAll(new RegExp('(?:^|\\})\\s*(?:/\\*[^*]*\\*/\\s*)?\\' + sel + '\\s*\\{([^}]*)\\}', 'gm'))) { const k = /z-index:\s*(\d+)/.exec(m[1]); if (k) v = +k[1]; } return v; };
+  assert.match(css, /main\.hf-scroll \{ animation: hfPageIn/); // animasi ini yang membuat isi layar menjadi lapisan sendiri
+  assert.ok(z('.hf-nav') > 0 && z('.hf-nav') < z('.hf-scrim'), z('.hf-nav') + ' < ' + z('.hf-scrim'));
+  assert.match(css, /\.hf-nav \{ position: relative;/);
 });
