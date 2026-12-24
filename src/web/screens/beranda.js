@@ -57,7 +57,7 @@
     return v.rows.map(function (r) {
       return '<div><button class="hf-detail hf-legend hf-rise ' + v.rwCls + '" type="button" aria-pressed="' + r.pressed + '" data-act="row" data-i="' + r.i + '" style="--i: ' + r.i + '; opacity: ' + r.op + '; border-top: ' + r.bt + ';">' +
         '<span class="hf-swatch" style="background: ' + r.c + ';"></span><div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.n) + '</span><span class="hf-detail-meta">' + esc(r.sub) + '</span></div>' +
-        '<div class="hf-detail-figs"><span class="hf-detail-amount">' + r.vs + '</span><span class="' + r.dcls + '">' + r.g + '</span></div></button>' + subHtml(r) + '</div>';
+        '<div class="hf-detail-figs"><span class="hf-detail-amount">' + r.vs + '</span><span class="hf-figs-b">' + (r.us ? '<span class="hf-delta hf-delta-flat">' + r.us + '</span>' : '') + (r.g ? '<span class="' + r.dcls + '">' + r.g + '</span>' : '') + '</span></div></button>' + subHtml(r) + '</div>';
     }).join('');
   }
   function subHtml(r) { return r.open ? '<div class="hf-subrows">' + r.subs.map(function (u) { return '<div class="hf-subrow"><span>' + esc(u.n) + '</span><span>' + u.v + '</span></div>'; }).join('') + '</div>' : ''; }

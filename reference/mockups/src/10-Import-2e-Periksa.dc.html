@@ -500,7 +500,7 @@ function hfExport(self, X) {
     exJenisDesc: ring ? 'Untuk dibaca, dicetak, atau dibagikan. Tidak bisa di-import.' : 'Salinan semua data sejak awal. Bisa di-import kembali untuk memulihkan.',
     exSels: ring ? [['periode', 'Periode'], ['anggota', 'Anggota']].map(([k, l]) => ({ l, v: E[k], openStr: String(E.pk === k), open: () => put({ pk: k }) })) : [],
     exFmts: FM.map(([k, l, d]) => ({ l, d, on: String(fmt === k), bd: fmt === k ? 'var(--brand)' : 'var(--line)', bg: fmt === k ? 'var(--brand-soft)' : 'var(--surface-raised)', ring: fmt === k ? 'var(--brand)' : 'var(--line-strong)', dot: fmt === k ? 'var(--brand)' : 'transparent', pick: () => put({ fmt: k }) })),
-    exScope: ring ? 'Dalam IDR. Mata uang kedua ikut bila aktif.' : 'Selalu semua data sejak awal: 91 transaksi, 11 aset, 4 anggota, 5 lokasi, 18 bulan nilai. Tidak ikut filter.',
+    exScope: ring ? 'Dalam IDR, total akhir juga dalam USD.' : 'Selalu semua data sejak awal: 91 transaksi, 11 aset, 4 anggota, 5 lokasi, 18 bulan nilai. Tidak ikut filter.',
     exCta: ring ? 'Unduh ringkasan ' + (fmt === 'pdf' ? 'PDF' : 'Excel') : 'Unduh data lengkap',
     exGo: () => put({ view: 'busy' }), exFootNote: E.view === 'busy' ? 'Mengambil data dari Google Sheet Anda' : file,
     exDoneDesc: ring ? 'Tersimpan di folder Unduhan. Siap dibuka, dicetak, atau dibagikan.' : 'Tersimpan di folder Unduhan. Simpan sebagai cadangan; file ini bisa di-import lagi kapan saja.',

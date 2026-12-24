@@ -10,7 +10,7 @@ function E() {
   const ctx = vm.createContext({ console, Math, Date, Object, Array, String, Number, JSON, Intl, RegExp });
   ctx.globalThis = ctx;
   ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js',
-    'engine/tren-garis.js', 'engine/beranda.js', 'engine/snapshot.js', 'engine/laporan.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
+    'engine/tren-garis.js', 'engine/beranda.js', 'engine/pengaturan.js', 'engine/snapshot.js', 'engine/laporan.js', 'engine/berkas.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
   return ctx.HF;
 }
 const T = (id, tgl, aset, q, ag) => ({ trx_id: id, tanggal: tgl, jenis: 'Saldo awal', anggota_id: ag || 'PM-001', aset_id: aset, lokasi_id: 'LK-001', jumlah: q, status: 'aktif' });
@@ -103,4 +103,19 @@ test('Beranda nyata: grafik belum ada (semua transaksi bulan ini) menampilkan "G
   assert.equal(d.spark, undefined); assert.equal(d.sparkMulai, 'Grafik mulai 1 Jan');
   // ada transaksi bulan lalu: Snapshot November segera dicatat, jadi tidak ada janji tanggal
   assert.equal(H.beranda.fromState(state(H, { transaksi: [T('TX-1', '2026-11-20', 'AS-EMAS', 5)] }), { hariIni: '2026-12-09' }).sparkMulai, undefined);
+});
+
+test('Rincian bulan dalam USD memakai kurs bulan itu; bulan import tanpa USD memakai kurs hari ini; export membawa kolom dan baris USD', () => {
+  const H = E(), harga = (k) => ({ terakhir: state(H).harga.terakhir, kursSeries: [{ waktu: '2026-12-01 01:00', harga: k }] });
+  const nov = H.snapshot.buat(state(H, { harga: harga(20000) }), '2026-11', '2026-12-01 01:00');
+  const s = state(H, { harga: harga(16000), snapshot: nov, riwayatNilai: [{ tanggal: '2026-09-01', anggota_id: '', total_idr: 16000000, total_usd: '' }] });
+  const rp = H.laporan.bulan(s, '2026-11', {}), us = H.laporan.bulan(s, '2026-11', { usd: true });
+  assert.equal(rp.v, 'Rp 30,0 jt'); assert.equal(rp.lain, '$ 1.500');
+  assert.equal(us.v, '$ 1.500'); assert.equal(us.lain, 'Rp 30,0 jt'); assert.deepEqual(J(us.owners.map((o) => o.v)), ['$ 1.000', '$ 500']);
+  assert.equal(H.laporan.bulan(s, '2026-09', {}).lain, '$ 1.000 · kurs hari ini');
+  assert.equal(H.laporan.bulan(state(H, { snapshot: H.snapshot.buat(state(H), '2026-11', '2026-12-01 01:00') }), '2026-11', { usd: true }).v, 'Rp 30,0 jt'); // tanpa kurs sama sekali: tetap Rupiah
+  const n = H.berkas.dataLengkap(s).filter((x) => x.name === 'Nilai bulanan')[0];
+  assert.deepEqual(J(n.head), ['Bulan', 'Total (IDR)', 'Sumber', 'Total (USD)']); assert.deepEqual(J(n.rows), [['2026-09', 16000000, 'Import', ''], ['2026-11', 30000000, 'Otomatis', 1500]]);
+  const r = H.berkas.ringkasan(s, { periode: 'November 2026', anggota: 'Azlan' }, '2026-12-09');
+  assert.deepEqual(J(r.sheets[0].rows[3]), ['Total akhir (USD)', 1000]); assert.match(H.berkas.pdfHtml(r, {}), /<div>\$ 1\.000<\/div>/);
 });

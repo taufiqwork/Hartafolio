@@ -98,15 +98,18 @@
   /** Rincian satu bulan tertutup (board 07-Laporan-3 / 3a). */
   function bulan(s, periode, ui, opt) {
     ui = ui || {}; opt = opt || {};
-    var F = H().format, hariIni = opt.hariIni || hariIniDari(s), T = titik(s, hariIni).filter(function (t) { return !t.now; }), i = -1;
+    var F = H().format, hariIni = opt.hariIni || hariIniDari(s), semua = titik(s, hariIni), T = semua.filter(function (t) { return !t.now; }), i = -1;
     T.forEach(function (t, k) { if (t.p === periode) i = k; });
     if (i < 0) return { kosong: true, title: periode ? pFull(periode) : 'Rincian bulan', emptyD: 'Nilai bulan ini belum dicatat. Nilai tiap bulan tercatat otomatis tanggal 1 bulan berikutnya.' };
     var t = T[i], pv = T[i - 1], c = !t.imp && pv && pv.total > 0 ? (t.total - pv.total) / pv.total * 100 : null, dib = String(t.dibuat || '');
     var nama = {}; (s.anggota || []).forEach(function (m) { nama[m.anggota_id] = m.nama; });
+    // Dolar memakai kurs bulan itu sendiri (nilai USD yang ikut dicatat); bulan import tanpa nilai USD memakai kurs hari ini dan menyebutkannya.
+    var kursNya = t.usd > 0 ? t.total / t.usd : semua[semua.length - 1].kurs || 0, usd = !!ui.usd && kursNya > 0;
+    var money = function (v) { return usd ? F.usd(v / kursNya, 0) : F.rupiahShort(v); }, lain = usd ? F.rupiahShort(t.total) : kursNya > 0 ? F.usd(t.total / kursNya, 0) : '';
     var pctOf = function (v) { return t.total > 0 ? Math.round(v / t.total * 100) + '%' : '0%'; };
-    var owners = Object.keys(t.ang).filter(function (k) { return t.ang[k] > 0; }).sort(function (a, b) { return t.ang[b] - t.ang[a]; }).map(function (k) { return { n: nama[k] || k, v: F.rupiahShort(t.ang[k]), p: pctOf(t.ang[k]) }; });
-    var assets = Object.keys(t.kelas).filter(function (k) { return t.kelas[k] > 0; }).sort(function (a, b) { return t.kelas[b] - t.kelas[a]; }).map(function (k) { return { n: k, v: F.rupiahShort(t.kelas[k]), p: pctOf(t.kelas[k]) }; });
-    return { kosong: false, title: pFull(t.p), m: pLabel(t.p), rec: t.imp ? 'Import' : (/^\d{4}-\d{2}-\d{2}/.test(dib) ? 'Tercatat ' + (+dib.slice(8, 10)) + ' ' + MN[+dib.slice(5, 7) - 1] : 'Tercatat'), v: F.rupiahShort(t.total),
+    var owners = Object.keys(t.ang).filter(function (k) { return t.ang[k] > 0; }).sort(function (a, b) { return t.ang[b] - t.ang[a]; }).map(function (k) { return { n: nama[k] || k, v: money(t.ang[k]), p: pctOf(t.ang[k]) }; });
+    var assets = Object.keys(t.kelas).filter(function (k) { return t.kelas[k] > 0; }).sort(function (a, b) { return t.kelas[b] - t.kelas[a]; }).map(function (k) { return { n: k, v: money(t.kelas[k]), p: pctOf(t.kelas[k]) }; });
+    return { kosong: false, title: pFull(t.p), m: pLabel(t.p), rec: t.imp ? 'Import' : (/^\d{4}-\d{2}-\d{2}/.test(dib) ? 'Tercatat ' + (+dib.slice(8, 10)) + ' ' + MN[+dib.slice(5, 7) - 1] : 'Tercatat'), v: money(t.total), lain: lain && !(t.usd > 0) ? lain + ' · kurs hari ini' : lain,
       delta: c === null ? '' : (c >= 0 ? '↑ +' : '↓ −') + Math.abs(c).toFixed(1).replace('.', ',') + '% dari ' + MN[+pv.p.slice(5, 7) - 1], imp: t.imp, owners: owners, assets: assets, rinci: ui.rinci === undefined ? true : !!ui.rinci };
   }
 

@@ -12,10 +12,10 @@
 
   function row(r, i) {
     return '<div style="border-top: ' + (i ? '1px solid var(--line)' : 'none') + ';"><button type="button" class="hf-detail" data-act="ubah" data-l="' + r.logam + '" style="font: inherit; color: var(--ink); background: transparent; text-align: left; cursor: pointer; width: 100%; align-items: center; grid-template-columns: minmax(0, 1fr) auto 16px; min-height: 56px; box-sizing: border-box; border: 0;">' +
-      '<span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink);">' + esc(r.a) + '</span><span class="caption" style="color: var(--ink-muted);">' + esc(r.sub) + '</span></span><span class="' + r.bcls + '">' + esc(r.b) + '</span>' + CHEV + '</button></div>';
+      '<span style="display: flex; flex-direction: column; min-width: 0;"><span style="font-size: 15px; line-height: 22px; font-weight: 500; color: var(--ink);">' + esc(r.a) + '</span><span class="caption" style="color: var(--ink-muted);">' + esc(r.sub) + '</span>' + (r.eq ? '<span class="hf-tot-usd">' + esc(r.eq) + '</span>' : '') + '</span><span class="' + r.bcls + '">' + esc(r.b) + '</span>' + CHEV + '</button></div>';
   }
   function html() {
-    var back = BACKS[M.dari] || BACKS.alat, rows = P.rows(M.pengaturan), h;
+    var back = BACKS[M.dari] || BACKS.alat, rows = P.rows(M.pengaturan, M.harga), h;
     h = '<div class="hf-head"><a href="' + back[1] + '" data-back style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 22px;">' + BACK + esc(back[0]) + '</a><h1 class="title" style="margin: 0;">Nishob</h1></div>';
     h += '<main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px calc(var(--safe-bottom) + 24px); display: flex; flex-direction: column; gap: 16px;"><div style="display: flex; flex-direction: column; gap: 8px;"><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">Batas wajib zakat mal. Standarnya 85 g emas dan 595 g perak, dihitung terpisah.</p></div>' +
       (ui.notice ? '<div role="status" style="font-size: 14px; line-height: 20px; padding: 12px 16px; border-radius: 12px; background: var(--gold-soft); color: var(--ink);">' + esc(ui.notice) + '</div>' : '') +
@@ -46,7 +46,7 @@
     'l-secondary': function () { var l = ui.sheet; simpan(l, P.STANDAR[l], 'Nishob ' + l + ' kembali ' + P.STANDAR[l] + ' g'); }
   };
 
-  /** m = { pengaturan, ui?, dari?, on?: { simpan(kunci, nilai) } }. */
+  /** m = { pengaturan, harga: { emas, perak, kurs }, ui?, dari?, on?: { simpan(kunci, nilai) } }. */
   function mount(el, m) {
     M = m; elRef = el; ui = Object.assign({ sheet: null, val: '', toast: '', notice: '' }, m.ui || {});
     el.innerHTML = html();

@@ -179,7 +179,7 @@ export const master = [['12-Anggota', 'anggota'], ['13-Lokasi', 'lokasi']].flatM
 export const zakat = [['', 'default'], ['-2a-Belum-Nisab', 'belum-nisab'], ['-2b-Jatuh-Tempo', 'jatuh-tempo'], ['-2c-Dibayar', 'dibayar'], ['-2d-Riwayat', 'riwayat'], ['-2e-Info', 'info'],
   ['-2f-Kosong', 'kosong'], ['-2g-Mendekati', 'mendekati'], ['-2h-Terlambat', 'terlambat'], ['-2i-Pengingat', 'pengingat'], ['-2j-Catat-Pembayaran', 'bayar'], ['-2k-Dibayar-Toast', 'dibayar-toast'],
   ['-2l-Bayar-Dari-Aset', 'bayar-aset'], ['-2m-Pilih-Aset', 'pilih-aset'], ['-2n-Dibayar-Dari-Aset', 'dibayar-aset-toast'], ['-2o-Pilih-Aset-Bawah-Nishob', 'pilih-aset-bawah'],
-  ['-2p-Bayar-Aset-Bawah-Nishob', 'bayar-aset-bawah'], ['-2q-Dibayar-Haul-Menunggu', 'dibayar-aset-bawah'], ['-2r-Nishob-Tercapai-Lagi', 'nishob-tercapai'], ['-2s-Dari-Beranda', 'default&dari=beranda']]
+  ['-2p-Bayar-Aset-Bawah-Nishob', 'bayar-aset-bawah'], ['-2q-Dibayar-Haul-Menunggu', 'dibayar-aset-bawah'], ['-2r-Nishob-Tercapai-Lagi', 'nishob-tercapai'], ['-2s-Dari-Beranda', 'default&dari=beranda'], ['-2t-Bayar-Dolar', 'bayar-usd']]
   .map(([id, m]) => ({ id: '08-Zakat' + id, board: '08-Zakat' + id, query: 'demo=' + m, hash: '#/zakat' }));
 // Board 08-Zakat menggambar tautan "Ubah nishob" di lembar Info tanpa target sentuh 44px; board 2e (keadaan Info sendiri) memakai hf-tap 44px.
 // Aplikasi mengikuti 2e. Pada animasi dari board utama, tautan board disamakan dengan 2e (hanya di board; aplikasi tidak punya tautan 16-Nishob).
@@ -202,11 +202,11 @@ export const piutangFrames = [MF('18-Piutang', 'piutang', 'buka-catat', KLIKI('C
   MF('18-Piutang-2f-Terima-Cicilan', 'piutang', 'simpan', KLIKI('Catat cicilan'), AT, 'cicilan'), MF('18-Piutang', 'piutang', 'buka-detail', KLIKI('Pak Rahman'), AT, 'daftar')];
 
 
-// Laporan (07-Laporan*): satu board per keadaan `mulai`; 2g dari Beranda; 2h = export dengan Data lengkap; 3 dan 3a = rincian bulan.
+// Laporan (07-Laporan*): satu board per keadaan `mulai`; 2g dari Beranda; 2h = export dengan Data lengkap; 3, 3a, 3b = rincian bulan.
 export const laporan = [['', 'default'], ['-2a-Triwulan', 'triwulan'], ['-2b-Menu-Anggota', 'menu-anggota'], ['-2c-Satu-Anggota', 'satu-anggota'], ['-2d-USD', 'usd'], ['-2e-Export', 'export'],
   ['-2f-Kosong', 'kosong'], ['-2g-Dari-Beranda', 'default&dari=beranda'], ['-2h-Export-Data-Lengkap', 'export-lengkap']]
   .map(([id, m]) => ({ id: '07-Laporan' + id, board: '07-Laporan' + id, query: 'demo=' + m, hash: '#/laporan' }))
-  .concat([{ id: '07-Laporan-3-Bulan', board: '07-Laporan-3-Bulan', query: 'demo=default', hash: '#/bulan/default' }, { id: '07-Laporan-3a-Bulan-Import', board: '07-Laporan-3a-Bulan-Import', query: 'demo=default', hash: '#/bulan/import' }]);
+  .concat([{ id: '07-Laporan-3-Bulan', board: '07-Laporan-3-Bulan', query: 'demo=default', hash: '#/bulan/default' }, { id: '07-Laporan-3a-Bulan-Import', board: '07-Laporan-3a-Bulan-Import', query: 'demo=default', hash: '#/bulan/import' }, { id: '07-Laporan-3b-Bulan-USD', board: '07-Laporan-3b-Bulan-USD', query: 'demo=default', hash: '#/bulan/usd' }]);
 
 // Isi layar yang berubah oleh pilihan (24 Des 2026): Riwayat bulanan ikut anggota dan USD (digulir ke bawah), bulan dan triwulan lain, bulan tanpa perubahan.
 const LPB = `await new Promise(r=>setTimeout(r,250));document.querySelector('main').scrollTop=9999;`, OPSI = (n) => KLIKI('Semua anggota') + `document.querySelectorAll('[role=option]')[${n}].click();await new Promise(r=>setTimeout(r,250));`;

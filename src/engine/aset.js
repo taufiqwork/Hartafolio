@@ -21,10 +21,7 @@
   function jt(v) { return root.HF.beranda.jt(v); } // sama dengan Beranda: "Rp 174,2 jt", mulai 1.000 jt "Rp 1,2 M"
   function lab(a) { return a.sumber_harga === 'manual' ? a.nama : (a.bentuk === 'Fisik' ? a.nama + ' fisik' : a.simbol); }
   /** Nilai dalam juta Rupiah jadi dolar: "$ 10.887" (dua desimal di bawah $ 100). Tanpa kurs: kosong. */
-  function usdJt(v, kurs) {
-    if (!(kurs > 0)) return '';
-    var d = v * 1e6 / kurs; return root.HF.format.usd(d, d >= 100 ? 0 : 2);
-  }
+  function usdJt(v, kurs) { return root.HF.format.dolar(v * 1e6, kurs); }
   function numStr(n) { return root.HF.format.number(Math.round(n * 1e8) / 1e8); }
   function persen(p) { return (p < 1 ? '< 1' : Math.round(p)) + '%'; }
   /** Jumlah satu atau beberapa posisi aset yang sama, dengan satuannya: "0,966 token". Rupiah: "tunai" (angkanya sudah tampil sebagai nilai). */

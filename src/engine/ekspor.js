@@ -30,7 +30,7 @@
       jenisDesc: ring ? 'Untuk dibaca, dicetak, atau dibagikan. Tidak bisa di-import.' : 'Salinan semua data sejak awal. Bisa di-import kembali untuk memulihkan.',
       sels: ring ? [['periode', 'Periode'], ['anggota', 'Anggota']].map(function (x) { return { k: x[0], l: x[1], v: E[x[0]], open: E.pk === x[0] }; }) : [],
       fmts: FM.map(function (f) { return { k: f[0], l: f[1], d: f[2], on: fmt === f[0] }; }),
-      scope: ring ? 'Dalam IDR. Mata uang kedua ikut bila aktif.' : 'Selalu semua data sejak awal: ' + X.nTrx + ' transaksi, ' + X.nAset + ' aset, ' + X.nAnggota + ' anggota, ' + X.nLokasi + ' lokasi, ' + X.nBulan + ' bulan nilai. Tidak ikut filter.',
+      scope: ring ? 'Dalam IDR, total akhir juga dalam USD.' : 'Selalu semua data sejak awal: ' + X.nTrx + ' transaksi, ' + X.nAset + ' aset, ' + X.nAnggota + ' anggota, ' + X.nLokasi + ' lokasi, ' + X.nBulan + ' bulan nilai. Tidak ikut filter.',
       cta: ring ? 'Unduh ringkasan ' + (fmt === 'pdf' ? 'PDF' : 'Excel') : 'Unduh data lengkap', footNote: E.view === 'busy' ? 'Mengambil data dari Google Sheet Anda' : file,
       doneDesc: ring ? 'Tersimpan di folder Unduhan. Siap dibuka, dicetak, atau dibagikan.' : 'Tersimpan di folder Unduhan. Simpan sebagai cadangan; file ini bisa di-import lagi kapan saja.',
       ext: ext, file: E.hasil && E.hasil.file || file, fileMeta: (ring ? 'Ringkasan · ' + E.periode + ' · ' + E.anggota : 'Data lengkap · semua data') + ' · ' + (E.hasil && E.hasil.ukuran || (fmt === 'pdf' ? X.ukuranPdf : X.ukuranXlsx)),

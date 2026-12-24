@@ -1,8 +1,6 @@
 """Catat transaksi sebagai struk kosong: isian HP disusun jadi baris struk. Bentuk bersama semua formulir ada di isian.py."""
 from inti import *
-from isian import KOL, jadi_kertas, struk, tanya, tirai
-
-KEP = '<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 32px;">'
+from isian import KEP, KOL, jadi_kertas, struk, tanya, tirai
 
 
 def struk_catat(H):

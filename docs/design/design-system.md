@@ -3,7 +3,7 @@ Hartafolio is a family wealth tracker: one manager records gold, silver, crypto,
 ## Content
 
 - Write all UI copy in Bahasa Indonesia. Address the user neutrally with imperatives ("Catat transaksi", "Pilih anggota"); use "Anda" only in full sentences.
-- Write numbers the Indonesian way: comma for decimals, dot for thousands. Use "Rp 174,2 jt" in summaries and "Rp 2.380.000" in forms and transaction detail. Show USD as "$ 9.979". Write gram as "g" ("612 g") and crypto amounts in full decimals ("0,0219").
+- Write numbers the Indonesian way: comma for decimals, dot for thousands. Use "Rp 174,2 jt" in summaries and "Rp 2.380.000" in forms and transaction detail. Show USD as "$ 10.609". Write gram as "g" ("612 g") and crypto amounts in full decimals ("0,0219").
 - Write dates as "6 Nov 2026"; group lists by day with "Hari ini · 4 Nov".
 - Every change in value shows a sign: "+7,7%", "−1,3%". Use the true minus sign (−), not a hyphen. Name the reference point once per block, not on every number: a caption under the breakdown card says "% = perubahan sejak awal dicatat"; a single figure with a different reference names it inline ("+2,4% dari Okt").
 - Keep zakat terms (zakat, nishob, haul) and explain them in one plain line where they first appear: "Haul berjalan · hari 76 dari 354".
@@ -666,3 +666,12 @@ Setup (screens 00 and 01-2/3) is built with classes `su-*` at the end of `bundle
   Peringkat pasar, gram per token, dan satuan tidak ditulis lagi di baris ini.
 - **Lembar Ubah aset:** di bawah judul ada nama lengkap, lalu jenis dan sumber harga (13/20 muted), untuk semua aset. Sumber ikut pilihan Otomatis/Manual ("harga manual").
 - Mengganti nama aset berharga otomatis hanya mengganti kode yang tampil; nama lengkapnya tetap.
+
+## Dolar di samping Rupiah (24 Des 2026, permintaan Ticon; HP, tablet, dan PC)
+1. **Rupiah selalu angka utama.** Dolar 12 px, warna muted, di bawah nilai Rupiah (`.hf-tot-usd`, `.hf-figs-b`, kolom tabel lebar `.wx-nil`) atau satu garis dengannya, dipisah " · " (Riwayat, Nishob).
+2. **Ditampilkan di nilai yang dibaca:** Beranda (total, pembagian harta, transaksi terakhir di PC dan tablet), Aset, Harga aset, Riwayat, Zakat mal, Nishob, Piutang, Rincian bulan, dan ekspor. **Tidak ditampilkan** di batang diagram, menu, kalimat pengingat, dan kolom isian selain yang disebut nomor 5.
+3. **Pembulatan** (`HF.format.dolar`): tanpa desimal mulai $ 100, dua desimal di bawahnya. Harga satuan aset memakai aturan harga (empat desimal di bawah $ 1).
+4. **Kurs:** nilai hari ini = kurs hari ini. Nilai yang sudah lewat = kurs terdekat yang tercatat, paling jauh 31 hari (`HF.kurs.pada`); bulan tertutup = kurs bulan itu. Tidak ada kurs = tidak ada teks dolar, bukan perkiraan. Bulan import tanpa nilai dolar memakai kurs hari ini dan menulis "· kurs hari ini".
+5. **Bayar zakat:** pilihan IDR | USD (`hf-toggle ct-ct`) di kanan label "Jumlah dibayar". Di bawah kolom, tebal: "Setara $ 43,42." atau "Setara Rp 712.980 dengan kurs Rp 16.420.", lalu asal hitungannya. Ganti mata uang mengubah angka di kolom, bukan nilainya. Dibayar dari aset USD/USDT: kolom langsung dalam USD. Yang disimpan Rupiah.
+6. **Laporan dalam USD** ikut terbawa ke Rincian bulan dan kembali. Di mode itu dolar jadi angka utama dan Rupiah yang kecil.
+7. **Baris Riwayat di HP dua garis** (`.rw-isi`): atas nama transaksi dan jumlah, bawah anggota/lokasi (boleh dua baris) dan nilai saat itu.

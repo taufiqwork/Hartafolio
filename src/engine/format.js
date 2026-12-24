@@ -53,6 +53,13 @@
     return (n < 0 ? MINUS : '') + '$ ' + number(Math.abs(n), dec === undefined ? 0 : dec);
   }
 
+  /** Nilai Rupiah ditulis dalam dolar: "$ 10.609", di bawah $ 100 dua desimal ("$ 43,42"). Tanpa kurs: kosong, jadi layar tidak menampilkannya. */
+  function dolar(idr, kurs) {
+    if (!(kurs > 0) || idr === null || idr === undefined || isNaN(idr)) return '';
+    var d = idr / kurs, a = Math.abs(d);
+    return usd(d, a >= 99.995 || a === 0 ? 0 : 2);
+  }
+
   /** Perubahan nilai selalu bertanda: "+7,7%", "−1,3%", nol ditulis "0,0%". */
   function percentDelta(p, dec) {
     var d = dec === undefined ? 1 : dec;
@@ -101,7 +108,7 @@
     number: number,
     rupiah: rupiah,
     rupiahShort: rupiahShort,
-    usd: usd,
+    usd: usd, dolar: dolar,
     percentDelta: percentDelta,
     grams: grams,
     dateId: dateId,

@@ -1,6 +1,6 @@
 # Mockup hi-fi (sumber kebenaran visual dan perilaku)
 
-486 board di kanvas (262 HP, 75 PC, 75 tablet, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
+492 board di kanvas (264 HP, 77 PC, 77 tablet, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
 `canvas.json` memuat judul, posisi, dan urutan board. Judul board berbentuk "kode · nama" (mis. "05.a · Catat transaksi"); pakai kode itu saat melapor ke Ticon.
 
 Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau lebih tinggi (board lebar setinggi isinya), board Alur/Arsip lebar (dokumen alur, sitemap, audit).
@@ -166,6 +166,7 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | 08.i · Laporan · Dibuka dari Beranda | `png/07-Laporan-2g-Dari-Beranda.png` | `src/07-Laporan-2g-Dari-Beranda.dc.html` |
 | 08.j · Laporan · Rincian bulan (dari Riwayat bulanan) | `png/07-Laporan-3-Bulan.png` | `src/07-Laporan-3-Bulan.dc.html` |
 | 08.k · Laporan · Rincian bulan dari import | `png/07-Laporan-3a-Bulan-Import.png` | `src/07-Laporan-3a-Bulan-Import.dc.html` |
+| 08.l · Laporan · Rincian bulan, dalam USD | `png/07-Laporan-3b-Bulan-USD.png` | `src/07-Laporan-3b-Bulan-USD.dc.html` |
 | 09.a · Hasil export · Ringkasan PDF halaman 1 | `png/07-Export-PDF.png` | `src/07-Export-PDF.dc.html` |
 | 09.b · Hasil export · Ringkasan PDF halaman 2 | `png/07-Export-PDF-2-Hal-2.png` | `src/07-Export-PDF-2-Hal-2.dc.html` |
 | 09.c · Hasil export · Ringkasan Excel · sheet Ringkasan | `png/07-Export-Excel.png` | `src/07-Export-Excel.dc.html` |
@@ -198,6 +199,7 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | 10.r · Zakat mal · Dibayar, haul menunggu nishob | `png/08-Zakat-2q-Dibayar-Haul-Menunggu.png` | `src/08-Zakat-2q-Dibayar-Haul-Menunggu.dc.html` |
 | 10.s · Zakat mal · Nishob tercapai lagi, haul mulai | `png/08-Zakat-2r-Nishob-Tercapai-Lagi.png` | `src/08-Zakat-2r-Nishob-Tercapai-Lagi.dc.html` |
 | 10.t · Zakat mal · Dibuka dari Beranda | `png/08-Zakat-2s-Dari-Beranda.png` | `src/08-Zakat-2s-Dari-Beranda.dc.html` |
+| 10.u · Zakat mal · Catat pembayaran, dalam USD | `png/08-Zakat-2t-Bayar-Dolar.png` | `src/08-Zakat-2t-Bayar-Dolar.dc.html` |
 | 11.a · Nishob · Utama | `png/16-Nishob.png` | `src/16-Nishob.dc.html` |
 | 11.b · Nishob · Ubah emas | `png/16-Nishob-2a-Ubah-Emas.png` | `src/16-Nishob-2a-Ubah-Emas.dc.html` |
 | 11.c · Nishob · Ubah perak | `png/16-Nishob-2b-Ubah-Perak.png` | `src/16-Nishob-2b-Ubah-Perak.dc.html` |
@@ -334,10 +336,12 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | D08.b · Laporan · Triwulan | `png/WD-Laporan-Triwulan.png` | `src/WD-Laporan-Triwulan.dc.html` |
 | D08.c · Laporan · Export | `png/WD-Laporan-Export.png` | `src/WD-Laporan-Export.dc.html` |
 | D08.d · Laporan · Rincian satu bulan | `png/WD-Laporan-Bulan.png` | `src/WD-Laporan-Bulan.dc.html` |
+| D08.e · Laporan · Rincian satu bulan, dalam USD | `png/WD-Laporan-Bulan-USD.png` | `src/WD-Laporan-Bulan-USD.dc.html` |
 | D10.a · Zakat mal · Utama | `png/WD-Zakat.png` | `src/WD-Zakat.dc.html` |
 | D10.b · Zakat mal · Jatuh tempo | `png/WD-Zakat-Jatuh-Tempo.png` | `src/WD-Zakat-Jatuh-Tempo.dc.html` |
 | D10.c · Zakat mal · Catat pembayaran | `png/WD-Zakat-Bayar.png` | `src/WD-Zakat-Bayar.dc.html` |
 | D10.d · Zakat mal · Pengingat | `png/WD-Zakat-Pengingat.png` | `src/WD-Zakat-Pengingat.dc.html` |
+| D10.e · Zakat mal · Catat pembayaran, dalam USD | `png/WD-Zakat-Bayar-USD.png` | `src/WD-Zakat-Bayar-USD.dc.html` |
 | D11.a · Nishob · Ubah, di Zakat mal | `png/WD-Nishob.png` | `src/WD-Nishob.dc.html` |
 | D11.b · Nishob · Sesudah diubah | `png/WD-Nishob-Diubah.png` | `src/WD-Nishob-Diubah.dc.html` |
 | D13.a · Import / Export · Import | `png/WD-Import.png` | `src/WD-Import.dc.html` |
@@ -408,10 +412,12 @@ Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau 
 | T08.b · Laporan · Triwulan | `png/WT-Laporan-Triwulan.png` | `src/WT-Laporan-Triwulan.dc.html` |
 | T08.c · Laporan · Export | `png/WT-Laporan-Export.png` | `src/WT-Laporan-Export.dc.html` |
 | T08.d · Laporan · Rincian satu bulan | `png/WT-Laporan-Bulan.png` | `src/WT-Laporan-Bulan.dc.html` |
+| T08.e · Laporan · Rincian satu bulan, dalam USD | `png/WT-Laporan-Bulan-USD.png` | `src/WT-Laporan-Bulan-USD.dc.html` |
 | T10.a · Zakat mal · Utama | `png/WT-Zakat.png` | `src/WT-Zakat.dc.html` |
 | T10.b · Zakat mal · Jatuh tempo | `png/WT-Zakat-Jatuh-Tempo.png` | `src/WT-Zakat-Jatuh-Tempo.dc.html` |
 | T10.c · Zakat mal · Catat pembayaran | `png/WT-Zakat-Bayar.png` | `src/WT-Zakat-Bayar.dc.html` |
 | T10.d · Zakat mal · Pengingat | `png/WT-Zakat-Pengingat.png` | `src/WT-Zakat-Pengingat.dc.html` |
+| T10.e · Zakat mal · Catat pembayaran, dalam USD | `png/WT-Zakat-Bayar-USD.png` | `src/WT-Zakat-Bayar-USD.dc.html` |
 | T11.a · Nishob · Ubah, di Zakat mal | `png/WT-Nishob.png` | `src/WT-Nishob.dc.html` |
 | T11.b · Nishob · Sesudah diubah | `png/WT-Nishob-Diubah.png` | `src/WT-Nishob-Diubah.dc.html` |
 | T13.a · Import / Export · Import | `png/WT-Import.png` | `src/WT-Import.dc.html` |

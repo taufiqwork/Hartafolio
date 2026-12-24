@@ -34,7 +34,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <sc-if value="{{ hasCur }}" hint-placeholder-val="{{ true }}">
 <section class="hf-card" aria-label="Snapshot {{ cur.m }}">
 <div style="display: flex; justify-content: space-between; align-items: center;"><span class="label" style="color: var(--ink-muted);">Total keluarga</span><span class="hf-badge">{{ cur.rec }}</span></div>
-<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between;"><span style="font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">{{ cur.v }}</span><sc-if value="{{ cur.hasDelta }}" hint-placeholder-val="{{ true }}"><span class="hf-badge hf-badge-brand" style="font-size: 12px; line-height: 18px;">{{ cur.delta }}</span></sc-if></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between;"><span style="font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">{{ cur.v }}</span><sc-if value="{{ cur.hasDelta }}" hint-placeholder-val="{{ true }}"><span class="hf-badge hf-badge-brand" style="font-size: 12px; line-height: 18px;">{{ cur.delta }}</span></sc-if></div><span class="hf-tot-usd">{{ cur.lain }}</span></div>
 <sc-if value="{{ cur.imp }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--surface-sunken); font-size: 13px; line-height: 20px; color: var(--ink-muted);">Bulan ini dibuat dari file import. Rincian per anggota dan per aset tidak tersedia.</p></sc-if>
 <sc-if value="{{ cur.full }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -54,7 +54,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","import"],"default":"import"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","import","usd"],"default":"import"},"$preview":{"width":390,"height":844}}'>
 /*gerak:mulai*/(function (root) {
 'use strict';
 var doc = root.document;
@@ -252,7 +252,8 @@ class Component extends DCLogic {
     const rinci = st.rinci === undefined ? true : !!st.rinci;
     // Tutup buku tiap bulan, terbaru dulu: [bulan, nilai (jt), perubahan (%), dicatat, bulan sebelumnya]
     const CLOSED = [['Okt 2026', 170.1, 2.1, 'Tercatat 1 Nov', 'Sep'], ['Sep 2026', 166.6, 1.9, 'Tercatat 1 Okt', 'Agu'], ['Agu 2026', 163.5, -0.3, 'Tercatat 1 Sep', 'Jul'], ['Jul 2026', 164.0, 2.0, 'Tercatat 1 Agu', 'Jun'], ['Jun 2026', 160.8, -0.8, 'Tercatat 1 Jul', 'Mei'], ['Mei 2026', 162.1, null, 'Import', null]];
-    const fmt = v => 'Rp ' + v.toFixed(1).replace('.', ',') + ' jt';
+    // Mengikuti pilihan "Tampilkan dalam USD" di Laporan; dolarnya memakai kurs bulan itu.
+    const usd = mulai === 'usd', fRp = v => 'Rp ' + v.toFixed(1).replace('.', ',') + ' jt', fUs = v => '$ ' + Math.round(v * 1e6 / 16420).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'), fmt = usd ? fUs : fRp;
     const pc = c => (c > 0 ? '+' : '−') + Math.abs(c).toFixed(1).replace('.', ',') + '%';
     const c = CLOSED.find(x => x[0] === pick);
     const k = c[1] / 170.1;
@@ -263,7 +264,7 @@ class Component extends DCLogic {
     return {
       theme: this.props.theme ?? 'light',
       kosong, hasCur: !kosong,
-      cur: { title: { 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0], m: c[0], rec: c[3], v: fmt(c[1]), hasDelta: c[2] !== null, delta: c[2] === null ? '' : (c[2] >= 0 ? '↑ ' : '↓ ') + pc(c[2]) + ' dari ' + c[4], imp: c[2] === null, full: c[2] !== null },
+      cur: { title: { 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0], m: c[0], rec: c[3], v: fmt(c[1]), lain: (usd ? fRp : fUs)(c[1]) + (c[2] === null ? ' · kurs hari ini' : ''), hasDelta: c[2] !== null, delta: c[2] === null ? '' : (c[2] >= 0 ? '↑ ' : '↓ ') + pc(c[2]) + ' dari ' + c[4], imp: c[2] === null, full: c[2] !== null },
       owners, assets, rinci, rinciStr: String(rinci), rinciLabel: rinci ? 'Sembunyikan rincian' : 'Lihat rincian per aset', rinciIcon: rinci ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6',
       toggleRinci: () => this.setState({ rinci: !rinci }),
       listLabel: pick === 'Okt 2026' ? 'Bulan sebelumnya' : 'Bulan lainnya',

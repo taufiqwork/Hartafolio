@@ -39,11 +39,11 @@
     if (!v.kosong) {
       h += '<section class="hf-card" style="gap: 8px;" aria-label="Zakat saat ini"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span class="label" style="color: var(--ink-muted); min-width: 0;">' + esc(v.dueLabel) + '</span>' +
         (v.dueBadge ? '<span class="' + v.dueBadgeCls + '" style="flex: none; white-space: nowrap;">' + esc(v.dueBadge) + '</span>' : '') + '</div>' +
-        '<span style="font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums;">' + esc(v.dueAmt) + '</span><span class="caption" style="color: var(--ink-muted);">' + esc(v.dueNote) + '</span>' +
+        '<span style="font-size: 24px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums;">' + esc(v.dueAmt) + '</span>' + (v.dueUsd ? '<span class="hf-tot-usd">' + esc(v.dueUsd) + '</span>' : '') + '<span class="caption" style="color: var(--ink-muted);">' + esc(v.dueNote) + '</span>' +
         (v.canPay ? '<button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="bayar" style="margin-top: 4px;">Catat pembayaran</button>' : '') + '</section>';
       h += '<section class="hf-card" style="gap: 12px;" aria-label="Pengingat zakat"><div style="display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center;"><span style="width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold);">' + I.alarm + '</span>' +
         '<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;"><span style="font-size: 15px; font-weight: 600; line-height: 22px;">Pengingat zakat</span><span class="caption" style="color: var(--ink-muted);">' + esc(v.remSum) + '</span></span><button class="hf-btn hf-btn-ghost" type="button" data-act="rem">Atur</button></div></section>';
-      h += '<a href="#/harga" class="hf-card" style="text-decoration: none; color: var(--ink); gap: 4px;" aria-label="Harga acuan"><span class="label" style="color: var(--ink-muted);">' + esc(v.hargaLabel) + '</span><span style="font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums;">' + esc(v.hargaText) + '</span>' +
+      h += '<a href="#/harga" class="hf-card" style="text-decoration: none; color: var(--ink); gap: 4px;" aria-label="Harga acuan"><span class="label" style="color: var(--ink-muted);">' + esc(v.hargaLabel) + '</span><span style="font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums;">' + esc(v.hargaText) + '</span>' + (v.hargaUsd ? '<span class="hf-tot-usd">' + esc(v.hargaUsd) + '</span>' : '') +
         '<span style="font-size: 14px; font-weight: 600; color: var(--brand); display: inline-flex; align-items: center; gap: 4px; line-height: 20px;">Lihat harga terkini' + I.chev + '</span></a>';
     } else {
       h += '<section class="hf-card" style="padding: 24px 16px; gap: 12px; justify-items: center; text-align: center;" aria-label="Belum ada emas atau perak"><span style="width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--gold-soft); color: var(--gold);">' + I.coins + '</span>' +
@@ -55,7 +55,7 @@
   function hist(v) {
     return '<div style="display: flex; flex-direction: column; gap: 4px;"><p style="margin: 0; ' + TXT + '">Setiap haul yang berjalan atau selesai, beserta zakat yang sudah dibayar.</p></div>' + v.histGroups.map(function (g) {
       return '<section style="display: flex; flex-direction: column; gap: 8px;" aria-label="' + esc(g.t) + '"><span class="label" style="color: var(--ink-muted);">' + esc(g.t) + '</span><div class="hf-card" style="padding: 4px 16px; gap: 0;">' +
-        g.rows.map(function (r) { return '<div class="hf-detail" style="grid-template-columns: minmax(0, 1fr) auto;"><div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.a) + '</span><span class="hf-detail-meta">' + esc(r.m) + '</span></div><div class="hf-detail-figs"><span class="hf-detail-amount">' + esc(r.v) + '</span><span class="' + r.bcls + '">' + esc(r.b) + '</span></div></div>'; }).join('') +
+        g.rows.map(function (r) { return '<div class="hf-detail" style="grid-template-columns: minmax(0, 1fr) auto;"><div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.a) + '</span><span class="hf-detail-meta">' + esc(r.m) + '</span></div><div class="hf-detail-figs"><span class="hf-detail-amount">' + esc(r.v) + '</span><span class="hf-figs-b is-lencana">' + (r.u ? '<span class="hf-tot-usd">' + esc(r.u) + '</span>' : '') + '<span class="' + r.bcls + '">' + esc(r.b) + '</span></span></div></div>'; }).join('') +
         (g.rows.length ? '' : '<p style="margin: 0; padding: 16px 0; font-size: 14px; color: var(--ink-muted); line-height: 20px;">' + esc(g.emptyText) + '</p>') + '</div></section>';
     }).join('');
   }
@@ -86,6 +86,13 @@
     return h;
   }
 
+  /* Label kolom jumlah dengan alih kecil IDR | USD (bentuknya sama dengan Harga beli di Catat). Tanpa kurs dolar: hanya Rupiah. */
+  function jumlahLabel(v) {
+    var ada = v.curs && v.curs.length;
+    return '<div class="ct-lr ct-lt"><label for="zjml" class="label ct-m">Jumlah dibayar' + (ada ? '' : ' (Rp)') + '</label>' + (ada ? '<div class="hf-toggle ct-ct" role="group" aria-label="Mata uang">' + v.curs.map(function (c) {
+      return '<button type="button" aria-pressed="' + (v.cur === c) + '" data-act="cur" data-v="' + c + '">' + c + '</button>'; }).join('') + '</div>' : '') + '</div>';
+  }
+
   function bayar(v) {
     var h = '<section class="hf-sheet hf-sheet-flush" role="dialog" aria-label="Catat pembayaran zakat"><span aria-hidden="true" class="hf-sheet-handle" style="margin-bottom: 8px;"></span><div style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 12px; display: flex; flex-direction: column; gap: 16px;">' +
       '<div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Catat pembayaran zakat</span><span class="caption" style="color: var(--ink-muted);">' + esc(v.payTitle) + '</span></div>' +
@@ -100,7 +107,7 @@
       if (v.nearWarn) h += '<span style="font-size: 13px; line-height: 20px; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); color: var(--ink);">' + esc(v.nearTxt) + '</span>';
       if (v.belowWarn) h += '<span role="alert" style="font-size: 13px; line-height: 20px; padding: 10px 12px; border-radius: 12px; background: var(--gold-soft); color: var(--ink); border: 1.5px solid var(--gold-fill);"><b>Di bawah nishob.</b> ' + esc(v.belowTxt) + '</span>';
     }
-    h += '</div><div style="display: flex; flex-direction: column; gap: 8px;"><label for="zjml" class="label" style="color: var(--ink-muted);">Jumlah dibayar (Rp)</label><input class="hf-input hf-input-num" id="zjml" data-in="amt" type="text" inputmode="decimal" value="' + esc(ui.amt != null ? ui.amt : v.payAmt) + '"><span class="caption" style="color: var(--ink-muted);">' + esc(v.payCap) + '</span></div>' +
+    h += '</div><div style="display: flex; flex-direction: column; gap: 8px;">' + jumlahLabel(v) + '<input class="hf-input hf-input-num" id="zjml" data-in="amt" type="text" inputmode="decimal" value="' + esc(ui.amt != null ? ui.amt : v.payAmt) + '"><span class="caption" style="color: var(--ink-muted);">' + (v.payEq ? '<b class="hf-setara">' + esc(v.payEq) + '</b> ' : '') + esc(v.payCap) + '</span></div>' +
       '<div style="display: flex; flex-direction: column; gap: 8px;"><label for="ztgl" class="label" style="color: var(--ink-muted);">Tanggal bayar</label><input class="hf-input" id="ztgl" type="text" readonly value="' + esc(v.payDate) + '"></div>' +
       '<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--surface-sunken);"><span class="label">Setelah disimpan</span>' + v.afterLines.map(function (l) { return '<span class="caption" style="color: var(--ink-muted);">' + esc(l) + '</span>'; }).join('') + '</div>' +
       '</div><div style="flex: none; padding: 10px 16px calc(var(--safe-bottom) + 12px); border-top: 1px solid var(--line); background: var(--surface-raised);"><button class="hf-btn hf-btn-primary hf-btn-block" type="button" data-act="simpan"' + (ui.busy ? ' aria-busy="true"' : '') + '>Simpan pembayaran</button></div></section>';
@@ -127,7 +134,7 @@
   function toastLater() { clearTimeout(toastT); toastT = setTimeout(function () { ui.toast = false; ui.msg = ''; paint(); }, 5000); }
 
   var A = {
-    zm: function (v) { ui.zM = v; ui.amt = null; ui.pick = undefined; },
+    zm: function (v) { ui.zM = v; ui.amt = null; ui.cur = null; ui.pick = undefined; },
     hist: function () { ui.view = 'hist'; }, main: function () { ui.view = 'main'; },
     info: function () { ui.sheet = 'info'; }, rem: function () { ui.sheet = 'rem'; ui.remEdit = (M.last.rem || []).slice(); },
     tutup: function () { if (ui.sheet === 'rem' && ui.remEdit) ui.rem = ui.remEdit; ui.sheet = null; ui.remEdit = null; },
@@ -136,7 +143,8 @@
       ui.sheet = null; var r = ui.rem || M.last.rem;
       if (M.on && M.on.pengingat) Promise.resolve(M.on.pengingat(r)).catch(function (e) { ui.rem = ui.remEdit; ui.toast = true; ui.msg = 'Pengingat belum tersimpan. ' + ((e && e.message) || ''); paint(); toastLater(); });
     },
-    bayar: function () { ui.sheet = 'bayar'; ui.amt = null; },
+    bayar: function () { ui.sheet = 'bayar'; ui.amt = null; ui.cur = null; },
+    cur: function (c) { if (c === M.last.cur) return; if (ui.amt != null) ui.amt = M.last.payLain; ui.cur = c; }, // jumlah yang sudah diketik ikut dihitung ulang
     src: function (k) { ui.src = k; }, pickopen: function () { ui.sheet = 'pilih'; }, pick: function (i) { ui.pick = +i; }, pickdone: function () { ui.sheet = 'bayar'; },
     awal: function () { if (M.on && M.on.saldoAwal) M.on.saldoAwal(); },
     simpan: function () {
@@ -165,7 +173,7 @@
       if (t.tagName !== 'A') e.preventDefault();
       a(t.getAttribute('data-v')); paint();
     });
-    root.HF.listen.on(el, 'input', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-in') === 'amt') ui.amt = e.target.value; });
+    root.HF.listen.on(el, 'input', function (e) { if (e.target.getAttribute && e.target.getAttribute('data-in') === 'amt') { ui.cur = M.last.cur; ui.amt = e.target.value; paint(); } });
   }
   /** Data berubah (mis. pembayaran tersimpan atau diurungkan di server): gambar ulang di tempat. */
   function refresh() { paint(); }

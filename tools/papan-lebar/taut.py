@@ -6,7 +6,7 @@ from inti import SRC, TAUT
 KHUSUS = {
     '18-Piutang-2e-Detail': 'Piutang-Rincian', '18-Piutang-2b-Lunas': 'Piutang',
     'Main': 'Beranda', '04-Catat-2d-Saldo-Awal': 'Catat-Saldo-Awal', '05-Riwayat-2b-Detail': 'Riwayat-Detail', '08-Zakat-2j-Catat-Pembayaran': 'Zakat-Bayar',
-    '08-Zakat-2i-Pengingat': 'Zakat-Pengingat', '07-Laporan-3-Bulan': 'Laporan-Bulan', '14-Aset-2i-Isi-Harga-Dari-Beranda': 'Harga-Aset-Isi', '14-Harga-Aset-2h-Isi-Harga': 'Harga-Aset-Isi', '14-Harga-Aset-2d-Otomatis': 'Harga-Aset-Ubah',
+    '08-Zakat-2i-Pengingat': 'Zakat-Pengingat', '07-Laporan-3-Bulan': 'Laporan-Bulan', '07-Laporan-3b-Bulan-USD': 'Laporan-Bulan-USD', '08-Zakat-2t-Bayar-Dolar': 'Zakat-Bayar-USD', '14-Aset-2i-Isi-Harga-Dari-Beranda': 'Harga-Aset-Isi', '14-Harga-Aset-2h-Isi-Harga': 'Harga-Aset-Isi', '14-Harga-Aset-2d-Otomatis': 'Harga-Aset-Ubah',
 }
 AWALAN = [('00-', 'Splash'), ('01-Setup-1', 'Setup-1'), ('01-Setup-3', 'Setup-3'), ('01-Setup-4', 'Setup-4'), ('01-Setup-5', 'Setup-5'), ('01-Setup', 'Setup-2'), ('02-', 'Beranda'), ('Main', 'Beranda'),
           ('03-Aset', 'Aset'), ('04-Catat', 'Catat'), ('05-Riwayat', 'Riwayat'), ('07-Laporan-3', 'Laporan-Bulan'), ('07-Laporan', 'Laporan'), ('08-Zakat', 'Zakat'), ('09-', 'Lainnya'),

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 global.HF = {};
-['format', 'schema', 'catalog', 'aset-info', 'ledger', 'riwayat'].forEach((f) => require('../src/engine/' + f + '.js'));
+['format', 'schema', 'catalog', 'aset-info', 'ledger', 'kurs', 'riwayat'].forEach((f) => require('../src/engine/' + f + '.js'));
 require('../src/demo/riwayat-demo.js');
 const R = globalThis.HF.riwayat, Dm = globalThis.HF.riwayatDemo;
 
@@ -102,4 +102,18 @@ test('Import yang diurungkan tidak muncul di Terhapus; transaksi lain yang dihap
   assert.deepEqual(v.delRows.map((r) => r.id), ['TX-20261102-0001']); assert.equal(v.delLabel, 'Terhapus (1)');
   const tanpa = R.view(R.fromState(state([dihapusImpor, dihapusBiasa]), { hariIni: '2026-11-09' }), {});
   assert.equal(tanpa.delLabel, 'Terhapus (2)'); // tanpa catatan batal (import belum diurungkan lewat aplikasi) tetap tampil
+});
+
+test('Dolar saat itu: transaksi dolar memakai kursnya sendiri, lainnya kurs terdekat, tanpa kurs dekat tidak ditampilkan', () => {
+  const s = state([
+    T({ trx_id: 'A', jenis: 'Beli', aset_id: 'AS-004', jumlah: 0.02, tanggal: '2026-11-04', harga_per_unit: 90000, harga_mata_uang: 'USDT', kurs: 16500 }),
+    T({ trx_id: 'B', jenis: 'Beli', aset_id: 'AS-001', jumlah: 2, tanggal: '2026-11-20', harga_per_unit: 2400000 }),
+    T({ trx_id: 'C', jenis: 'Saldo awal', aset_id: 'AS-001', jumlah: 1, tanggal: '2026-03-01', harga_beli_rata2: 1000000 })]);
+  s.harga = { kursSeries: [{ waktu: '2026-11-21 09:00', harga: 16000 }] };
+  const by = {}; R.fromState(s, { hariIni: '2026-11-25' }).days.forEach((d) => d.rows.forEach((r) => { by[r.id] = [r, d]; }));
+  assert.equal(by.A[0].us, '$ 1.800'); assert.equal(by.A[0].hsU, '$ 90.000'); assert.equal(by.A[0].v, 'Rp 29,7 jt');
+  assert.equal(by.B[0].us, '$ 300');
+  assert.equal(by.C[0].us, '', 'kurs terdekat 8 bulan kemudian: tidak ditampilkan'); assert.equal(by.C[0].v, 'Rp 1,00 jt');
+  assert.equal(R.detail(by.B[0], by.B[1]).find((x) => x.k === 'Nilai saat itu').v, 'Rp 4,80 jt · $ 300');
+  assert.equal(R.detail(by.C[0], by.C[1]).find((x) => x.k === 'Nilai saat itu').v, 'Rp 1,00 jt');
 });

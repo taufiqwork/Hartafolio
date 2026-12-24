@@ -12,7 +12,7 @@
   function tgl(iso) { var p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? (+p[2]) + ' ' + BLN[+p[1] - 1] + ' ' + p[0] : ''; }
   function dc(x, dec) { return HF().format.number(+x.toFixed(dec)); }
   function gram(x) { var r = Math.round(x * 10) / 10; return (x > 0 && x < 0.1 ? dc(x, 2) : dc(r, 1)) + ' g'; }
-  function qty(x) { return x >= 10 ? x.toFixed(1).replace('.', ',') : x >= 0.1 ? x.toFixed(2).replace('.', ',') : x.toFixed(4).replace('.', ','); }
+  function qty(x, a) { if (a && (a.kelas === 'Mata uang' || /^USD/.test(a.simbol || ''))) return HF().format.number(+x.toFixed(2), 2); return x >= 10 ? x.toFixed(1).replace('.', ',') : x >= 0.1 ? x.toFixed(2).replace('.', ',') : x.toFixed(4).replace('.', ','); }
   function rp(n) { return HF().format.rupiah(n); }
   function hariIniDari(s) {
     var d = String(s.serverWaktu || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
@@ -22,16 +22,23 @@
   function remParse(v) { v = String(v == null ? '' : v); if (v === 'tidak') return [false, false, false, false, false]; if (!/^[01]{5}$/.test(v)) return [true, true, true, true, true]; return v.split('').map(function (c) { return c === '1'; }); }
   function remText(arr) { return arr.some(Boolean) ? arr.map(function (b) { return b ? '1' : '0'; }).join('') : 'tidak'; }
 
-  /** Dasar hitungan (tanpa ui): baris zakat, harga per gram, posisi. */
-  function dasar(s, hariIni) {
-    var H = HF(), Z = H.zakat, V = H.valuation, C = H.catalog, B = H.beranda, Lg = H.ledger, P = H.pengaturan;
-    var aset = s.aset || [], A = {}; aset.forEach(function (a) { A[a.aset_id] = a; });
+  /** Harga acuan zakat: { hp (harga dan kurs semua aset), hg (Rp per gram emas dan perak), auto (jam harga otomatis atau null) }. */
+  function acuan(s) {
+    var H = HF(), V = H.valuation, C = H.catalog, aset = s.aset || [], A = {}; aset.forEach(function (a) { A[a.aset_id] = a; });
     var trx = (s.transaksi || []).filter(function (t) { return !t.status || t.status === 'aktif'; });
-    var hp = B.hargaPerkiraan(s, trx), hg = {}, auto = {};
+    var hp = H.beranda.hargaPerkiraan(s, trx), hg = {}, auto = {};
     ['emas', 'perak'].forEach(function (l) {
       var base = A[l === 'emas' ? 'AS-EMAS' : 'AS-PERAK'], cand = (base ? [base] : []).concat(aset.filter(function (a) { return (a.kategori_zakat || C.zakatKategori(a)) === l; }));
       for (var i = 0; i < cand.length && !hg[l]; i++) { var h = V.hargaIdr(cand[i], hp.prices, hp.kurs), g = C.gramPerUnit(cand[i]); if (h > 0 && g > 0) { hg[l] = h / g; var p = (s.harga && s.harga.terakhir || {})[cand[i].aset_id]; auto[l] = p && p.status !== 'manual' && p.sumber !== 'manual' ? String(p.waktu || '').slice(11, 16).replace(':', '.') : null; } }
     });
+    return { A: A, trx: trx, hp: hp, hg: hg, auto: auto };
+  }
+  /** Harga per gram dan kurs untuk layar Nishob ("Setara Rp ... · $ ..."): { emas, perak, kurs }. */
+  function hargaGram(s) { var x = acuan(s); return { emas: x.hg.emas, perak: x.hg.perak, kurs: x.hp.kurs }; }
+
+  /** Dasar hitungan (tanpa ui): baris zakat, harga per gram, posisi. */
+  function dasar(s, hariIni) {
+    var H = HF(), Z = H.zakat, Lg = H.ledger, P = H.pengaturan, aset = s.aset || [], x = acuan(s), A = x.A, trx = x.trx, hp = x.hp, hg = x.hg, auto = x.auto;
     var anggota = (s.anggota || []).filter(function (m) { return m.aktif !== false && m.aktif !== 'tidak'; });
     var bayar = (s.zakatBayar || []).filter(function (b) { return b.status !== 'dihapus'; });
     var rows = Z.hitung({ trx: s.transaksi || [], aset: aset, anggota: anggota, bayar: s.zakatBayar || [], pengaturan: s.pengaturan || {}, hariIni: hariIni, hargaGram: hg });
@@ -83,15 +90,15 @@
     var bd = { due: ['Jatuh tempo hari ini', 'hf-badge hf-badge-gold'], late: ['Terlambat ' + (u ? -u.hari_tersisa : 0) + ' hari', 'hf-badge hf-badge-loss'], soon: [(u ? u.hari_tersisa : 0) + ' hari lagi', 'hf-badge hf-badge-gold'] }[phase];
 
     // Riwayat haul: semua anggota.
-    var running = [], done = [];
+    var running = [], done = [], pada = HF().kurs.pada(s); // yang sudah dibayar memakai kurs di sekitar tanggal bayarnya
     X.rows.forEach(function (r) {
       var a = CAP[r.logam] + ' · ' + nm(r.anggota_id);
       if (r.status_haul === 'berjalan') running.push({ a: a, m: 'Mulai ' + tgl(r.mulai_haul) + ' · selesai ' + dueOf(r), v: 'Hari ' + (X.haulHari - r.hari_tersisa + 1), b: 'berjalan', bcls: 'hf-badge hf-badge-gold', s: r.jatuh_tempo });
-      else if (r.status_haul === 'jatuh tempo' || r.status_haul === 'terlambat') done.push({ a: a, m: tgl(r.mulai_haul) + ' – ' + tgl(r.jatuh_tempo), v: r.zakat_idr ? rp(r.zakat_idr) : '—', b: 'belum dibayar', bcls: 'hf-badge hf-badge-loss', s: r.jatuh_tempo });
+      else if (r.status_haul === 'jatuh tempo' || r.status_haul === 'terlambat') done.push({ a: a, m: tgl(r.mulai_haul) + ' – ' + tgl(r.jatuh_tempo), v: r.zakat_idr ? rp(r.zakat_idr) : '—', u: r.zakat_idr ? F.dolar(r.zakat_idr, X.hp.kurs) : '', b: 'belum dibayar', bcls: 'hf-badge hf-badge-loss', s: r.jatuh_tempo });
     });
     X.bayar.forEach(function (b) {
       var mulai = String(b.haul_id || '').slice(-10), selesai = /^\d{4}-\d{2}-\d{2}$/.test(mulai) ? HF().dates.addDays(mulai, X.haulHari) : '';
-      done.push({ a: CAP[b.logam] + ' · ' + nm(b.anggota_id), m: (selesai ? tgl(mulai) + ' – ' + tgl(selesai) : 'Haul') + (selesai && b.tanggal_bayar > selesai ? ' · dibayar ' + tgl(b.tanggal_bayar) + ' (terlambat)' : ''), v: rp(b.jumlah_idr), b: 'dibayar', bcls: 'hf-badge hf-badge-brand', s: selesai || b.tanggal_bayar });
+      done.push({ a: CAP[b.logam] + ' · ' + nm(b.anggota_id), m: (selesai ? tgl(mulai) + ' – ' + tgl(selesai) : 'Haul') + (selesai && b.tanggal_bayar > selesai ? ' · dibayar ' + tgl(b.tanggal_bayar) + ' (terlambat)' : ''), v: rp(b.jumlah_idr), u: F.dolar(b.jumlah_idr, pada(b.tanggal_bayar)), b: 'dibayar', bcls: 'hf-badge hf-badge-brand', s: selesai || b.tanggal_bayar });
     });
     running.sort(function (a, b) { return a.s < b.s ? -1 : 1; }); done.sort(function (a, b) { return a.s > b.s ? -1 : 1; });
 
@@ -100,40 +107,49 @@
     var next = X.rows.filter(function (r) { return r.status_haul === 'berjalan'; }).sort(function (a, b) { return a.hari_tersisa - b.hari_tersisa; })[0];
 
     // Lembar pembayaran: haul kartu atas, posisi anggota sebagai aset yang dikurangi.
-    var src = ui.src || 'luar', payIdr = ui.amt != null ? HF().angka.nilai(ui.amt) : amt, opts = [];
+    var src = ui.src || 'luar', payIdr = amt, opts = [], mine2 = [], kurs = X.hp.kurs, usd = function (v) { return F.dolar(v, kurs); };
     if (canPay) {
-      var mine2 = []; Object.keys(X.bal).forEach(function (k) {
+      Object.keys(X.bal).forEach(function (k) {
         var p = Lg.parseKey(k), a = X.A[p.aset_id]; if (p.anggota_id !== mem.anggota_id || !(X.bal[k] > 1e-12) || !a) return;
         var h = V.hargaIdr(a, X.hp.prices, X.hp.kurs); if (!(h > 0)) return;
-        var lg = a.kategori_zakat || C.zakatKategori(a), q = X.bal[k], unit = a.satuan === 'gram' ? 'g' : (a.satuan === 'nominal' ? '' : a.satuan);
+        var lg = a.kategori_zakat || C.zakatKategori(a), q = X.bal[k], unit = a.satuan === 'gram' ? 'g' : (a.satuan === 'nominal' ? '' : a.satuan === 'koin' ? a.simbol : a.satuan); // "43,42 USDT", bukan "43,42 koin"
         mine2.push({ a: a, lokasi_id: p.lokasi_id, q: q, h: h, lg: lg, unit: unit, v: q * h });
       });
       var lab = function (a) { return a.sumber_harga === 'manual' ? a.nama : (a.bentuk === 'Fisik' ? a.nama + ' fisik' : a.simbol); };
       mine2.sort(function (x, y) { return ((y.lg === u.logam) - (x.lg === u.logam)) || y.v - x.v; });
+    }
+    var pick = ui.pick != null && mine2[ui.pick] ? ui.pick : 0, asetDolar = src === 'aset' && mine2[pick] && /^USD/.test(mine2[pick].a.simbol || '');
+    // Jumlah boleh diketik dalam dolar; yang dihitung dan disimpan tetap Rupiah dengan kurs hari ini. Aset dolar (USD, USDT) langsung memakai dolar. Tidak diketik = jumlah persis dari hitungan.
+    var cur = kurs > 0 ? ui.cur || (asetDolar ? 'USD' : 'IDR') : 'IDR';
+    if (ui.amt != null) { payIdr = HF().angka.nilai(ui.amt); if (cur === 'USD' && payIdr > 0) payIdr = Math.round(payIdr * kurs); }
+    var tulis = function (v, c) { return !(v > 0) ? '' : c === 'USD' ? F.number(+(v / kurs).toFixed(2), 2) : F.number(Math.round(v)); };
+    if (canPay) {
       opts = mine2.map(function (o) {
-        var isIdr = o.a.sumber_harga === 'tetap', cut = payIdr > 0 ? payIdr / o.h : 0, fmtQ = function (x) { return isIdr ? rp(x) : qty(x) + (o.unit ? ' ' + o.unit : ''); };
+        var isIdr = o.a.sumber_harga === 'tetap', cut = payIdr > 0 ? payIdr / o.h : 0, fmtQ = function (x) { return isIdr ? rp(x) : qty(x, o.a) + (o.unit ? ' ' + o.unit : ''); };
         var gp = C.gramPerUnit(o.a), same = o.lg === u.logam && gp > 0, before = (u.gram_fisik + u.gram_digital), after = same ? before - cut * gp : before;
         return { n: lab(o.a) + ' · ' + (X.lok[o.lokasi_id] || ''), bal: isIdr ? F.rupiahShort(o.q) : F.number(+o.q.toFixed(4)) + (o.unit ? ' ' + o.unit : ''), cut: fmtQ(cut), same: same, before: before, after: after, low: same && after < X.nisab[u.logam], req: { aset_id: o.a.aset_id, lokasi_id: o.lokasi_id, jumlah: cut, harga_per_unit: o.h, over: cut > o.q + 1e-9 } };
       });
     }
-    var pick = ui.pick != null && opts[ui.pick] ? ui.pick : 0, O = opts[pick], n0 = u ? X.nisab[u.logam] : 0, sesudah = HF().dates.addDays(hariIni, X.haulHari);
+    var O = opts[pick], n0 = u ? X.nisab[u.logam] : 0, sesudah = HF().dates.addDays(hariIni, X.haulHari);
     var who = u ? u.logam + ' ' + zM : '';
     var req = canPay ? { anggota_id: mem.anggota_id, logam: u.logam, haul_id: u.haul_id, jumlah_idr: payIdr, sumber: src } : null;
     if (req && src === 'aset' && O) Object.assign(req, O.req);
     return {
       dari: opt.dari, members: names, zM: zM, kosong: kosong, view: ui.view || 'main', sheet: ui.sheet || null, src: src, pick: pick, rem: remOn,
       cards: cards, canPay: canPay, dueLabel: (phase === 'soon' ? 'Perkiraan zakat mal ' : 'Zakat mal ') + zM, dueBadge: bd ? bd[0] : '', dueBadgeCls: bd ? bd[1] : '',
-      dueAmt: canPay ? (amt ? rp(amt) : '—') : (phase === 'soon' && amt ? '± ' + rp(amt) : 'Rp 0'), dueNote: dueNote,
+      dueAmt: canPay ? (amt ? rp(amt) : '—') : (phase === 'soon' && amt ? '± ' + rp(amt) : 'Rp 0'), dueUsd: amt && usd(amt) && (canPay || phase === 'soon') ? (canPay ? '' : '± ') + usd(amt) : '', dueNote: dueNote,
       payTitle: u ? 'Zakat mal ' + u.logam + ' · ' + zM + ' · haul ' + tgl(u.mulai_haul) + ' – ' + tgl(u.jatuh_tempo) : '', remSum: remN ? 'Aktif · ' + remN + ' pengingat' : 'Mati',
       hargaLabel: 'Harga acuan zakat · ' + (X.auto.emas ? 'otomatis, ' + X.auto.emas : 'manual'),
       hargaText: 'Emas ' + (X.hg.emas ? rp(X.hg.emas) + '/g' : 'belum ada harga') + ' · Perak ' + (X.hg.perak ? rp(X.hg.perak) + '/g' : 'belum ada harga'),
+      hargaUsd: kurs > 0 ? ['emas', 'perak'].filter(function (l) { return X.hg[l]; }).map(function (l) { return CAP[l] + ' ' + F.usd(X.hg[l] / kurs, 2) + '/g'; }).join(' · ') : '',
       nisabInfo: 'Batas wajib zakat: ' + F.number(X.nisab.emas) + ' g emas dan ' + F.number(X.nisab.perak) + ' g perak, dihitung terpisah. Emas dan perak digital (PAXG, XAUT, ETF) ikut dihitung dalam gram.',
       remCap: 'Muncul di Beranda untuk Pengelola. ' + (next ? 'Jatuh tempo berikutnya ' + tgl(next.jatuh_tempo) + '.' : 'Belum ada haul yang berjalan.'),
       remOpts: REM.map(function (t, i) { return { t: t, on: !!remOn[i] }; }),
       remSample: next ? 'Zakat ' + next.logam + ' ' + nm(next.anggota_id) + ' jatuh tempo 7 hari lagi (' + tgl(next.jatuh_tempo) + ').' + (next.zakat_idr ? ' Perkiraan ' + rp(next.zakat_idr) + '.' : '') : 'Contoh muncul setelah ada haul yang berjalan.',
       srcOpts: [['luar', 'Dari luar Hartafolio', 'Uang tunai atau rekening Anda. Aset di aplikasi tidak berkurang.'], ['aset', 'Dari aset di Hartafolio', 'Mengurangi aset yang Anda pilih dan dicatat sebagai transaksi Zakat.']].map(function (o) { return { k: o[0], t: o[1], d: o[2], on: src === o[0] }; }),
       fromAset: src === 'aset', pickName: O ? O.n : 'Belum ada aset yang bisa dipakai', pickCut: O ? O.cut : '—', pickBal: O ? O.bal : '—',
-      payAmt: amt ? F.number(Math.round(amt)) : '', payCap: u ? '2,5% × ' + gram(u.saldo_akhir_haul) + ' = ' + gram(cutG) + (hgU ? ', dinilai ' + rp(hgU) + ' per gram.' : '.') + ' Ubah bila Anda membayar jumlah lain.' : '',
+      cur: cur, curs: kurs > 0 ? ['IDR', 'USD'] : [], payAmt: tulis(amt, cur), payLain: ui.amt != null ? tulis(payIdr, cur === 'USD' ? 'IDR' : 'USD') : null,
+      payEq: payIdr > 0 && kurs > 0 ? (cur === 'USD' ? 'Setara ' + rp(payIdr) + ' dengan kurs ' + rp(kurs) + '.' : 'Setara ' + usd(payIdr) + '.') : '', payCap: u ? '2,5% × ' + gram(u.saldo_akhir_haul) + ' = ' + gram(cutG) + (hgU ? ', dinilai ' + rp(hgU) + ' per gram.' : '.') + ' Ubah bila Anda membayar jumlah lain.' : '',
       payDate: 'Hari ini · ' + tgl(hariIni),
       nearWarn: !!(src === 'aset' && O && O.same && O.after >= n0), belowWarn: !!(src === 'aset' && O && O.same && O.after < n0),
       belowTxt: O && u ? 'Sisa ' + u.logam + ' ' + gram(O.after) + ', ' + gram(n0 - O.after) + ' di bawah nishob (' + F.number(n0) + ' g). Setelah dibayar, haul baru belum mulai. Haul dihitung lagi sejak ' + who + ' mencapai ' + F.number(n0) + ' g kembali.' : '',
@@ -143,13 +159,13 @@
       afterLines: !u ? [] : src === 'aset' && O ? ['1. ' + O.n + ' berkurang ' + O.cut + (O.same ? ' (' + gram(O.before).replace(' g', '') + ' → ' + gram(O.after) + ').' : '.'), '2. Transaksi "Zakat" tercatat di Riwayat, harga pasar saat bayar, tanpa biaya.', O.low ? '3. Haul ' + who + ' ditutup sebagai dibayar. Haul baru BELUM mulai karena sisa ' + u.logam + ' di bawah nishob. Haul mulai saat ' + who + ' mencapai ' + F.number(n0) + ' g lagi.' : '3. Haul ' + who + ' ditutup sebagai dibayar. Haul baru mulai pada tanggal bayar, selesai ± ' + tgl(sesudah) + '.', '4. Pengingat berhenti.']
         : ['1. Haul ' + who + ' ditutup sebagai dibayar.', '2. Haul baru mulai pada tanggal bayar dan selesai ± ' + tgl(sesudah) + ', termasuk bila pembayaran terlambat.', '3. Pengingat berhenti. Pembayaran tampil di Riwayat haul. Nilai aset Anda tidak berubah.'],
       toast: !!ui.toast, toastTxt: ui.msg || ui.toastTxt || '', undo: !ui.msg && !!ui.lastBayar,
-      okTxt: src === 'aset' && O ? 'Zakat dicatat · ' + O.n.split(' · ')[0] + ' berkurang ' + O.cut : 'Pembayaran zakat ' + (payIdr > 0 ? rp(payIdr) : '') + ' dicatat',
+      okTxt: src === 'aset' && O ? 'Zakat dicatat · ' + O.n.split(' · ')[0] + ' berkurang ' + O.cut : 'Pembayaran zakat ' + (payIdr > 0 ? (cur === 'USD' ? usd(payIdr) : rp(payIdr)) : '') + ' dicatat',
       req: req, over: !!(src === 'aset' && O && O.req.over),
       histGroups: [{ t: 'Berjalan', rows: running, emptyText: 'Tidak ada haul yang berjalan.' }, { t: 'Selesai', rows: done, emptyText: 'Belum ada haul yang selesai.' }]
     };
   }
 
-  var api = { fromState: fromState, hariIni: hariIniDari, remParse: remParse, remText: remText, utama: utama, tgl: tgl };
+  var api = { fromState: fromState, hargaGram: hargaGram, hariIni: hariIniDari, remParse: remParse, remText: remText, utama: utama, tgl: tgl };
   root.HF = root.HF || {};
   root.HF.zakatView = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

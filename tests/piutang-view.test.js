@@ -32,7 +32,9 @@ test('Catat piutang dari layar: emas 5 g cicilan 5x mulai bulan depan; saldo ema
   const s2 = add(s, r), bal = H.ledger.balances(s2.transaksi);
   assert.equal(bal[H.ledger.key('PM-001', 'AS-EMAS', 'LK-001')], 3);
   const l = H.piutangView.fromState(s2, {});
-  assert.equal(l.rows[0].n, 'Pak Rahman'); assert.equal(l.rows[0].v, 'Rp 11.900.000'); assert.equal(l.rows[0].b, 'Aktif'); assert.equal(l.total, 'Rp 11.900.000');
+  assert.equal(l.rows[0].n, 'Pak Rahman'); assert.equal(l.rows[0].v, 'Rp 11.900.000'); assert.equal(l.rows[0].b, 'Aktif'); assert.equal(l.total, 'Rp 11.900.000'); assert.equal(l.totUsd, ''); // tanpa kurs dolar tidak tampil
+  s2.harga = Object.assign({}, s2.harga, { kursSeries: [{ waktu: HARI + ' 09:00', harga: 16420 }] });
+  const d = H.piutangView.fromState(s2, { view: 'detail', sel: 'PT-001' }); assert.equal(d.totUsd, '$ 725'); assert.equal(d.d.usd, '$ 725');
   // lebih dari saldo ditolak
   assert.equal(H.piutangCatat.tambah(s2, Object.assign({}, v.req, { jumlah_pokok: 9 }), O('TX-P2')).error, 'Saldo aset itu tidak cukup.');
 });

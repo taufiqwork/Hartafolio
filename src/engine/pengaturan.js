@@ -18,11 +18,12 @@
   }
   function nilai(P, logam) { var n = parseFloat(String((P || {})[KEY[logam]] || '').replace(',', '.')); return n > 0 ? n : STANDAR[logam]; }
 
-  /** Baris layar Nishob: { logam, a, sub, b, bcls, ubah }. */
-  function rows(P) {
+  /** Baris layar Nishob: { logam, a, sub, eq, b, bcls, ubah }. harga = { emas, perak (Rp per gram), kurs }; eq = nilai nishob hari ini, kosong tanpa harga. */
+  function rows(P, harga) {
+    var F = root.HF.format, h = harga || {};
     return ['emas', 'perak'].map(function (l) {
       var v = nilai(P, l), ubah = v !== STANDAR[l];
-      return { logam: l, a: 'Nishob ' + l, sub: 'Standar ' + gram(STANDAR[l]) + (ubah ? ' · diubah' : ''), b: gram(v), bcls: ubah ? 'hf-badge hf-badge-gold' : 'hf-share', ubah: ubah };
+      return { logam: l, a: 'Nishob ' + l, sub: 'Standar ' + gram(STANDAR[l]) + (ubah ? ' · diubah' : ''), eq: h[l] > 0 ? 'Setara ' + [F.rupiahShort(v * h[l]), F.dolar(v * h[l], h.kurs)].filter(Boolean).join(' · ') : '', b: gram(v), bcls: ubah ? 'hf-badge hf-badge-gold' : 'hf-share', ubah: ubah };
     });
   }
   /** Lembar ubah nishob (board 16-Nishob-2a, 2b). cur = isi kolom. */

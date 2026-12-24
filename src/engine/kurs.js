@@ -34,7 +34,31 @@
     return Object.assign({}, trx, { kurs: r.kurs, kurs_sumber: r.kurs_sumber, kurs_tanggal: r.kurs_tanggal, kurs_waktu: r.kurs_waktu });
   }
 
-  var api = { resolve: resolve, freeze: freeze };
+  function nomorHari(t) { var p = String(t).slice(0, 10).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
+
+  /**
+   * Kurs dolar pada suatu tanggal, untuk TAMPILAN saja (tidak disimpan): pada(state) mengembalikan fungsi(tanggal) -> kurs, 0 bila tidak ada.
+   * Titiknya: kurs di tab Harga, kurs yang dibekukan di transaksi USD/USDT, dan kurs catatan bulanan. Dipakai titik terdekat, paling jauh
+   * DEKAT hari; lebih jauh dari itu dolarnya tidak ditampilkan daripada salah.
+   */
+  var DEKAT = 31;
+  function pada(state) {
+    var T = {}, titik;
+    function isi(t, k) { if (+k > 0 && /^\d{4}-\d{2}-\d{2}/.test(String(t))) { var n = nomorHari(t); (T[n] || (T[n] = [])).push(+k); } }
+    ((state.harga || {}).kursSeries || []).forEach(function (x) { isi(x.waktu, x.harga); });
+    (state.transaksi || []).forEach(function (t) { if (t.harga_mata_uang === 'USD' || t.harga_mata_uang === 'USDT') isi(t.tanggal, t.kurs); });
+    (state.snapshot || []).forEach(function (r) { isi(/^\d{4}-\d{2}-\d{2}/.test(String(r.dibuat_pada)) ? r.dibuat_pada : r.periode + '-28', r.kurs_usdidr); });
+    (state.riwayatNilai || []).forEach(function (r) { if (+r.total_usd > 0) isi(r.tanggal, r.total_idr / r.total_usd); });
+    titik = Object.keys(T).map(function (n) { return [+n, T[n].reduce(function (a, b) { return a + b; }, 0) / T[n].length]; });
+    return function (tanggal) {
+      if (!/^\d{4}-\d{2}-\d{2}/.test(String(tanggal))) return 0;
+      var n = nomorHari(tanggal), d = DEKAT + 1, k = 0;
+      titik.forEach(function (p) { var j = Math.abs(p[0] - n); if (j < d) { d = j; k = p[1]; } });
+      return k;
+    };
+  }
+
+  var api = { resolve: resolve, freeze: freeze, pada: pada };
   root.HF = root.HF || {};
   root.HF.kurs = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
