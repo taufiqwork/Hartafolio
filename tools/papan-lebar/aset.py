@@ -4,7 +4,7 @@ HP = Hp('03-Aset')
 WARNA = "['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-more)', 'color-mix(in srgb, var(--chart-2) 45%, var(--surface-raised))']"
 
 
-# Rincian aset = dompet yang membuka dari garis judul. Kartu aset (warna jenisnya) naik dari saku; pemilik dan tombolnya di badan dompet.
+# Rincian aset = dompet: sakunya muncul di tempatnya, lalu kartu aset (warna jenisnya) ditarik keluar dari saku itu; pemilik dan tombolnya di badan dompet.
 # {{ k.* }} = satu kartu; saat pindah aset, kartu lama (is-lama) masih ada sampai selesai masuk saku.
 KARTU = ('<div class="wx-dp-k"><sc-for list="{{ kartu }}" as="k"><sc-if value="{{ k.ada }}"><div class="wx-panel wx-kartu {{ k.cls }}" style="--kw: {{ k.wn }}; --ki: {{ k.wt }};" aria-hidden="{{ k.lama }}">'
          '<div class="wx-kartu-a"><span class="wx-kartu-ik">%s</span><span class="wx-rk-t"><span class="heading">{{ k.dT }}</span><span>{{ k.dS }}</span></span>%s</div>'
@@ -43,7 +43,7 @@ def buat(uk):
     pilih = ambil(r'<sc-if value="\{\{ dSaring \}\}"')
     milik = ganti(ambil(r'<div style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var\(--ink-muted\);">\{\{ dJ'), ' gap: 8px;', '')
     atur = ganti(ambil(r'<a class="hf-btn hf-btn-outline hf-btn-block"'), 'hf-btn-outline', 'hf-btn-on-ink')
-    dompet = ('<section class="wx-gantung wx-dompet hf-sheet hf-sheet-flush" role="dialog" aria-label="Rincian {{ dT }}"><span class="wx-dp-g" aria-hidden="true"></span><div class="wx-dp">%s<div class="wx-panel wx-saku"><div class="wx-saku-i"><div class="wx-db">%s%s</div></div>%s</div></div></section>'
+    dompet = ('<section class="wx-gantung wx-dompet hf-sheet hf-sheet-flush" role="dialog" aria-label="Rincian {{ dT }}"><div class="wx-dp"><span class="wx-dp-b" aria-hidden="true"></span>%s<div class="wx-panel wx-saku"><div class="wx-saku-i"><div class="wx-db">%s%s</div></div>%s</div></div></section>'
               % (KARTU % (re.sub('g.icon', 'k.dIk', ikon), tombol_tutup('dClose')), pilih, milik, atur))
     latar = '<div class="hf-scrim" onClick="{{ dClose }}"></div>'
     layang = ganti(layang[:a] + '@@DOMPET@@' + layang[b:], latar, '')

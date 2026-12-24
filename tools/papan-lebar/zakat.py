@@ -1,4 +1,5 @@
 from inti import *
+from isian import JS as ISIAN_JS, css, jadi_kertas, jadi_struk, tanya, tirai, total
 
 HP = Hp('08-Zakat')
 NIS = Hp('16-Nishob')
@@ -23,7 +24,7 @@ def _nishob():
 
 
 def _dialog_nishob():
-    return ('<sc-if value="{{ nBuka }}"><div class="hf-scrim" onClick="{{ nTutup }}"></div><section class="wx-dlg hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ nJudul }}" style="--dlg: 520px;">' + tombol_tutup('nTutup') +
+    return ('<sc-if value="{{ nBuka }}">' + tirai() + '<section class="wx-dlg hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ nJudul }}">' + tombol_tutup('nTutup') +
             '<div class="wx-db"><div class="wx-nis-k"><span class="heading">{{ nJudul }}</span><span class="wx-muted">{{ nDesc }}</span></div>'
             '<div class="wx-nis-i"><label class="label wx-muted" for="nisIn">{{ nLabel }}</label><input class="hf-input hf-input-num" id="nisIn" type="text" inputmode="decimal" value="{{ nIsi }}" onInput="{{ nKetik }}"><span class="caption wx-muted">{{ nHint }}</span></div>'
             '<div class="wx-nis-l"><sc-for list="{{ nLines }}" as="l"><span>{{ l.t }}</span></sc-for></div></div>'
@@ -32,7 +33,7 @@ def _dialog_nishob():
 
 
 def _js():
-    js = ganti(HP.js, 'class Component', NIS_JS + 'class Component')
+    js = ganti(HP.js, 'class Component', NIS_JS + ISIAN_JS + 'class Component')
     js = ganti(js, "const MEM = ['Azlan',", "const N = NISHOB(this, mulai), NE = N.v.emas, NP = N.v.perak;\n    const MEM = ['Azlan',")
     js = ganti(js, "[['Emas', 38.3, 85,", "[['Emas', 38.3, NE,")
     for g in ('4.3', '4.2', '0.5'):
@@ -43,7 +44,10 @@ def _js():
     js = ganti(js, '.map(([k, g, n, parts, h]) => {', '.map(([k, g, n, parts, h0], i) => { const h = g < n ? undefined : h0, bagian = Math.min(100, Math.round(g / n * 100));')
     js = ganti(js, 'k, n: n + \' g\',', "i, ada: bagian ? 1 : 0, da: bagian + ' ' + (100 - bagian), ruas: h ? Array.from({ length: 12 }, (_, r) => ({ w: Math.max(0, Math.min(100, (h.day / 354 * 12 - r) * 100)).toFixed(0) + '%' })) : [], k, n: gf(n),")
     js = ganti(js, "aria: gf(g) + ' dari nishob ' + n + ' g',", "aria: gf(g) + ' dari nishob ' + gf(n),")
-    js = ganti(js, 'mainPb:', '...N.nilai, mainPb:')
+    js = ganti(js, 'mainPb:', "...N.nilai, ...BUANG(this, ['bayar', 'pilih', 'rem'].includes(sheet) || N.nilai.nBuka, false, () => this.setState({ sheet: null, nis: null, nisIsi: undefined })), lapis: st.tanya ? 'tanya' : sheet === 'pilih' ? 'aset' : '', sheetTulis: ['bayar', 'pilih', 'rem'].includes(sheet), tKls: sheet === 'bayar' ? '' : ' is-kecil', mainPb:")
+    js = ganti(js, "sheetBayar: sheet === 'bayar'", "sheetBayar: sheet === 'bayar' || sheet === 'pilih'")
+    # dari aset di Hartafolio: masuk Riwayat, jadi struknya terbang ke sana; dari luar: hanya haul yang ditutup
+    js = ganti(js, 'savePay: () => this.setState({ sheet: null, paid: true, toast: true })', "savePay: e => { const jadi = () => this.setState({ sheet: null, paid: true, toast: true }); src === 'aset' ? TERBANG(e, jadi) : jadi(); }")
     return js
 
 
@@ -89,11 +93,19 @@ def rakit(uk):
     badan = kepala('Zakat mal', apa, None, pil, 'Per anggota, dari emas dan perak saja (fisik maupun digital). Haul mulai otomatis saat nishob tercapai.')
     badan += ('\n<sc-if value="{{ kosong }}">%s</sc-if>\n<div class="wx-g">\n<div class="wx-kol d8 t7">\n%s\n<div class="wx-dua">%s</div>\n</div>\n<div class="wx-kol d4 t5">\n%s\n%s\n%s\n</div>\n%s\n</div>'
               % (kosong, kini, _logam(), kartu('Pengingat zakat'), _nishob(), kartu('Harga acuan'), haul))
-    # tautan di penjelasan nishob membuka setelannya di halaman yang sama
-    return HP.css, badan, dialog(HP.setelah_nav(), 560) + '\n' + _dialog_nishob(), _js()
+    # Bayar zakat = struk; aset yang dikurangi = lapis kedua di sebelahnya; pengingat dan nishob = kertas jepit. Penjelasan tetap dialog.
+    layang = dialog(HP.setelah_nav(), 560)
+    layang = ganti(layang, '<div class="hf-scrim" onClick="{{ closeSheet }}"></div></sc-if>', '<sc-if value="{{ sheetInfo }}"><div class="hf-scrim" onClick="{{ closeSheet }}"></div></sc-if><sc-if value="{{ sheetTulis }}">%s</sc-if></sc-if>' % tirai())
+    layang = jadi_struk(layang, 'Catat pembayaran zakat', kaki_kiri=total('Zakat dibayar', 'payAmtTxt'))
+    layang = ganti(layang, 'aria-label="Dibayar dari" style="display: flex; flex-direction: column; gap: 8px;"', 'aria-label="Dibayar dari" class="wx-bt b-aset"')
+    layang = ganti(layang, '<div class="wx-bt"><label for="zjml"', '<div class="wx-bt is-panjang"><label for="zjml"')
+    layang = ganti(layang, '<button type="button" class="hf-select-btn" onClick="{{ openPick }}"', '<button type="button" class="hf-select-btn" onClick="{{ openPick }}"')
+    layang = jadi_kertas(layang, 'Pilih aset yang dikurangi', 'donePick', kelas='wx-lapis')
+    layang = jadi_kertas(layang, 'Pengingat zakat')
+    return HP.css, badan, layang + '\n' + jadi_kertas(_dialog_nishob(), '{{ nJudul }}') + tanya('{{ tKls }}'), _js()
 
 
 def buat(uk):
-    css, badan, layang, js = rakit(uk)
+    css_, badan, layang, js = rakit(uk)
     for berkas, judul, mulai in (('Zakat', 'a · Zakat mal · Utama', 'default'), ('Zakat-Jatuh-Tempo', 'b · Zakat mal · Jatuh tempo', 'jatuh-tempo'), ('Zakat-Bayar', 'c · Zakat mal · Catat pembayaran', 'bayar'), ('Zakat-Pengingat', 'd · Zakat mal · Pengingat', 'pengingat')):
-        tulis(berkas, uk, '10.' + judul, css, badan, layang, js, mulai, 'zakat')
+        tulis(berkas, uk, '10.' + judul, css_, badan, layang, js, mulai, 'zakat', css_tambah=css('zakat', uk))

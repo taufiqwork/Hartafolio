@@ -1,5 +1,6 @@
 from inti import *
 from inti import _p
+from isian import JS as ISIAN_JS, css, jadi_kertas, tanya, tirai
 
 HP = Hp('14-Harga-Aset')
 _plus = '<path d="M5 12h14"></path><path d="M12 5v14"></path>'
@@ -35,15 +36,19 @@ def buat(uk):
     isi = isi[isi.index('</button>') + 9:isi.rindex('</section>')].strip()
     # Isian pendek berdampingan (Nama dan Satuan, atau Jenis dan Satuan) supaya formulirnya muat dalam satu label
     isi = ganti(isi, '<sc-for list="{{ sFields }}" as="f" hint-placeholder-count="1"><div style="', '<sc-for list="{{ sFields }}" as="f" hint-placeholder-count="1"><div class="{{ f.paruh }}" style="')
-    layang = layang[:a] + '<sc-if value="{{ sheetUbah }}">%s</sc-if>' % gantung('label', '{{ sTitle }}', 'closeSheet', isi) + ganti(sh, '{{ sheetOn }}', '{{ sheetLain }}') + layang[b:]
-    js = ganti(HP.js, 'sheetOn: !!S', "sheetUbah: !!S && sheetId === 'ubah', sheetLain: !!S && sheetId !== 'ubah', luar: e => { if (sheetId === 'ubah' && !e.target.closest('.hf-sheet,.wx-brs,.hf-btn')) this.setState({ sheet: null }); }")
+    layang = layang[:a] + '<sc-if value="{{ sheetUbah }}">%s</sc-if>' % gantung('label', '{{ sTitle }}', 'closeSheet', isi) + ganti(sh, '{{ sheetOn }}', '{{ sheetLain }}') + \
+        jadi_kertas(ganti(ganti(sh, '{{ sheetOn }}', '{{ sheetTambah }}'), '<div class="hf-scrim" onClick="{{ closeSheet }}"></div>', tirai('closeSheet')), '{{ sTitle }}', 'closeSheet', 'label', 'wx-lb-baru') + layang[b:]
+    # Aset baru yang diisi sendiri = label harga yang masih kosong
+    layang = jadi_kertas(ganti(layang, '<div class="hf-scrim" onClick="{{ fmClose }}"></div>', tirai()), '{{ fmTitle }}', jenis='label', kelas='wx-lb-baru') + tanya(' is-kecil')
+    js = ganti(HP.js, 'sheetOn: !!S', "sheetUbah: !!S && sheetId === 'ubah', sheetTambah: !!PK && sheetId !== 'ubah', sheetLain: !!S && !PK && sheetId !== 'ubah', ...BUANG(this, !!FMc, false, () => FMc.onClose()), luar: e => { if (sheetId === 'ubah' && !e.target.closest('.hf-sheet,.wx-brs,.hf-btn')) this.setState({ sheet: null }); }")
     js = ganti(js, 'sFields: fmapAll((S && S.fields) || [])', "sFields: (sheetId === 'ubah' ? (f => f.some(x => x.isSeg) ? [f[0], f[f.length - 1], ...f.slice(1, -1)].map((x, i) => ({ ...x, paruh: i < 2 ? 'is-paruh' : '' })) : f.map((x, i) => ({ ...x, paruh: i ? 'is-paruh' : '' })))(fmapAll((S && S.fields) || [])) : fmapAll((S && S.fields) || []))")
     js = ganti(js, 'return { n: x[0], s: isi', """const kini = String((st.sheet === undefined ? this0 : st.sheet) === 'ubah' && o.i === sel), sum = isi ? 'Diisi sendiri · ' + x[5].replace('diisi ', '') : src[src.length - 1].replace(/^(harga|kurs) /, '');
         return { kini, sub: inf[0] || src[0], sum: sum[0].toUpperCase() + sum.slice(1), sumT: ' · ' + sum, panah: up ? '↑ ' : dn ? '↓ ' : '', pil: 'wx-ubah ' + (stale ? '' : dn ? 'is-turun' : up ? 'is-naik' : ''), luas: t ? t[1].map((v, k) => (k * 52 / 7).toFixed(1) + ',' + (v * 1.7 + 1.5).toFixed(1)).join(' ') + ' 52,20 0,20' : '', n: x[0], s: isi""")
     js = ganti(js, "icon: IK[g.t].map(d => ({ d })), rows:", "jml: g.L.length + ' aset', tint: g.L === need1 || g.t === 'Emas' || g.t === 'Perak' ? 'var(--gold-soft)' : 'var(--brand-soft)', icon: IK[g.t].map(d => ({ d })), rows:")
     js = ganti(js, "n: 'Aset tersembunyi', s:", "kini: 'false', sub: 'Tidak muncul di daftar dan pilihan Catat', sum: '', sumT: '', panah: '', pil: '', luas: '', n: 'Aset tersembunyi', s:")
     js = ganti(js, 'return { hGroups: G,', 'return { hGroups: G, adaBaris: G.length > 0,')
+    js = ganti(js, 'class Component', ISIAN_JS + 'class Component')
     for berkas, judul, mulai in (('Harga-Aset', 'a · Harga aset · Utama', 'default'), ('Harga-Aset-Ubah', 'b · Harga aset · Aset dengan harga otomatis', 'ubah-otomatis'), ('Harga-Aset-Isi', 'c · Harga aset · Isi harga yang kosong', 'isi-harga'),
                                  ('Harga-Aset-Belum', 'd · Harga aset · Semua aset, belum dimiliki', 'ubah-belum'), ('Harga-Aset-Offline', 'e · Harga aset · Tidak terhubung', 'offline'), ('Harga-Aset-Tambah', 'f · Harga aset · Tambah aset', 'tambah'),
                                  ('Harga-Aset-Tersimpan', 'g · Harga aset · Tersimpan', 'harga-tersimpan')):
-        tulis(berkas, uk, '04.' + judul, HP.css, badan, layang, js, mulai, 'harga', luar=True)
+        tulis(berkas, uk, '04.' + judul, HP.css, badan, layang, js, mulai, 'harga', luar=True, css_tambah=css('harga', uk))

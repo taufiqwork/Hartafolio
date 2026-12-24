@@ -312,7 +312,7 @@ a{color:var(--brand)}
 .wx-hr:has(.wx-brs+.wx-brs)>.wx-tgl::after{content:"";flex:1;width:4px;margin:8px 0 14px;background:radial-gradient(circle,var(--line-strong) 1px,transparent 1.5px) 50% 0/4px 7px repeat-y;opacity:.45}
 .wx-tgl.is-kini,.wx-tgl.is-kini>b{color:var(--brand)}
 .wx-tgl.is-kini{font-weight:600}
-/* Rincian satu baris selalu menggantung dari garis bawah judul halaman, di tempat yang sama di semua layar, selebar 424px (dompet 440px karena kartunya di dalam kulit): struk (Riwayat), dompet (Aset), label harga (Harga aset), surat piutang (Piutang).
+/* Rincian satu baris selalu menggantung dari garis bawah judul halaman, di tempat yang sama di semua layar, selebar 424px (dompet 440px karena sakunya lebih lebar dari kartunya): struk (Riwayat), dompet (Aset), label harga (Harga aset), surat piutang (Piutang).
    Tingginya mengikuti isi dan tidak pernah lebih panjang dari jendela. Judul halamannya tidak pernah ikut bergerak. --kop = letak garis bawah judul di layar itu. */
 .wx .wx-gantung.hf-sheet{inset:calc(var(--kop) - 7px) 40px auto auto;width:424px;max-width:none;height:calc(100% - var(--kop) - 9px);max-height:none;padding:0;gap:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;pointer-events:none;animation:none}
 .wt .wx-gantung.hf-sheet{right:24px}
@@ -449,16 +449,16 @@ a{color:var(--brand)}
 .wx-struk-m b{color:var(--brand)}
 .wx-ik{width:36px;height:36px;border-radius:10px;display:grid;place-items:center}
 .wx-back-b{font-family:inherit;border:0;padding:0;background:transparent;color:var(--brand);cursor:pointer}
-/* Dompet: rincian aset. Punggung kulitnya terlipat di garis bawah judul Aset dan membuka ke bawah dari lipatan itu; kartunya (warna jenis aset, sama dengan batang di ringkasan) naik dari saku.
-   Pemilik, lokasi, dan tombol ada di badan dompet. */
+/* Dompet: rincian aset. Sakunya 440px, kartunya 376px (warna jenis aset, sama dengan batang di ringkasan): di kiri dan kanan kartu tidak ada kulit, jadi halaman di belakangnya terlihat dan dompetnya jelas lebih lebar.
+   Tidak menggantung dari garis judul: sakunya muncul di tempatnya, lalu kartunya ditarik keluar dari saku itu. Pemilik, lokasi, dan tombol ada di badan saku. */
 .wd .wx-dompet{--kop:88px}
 .wt .wx-dompet{--kop:80px}
-.wx .wx-dompet.hf-sheet{width:440px;--kulit:#20362d;--jahit:color-mix(in srgb,var(--gold-fill) 72%,transparent);filter:drop-shadow(0 1px 1px rgba(20,32,27,.2)) drop-shadow(0 16px 28px rgba(20,32,27,.2))}
-.wx-dp-g{flex:none;position:relative;z-index:2;height:14px;border-radius:999px;background:linear-gradient(color-mix(in srgb,var(--kulit) 78%,#fff),var(--kulit) 50%,color-mix(in srgb,var(--kulit) 70%,#000));animation:wxCelah var(--gerak-cepat) var(--gerak-kurva) backwards}
-.wx-dp-g::after{content:"";position:absolute;inset:6px 20px auto;border-top:1.5px dashed var(--jahit)}
-.wx-dp{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;margin:-7px 0 0;padding-top:23px;border-radius:0 0 28px 28px;background:linear-gradient(rgba(0,0,0,.34),transparent 28px),color-mix(in srgb,var(--kulit) 80%,#000);pointer-events:auto;transform-origin:50% 0;animation:wxBuka calc(var(--gerak-buka) * 1.25) var(--gerak-tekan) var(--gerak-kurva) backwards}
-.wx-dp-k{flex:none;display:grid;height:232px;margin:0 20px;clip-path:inset(-40px -40px 0)}
-.wx .wx-kartu{grid-area:1/1;height:256px;gap:0;padding:16px 16px 0;border:0;border-radius:20px;box-shadow:none;color:var(--ki);background:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.22),transparent 60%),linear-gradient(165deg,color-mix(in srgb,var(--kw) 88%,#fff),var(--kw) 55%);animation:wxNaik calc(var(--gerak-buka) * 1.5) var(--gerak-buka) var(--gerak-kurva) backwards}
+.wx .wx-dompet.hf-sheet{top:calc(var(--kop) + 17px);height:calc(100% - var(--kop) - 33px);width:440px;--kulit:#20362d;--jahit:color-mix(in srgb,var(--gold-fill) 72%,transparent)}
+.wx-dp{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;position:relative;filter:drop-shadow(0 1px 1px rgba(20,32,27,.2)) drop-shadow(0 16px 28px rgba(20,32,27,.24))}
+/* Punggung dompet: hanya bibirnya yang tampak di belakang kartu, sedikit di atas saku */
+.wx-dp-b{position:absolute;left:0;right:0;top:200px;height:56px;border-radius:18px 18px 0 0;background:linear-gradient(color-mix(in srgb,var(--kulit) 86%,#fff),color-mix(in srgb,var(--kulit) 62%,#000) 16px);animation:wxDompet var(--gerak-isi) var(--gerak-kurva) backwards}
+.wx-dp-k{flex:none;position:relative;display:grid;height:232px;margin:0 32px;clip-path:inset(-40px -40px 0);pointer-events:auto}
+.wx .wx-kartu{grid-area:1/1;height:256px;gap:0;padding:16px 16px 0;border:0;border-radius:20px;box-shadow:none;color:var(--ki);background:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.22),transparent 60%),linear-gradient(165deg,color-mix(in srgb,var(--kw) 88%,#fff),var(--kw) 55%);animation:wxNaik calc(var(--gerak-buka) * 1.5) var(--gerak-cepat) var(--gerak-kurva) backwards}
 .wx .wx-kartu::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
 .wx-kartu-a{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:12px;align-items:center}
 .wx-kartu-ik{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--ki) 14%,transparent)}
@@ -472,7 +472,7 @@ a{color:var(--brand)}
 .wx-kartu-b b{font-size:15px;line-height:22px;font-weight:600}
 .wx-kartu-b small{font-size:12px;font-weight:500}
 /* Saku: bibirnya dicoak sungguhan (mask), jadi kartu terlihat di coakannya */
-.wx .wx-saku{flex:0 1 auto;margin-top:-20px;padding:40px 20px 16px;gap:8px;border:0;border-radius:18px 18px 28px 28px;box-shadow:none;background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 72px),var(--kulit);--m:radial-gradient(ellipse 60px 20px at 50% 0,#0000 98%,#000 100%);-webkit-mask:var(--m);mask:var(--m)}
+.wx .wx-saku{flex:0 1 auto;margin-top:-20px;pointer-events:auto;animation:wxDompet var(--gerak-isi) var(--gerak-kurva) backwards;padding:40px 20px 16px;gap:8px;border:0;border-radius:18px 18px 28px 28px;box-shadow:none;background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 72px),var(--kulit);--m:radial-gradient(ellipse 60px 20px at 50% 0,#0000 98%,#000 100%);-webkit-mask:var(--m);mask:var(--m)}
 .wx-saku::before{content:"";position:absolute;inset:8px;border:1.5px dashed var(--jahit);border-radius:12px 12px 20px 20px;pointer-events:none;-webkit-mask:radial-gradient(ellipse 70px 26px at 50% -6px,#0000 98%,#000 100%);mask:radial-gradient(ellipse 70px 26px at 50% -6px,#0000 98%,#000 100%)}
 .wx-saku-i{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;border-radius:14px;background:var(--surface-raised);overflow:hidden}
 .wx-saku .wx-db{padding:16px;gap:12px}
@@ -480,21 +480,20 @@ a{color:var(--brand)}
 .wx-saku>.hf-btn{flex:none;border-color:transparent;border-radius:14px;background:color-mix(in srgb,var(--gold-fill) 16%,transparent);color:color-mix(in srgb,var(--gold-fill) 50%,#fff)}
 .wx .wx-saku .hf-milik{padding:12px 0}
 .wx .wx-saku sc-for>.hf-milik:last-child,.wx .wx-saku .hf-milik:last-child{padding-bottom:0}
-/* Buka: dompet membuka ke bawah dari lipatannya, lalu kartu naik. Pindah aset: kartu lama turun masuk saku, kartu baru naik dari belakangnya, dompetnya diam.
-   Tutup: kartu disimpan lagi ke saku, lalu dompet terlipat ke garis judul. Struk disobek karena sekali pakai; aset disimpan kembali karena masih dimiliki. */
+/* Buka: saku kosong muncul di tempatnya, lalu kartu naik dari dalamnya. Pindah aset: kartu lama turun masuk saku, kartu baru naik dari belakangnya, dompetnya diam.
+   Tutup kebalikannya: kartu masuk lagi ke saku, lalu sakunya memudar di tempat. Struk disobek karena sekali pakai; aset disimpan kembali karena masih dimiliki. */
 .wx .wx-kartu.is-ganti{animation-delay:calc(var(--gerak-tekan) * .75)}
 .wx .wx-kartu.is-lama{z-index:1;visibility:hidden;animation:wxTurun var(--gerak-isi) var(--gerak-keluar)}
 .wx-dompet:has(.is-ganti.ke-0) .wx-saku{animation:wxTekanA var(--gerak-buka) var(--gerak-tekan) ease-out}
 .wx-dompet:has(.is-ganti.ke-1) .wx-saku{animation:wxTekanB var(--gerak-buka) var(--gerak-tekan) ease-out}
-@keyframes wxBuka{from{transform:perspective(1400px) rotateX(-88deg)}}
+@keyframes wxDompet{from{opacity:0;transform:translateY(10px)}}
 @keyframes wxNaik{from{transform:translateY(104%)}}
 @keyframes wxTurun{from{visibility:visible;transform:none}to{visibility:visible;transform:translateY(104%)}}
 @keyframes wxTekanA{40%{transform:translateY(4px)}}
 @keyframes wxTekanB{40%{transform:translateY(4px)}}
-.hf-pergi.wx-dompet .wx-dp-g{animation:wxCelahOut var(--gerak-cepat) calc(var(--gerak-isi) * 1.5) var(--gerak-keluar) both!important}
-.hf-pergi.wx-dompet .wx-kartu.is-baru{animation:wxTurun var(--gerak-isi) var(--gerak-keluar) both!important}
-.hf-pergi.wx-dompet .wx-dp{animation:wxLipat var(--gerak-isi) var(--gerak-cepat) var(--gerak-keluar) both!important}
-@keyframes wxLipat{to{transform:perspective(1400px) rotateX(-88deg)}}
+.hf-pergi.wx-dompet .wx-kartu.is-baru{animation:wxTurun calc(var(--gerak-isi) * 1.25) var(--gerak-keluar) both!important}
+.hf-pergi.wx-dompet :is(.wx-saku,.wx-dp-b){animation:wxDompetOut var(--gerak-cepat) calc(var(--gerak-isi) * 1.15) ease-in both!important}
+@keyframes wxDompetOut{to{opacity:0;transform:translateY(10px)}}
 /* Tema gelap: kulit sedikit lebih terang supaya lepas dari latar, warna kartu dimudakan supaya tulisan gelapnya terbaca */
 [data-theme="dark"].wx .wx-dompet.hf-sheet{--kulit:#2b4338}
 [data-theme="dark"].wx .wx-kartu{background:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.18),transparent 60%),color-mix(in srgb,var(--kw) 84%,#fff)}
