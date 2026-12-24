@@ -51,35 +51,16 @@ def buat(uk):
     badan = kepala('Laporan', '<sc-if value="{{ hasData }}">%s%s%s</sc-if>' % (anggota, usd, ekspor), None, '') + '\n<sc-if value="{{ hasData }}"><div class="wx-g wx-rata">\n%s\n%s\n%s\n</div></sc-if>\n<sc-if value="{{ kosong }}">%s</sc-if>' % (grafik, jenis, bulan, kosong)
     layang = dialog(bening(HP.setelah_nav(), 'closeAll'), 520)
     js = ganti(HP.js, 'class Component', DIAG_JS + 'class Component')
-    # Satu deret nilai per akhir bulan (Mei sampai Nov) dipakai diagram dan tabel, jadi keduanya selalu cocok, juga per anggota dan dalam USD.
-    # Mei dari file import: hanya total, tanpa rincian anggota. Layar lebar memuat empat triwulan, bukan dua.
-    js = ganti(js, "const quarterly = [['Q3', 5.8], ['Q4', 7.6]];", """const BLN = ['Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'], SEMUA = [162.1, 160.8, 164.0, 163.5, 166.6, 170.1, 174.2];
-    const NILAI = aM ? { 'Azlan': [null, 130.9, 133.6, 133.1, 135.6, 138.5, 141.7], 'Al Ghafiqi': [null, 15.3, 15.5, 15.5, 15.8, 16.2, 17.0], 'M. Yahya': [null, 13.0, 13.3, 13.3, 13.5, 13.7, 13.8], 'Yumna': [null, 1.6, 1.6, 1.6, 1.7, 1.7, 1.7] }[aM] : SEMUA;
-    const selisih = (a, b) => Math.round((b - a) * 10) / 10;
-    const perBulan = BLN.map((l, i) => i && NILAI[i - 1] !== null ? [l, selisih(NILAI[i - 1], NILAI[i]), '', NILAI[i - 1]] : null).filter(Boolean);
-    const quarterly = [...(aM ? [] : [['Q1', 3.1, 'Jan–Mar', 156.6], ['Q2', 1.1, 'Apr–Jun', 159.7]]), ['Q3', selisih(NILAI[1], NILAI[4]), 'Jul–Sep', NILAI[1]], ['Q4', selisih(NILAI[4], NILAI[6]), 'Okt–Des', NILAI[4]]];""")
-    js = ganti(js, "const data = (per === 'bulan' ? monthly : quarterly).map(([l, v]) => [l, v * share]);", "const data = per === 'bulan' ? perBulan : quarterly;")
-    js = ganti(js, "const rawSum = (per === 'bulan' ? monthly : quarterly).reduce(", 'const rawSum = data.reduce(')
-    js = ganti(js, "const lastV = per === 'bulan' ? monthly[WIN - 1][1] : quarterly[1][1];", 'const lastV = data[data.length - 1][1];')
-    js = ganti(js, 'const pctV = lastV / (174.2 - lastV) * 100;', 'const pctV = lastV / data[data.length - 1][3] * 100;')
-    js = ganti(js, 'const head = lastV * share;', 'const head = lastV;')
-    js = ganti(js, 'data[bsel][1] / 1.7', 'data[bsel][1] / data[bsel][3] * 100')
-    js = ganti(js, "'Perubahan nilai per bulan, 6 bulan terakhir, ' + winLabel", "'Perubahan nilai per bulan, ' + data.length + ' bulan terakhir, sampai Nov 2026'")
+    # Deret nilai per akhir bulan (NILAI, persen, selisih) dari board HP. Layar lebar memuat empat triwulan, bukan dua.
+    js = ganti(js, "const quarterly = [['Q3', selisih(NILAI[1], NILAI[4]), '', NILAI[1]], ['Q4', selisih(NILAI[4], NILAI[6]), '', NILAI[4]]];",
+               "const quarterly = [...(aM ? [] : [['Q1', 3.1, 'Jan–Mar', 156.6], ['Q2', 1.1, 'Apr–Jun', 159.7]]), ['Q3', selisih(NILAI[1], NILAI[4]), 'Jul–Sep', NILAI[1]], ['Q4', selisih(NILAI[4], NILAI[6]), 'Okt–Des', NILAI[4]]];")
     js = ganti(js, "'Perubahan nilai per triwulan, Q3 dan Q4'", "'Perubahan nilai per triwulan, ' + data[0][0] + ' sampai Q4 2026'")
-    js = ganti(js, 'on: () => this.setState({ aM: m, memOpen: false })', 'on: () => this.setState({ aM: m, memOpen: false, bsel: undefined })')
-    js = ganti(js, "headPctCls: 'hf-delta ' + (", "headPctCls: 'wx-ubah ' + (")
-    # bulan yang nilainya sama persis: "Rp 0" dan "0%" tanpa panah, sama dengan diagram Beranda
-    js = ganti(js, 'headValue: bsel === data.length - 1 ?', "headValue: !data[bsel][1] ? (usd ? '$ 0' : 'Rp 0') : bsel === data.length - 1 ?")
-    js = ganti(js, "headPctCls: 'wx-ubah ' + (", "headPctCls: 'wx-ubah ' + (!data[bsel][1] ? '' : ")
-    js = ganti(js, 'headPct: bsel === data.length - 1 ?', "headPct: !data[bsel][1] ? '0%' : bsel === data.length - 1 ?")
-    js = ganti(js, "'hf-delta-up' : 'hf-delta-down'),", "'is-naik' : 'is-turun'),")
+    js = ganti(js, "headPctCls: 'hf-delta ' + (!pilih[1] ? 'hf-delta-flat' : pilih[1] > 0 ? 'hf-delta-up' : 'hf-delta-down'),", "headPctCls: 'wx-ubah ' + (!pilih[1] ? '' : pilih[1] > 0 ? 'is-naik' : 'is-turun'),")
     js = ganti(js, 'k: c, v: money(val(c)), ch: CH[c][0], cls: cls[CH[c][1]],', "k: c, v: money(val(c)), p: Math.round(val(c) / cats.reduce((a, x) => a + val(x), 0) * 100) + '%', ch: CH[c][0], cls: 'wx-ubah ' + ({ up: 'is-naik', down: 'is-turun' }[CH[c][1]] || ''),")
     i = js.index('    const MONTHS = ['); j = js.index('\n', i)
-    js = js[:i] + """    // Riwayat bulanan ikut anggota dan USD, sama seperti dua kartu di atasnya
-    const persen = BLN.map((l, i) => i && NILAI[i - 1] !== null ? selisih(NILAI[i - 1], NILAI[i]) / NILAI[i - 1] * 100 : null), besar = Math.max(...persen.slice(0, 6).map(p => Math.abs(p || 0)), 0.1);
+    js = js[:i] + """    const besar = Math.max(...persen.slice(0, 6).map(p => Math.abs(p || 0)), 0.1);
     const MONTHS = [5, 4, 3, 2, 1, 0].map(i => { const p = persen[i], r = p === null ? null : Math.round(p * 10) / 10, imp = i === 0; return { bl: BLN[i], th: '2026', tgl: 'wx-tgl', rec: imp ? 'Dari file import' + (aM ? ', tanpa rincian anggota' : '') : 'Tercatat 1 ' + BLN[i + 1], v: NILAI[i] === null ? '—' : money(NILAI[i]), arah: r >= 0 ? 'is-naik' : 'is-turun', lb: Math.abs(r || 0) / besar * 50 + '%', c: imp ? 'import' : r === null ? '—' : r === 0 ? '0%' : (r > 0 ? '+' : '−') + Math.abs(r).toFixed(1).replace('.', ',') + '%', cls: 'wx-ubah ' + (!r ? '' : r > 0 ? 'is-naik' : 'is-turun'), href: '@@-Laporan-Bulan.dc.html' }; });""" + js[j:]
-    js = ganti(js, 'n: data.length, bars, rows,', "rows, kiniV: money(NILAI[6]), jmlLabel: per === 'bulan' ? data.length + ' bulan terakhir' : aM ? 'Q3 dan Q4' : 'Selama 2026', jmlNilai: delta(rawSum), diag: DIAG(data, bsel, fmt, 140, usd ? PER_JT : 1, i => this.setState({ bsel: i }), v => { const n = +v.toFixed(2); return n % 1 ? String(n).replace('.', ',') : dot(n); }),")
-    js = ganti(js, "[['bulan', 'Bulanan'], ['triwulan', 'Triwulan']].map(([v, l]) => ({ l, pressed: String(per === v), on: () => this.setState({ per: v }) }))", "[['bulan', 'Bulanan'], ['triwulan', 'Triwulan']].map(([v, l]) => ({ l, pressed: String(per === v), on: () => this.setState({ per: v, bsel: undefined }) }))")
+    js = ganti(js, "n: data.length, bars, rows, kiniV: money(NILAI[6]), jmlLabel: per === 'bulan' ? data.length + ' bulan terakhir' : 'Q3 dan Q4', jmlNilai: delta(rawSum),", "rows, kiniV: money(NILAI[6]), jmlLabel: per === 'bulan' ? data.length + ' bulan terakhir' : aM ? 'Q3 dan Q4' : 'Selama 2026', jmlNilai: delta(rawSum), diag: DIAG(data, bsel, fmt, 140, usd ? PER_JT : 1, i => this.setState({ bsel: i }), v => { const n = +v.toFixed(2); return n % 1 ? String(n).replace('.', ',') : dot(n); }),")
     for berkas, judul, mulai in (('Laporan', 'a · Laporan · Utama', 'default'), ('Laporan-Triwulan', 'b · Laporan · Triwulan', 'triwulan'), ('Laporan-Export', 'c · Laporan · Export', 'export')):
         tulis(berkas, uk, '08.' + judul, HP.css, badan, layang, js, mulai, 'laporan')
 

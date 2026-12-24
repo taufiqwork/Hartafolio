@@ -12,6 +12,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
 - **"Harga aset" sudah menjadi kode (23 Des 2026), belum dirilis:** satu layar menggantikan Harga terkini dan Kelola aset; tab Aset punya lembar rincian per aset. Board: 03.a sampai 03.h dan 04.a sampai 04.r di halaman Phone (halaman "Harga aset" dihapus 24 Des 2026). Menunggu Ticon mengecek di Hartafolio Uji. Board lama (Harga terkini, Kelola aset, tab Aset lama) ada di halaman Arsip.
 - **Rincian aset di HP mengikuti saringan (24 Des 2026), belum dirilis:** pilihan "Milik Azlan | Semua anggota", sama dengan PC dan tablet. Batang gulir mengambang dan batang bertumpuk yang membulat juga sudah di aplikasi HP.
+- **Laporan di HP disamakan dengan PC (24 Des 2026), board dan aplikasi, belum dirilis:** Bulanan | Triwulan di dalam kartu diagram; anggota dan USD di judul layar dan berlaku untuk semua kartu termasuk Riwayat bulanan; jumlah batang di kaki diagram.
 - **Board PC dan tablet: 38 komentar Ticon dikerjakan dalam enam putaran (24 Des 2026; terakhir: semua rincian menggantung dari garis judul, laci diganti label harga dan surat piutang), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
 
 ## Yang terpasang
@@ -30,7 +31,7 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 - Import: Gabungkan / Tambah anggota dan lokasi, Dilewati, Gagal simpan, konfirmasi keluar, Urungkan (1 Des).
 - Harga otomatis, ETF emas/perak dengan gram otomatis, reksa dana Majoris, cadangan mingguan, antrean offline.
 - Serah terima: template induk, panduan (`docs/PANDUAN_KLIEN.md` dan artifact), video (`docs/handoff/hartafolio-handoff.mp4`).
-- Uji: `npm test` 230 lulus. Piksel semua layar HP 370/370 pembandingan lulus (24 Des, setelah gerak baru); jalankan paralel: `PIXEL_BAGIAN=1/6` sampai `6/6 node tools/pixel/run.mjs`.
+- Uji: `npm test` 232 lulus. Piksel semua layar HP 385/385 skenario lulus (24 Des, setelah susunan baru Laporan); jalankan paralel: `PIXEL_BAGIAN=1/6` sampai `6/6 node tools/pixel/run.mjs`.
 
 ## Berikutnya: tablet dan PC
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).

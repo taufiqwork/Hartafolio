@@ -787,6 +787,9 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 .hf-ha-awal-l { font-weight: 600; }
 .hf-ha-awal svg { width: 16px; height: 16px; color: var(--ink-muted); }
 
+/* Laporan: jumlah semua batang, di kaki kartu diagram (board 08.a) */
+.hf-lap-jml{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink-muted)}
+.hf-lap-jml>b{font-size:16px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 /* ===== GERAK (24 Des 2026): lama dan irama dari token --gerak-* (tokens.css); yang butuh skrip ada di src/web/js/gerak.js. Blok ini disalin ke runtime board oleh tools/gerak_papan.py. ===== */
 /* Pilihan bersegmen: kotak pilihan digambar di ::before supaya bisa bergeser dari pilihan lama ke pilihan baru. */
 .hf-toggle{isolation:isolate}

@@ -24,6 +24,9 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 .hf-bar-neg{background:linear-gradient(0deg,color-mix(in srgb,var(--loss) 70%,#fff) 0%,var(--loss) 100%);transform-origin:top}
 @keyframes hfBar{from{transform:scaleY(0)}}
 @media (prefers-reduced-motion: reduce){.hf-bar{animation:none}}
+/* Laporan: jumlah semua batang, di kaki kartu diagram (board 08.a) */
+.hf-lap-jml{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink-muted)}
+.hf-lap-jml>b{font-size:16px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 
 .hf-donut circle{animation:hfTumbuhA var(--gerak-grafik) var(--gerak-kurva) backwards;animation-delay:calc(var(--gerak-urut) * var(--n-ke,0))}.hf-donut .sw1 circle{animation-name:hfTumbuhB}.hf-donut circle:nth-child(2){--n-ke:1}.hf-donut circle:nth-child(3){--n-ke:2}.hf-donut circle:nth-child(4){--n-ke:3}.hf-donut circle:nth-child(n+5){--n-ke:4}
 @keyframes hfTumbuhA{from{opacity:0;stroke-dasharray:.01 541}}

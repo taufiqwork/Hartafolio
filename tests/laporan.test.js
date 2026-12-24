@@ -55,6 +55,31 @@ test('Laporan: bulan dari import tampil "import" dan rinciannya tanpa per anggot
   assert.equal(H.laporan.bulan(s, '2026-09', {}).imp, true);
 });
 
+test('Laporan: Riwayat bulanan ikut anggota dan USD, bulan import tanpa rincian anggota, jumlah batang di kaki diagram', () => {
+  const H = E(), harga = (kurs) => ({ terakhir: state(H).harga.terakhir, kursSeries: [{ tanggal: '2026-12-01', harga: kurs }] }), s0 = state(H, { harga: harga(20000) });
+  const okt = H.snapshot.buat(s0, '2026-10', '2026-11-01 01:00'), nov = H.snapshot.buat(s0, '2026-11', '2026-12-01 01:00');
+  const s = state(H, { harga: harga(16000), snapshot: okt.concat(nov), riwayatNilai: [{ tanggal: '2026-09-01', anggota_id: '', total_idr: 18000000, total_usd: '' }] });
+  const baris = (v) => J(v.months.map((m) => [m.m, m.v, m.c]));
+  const semua = H.laporan.fromState(s, {});
+  assert.equal(semua.jmlLabel, '3 bulan terakhir'); assert.equal(semua.jmlNilai, '+Rp 22,0 jt'); assert.equal(semua.now.v, 'Rp 40,0 jt');
+  assert.deepEqual(J(semua.bars.map((b) => b.t)), ['+2,0', '+10,0', '+10,0']);
+  // Azlan: Okt 10 g, Nov 10 g, Des 15 g; bulan pertama setelah import tidak punya pembanding
+  const az = H.laporan.fromState(s, { aM: 'Azlan' });
+  assert.deepEqual(baris(az), [['Nov 2026', 'Rp 20,0 jt', '0%'], ['Okt 2026', 'Rp 20,0 jt', '—'], ['Sep 2026', '—', 'import']]);
+  assert.equal(az.months[2].rec, 'Dari file import, tanpa rincian anggota'); assert.equal(az.now.v, 'Rp 30,0 jt');
+  assert.equal(az.jmlLabel, '2 bulan terakhir'); assert.equal(az.jmlNilai, '+Rp 10,0 jt');
+  // bulan tanpa perubahan: tanpa tanda dan tanpa panah
+  const tetap = H.laporan.fromState(s, { aM: 'Azlan', bsel: 0 });
+  assert.deepEqual([tetap.headValue, tetap.headPct, tetap.headPctCls], ['Rp 0', '0%', 'hf-delta hf-delta-flat']);
+  // USD: bulan tercatat memakai nilai USD saat dicatat (kurs 20.000), juga untuk satu anggota; bulan import tanpa nilai USD memakai kurs hari ini (16.000)
+  const usd = H.laporan.fromState(s, { usd: true }), azU = H.laporan.fromState(s, { usd: true, aM: 'Azlan' });
+  assert.deepEqual(baris(usd), [['Nov 2026', '$ 1.500', '+50,0%'], ['Okt 2026', '$ 1.000', '−11,1%'], ['Sep 2026', '$ 1.125', 'import']]);
+  assert.equal(usd.now.v, '$ 2.500'); assert.equal(usd.jmlNilai, '+$ 1.375');
+  assert.deepEqual(baris(azU).slice(0, 2), [['Nov 2026', '$ 1.000', '0%'], ['Okt 2026', '$ 1.000', '—']]); assert.equal(azU.now.v, '$ 1.875');
+  // triwulan: label jumlah menyebut triwulan yang tampil
+  assert.equal(H.laporan.fromState(s, { per: 'triwulan' }).jmlLabel, 'Q4');
+});
+
 test('Beranda nyata: grafik kecil dan "dari bulan lalu" dari nilai bulanan Laporan; kurang dari 2 bulan tidak tampil', () => {
   const H = E(), s0 = state(H);
   const satu = H.beranda.fromState(s0, { hariIni: '2026-12-09' }); // hanya bulan berjalan
