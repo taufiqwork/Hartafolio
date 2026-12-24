@@ -518,13 +518,13 @@
  "WD-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1440,
-  "h": 1264,
+  "h": 1208,
   "uk": "d"
  },
  "WD-Laporan-Triwulan": {
   "judul": "08.b · Laporan · Triwulan",
   "w": 1440,
-  "h": 1208,
+  "h": 1152,
   "uk": "d"
  },
  "WD-Laporan-Export": {
@@ -542,13 +542,13 @@
  "WT-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1024,
-  "h": 1632,
+  "h": 1576,
   "uk": "t"
  },
  "WT-Laporan-Triwulan": {
   "judul": "08.b · Laporan · Triwulan",
   "w": 1024,
-  "h": 1576,
+  "h": 1520,
   "uk": "t"
  },
  "WT-Laporan-Export": {

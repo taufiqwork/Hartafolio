@@ -104,6 +104,8 @@ a{color:var(--brand)}
 .wx .wx-dlg-pop>.heading{padding:4px 56px 8px 12px!important}
 /* Lembar kecil yang menempel di tombolnya (lonceng) */
 .wx-scrim-bening{background:transparent!important}
+/* Menu yang terbuka di judul halaman harus di atas lapisan bening, kalau tidak pilihannya tidak bisa diklik */
+.wx .wx-stick:has(.hf-select>[aria-expanded="true"]){z-index:21}
 .wx .wx-pop.hf-sheet{inset:auto;top:88px;right:40px;width:420px;max-height:min(70%,640px);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 8px 8px}
 .wt .wx-pop.hf-sheet{top:80px;right:24px}
 /* Panel samping: rincian di sebelah daftar */
@@ -440,8 +442,11 @@ a{color:var(--brand)}
 .wx-lap-k>div{display:flex;flex-direction:column;gap:4px}
 .wx-lap-n{display:flex;align-items:center;gap:12px}
 .wx-lap-q,.wx-bln-q{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.wx-lap .wx-lap-j{align-items:flex-end;text-align:right}
-.wx-lap-j b{font-size:18px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+/* Kaki diagram: jumlah semua batang di kanan, tepat di bawah batangnya */
+.wx-lap-f{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--ink-muted)}
+.wx-lap-j{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:18px;white-space:nowrap}
+.wx-lap-j b{font-size:15px;line-height:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wx .wx-lap .hf-toggle.wx-saklar{width:240px!important;flex:none}
 .wx-diag{--kaki:40px;position:relative;display:flex;gap:8px;padding-left:28px}
 .wx-diag:has(small){--kaki:56px}
 .wx-diag-g{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--line);pointer-events:none;transition:bottom var(--gerak-isi) var(--gerak-kurva)}
@@ -486,7 +491,7 @@ a{color:var(--brand)}
 .wx-arah>b.is-naik{left:50%;background:var(--gain);transform-origin:left}
 .wx-arah>b.is-turun{right:50%;background:var(--loss);transform-origin:right}
 /* Rincian satu bulan */
-/* Kiri terisi dari atas sampai bawah: angka besar di atas, dua angka pendamping di dasar kartu. Kanan: batang ramping, jadi yang terbaca tinggi rendahnya, bukan tebalnya */
+/* Kiri terisi dari atas sampai bawah: angka besar di atas, dua angka pendamping di dasar kartu. Kanan: batang selebar 40% kotak pilihannya, jadi serasi dengan kotak itu di lebar layar mana pun */
 .wx .hf-card.wx-bln{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0;align-items:stretch;padding:0}
 .wt .hf-card.wx-bln{grid-template-columns:minmax(0,272px) minmax(0,1fr)}
 .wx-bln-k,.wx-bln-d{display:flex;flex-direction:column;min-width:0;padding:24px}
@@ -501,8 +506,8 @@ a{color:var(--brand)}
 .wx-bln-s>div:last-child{padding-bottom:0}
 .wx-bln-s b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .wx-bln-d .wx-diag{--kaki:32px}
-.wx-bln-d .wx-kol .hf-bar{width:28px;border-radius:8px 8px 0 0}
-.wx-bln-d .wx-kol .hf-bar-neg{border-radius:0 0 8px 8px}
+.wx-bln-d .wx-kol .hf-bar{width:40%;border-radius:10px 10px 0 0}
+.wx-bln-d .wx-kol .hf-bar-neg{border-radius:0 0 10px 10px}
 .wx-bagian{gap:8px}
 .wx-bagian-b{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .wx-bagian .heading+sc-for>.wx-bagian-b:first-child,.wx-bagian .heading+.wx-bagian-b{border-top:0}

@@ -107,6 +107,8 @@ a{color:var(--brand)}
 .wx .wx-dlg-pop>.heading{padding:4px 56px 8px 12px!important}
 /* Lembar kecil yang menempel di tombolnya (lonceng) */
 .wx-scrim-bening{background:transparent!important}
+/* Menu yang terbuka di judul halaman harus di atas lapisan bening, kalau tidak pilihannya tidak bisa diklik */
+.wx .wx-stick:has(.hf-select>[aria-expanded="true"]){z-index:21}
 .wx .wx-pop.hf-sheet{inset:auto;top:88px;right:40px;width:420px;max-height:min(70%,640px);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 8px 8px}
 .wt .wx-pop.hf-sheet{top:80px;right:24px}
 /* Panel samping: rincian di sebelah daftar */
@@ -443,8 +445,11 @@ a{color:var(--brand)}
 .wx-lap-k>div{display:flex;flex-direction:column;gap:4px}
 .wx-lap-n{display:flex;align-items:center;gap:12px}
 .wx-lap-q,.wx-bln-q{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.wx-lap .wx-lap-j{align-items:flex-end;text-align:right}
-.wx-lap-j b{font-size:18px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}
+/* Kaki diagram: jumlah semua batang di kanan, tepat di bawah batangnya */
+.wx-lap-f{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--ink-muted)}
+.wx-lap-j{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:18px;white-space:nowrap}
+.wx-lap-j b{font-size:15px;line-height:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wx .wx-lap .hf-toggle.wx-saklar{width:240px!important;flex:none}
 .wx-diag{--kaki:40px;position:relative;display:flex;gap:8px;padding-left:28px}
 .wx-diag:has(small){--kaki:56px}
 .wx-diag-g{position:absolute;left:0;right:0;height:0;border-top:1px dashed var(--line);pointer-events:none;transition:bottom var(--gerak-isi) var(--gerak-kurva)}
@@ -489,7 +494,7 @@ a{color:var(--brand)}
 .wx-arah>b.is-naik{left:50%;background:var(--gain);transform-origin:left}
 .wx-arah>b.is-turun{right:50%;background:var(--loss);transform-origin:right}
 /* Rincian satu bulan */
-/* Kiri terisi dari atas sampai bawah: angka besar di atas, dua angka pendamping di dasar kartu. Kanan: batang ramping, jadi yang terbaca tinggi rendahnya, bukan tebalnya */
+/* Kiri terisi dari atas sampai bawah: angka besar di atas, dua angka pendamping di dasar kartu. Kanan: batang selebar 40% kotak pilihannya, jadi serasi dengan kotak itu di lebar layar mana pun */
 .wx .hf-card.wx-bln{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0;align-items:stretch;padding:0}
 .wt .hf-card.wx-bln{grid-template-columns:minmax(0,272px) minmax(0,1fr)}
 .wx-bln-k,.wx-bln-d{display:flex;flex-direction:column;min-width:0;padding:24px}
@@ -504,8 +509,8 @@ a{color:var(--brand)}
 .wx-bln-s>div:last-child{padding-bottom:0}
 .wx-bln-s b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .wx-bln-d .wx-diag{--kaki:32px}
-.wx-bln-d .wx-kol .hf-bar{width:28px;border-radius:8px 8px 0 0}
-.wx-bln-d .wx-kol .hf-bar-neg{border-radius:0 0 8px 8px}
+.wx-bln-d .wx-kol .hf-bar{width:40%;border-radius:10px 10px 0 0}
+.wx-bln-d .wx-kol .hf-bar-neg{border-radius:0 0 10px 10px}
 .wx-bagian{gap:8px}
 .wx-bagian-b{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .wx-bagian .heading+sc-for>.wx-bagian-b:first-child,.wx-bagian .heading+.wx-bagian-b{border-top:0}
@@ -680,7 +685,7 @@ a{color:var(--brand)}
 
 </style>
 </helmet>
-<div data-theme="{{ theme }}" class="wx wd" style="width: 1440px; height: 1264px;">
+<div data-theme="{{ theme }}" class="wx wd" style="width: 1440px; height: 1208px;">
 <aside class="wd-side" aria-label="Menu utama"><a class="wd-logo" href="WD-Beranda.dc.html"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><circle cx="24" cy="30" r="14" fill="var(--gold-fill)"></circle><circle cx="24" cy="30" r="9" fill="none" stroke="var(--gold-soft)" stroke-width="2.5"></circle><path d="M24 16V9" stroke="var(--brand)" stroke-width="3" stroke-linecap="round"></path><path d="M23.07 11.75 C22.76 4.56 28 2 34 2 C34 8 30.04 13 23.07 11.75 Z" fill="var(--brand)"></path><path d="M24.89 12.197 C25.511 6.488 21 5 16 5 C16 10 19.89 12.197 24.89 12.197 Z" fill="var(--brand)"></path></svg><span>Harta<b>folio</b></span></a><a class="hf-btn hf-btn-primary hf-btn-block" href="WD-Catat.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path d="M16 4h2a2 2 0 0 1 2 2v2"></path><path d="M21.34 15.664a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path><path d="M8 22H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg>Catat transaksi</a><nav class="wd-nav">
 <a class="wd-nav-a" href="WD-Beranda.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path class="hf-ico-fill" d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path class="hf-ico-cut" d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path></svg><span>Beranda</span></a>
 <a class="wd-nav-a" href="WD-Aset.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><rect class="hf-ico-fill" width="7" height="7" x="3" y="3" rx="1"></rect><rect class="hf-ico-fill" width="7" height="7" x="14" y="3" rx="1"></rect><rect class="hf-ico-fill" width="7" height="7" x="14" y="14" rx="1"></rect><rect class="hf-ico-fill" width="7" height="7" x="3" y="14" rx="1"></rect></svg><span>Aset</span></a>
@@ -695,13 +700,13 @@ a{color:var(--brand)}
 <a class="wd-nav-a" href="WD-Lainnya.dc.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><path class="hf-ico-fill" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg><span>Alat</span></a>
 </nav><div class="wd-acct"><span class="wd-av">A</span><span class="wd-acct-t"><span>Azlan</span><span>Tersinkron 14.32</span></span></div></aside>
 <main class="wx-main"><div class="wx-in">
-<div class="wx-stick"><header class="wx-head"><h1 class="title wx-h1">Laporan</h1><div class="wx-head-act"><sc-if value="{{ hasData }}"><button class="hf-btn hf-btn-sm" type="button" onClick="{{ openExport }}" aria-label="Export ringkasan atau data lengkap" style="flex: none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Export</button></sc-if></div></header><sc-if value="{{ hasData }}"><div class="wx-bilah"><div class="hf-toggle wx-saklar" role="group" aria-label="Periode" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box;">
-<sc-for list="{{ periods }}" as="p" hint-placeholder-count="2"><button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.on }}" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">{{ p.l }}</button></sc-for>
-</div><div class="wx-chips"><div class="hf-select" style="position: relative; z-index: {{ memZ }}; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="{{ memOpenStr }}" onClick="{{ toggleMem }}">{{ memLabel }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ memOpen }}" hint-placeholder-val="{{ false }}"><ul class="hf-select-menu" role="listbox" aria-label="Anggota" style="min-width: 200px;"><sc-for list="{{ memOpts }}" as="o" hint-placeholder-count="5"><li><button class="hf-select-opt" type="button" role="option" aria-selected="{{ o.sel }}" onClick="{{ o.on }}"><span>{{ o.l }}</span></button></li></sc-for></ul></sc-if></div><button class="hf-chip" type="button" aria-pressed="{{ usdStr }}" onClick="{{ toggleUsd }}">Tampilkan dalam USD</button></div></div></sc-if></div>
+<div class="wx-stick"><header class="wx-head"><h1 class="title wx-h1">Laporan</h1><div class="wx-head-act"><sc-if value="{{ hasData }}"><div class="hf-select" style="position: relative; z-index: {{ memZ }}; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="{{ memOpenStr }}" onClick="{{ toggleMem }}">{{ memLabel }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{ memOpen }}" hint-placeholder-val="{{ false }}"><ul class="hf-select-menu" role="listbox" aria-label="Anggota" style="min-width: 200px;"><sc-for list="{{ memOpts }}" as="o" hint-placeholder-count="5"><li><button class="hf-select-opt" type="button" role="option" aria-selected="{{ o.sel }}" onClick="{{ o.on }}"><span>{{ o.l }}</span></button></li></sc-for></ul></sc-if></div><button class="hf-chip" type="button" aria-pressed="{{ usdStr }}" onClick="{{ toggleUsd }}">Tampilkan dalam USD</button><button class="hf-btn hf-btn-sm" type="button" onClick="{{ openExport }}" aria-label="Export ringkasan atau data lengkap" style="flex: none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>Export</button></sc-if></div></header></div>
 <sc-if value="{{ hasData }}"><div class="wx-g wx-rata">
-<section class="hf-card wx-lap d7" aria-label="Perubahan nilai"><div class="wx-lap-k"><div><span class="label wx-muted">{{ headLabel }}</span><div class="wx-lap-n"><span class="wx-lap-q">{{ headValue }}</span><span class="{{ headPctCls }}">{{ headPct }}</span></div></div><div class="wx-lap-j"><span class="label wx-muted">{{ jmlLabel }}</span><b>{{ jmlNilai }}</b></div></div><div class="wx-diag" role="group" aria-label="{{ chartLabel }}" style="--atas: {{ diag.atas }}; --bawah: {{ diag.bawah }};"><sc-for list="{{ diag.garis }}" as="g"><span class="{{ g.cls }}" style="bottom: {{ g.b }};" aria-hidden="true"><i>{{ g.l }}</i></span></sc-for><sc-for list="{{ diag.kol }}" as="b"><button type="button" class="hf-barcol wx-kol" aria-pressed="{{ b.pressed }}" aria-label="{{ b.aria }}" onClick="{{ b.tap }}" style="--i: {{ b.i }};"><span class="wx-kol-a"><sc-if value="{{ b.naik }}"><span class="wx-kol-n">{{ b.t }}</span></sc-if><span class="hf-bar" style="height: {{ b.up }};"></span></span><span class="wx-kol-b"><span class="hf-bar hf-bar-neg" style="height: {{ b.down }};"></span><sc-if value="{{ b.turun }}"><span class="wx-kol-n is-turun">{{ b.t }}</span></sc-if></span><span class="wx-kol-l">{{ b.l }}<sc-if value="{{ b.hasSub }}"><small>{{ b.sub }}</small></sc-if></span></button></sc-for></div><span class="caption" style="color: var(--ink-muted);">{{ chartCaption }}</span></section>
+<section class="hf-card wx-lap d7" aria-label="Perubahan nilai"><div class="wx-lap-k"><div><span class="label wx-muted">{{ headLabel }}</span><div class="wx-lap-n"><span class="wx-lap-q">{{ headValue }}</span><span class="{{ headPctCls }}">{{ headPct }}</span></div></div><div class="hf-toggle wx-saklar" role="group" aria-label="Periode" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box;">
+<sc-for list="{{ periods }}" as="p" hint-placeholder-count="2"><button type="button" aria-pressed="{{ p.pressed }}" onClick="{{ p.on }}" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">{{ p.l }}</button></sc-for>
+</div></div><div class="wx-diag" role="group" aria-label="{{ chartLabel }}" style="--atas: {{ diag.atas }}; --bawah: {{ diag.bawah }};"><sc-for list="{{ diag.garis }}" as="g"><span class="{{ g.cls }}" style="bottom: {{ g.b }};" aria-hidden="true"><i>{{ g.l }}</i></span></sc-for><sc-for list="{{ diag.kol }}" as="b"><button type="button" class="hf-barcol wx-kol" aria-pressed="{{ b.pressed }}" aria-label="{{ b.aria }}" onClick="{{ b.tap }}" style="--i: {{ b.i }};"><span class="wx-kol-a"><sc-if value="{{ b.naik }}"><span class="wx-kol-n">{{ b.t }}</span></sc-if><span class="hf-bar" style="height: {{ b.up }};"></span></span><span class="wx-kol-b"><span class="hf-bar hf-bar-neg" style="height: {{ b.down }};"></span><sc-if value="{{ b.turun }}"><span class="wx-kol-n is-turun">{{ b.t }}</span></sc-if></span><span class="wx-kol-l">{{ b.l }}<sc-if value="{{ b.hasSub }}"><small>{{ b.sub }}</small></sc-if></span></button></sc-for></div><div class="wx-lap-f"><span class="caption">{{ chartCaption }}</span><span class="wx-lap-j">{{ jmlLabel }}<b>{{ jmlNilai }}</b></span></div></section>
 <section class="hf-card d5 wx-jenis" aria-label="Per jenis aset"><div class="wx-jenis-k"><span class="label wx-muted">Jenis aset</span><span class="label wx-muted wx-r">Nilai</span><span class="label wx-muted wx-r">Perubahan</span></div><div class="wx-batang" aria-hidden="true"><sc-for list="{{ rows }}" as="r"><span style="width: {{ r.p }}; background: {{ r.c }};"></span></sc-for></div><sc-for list="{{ rows }}" as="r"><div class="hf-detail wx-jenis-b"><span class="wx-2"><span class="wx-jenis-n"><span class="hf-swatch" style="background: {{ r.c }};"></span>{{ r.k }}</span><small>{{ r.p }} dari total</small></span><span class="hf-detail-amount">{{ r.v }}</span><span class="{{ r.cls }}">{{ r.ch }}</span></div></sc-for></section>
-<section class="hf-card wx-tabel" aria-label="Riwayat bulanan"><div class="wx-kartu-judul"><span class="heading">Riwayat bulanan</span><span class="caption" style="color: var(--ink-muted);">Dicatat otomatis tiap tanggal 1. Pilih bulan untuk rincian.</span></div><div class="wx-th kb"><span>Bulan</span><span></span><span></span><span class="wx-r">Perubahan</span><span class="wx-r">Total</span><span></span></div><div class="wx-brs kb" style="cursor: default;"><span class="wx-tgl is-kini"><b>Nov</b><span>2026</span></span><span class="wx-sel">berjalan · dicatat 1 Des</span><span></span><span></span><span class="wx-ang" style="color: var(--ink-muted);">Rp 174,2 jt</span><span></span></div><sc-for list="{{ months }}" as="m"><a class="wx-brs wx-tr kb" href="{{ m.href }}"><span class="{{ m.tgl }}"><b>{{ m.bl }}</b><span>{{ m.th }}</span></span><span class="wx-sel">{{ m.rec }}</span><span class="wx-arah" aria-hidden="true"><b class="{{ m.arah }}" style="width: {{ m.lb }};"></b></span><span class="wx-r"><span class="{{ m.cls }}">{{ m.c }}</span></span><span class="wx-ang" style="font-weight: 600;">{{ m.v }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16" style="color: var(--ink-muted);"><path d="m9 18 6-6-6-6"></path></svg></a></sc-for></section>
+<section class="hf-card wx-tabel" aria-label="Riwayat bulanan"><div class="wx-kartu-judul"><span class="heading">Riwayat bulanan</span><span class="caption" style="color: var(--ink-muted);">Dicatat otomatis tiap tanggal 1. Pilih bulan untuk rincian.</span></div><div class="wx-th kb"><span>Bulan</span><span></span><span></span><span class="wx-r">Perubahan</span><span class="wx-r">Total</span><span></span></div><div class="wx-brs kb" style="cursor: default;"><span class="wx-tgl is-kini"><b>Nov</b><span>2026</span></span><span class="wx-sel">berjalan · dicatat 1 Des</span><span></span><span></span><span class="wx-ang" style="color: var(--ink-muted);">{{ kiniV }}</span><span></span></div><sc-for list="{{ months }}" as="m"><a class="wx-brs wx-tr kb" href="{{ m.href }}"><span class="{{ m.tgl }}"><b>{{ m.bl }}</b><span>{{ m.th }}</span></span><span class="wx-sel">{{ m.rec }}</span><span class="wx-arah" aria-hidden="true"><b class="{{ m.arah }}" style="width: {{ m.lb }};"></b></span><span class="wx-r"><span class="{{ m.cls }}">{{ m.c }}</span></span><span class="wx-ang" style="font-weight: 600;">{{ m.v }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16" style="color: var(--ink-muted);"><path d="m9 18 6-6-6-6"></path></svg></a></sc-for></section>
 </div></sc-if>
 <sc-if value="{{ kosong }}"><section class="hf-card wx-kosong" aria-label="Belum ada laporan">
 <span style="width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="24" height="24"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg></span>
@@ -761,7 +766,7 @@ a{color:var(--brand)}
 <!-- ===== /hfExport sheet ===== -->
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","triwulan","menu-anggota","satu-anggota","usd","export","kosong","bulan-sebelumnya"],"default":"default"},"$preview":{"width":1440,"height":1264}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"mulai":{"editor":"enum","options":["default","triwulan","menu-anggota","satu-anggota","usd","export","kosong","bulan-sebelumnya"],"default":"default"},"$preview":{"width":1440,"height":1208}}'>
 /*gerak:mulai*/(function (root) {
 'use strict';
 var doc = root.document;
@@ -1047,8 +1052,12 @@ class Component extends DCLogic {
     const WIN = 6;
     const monthly = ALL.slice(-WIN);
     const winLabel = monthly[0][0] + ' – ' + monthly[WIN - 1][0] + ' 2026';
-    const quarterly = [['Q1', 3.1, 'Jan–Mar'], ['Q2', 1.1, 'Apr–Jun'], ['Q3', 5.8, 'Jul–Sep'], ['Q4', 7.6, 'Okt–Des']];
-    const data = (per === 'bulan' ? monthly : quarterly).map(([l, v, sub]) => [l, v * share, sub]);
+    const BLN = ['Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'], SEMUA = [162.1, 160.8, 164.0, 163.5, 166.6, 170.1, 174.2];
+    const NILAI = aM ? { 'Azlan': [null, 130.9, 133.6, 133.1, 135.6, 138.5, 141.7], 'Al Ghafiqi': [null, 15.3, 15.5, 15.5, 15.8, 16.2, 17.0], 'M. Yahya': [null, 13.0, 13.3, 13.3, 13.5, 13.7, 13.8], 'Yumna': [null, 1.6, 1.6, 1.6, 1.7, 1.7, 1.7] }[aM] : SEMUA;
+    const selisih = (a, b) => Math.round((b - a) * 10) / 10;
+    const perBulan = BLN.map((l, i) => i && NILAI[i - 1] !== null ? [l, selisih(NILAI[i - 1], NILAI[i]), '', NILAI[i - 1]] : null).filter(Boolean);
+    const quarterly = [...(aM ? [] : [['Q1', 3.1, 'Jan–Mar', 156.6], ['Q2', 1.1, 'Apr–Jun', 159.7]]), ['Q3', selisih(NILAI[1], NILAI[4]), 'Jul–Sep', NILAI[1]], ['Q4', selisih(NILAI[4], NILAI[6]), 'Okt–Des', NILAI[4]]];
+    const data = per === 'bulan' ? perBulan : quarterly;
     const max = Math.max(...data.map(d => Math.abs(d[1])));
     const anyNeg = data.some(d => d[1] < 0);
     const bsel = st.bsel === undefined || st.bsel >= data.length ? data.length - 1 : st.bsel;
@@ -1056,14 +1065,16 @@ class Component extends DCLogic {
     const cls = { up: 'hf-delta hf-delta-up', down: 'hf-delta hf-delta-down', flat: 'hf-delta hf-delta-flat' };
     // Urutan: nilai terbesar dulu, kategori kosong disembunyikan; warna grafik mengikuti urutan
     const rows = cats.filter(c => val(c) > 0).sort((a, b) => val(b) - val(a)).map((c, i) => ({ k: c, v: money(val(c)), p: Math.round(val(c) / cats.reduce((a, x) => a + val(x), 0) * 100) + '%', ch: CH[c][0], cls: 'wx-ubah ' + ({ up: 'is-naik', down: 'is-turun' }[CH[c][1]] || ''), c: 'var(--chart-' + (i + 1) + ')' }));
-    const rawSum = (per === 'bulan' ? monthly : quarterly).reduce((a, d) => a + d[1], 0);
-    const lastV = per === 'bulan' ? monthly[WIN - 1][1] : quarterly[3][1];
-    const pctV = lastV / (174.2 - lastV) * 100;
-    const head = lastV * share;
+    const rawSum = data.reduce((a, d) => a + d[1], 0);
+    const lastV = data[data.length - 1][1];
+    const pctV = lastV / data[data.length - 1][3] * 100;
+    const head = lastV;
     const periodTxt = per === 'bulan' ? 'November 2026 (sampai 9 Nov)' : 'Q4 2026 (sampai 9 Nov)';
     const memLabel = aM || 'Semua anggota';
     const FMT = em === 'lap' ? [['pdf', 'PDF', '2 halaman: grafik, per jenis aset, per anggota, transaksi terbaru.'], ['xlsx', 'Excel (.xlsx)', 'Angka tanpa pembulatan, 4 sheet: Ringkasan, Per anggota, Per aset, Transaksi.']] : [['xlsx', 'Excel (.xlsx)', 'Semua data dalam format template, 6 sheet. Bisa di-import kembali.'], ['zip', 'CSV (.zip)', 'Satu file CSV per sheet, untuk aplikasi lain.']];
-    const MONTHS = [['Okt 2026', 170.1, 2.1, 'Tercatat 1 Nov'], ['Sep 2026', 166.6, 1.9, 'Tercatat 1 Okt'], ['Agu 2026', 163.5, -0.3, 'Tercatat 1 Sep'], ['Jul 2026', 164.0, 2.0, 'Tercatat 1 Agu'], ['Jun 2026', 160.8, -0.8, 'Tercatat 1 Jul'], ['Mei 2026', 162.1, null, 'Dari file import']].map(x => ({ m: x[0], rec: x[3], v: 'Rp ' + x[1].toFixed(1).replace('.', ',') + ' jt', bl: x[0].split(' ')[0], th: x[0].split(' ')[1], tgl: 'wx-tgl', arah: x[2] > 0 ? 'is-naik' : 'is-turun', lb: Math.abs(x[2] || 0) / 2.1 * 50 + '%', c: x[2] === null ? 'import' : (x[2] > 0 ? '+' : '−') + Math.abs(x[2]).toFixed(1).replace('.', ',') + '%', cls: 'wx-ubah ' + (x[2] === null ? '' : x[2] >= 0 ? 'is-naik' : 'is-turun'), href: x[2] === null ? 'WD-Laporan-Bulan.dc.html' : 'WD-Laporan-Bulan.dc.html' }));
+    // Riwayat bulanan ikut anggota dan USD, sama seperti dua kartu di atasnya
+    const persen = BLN.map((l, i) => i && NILAI[i - 1] !== null ? selisih(NILAI[i - 1], NILAI[i]) / NILAI[i - 1] * 100 : null), besar = Math.max(...persen.slice(0, 6).map(p => Math.abs(p || 0)), 0.1);
+    const MONTHS = [5, 4, 3, 2, 1, 0].map(i => { const p = persen[i], r = p === null ? null : Math.round(p * 10) / 10, imp = i === 0; return { bl: BLN[i], th: '2026', tgl: 'wx-tgl', rec: imp ? 'Dari file import' + (aM ? ', tanpa rincian anggota' : '') : 'Tercatat 1 ' + BLN[i + 1], v: NILAI[i] === null ? '—' : money(NILAI[i]), arah: r >= 0 ? 'is-naik' : 'is-turun', lb: Math.abs(r || 0) / besar * 50 + '%', c: imp ? 'import' : r === null ? '—' : r === 0 ? '0%' : (r > 0 ? '+' : '−') + Math.abs(r).toFixed(1).replace('.', ',') + '%', cls: 'wx-ubah ' + (!r ? '' : r > 0 ? 'is-naik' : 'is-turun'), href: 'WD-Laporan-Bulan.dc.html' }; });
     return {
       months: MONTHS,
       theme: this.props.theme ?? 'light',
@@ -1071,16 +1082,16 @@ class Component extends DCLogic {
       periods: [['bulan', 'Bulanan'], ['triwulan', 'Triwulan']].map(([v, l]) => ({ l, pressed: String(per === v), on: () => this.setState({ per: v, bsel: undefined }) })),
       memLabel, memOpen, memOpenStr: String(memOpen), memZ: memOpen ? 30 : 1,
       toggleMem: () => this.setState({ memOpen: !memOpen, sheet: null }),
-      memOpts: [null, ...MEM].map(m => ({ l: m || 'Semua anggota', sel: String(aM === m), on: () => this.setState({ aM: m, memOpen: false }) })),
+      memOpts: [null, ...MEM].map(m => ({ l: m || 'Semua anggota', sel: String(aM === m), on: () => this.setState({ aM: m, memOpen: false, bsel: undefined }) })),
       usdStr: String(usd), toggleUsd: () => this.setState({ usd: !usd }),
       headLabel: (bsel === data.length - 1 ? periodTxt : (({ Jun: 'Juni', Jul: 'Juli', Agu: 'Agustus', Sep: 'September', Okt: 'Oktober', Nov: 'November' })[data[bsel][0]] || data[bsel][0]) + ' 2026') + (aM ? ' · ' + aM : ''),
-      headValue: bsel === data.length - 1 ? delta(head) : delta(data[bsel][1]),
-      headPctCls: 'wx-ubah ' + ((bsel === data.length - 1 ? pctV : data[bsel][1]) >= 0 ? 'is-naik' : 'is-turun'),
-      headPct: bsel === data.length - 1 ? ((pctV >= 0 ? '↑ +' : '↓ −') + Math.abs(pctV).toFixed(1).replace('.', ',') + '%') : ((data[bsel][1] >= 0 ? '↑ +' : '↓ −') + Math.abs(data[bsel][1] / 1.7).toFixed(1).replace('.', ',') + '%'),
-      chartLabel: per === 'bulan' ? 'Perubahan nilai per bulan, 6 bulan terakhir, ' + winLabel : 'Perubahan nilai per triwulan, Q1 sampai Q4 2026',
+      headValue: !data[bsel][1] ? (usd ? '$ 0' : 'Rp 0') : bsel === data.length - 1 ? delta(head) : delta(data[bsel][1]),
+      headPctCls: 'wx-ubah ' + (!data[bsel][1] ? '' : (bsel === data.length - 1 ? pctV : data[bsel][1]) >= 0 ? 'is-naik' : 'is-turun'),
+      headPct: !data[bsel][1] ? '0%' : bsel === data.length - 1 ? ((pctV >= 0 ? '↑ +' : '↓ −') + Math.abs(pctV).toFixed(1).replace('.', ',') + '%') : ((data[bsel][1] >= 0 ? '↑ +' : '↓ −') + Math.abs(data[bsel][1] / data[bsel][3] * 100).toFixed(1).replace('.', ',') + '%'),
+      chartLabel: per === 'bulan' ? 'Perubahan nilai per bulan, ' + data.length + ' bulan terakhir, sampai Nov 2026' : 'Perubahan nilai per triwulan, ' + data[0][0] + ' sampai Q4 2026',
       chartCaption: '*Angka di atas diagram batang: perubahan nilai (' + (usd ? 'USD' : 'juta Rp') + '), bukan persen.',
       negH: anyNeg ? '40px' : '0px',
-      rows, jmlLabel: per === 'bulan' ? '6 bulan terakhir' : 'Sepanjang 2026', jmlNilai: delta(rawSum * share), diag: DIAG(data, bsel, fmt, 140, usd ? PER_JT : 1, i => this.setState({ bsel: i }), dot),
+      rows, kiniV: money(NILAI[6]), jmlLabel: per === 'bulan' ? data.length + ' bulan terakhir' : aM ? 'Q3 dan Q4' : 'Selama 2026', jmlNilai: delta(rawSum), diag: DIAG(data, bsel, fmt, 140, usd ? PER_JT : 1, i => this.setState({ bsel: i }), v => { const n = +v.toFixed(2); return n % 1 ? String(n).replace('.', ',') : dot(n); }),
       scrim: memOpen, closeAll: () => this.setState({ memOpen: false, sheet: null }),
       ...hfExport(this, exportOpen ? { id: 'lap-export', ctx: 'Periode dan anggota mengikuti tampilan Laporan. Bisa diganti di sini.', ctxLengkap: 'Data lengkap tidak ikut filter Laporan.', jenis: em === 'cad' ? 'lengkap' : 'ringkasan', periode: per === 'bulan' ? 'November 2026' : 'Triwulan 4 2026', anggota: aM || 'Semua anggota', onClose: () => this.setState({ sheet: null }) } : null),
       openExport: () => this.setState({ sheet: 'export', memOpen: false }),

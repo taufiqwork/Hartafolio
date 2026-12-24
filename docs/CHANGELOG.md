@@ -830,3 +830,13 @@
 - **Tidak diubah:** laci di Harga aset (D04.b sampai D04.d) dan Piutang (D16.b); menunggu keputusan Ticon.
 - Hanya board dan dokumen. Kode aplikasi, Sheet, dan rilis tidak berubah.
 - Bukti: 9 alur klik lulus (PC dan tablet, termasuk pindah aset, pindah transaksi, hapus, klik di luar, klik beruntun cepat); gerak buka, pindah, dan tutup dilihat per bingkai; kontras tulisan di kartu paling rendah 5,6:1. `cek.py` 148 board, 0 masalah. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.
+
+## 24 Des 2026 · Laporan: pilihan ditaruh sesuai jangkauannya, batang rincian bulan dilebarkan (board PC dan tablet)
+- **Permintaan Ticon:** dua komentar di halaman Desktop (D08.b, D08.d).
+- **Pilihan di Laporan (D08.a sampai D08.c, T08.a sampai T08.c).** Dulu tiga pilihan berjajar di judul halaman, padahal jangkauannya berbeda. Bulanan | Triwulan hanya mengubah diagram, jadi pindah ke dalam kartu diagram. Semua anggota dan Tampilkan dalam USD tetap di judul halaman dan kini berlaku untuk ketiga kartu: Riwayat bulanan ikut berganti (total, persen, batang, dan bulan berjalan). Bulan dari file import tidak punya rincian anggota, jadi tertulis begitu dan nilainya "—".
+- **Jumlah semua batang** pindah dari kanan atas ke kaki kartu diagram. "Sepanjang 2026" menjadi "Selama 2026" supaya muat satu baris dengan keterangan diagram.
+- **Angka contoh:** diagram dan Riwayat bulanan kini memakai satu deret nilai yang sama, juga saat satu anggota dipilih. Bulan tanpa perubahan tertulis "Rp 0" dan "0%", tanpa panah.
+- **Rincian satu bulan (D08.d, T08.d):** batang dari 28 px menjadi 40% lebar kotak pilihannya.
+- **Bug yang ikut ditemukan:** menu di judul halaman (anggota, dan saringan di Riwayat) terbuka tetapi pilihannya tidak bisa diklik karena tertutup lapisan bening. Diperbaiki di semua board lebar.
+- **Beda dengan HP (belum diubah, ditanyakan ke Ticon):** di board dan aplikasi HP, Bulanan | Triwulan masih di judul layar, dan Riwayat bulanan tetap total keluarga dalam Rupiah.
+- Hanya board, dokumen, dan alat ukur board. Kode aplikasi, Sheet, dan rilis tidak berubah.
