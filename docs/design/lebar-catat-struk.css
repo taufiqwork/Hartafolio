@@ -1,0 +1,55 @@
+/* Catat transaksi = struk yang masih kosong (percobaan di D05.a dan T05.a, 24 Des 2026). Dipasang sesudah lebar.css, hanya di board itu.
+   Lembar yang sama dengan struk rincian (.wx-cetak): keluar dari celah yang sama di garis judul, latarnya tidak digelapkan. Satu isian = satu baris: nama di kiri, nilai di kanan. Garis putus-putus = belum diisi.
+   Lapis kedua (tanggal, pilih aset, lokasi, alat bayar, foto) = kertas jepit di sebelah struk, bukan di atasnya. Barisnya disorot dan baris lain memudar. Di tablet tempatnya kurang, jadi kertas jepitnya menutup sisi kiri struk. */
+.wx .wx-tulis.hf-sheet{--kop:89px;width:680px}
+.wt .wx-tulis.hf-sheet{--kop:81px;width:600px}
+.wx-tulis .wx-cetak-j{flex:0 1 auto}
+.wx-tulis .wx-ruas-a{padding:12px 16px 20px 24px;display:flex;flex-direction:column;gap:8px}
+.wx-tulis .wx-ruas-a>:not(.wx-ruas-h){margin-right:8px!important}
+.wx-tulis .wx-ruas-a>p{margin-top:0!important}
+/* Bayangan di kaki badan struk: masih ada isian di bawahnya */
+.wx-tulis .wx-ruas-b{padding:10px 24px;background:linear-gradient(var(--kertas) 40%,transparent) center top/100% 40px no-repeat local,linear-gradient(transparent,var(--kertas) 60%) center bottom/100% 40px no-repeat local,linear-gradient(color-mix(in srgb,#000 12%,transparent),transparent) center top/100% 10px no-repeat scroll,linear-gradient(transparent,color-mix(in srgb,#000 12%,transparent)) center bottom/100% 10px no-repeat scroll,var(--kertas)}
+.wx-tulis .wx-ruas-c{padding:16px 24px 24px}
+/* Baris isian */
+.wx-isi{display:flex;flex-direction:column}
+.wx-isi sc-if,.wx-isi sc-for{display:contents}
+.wx-bt{display:grid!important;grid-template-columns:104px minmax(0,1fr) 192px;gap:4px 12px!important;align-items:center;padding:4px 12px;margin:0 -12px;position:relative;border-radius:8px;transition:opacity var(--gerak-cepat) ease,background-color var(--gerak-cepat) ease;animation:wxBarisCetak var(--gerak-isi) var(--gerak-kurva) backwards}
+.wx-isi>.wx-bt+.wx-bt::before{content:"";position:absolute;left:12px;right:12px;top:0;border-top:1px dotted var(--line-strong);opacity:.6}
+.wx-bt>*{grid-column:2/-1}
+.wx-bt>.label:first-child,.wx-bt-j>.label{align-self:start;padding-top:8px}
+.wx-bt:has(>.hf-input,>div>.hf-input){padding-top:2px;padding-bottom:2px}
+.wx-bt:has(>.hf-input,>div>.hf-input)>.label:first-child,.wx-bt-j>.label{padding-top:10px}
+.wx-isi>.wx-bt:has(>.hf-input,>div>.hf-input)+.wx-bt::before{display:none}
+.wx-bt>.label:first-child,.wx-bt-j>.label{grid-column:1;grid-row:1}
+.wx-bt>.hf-input,.wx-bt>div:has(>.hf-input){grid-column:2;grid-row:1}
+.wx-bt>.hf-input:last-child:not(.wx-bt-j~*){grid-column:2/-1}
+.wx-bt>.hf-input~.caption,.wx-bt>div:has(>.hf-input)~.caption{grid-column:3;grid-row:1}
+.wx-bt>[role="alert"]{grid-column:2/-1}
+.wx-bt>.wx-bt-j{display:contents!important}
+.wx-bt-j>:not(.label){grid-column:3;grid-row:1;justify-self:start}
+/* Isian di kertas: garis, bukan kotak */
+.wx-isi .hf-input{min-height:40px;height:40px;border-width:0 0 1.5px!important;border-radius:4px 4px 0 0;background:transparent;padding-left:8px!important;padding-right:8px}
+.wx-isi .hf-input:placeholder-shown{border-bottom-style:dashed!important}
+.wx-isi .hf-input:hover{background:var(--surface-sunken)}
+.wx-isi textarea.hf-input{height:auto;min-height:72px!important}
+.wx-isi .hf-chip{min-height:36px}
+.wx-isi .hf-toggle button{height:32px!important}
+.wx-isi>.wx-pindah{margin:4px 0 12px}
+.wx-pindah .wx-bt>.label:first-child{padding-top:0}
+.wx-pindah .wx-bt{display:flex!important;flex-direction:column;align-items:stretch;gap:8px!important;padding:0;margin:0}
+.wx-isi>.hf-btn-ghost{align-self:flex-start;margin:4px 0 0 -12px}
+.wx-isi section[aria-label="Bukti"]{display:contents!important}
+.wx-bk{grid-column:1;align-self:start;padding-top:10px;display:flex;flex-direction:column}
+.wx-bk~.hf-card{border-radius:12px;background:transparent}
+/* Kaki struk: total di kiri, tombol di kanan */
+.wx-tulis .wx-df-catat{padding:0;border:0;background:none}
+/* Lapis kedua */
+.wd .wx-lapis.hf-sheet{--kop:89px;right:736px}
+.wt .wx-lapis.hf-sheet{--kop:81px;right:auto;left:112px}
+.wx-lapis .wx-db{padding:24px 20px;gap:16px}
+.wx-lapis .wx-df{padding:16px 20px}
+.wx-lapis .hf-day{height:36px}
+.wx-tulis:not(.is-) .wx-ruas{--kertas:color-mix(in srgb,var(--surface-raised) 84%,var(--surface-sunken))}
+.wx-tulis:not(.is-) .wx-bt{opacity:.5}
+.wx-tulis.is-tgl .b-tgl,.wx-tulis:is(.is-aset,.is-manual) .b-aset,.wx-tulis.is-lokasi .b-lokasi,.wx-tulis.is-bayar .b-bayar,.wx-tulis.is-foto .b-bukti{opacity:1;background:var(--brand-soft)}
+@keyframes wxBarisCetak{from{opacity:0;clip-path:inset(0 0 100%)}}

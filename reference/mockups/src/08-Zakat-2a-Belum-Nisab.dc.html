@@ -285,14 +285,16 @@ var t = (r.bottom - r.top) / s - TEPI * 2, h = Math.max(MIN, t * isi.clientHeigh
 batang.style.cssText = 'position:' + (tetap ? 'fixed' : 'absolute') + ';left:' + ((r.right - b.left) / s - 14) + 'px;top:' + ((r.top - b.top) / s + TEPI + y) + 'px;height:' + h + 'px';
 batang.jalur = (t - h) * s;
 }
+function pergi(el) { return !el.isConnected || !!(el.closest && el.closest('.hf-keluar')); }
 function sembunyi() { if (batang && !tarik) { batang.classList.remove('is-tampil'); isi = null; } }
 function tunda() { clearTimeout(jeda); jeda = setTimeout(sembunyi, 1000); }
 function tampil(el) {
-if (!el || tarik) return;
+if (!el || tarik || pergi(el)) return;
 if (!batang) buat();
 isi = el; letak(); batang.classList.add('is-tampil'); tunda();
 }
 function buat() {
+new root.MutationObserver(function () { if (isi && !halaman(isi) && pergi(isi)) { tarik = null; clearTimeout(jeda); sembunyi(); } }).observe(doc.body, { childList: true, subtree: true });
 batang = doc.createElement('div'); batang.className = 'hf-gulir-t'; batang.setAttribute('aria-hidden', 'true');
 batang.addEventListener('pointerdown', function (e) { if (!isi) return; tarik = { y: e.clientY, s: isi.scrollTop }; batang.setPointerCapture(e.pointerId); batang.classList.add('is-tarik'); e.preventDefault(); e.stopPropagation(); });
 batang.addEventListener('pointermove', function (e) { if (tarik && batang.jalur > 0) isi.scrollTop = tarik.s + (e.clientY - tarik.y) / batang.jalur * (isi.scrollHeight - isi.clientHeight); });

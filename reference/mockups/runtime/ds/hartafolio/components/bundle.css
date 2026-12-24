@@ -452,6 +452,8 @@ main.hf-scroll { animation: hfPageIn var(--gerak-isi) var(--gerak-kurva) backwar
 /* Tutup: elemen yang dibuang dipindah gerak.js ke lapisan ini dan bergerak keluar, lebih cepat daripada saat masuk. */
 .hf-keluar{overflow:hidden;pointer-events:none;z-index:40}
 .hf-pergi *{animation:none!important}
+.hf-keluar *{scrollbar-width:none}
+.hf-keluar ::-webkit-scrollbar{display:none}
 .hf-pergi.hf-sheet{animation:hfSheetOut var(--gerak-isi) var(--gerak-keluar) both}
 .hf-pergi.hf-scrim{animation:hfScrimOut var(--gerak-isi) var(--gerak-keluar) both}
 .hf-pergi.hf-toast{animation:hfToastOut var(--gerak-cepat) var(--gerak-keluar) both}

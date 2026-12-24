@@ -227,7 +227,7 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 
 ## Gerak (24 Des 2026)
 - [ ] `npm run pixel`: semua skenario ber-`frames` lulus, termasuk `Harga-Aset@tutup` (lembar turun), `07-Laporan@triwulan` (segmented control), `Harga-Aset@chip` dan `05-Riwayat@pilih-filter` (isi berganti), `Aset@pilih-anggota`.
-- [ ] Batang gulir: di peramban yang batang gulirnya memakan lebar (macOS "Selalu tampilkan", Windows), kelas `hf-gulir` terpasang di `<html>`, lebar isi sebelum dan sesudah digulir sama, batang mengambang muncul saat digulir, bisa ditarik, dan hilang sendiri sekitar 1 detik. Di HP kelas itu tidak ada.
+- [ ] Batang gulir: di peramban yang batang gulirnya memakan lebar (macOS "Selalu tampilkan", Windows), kelas `hf-gulir` terpasang di `<html>`, lebar isi sebelum dan sesudah digulir sama, batang mengambang muncul saat digulir, bisa ditarik, dan hilang sendiri sekitar 1 detik. Panel atau lembar yang digulir lalu langsung ditutup: batangnya hilang saat itu juga, tidak menunggu 1 detik. Di HP kelas itu tidak ada.
 - [ ] Setelah mengubah `gulir.js`, `gerak.js`, blok GERAK di `bundle.css`, atau token `--gerak-*`: `python3 tools/gerak_papan.py`, `python3 tools/papan-lebar/buat.py`, `node tools/build.mjs`. Kalau tidak, board dan aplikasi bergerak berbeda.
 - [ ] Tombol Catat di menu bawah tetap utuh selama pindah layar.
 - [ ] Tidak ada geser ke samping (lebar halaman tetap 390 px) selama pindah halaman.
