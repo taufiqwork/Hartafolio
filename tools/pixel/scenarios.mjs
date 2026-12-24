@@ -208,8 +208,15 @@ export const laporan = [['', 'default'], ['-2a-Triwulan', 'triwulan'], ['-2b-Men
   .map(([id, m]) => ({ id: '07-Laporan' + id, board: '07-Laporan' + id, query: 'demo=' + m, hash: '#/laporan' }))
   .concat([{ id: '07-Laporan-3-Bulan', board: '07-Laporan-3-Bulan', query: 'demo=default', hash: '#/bulan/default' }, { id: '07-Laporan-3a-Bulan-Import', board: '07-Laporan-3a-Bulan-Import', query: 'demo=default', hash: '#/bulan/import' }]);
 
+// Isi layar yang berubah oleh pilihan (24 Des 2026): Riwayat bulanan ikut anggota dan USD (digulir ke bawah), bulan dan triwulan lain, bulan tanpa perubahan.
+const LPB = `await new Promise(r=>setTimeout(r,250));document.querySelector('main').scrollTop=9999;`, OPSI = (n) => KLIKI('Semua anggota') + `document.querySelectorAll('[role=option]')[${n}].click();await new Promise(r=>setTimeout(r,250));`;
+const LP = (id, act) => ({ id: '07-Laporan@' + id, board: '07-Laporan', query: 'demo=default', hash: '#/laporan', js: act, boardJs: act });
+export const laporanPilih = [LP('bawah', LPB), LP('satu-anggota-bawah', OPSI(1) + LPB), LP('usd-bawah', KLIKI('USD') + LPB), LP('anggota-usd-bawah', OPSI(2) + KLIKI('USD') + LPB), LP('yumna-tetap', OPSI(4)), LP('yumna-bawah', OPSI(4) + LPB),
+  LP('yahya-triwulan', OPSI(3) + KLIKI('Triwulan') + `document.querySelectorAll('.hf-barcol')[0].click();`), LP('pilih-jun', `document.querySelectorAll('.hf-barcol')[0].click();`)];
+
 export const laporanFrames = [MF('07-Laporan', 'laporan', 'buka-export', KLIKI('Export'), AT, 'default'), MF('07-Laporan', 'laporan', 'menu-anggota', KLIKI('Semua anggota'), AT, 'default'),
-  MF('07-Laporan', 'laporan', 'triwulan', KLIKI('Triwulan'), [0, 100, 300, 800], 'default'), MF('07-Laporan', 'laporan', 'pilih-okt', `document.querySelectorAll('.hf-barcol')[4].click();await new Promise(r=>setTimeout(r,80));`, AT, 'default')];
+  MF('07-Laporan', 'laporan', 'triwulan', KLIKI('Triwulan'), [0, 100, 300, 800], 'default'), MF('07-Laporan', 'laporan', 'pilih-okt', `document.querySelectorAll('.hf-barcol')[4].click();await new Promise(r=>setTimeout(r,80));`, AT, 'default'),
+  MF('07-Laporan', 'laporan', 'ganti-anggota', KLIKI('Semua anggota') + `document.querySelectorAll('[role=option]')[1].click();await new Promise(r=>setTimeout(r,80));`, [0, 100, 300, 800], 'default'), MF('07-Laporan', 'laporan', 'ganti-usd', KLIKI('USD'), AT, 'default')];
 
 
 // Alat › Import / Export (10-Import*, board utama ALAT): satu board per keadaan `mulai`.
@@ -303,7 +310,7 @@ export const scenarios = [
   { id: 'Main-2q-Zakat-Dan-Piutang', board: 'Main-2q-Zakat-Dan-Piutang', query: 'demo=zakat-dan-piutang' },
   { id: 'Main-2r-Perhatian-Zakat-Piutang', board: 'Main-2r-Perhatian-Zakat-Piutang', query: 'demo=perhatian-zakat-piutang' },
   { id: 'Main@buka-lonceng', board: 'Main', query: 'demo', frames: { act: `document.querySelector('.hf-iconbtn').click();`, at: [0, 100, 250, 450] } }
-  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatBelumPilih, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...harga, ...hargaAksi, ...hargaFrames, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanFrames, ...impor, ...gsheet, ...pembaruan, ...gsheetFrames
+  ,...catatScenarios, ...catatScroll, ...catatActions, ...catatBukti, ...catatLengkap, ...catatBelumPilih, ...catatAngka, ...catatAsetAngka, ...catatPajakGulir, ...berandaFoto, ...catatFrames, ...riwayat, ...riwayatFrames, ...aset, ...asetFrames, ...harga, ...hargaAksi, ...hargaFrames, ...alat, ...master, ...masterFrames, ...pengaturan, ...pengaturanFrames, ...zakat, ...zakatFrames, ...piutang, ...piutangFrames, ...laporan, ...laporanPilih, ...laporanFrames, ...impor, ...gsheet, ...pembaruan, ...gsheetFrames
 ];
 
 /** Tablet (1024) dan desktop (1440): board WT-* dan WD-* (ukuran sesuai board). Skenario lebar memakai `w`/`h`. */

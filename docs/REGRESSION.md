@@ -195,8 +195,9 @@ Daftar jebakan lengkap ada di `CLAUDE.md` bagian "Jebakan". Tambahkan di sana ti
 - [ ] Dev: Alat › Piutang › Catat › simpan; detail › Catat cicilan diterima; Ubah rencana › Sekali bayar: jadwal menyimpan baris "Diterima" lama.
 
 ## Laporan
-- [ ] `npm run pixel` untuk `07-Laporan*` (11 board) dan `laporanFrames` (4 animasi) = lulus.
-- [ ] `npm test`: `tests/laporan.test.js` (nilai bulanan sekali, transaksi bulan berikutnya tidak ikut, batang dan judul, bulan import).
+- [ ] `npm run pixel` untuk `07-Laporan*` (11 board), `laporanPilih` (8 keadaan pilihan, termasuk Riwayat bulanan satu anggota dan USD), dan `laporanFrames` (6 animasi) = lulus.
+- [ ] Pilih satu anggota atau USD: ketiga kartu ikut berubah, juga Riwayat bulanan dan bulan berjalan; bulan dari file import menulis "—". Bulanan | Triwulan hanya mengubah kartu diagram.
+- [ ] `npm test`: `tests/laporan.test.js` (nilai bulanan sekali, transaksi bulan berikutnya tidak ikut, batang dan judul, bulan import, Riwayat bulanan per anggota dan USD, jumlah batang).
 - [ ] Nilai bulanan tidak pernah ditulis dua kali untuk bulan yang sama (`Snapshot_catat_` membaca ulang di dalam kunci).
 
 ## Import / Export

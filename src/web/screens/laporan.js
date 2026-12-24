@@ -22,19 +22,27 @@
       '<span class="caption" style="color: ' + (b.on ? 'var(--ink)' : 'var(--ink-muted)') + '; font-weight: ' + (b.on ? 700 : 400) + ';">' + esc(b.l) + '</span></button>';
   }
 
+  /** Pilihan yang berlaku untuk semua kartu (anggota, USD): di judul layar. */
+  function pilihan(v) {
+    return '<div style="display: flex; gap: 8px; flex-wrap: wrap;"><div class="hf-select" style="position: relative; z-index: ' + (v.memOpen ? 30 : 1) + '; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="' + v.memOpen + '" data-act="mem">' + esc(v.memLabel) + DOWN + '</button>' +
+      (v.memOpen ? '<ul class="hf-select-menu" role="listbox" aria-label="Anggota" style="min-width: 200px; box-sizing: content-box;">' + v.memOpts.map(function (o) { return '<li><button class="hf-select-opt" type="button" role="option" aria-selected="' + o.sel + '" data-act="memopt" data-v="' + esc(o.m) + '"><span>' + esc(o.l) + '</span></button></li>'; }).join('') + '</ul>' : '') + '</div>' +
+      '<button class="hf-chip" type="button" aria-pressed="' + v.usd + '" data-act="usd">Tampilkan dalam USD</button></div>';
+  }
+  /** Bulanan | Triwulan hanya mengubah diagram: di dalam kartunya. */
+  function periode(v) {
+    return '<div class="hf-toggle" role="group" aria-label="Periode" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box;">' + v.periods.map(function (p) { return '<button type="button" aria-pressed="' + p.pressed + '" data-act="per" data-v="' + p.k + '" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">' + esc(p.l) + '</button>'; }).join('') + '</div>';
+  }
+
   function utama(v) {
     var back = BACKS[v.dari] || BACKS.alat, h = '<div class="hf-head"><a href="' + back[1] + '" data-back style="align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none; line-height: 22px;">' + BACK + esc(back[0]) + '</a>' +
       '<header style="display: flex; justify-content: space-between; align-items: center; gap: 12px;"><h1 class="title" style="margin: 0;">Laporan</h1>' + (v.hasData ? '<button class="hf-btn hf-btn-sm" type="button" data-act="export" aria-label="Export ringkasan atau data lengkap" style="flex: none;">' + EXP + 'Export</button>' : '') + '</header>' +
-      (v.hasData ? '<div class="hf-toggle" role="group" aria-label="Periode" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; box-sizing: border-box;">' + v.periods.map(function (p) { return '<button type="button" aria-pressed="' + p.pressed + '" data-act="per" data-v="' + p.k + '" style="width: auto; height: 40px; font: inherit; font-size: 14px; font-weight: 600; line-height: 20px;">' + esc(p.l) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+      (v.hasData ? pilihan(v) : '') + '</div>';
     h += '<main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px calc(var(--safe-bottom) + 24px); display: flex; flex-direction: column; gap: 16px;">';
     if (v.hasData) {
-      h += '<div style="display: flex; gap: 8px; flex-wrap: wrap;"><div class="hf-select" style="position: relative; z-index: ' + (v.memOpen ? 30 : 1) + '; flex: none;"><button class="hf-chip" type="button" aria-haspopup="listbox" aria-expanded="' + v.memOpen + '" data-act="mem">' + esc(v.memLabel) + DOWN + '</button>' +
-        (v.memOpen ? '<ul class="hf-select-menu" role="listbox" aria-label="Anggota" style="min-width: 200px; box-sizing: content-box;">' + v.memOpts.map(function (o) { return '<li><button class="hf-select-opt" type="button" role="option" aria-selected="' + o.sel + '" data-act="memopt" data-v="' + esc(o.m) + '"><span>' + esc(o.l) + '</span></button></li>'; }).join('') + '</ul>' : '') + '</div>' +
-        '<button class="hf-chip" type="button" aria-pressed="' + v.usd + '" data-act="usd">Tampilkan dalam USD</button></div>';
-      h += '<section class="hf-card" aria-label="Perubahan nilai"><div style="display: flex; flex-direction: column; gap: 4px;"><span class="label" style="color: var(--ink-muted);">' + esc(v.headLabel) + '</span>' +
+      h += '<section class="hf-card" aria-label="Perubahan nilai">' + periode(v) + '<div style="display: flex; flex-direction: column; gap: 4px;"><span class="label" style="color: var(--ink-muted);">' + esc(v.headLabel) + '</span>' +
         '<div style="display: flex; align-items: baseline; gap: 12px;"><span style="font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">' + esc(v.headValue) + '</span><span class="' + v.headPctCls + '">' + esc(v.headPct) + '</span></div></div>' +
         '<div role="img" aria-label="' + esc(v.chartLabel) + '" style="display: grid; grid-template-columns: repeat(' + v.bars.length + ', minmax(0, 1fr)); gap: 8px; align-items: stretch;">' + v.bars.map(function (b) { return bar(b, v.negH); }).join('') + '</div>' +
-        '<span class="caption" style="color: var(--ink-muted);">' + esc(v.chartCaption) + '</span></section>';
+        '<span class="caption" style="color: var(--ink-muted);">' + esc(v.chartCaption) + '</span><div class="hf-lap-jml"><span>' + esc(v.jmlLabel) + '</span><b>' + esc(v.jmlNilai) + '</b></div></section>';
       h += '<section class="hf-card" style="padding: 12px 16px 4px; gap: 0;" aria-label="Per jenis aset"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; gap: 12px; padding-bottom: 8px;"><span class="label" style="color: var(--ink-muted);">Jenis aset</span><span class="label" style="color: var(--ink-muted); text-align: right;">Nilai</span><span class="label" style="color: var(--ink-muted); text-align: right;">Perubahan</span></div>' +
         v.rows.map(function (r) { return '<div class="hf-detail" style="grid-template-columns: 12px minmax(0, 1fr) auto 76px; border-top: 1px solid var(--line);"><span class="hf-swatch" style="background: ' + r.c + ';"></span><span class="hf-detail-name" style="font-weight: 500;">' + esc(r.k) + '</span><span class="hf-detail-amount">' + esc(r.v) + '</span><span class="' + r.cls + '" style="text-align: right;">' + esc(r.ch) + '</span></div>'; }).join('') + '</section>';
       h += '<section style="display: flex; flex-direction: column; gap: 8px;" aria-label="Riwayat bulanan"><div style="display: flex; flex-direction: column; gap: 4px;"><span class="heading">Riwayat bulanan</span><span class="caption" style="color: var(--ink-muted);">Dicatat otomatis tiap tanggal 1. Ketuk untuk rincian.</span></div><div class="hf-card" style="padding: 4px 16px; gap: 0;">' +
@@ -70,7 +78,7 @@
 
   var A = {
     per: function (k) { ui.per = k; ui.bsel = undefined; }, mem: function () { ui.memOpen = !M.last.memOpen; ui.sheet = null; },
-    memopt: function (m) { ui.aM = m || null; ui.memOpen = false; }, usd: function () { ui.usd = !M.last.usd; }, bar: function (i) { ui.bsel = +i; },
+    memopt: function (m) { ui.aM = m || null; ui.memOpen = false; ui.bsel = undefined; }, usd: function () { ui.usd = !M.last.usd; }, bar: function (i) { ui.bsel = +i; },
     closeall: function () { ui.memOpen = false; ui.sheet = null; }, export: function () { ui.sheet = 'export'; ui.memOpen = false; ui.ex = null; },
     rinci: function () { ui.rinci = !M.last.rinci; },
     'ex-close': function () { ui.sheet = null; ui.ex = null; },

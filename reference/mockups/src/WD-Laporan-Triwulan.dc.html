@@ -20,6 +20,9 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 .hf-bar-neg{background:linear-gradient(0deg,color-mix(in srgb,var(--loss) 70%,#fff) 0%,var(--loss) 100%);transform-origin:top}
 @keyframes hfBar{from{transform:scaleY(0)}}
 @media (prefers-reduced-motion: reduce){.hf-bar{animation:none}}
+/* Laporan: jumlah semua batang, di kaki kartu diagram (board 08.a) */
+.hf-lap-jml{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink-muted)}
+.hf-lap-jml>b{font-size:16px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 /* ===== KOMPONEN BOARD LEBAR (23 Des 2026). Sumber CSS semua board WD-* (PC 1440) dan WT-* (tablet 1024); disalin ke helmet board oleh tools/papan-lebar. Dipasang ke bundle.css saat layar lebar dibangun. ===== */
 body{margin:0}
 a{color:var(--brand)}
@@ -1125,22 +1128,18 @@ class Component extends DCLogic {
     const VAL = { 'Azlan': { 'Emas': 69.4, 'Crypto': 42.5, 'Perak': 15.6, 'Saham': 9.9, 'Mata uang': 4.3 }, 'Al Ghafiqi': { 'Emas': 10.2, 'Crypto': 2.5, 'Saham': 2.0, 'Mata uang': 2.3 }, 'M. Yahya': { 'Emas': 9.9, 'Crypto': 1.8, 'Perak': 0.1, 'Saham': 2.0 }, 'Yumna': { 'Emas': 1.1, 'Crypto': 0.2, 'Mata uang': 0.4 } };
     const CH = { 'Emas': ['+6,1%', 'up'], 'Crypto': ['+4,2%', 'up'], 'Perak': ['+8,0%', 'up'], 'Saham': ['−1,3%', 'down'], 'Mata uang': ['0%', 'flat'] };
     const cats = ['Emas', 'Crypto', 'Perak', 'Saham', 'Mata uang'];
-    const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
-    const tot = sum(Object.assign({}, ...Object.values(VAL).map(o => o)) ) && 174.2;
     const val = c => aM ? (VAL[aM][c] || 0) : MEM.reduce((a, m) => a + (VAL[m][c] || 0), 0);
-    const share = aM ? sum(VAL[aM]) / 174.2 : 1;
     const KURS = 16420, PER_JT = 1e6 / KURS;
     const dot = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     const money = jt => usd ? '$ ' + dot(jt * PER_JT) : 'Rp ' + jt.toFixed(1).replace('.', ',') + ' jt';
     const delta = (jt, d1) => (jt >= 0 ? '+' : '−') + (usd ? '$ ' + dot(Math.abs(jt) * PER_JT) : 'Rp ' + Math.abs(jt).toFixed(1).replace('.', ',') + ' jt');
     const fmt = (jt) => { const v = usd ? jt * PER_JT : jt; const a = usd ? Math.abs(v).toFixed(0) : Math.abs(v).toFixed(1).replace('.', ','); return (v > 0 ? '+' : v < 0 ? '−' : '') + (usd ? dot(Math.abs(v)) : a); };
-    const ALL = [['Jan', 1.8], ['Feb', -0.9], ['Mar', 2.2], ['Apr', 2.7], ['Mei', -0.3], ['Jun', -1.3], ['Jul', 3.2], ['Agu', -0.5], ['Sep', 3.1], ['Okt', 3.5], ['Nov', 4.1]];
-    const WIN = 6;
-    const monthly = ALL.slice(-WIN);
-    const winLabel = monthly[0][0] + ' – ' + monthly[WIN - 1][0] + ' 2026';
+    // Satu deret nilai per akhir bulan (juta Rp, Mei sampai Nov) dipakai diagram dan Riwayat bulanan, jadi keduanya selalu cocok, juga per anggota dan dalam USD.
+    // Mei dari file import: hanya total, tanpa rincian anggota.
     const BLN = ['Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'], SEMUA = [162.1, 160.8, 164.0, 163.5, 166.6, 170.1, 174.2];
     const NILAI = aM ? { 'Azlan': [null, 130.9, 133.6, 133.1, 135.6, 138.5, 141.7], 'Al Ghafiqi': [null, 15.3, 15.5, 15.5, 15.8, 16.2, 17.0], 'M. Yahya': [null, 13.0, 13.3, 13.3, 13.5, 13.7, 13.8], 'Yumna': [null, 1.6, 1.6, 1.6, 1.7, 1.7, 1.7] }[aM] : SEMUA;
     const selisih = (a, b) => Math.round((b - a) * 10) / 10;
+    // [label, perubahan, keterangan, nilai di awal periode]
     const perBulan = BLN.map((l, i) => i && NILAI[i - 1] !== null ? [l, selisih(NILAI[i - 1], NILAI[i]), '', NILAI[i - 1]] : null).filter(Boolean);
     const quarterly = [...(aM ? [] : [['Q1', 3.1, 'Jan–Mar', 156.6], ['Q2', 1.1, 'Apr–Jun', 159.7]]), ['Q3', selisih(NILAI[1], NILAI[4]), 'Jul–Sep', NILAI[1]], ['Q4', selisih(NILAI[4], NILAI[6]), 'Okt–Des', NILAI[4]]];
     const data = per === 'bulan' ? perBulan : quarterly;
@@ -1151,15 +1150,13 @@ class Component extends DCLogic {
     const cls = { up: 'hf-delta hf-delta-up', down: 'hf-delta hf-delta-down', flat: 'hf-delta hf-delta-flat' };
     // Urutan: nilai terbesar dulu, kategori kosong disembunyikan; warna grafik mengikuti urutan
     const rows = cats.filter(c => val(c) > 0).sort((a, b) => val(b) - val(a)).map((c, i) => ({ k: c, v: money(val(c)), p: Math.round(val(c) / cats.reduce((a, x) => a + val(x), 0) * 100) + '%', ch: CH[c][0], cls: 'wx-ubah ' + ({ up: 'is-naik', down: 'is-turun' }[CH[c][1]] || ''), c: 'var(--chart-' + (i + 1) + ')' }));
-    const rawSum = data.reduce((a, d) => a + d[1], 0);
-    const lastV = data[data.length - 1][1];
-    const pctV = lastV / data[data.length - 1][3] * 100;
-    const head = lastV;
+    const rawSum = data.reduce((a, d) => a + d[1], 0), pilih = data[bsel], pctV = pilih[1] / pilih[3] * 100;
     const periodTxt = per === 'bulan' ? 'November 2026 (sampai 9 Nov)' : 'Q4 2026 (sampai 9 Nov)';
     const memLabel = aM || 'Semua anggota';
     const FMT = em === 'lap' ? [['pdf', 'PDF', '2 halaman: grafik, per jenis aset, per anggota, transaksi terbaru.'], ['xlsx', 'Excel (.xlsx)', 'Angka tanpa pembulatan, 4 sheet: Ringkasan, Per anggota, Per aset, Transaksi.']] : [['xlsx', 'Excel (.xlsx)', 'Semua data dalam format template, 6 sheet. Bisa di-import kembali.'], ['zip', 'CSV (.zip)', 'Satu file CSV per sheet, untuk aplikasi lain.']];
-    // Riwayat bulanan ikut anggota dan USD, sama seperti dua kartu di atasnya
-    const persen = BLN.map((l, i) => i && NILAI[i - 1] !== null ? selisih(NILAI[i - 1], NILAI[i]) / NILAI[i - 1] * 100 : null), besar = Math.max(...persen.slice(0, 6).map(p => Math.abs(p || 0)), 0.1);
+    // Riwayat bulanan ikut anggota dan USD, sama seperti dua kartu di atasnya. Bulan tanpa pembanding "—", bulan tanpa perubahan "0%".
+    const persen = BLN.map((l, i) => i && NILAI[i - 1] !== null ? selisih(NILAI[i - 1], NILAI[i]) / NILAI[i - 1] * 100 : null);
+    const besar = Math.max(...persen.slice(0, 6).map(p => Math.abs(p || 0)), 0.1);
     const MONTHS = [5, 4, 3, 2, 1, 0].map(i => { const p = persen[i], r = p === null ? null : Math.round(p * 10) / 10, imp = i === 0; return { bl: BLN[i], th: '2026', tgl: 'wx-tgl', rec: imp ? 'Dari file import' + (aM ? ', tanpa rincian anggota' : '') : 'Tercatat 1 ' + BLN[i + 1], v: NILAI[i] === null ? '—' : money(NILAI[i]), arah: r >= 0 ? 'is-naik' : 'is-turun', lb: Math.abs(r || 0) / besar * 50 + '%', c: imp ? 'import' : r === null ? '—' : r === 0 ? '0%' : (r > 0 ? '+' : '−') + Math.abs(r).toFixed(1).replace('.', ',') + '%', cls: 'wx-ubah ' + (!r ? '' : r > 0 ? 'is-naik' : 'is-turun'), href: 'WD-Laporan-Bulan.dc.html' }; });
     return {
       months: MONTHS,
@@ -1171,9 +1168,9 @@ class Component extends DCLogic {
       memOpts: [null, ...MEM].map(m => ({ l: m || 'Semua anggota', sel: String(aM === m), on: () => this.setState({ aM: m, memOpen: false, bsel: undefined }) })),
       usdStr: String(usd), toggleUsd: () => this.setState({ usd: !usd }),
       headLabel: (bsel === data.length - 1 ? periodTxt : (({ Jun: 'Juni', Jul: 'Juli', Agu: 'Agustus', Sep: 'September', Okt: 'Oktober', Nov: 'November' })[data[bsel][0]] || data[bsel][0]) + ' 2026') + (aM ? ' · ' + aM : ''),
-      headValue: !data[bsel][1] ? (usd ? '$ 0' : 'Rp 0') : bsel === data.length - 1 ? delta(head) : delta(data[bsel][1]),
-      headPctCls: 'wx-ubah ' + (!data[bsel][1] ? '' : (bsel === data.length - 1 ? pctV : data[bsel][1]) >= 0 ? 'is-naik' : 'is-turun'),
-      headPct: !data[bsel][1] ? '0%' : bsel === data.length - 1 ? ((pctV >= 0 ? '↑ +' : '↓ −') + Math.abs(pctV).toFixed(1).replace('.', ',') + '%') : ((data[bsel][1] >= 0 ? '↑ +' : '↓ −') + Math.abs(data[bsel][1] / data[bsel][3] * 100).toFixed(1).replace('.', ',') + '%'),
+      headValue: !pilih[1] ? (usd ? '$ 0' : 'Rp 0') : delta(pilih[1]),
+      headPctCls: 'wx-ubah ' + (!pilih[1] ? '' : pilih[1] > 0 ? 'is-naik' : 'is-turun'),
+      headPct: !pilih[1] ? '0%' : (pctV > 0 ? '↑ +' : '↓ −') + Math.abs(pctV).toFixed(1).replace('.', ',') + '%',
       chartLabel: per === 'bulan' ? 'Perubahan nilai per bulan, ' + data.length + ' bulan terakhir, sampai Nov 2026' : 'Perubahan nilai per triwulan, ' + data[0][0] + ' sampai Q4 2026',
       chartCaption: '*Angka di atas diagram batang: perubahan nilai (' + (usd ? 'USD' : 'juta Rp') + '), bukan persen.',
       negH: anyNeg ? '40px' : '0px',

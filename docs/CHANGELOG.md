@@ -838,7 +838,7 @@
 - **Angka contoh:** diagram dan Riwayat bulanan kini memakai satu deret nilai yang sama, juga saat satu anggota dipilih. Bulan tanpa perubahan tertulis "Rp 0" dan "0%", tanpa panah.
 - **Rincian satu bulan (D08.d, T08.d):** batang dari 28 px menjadi 40% lebar kotak pilihannya.
 - **Bug yang ikut ditemukan:** menu di judul halaman (anggota, dan saringan di Riwayat) terbuka tetapi pilihannya tidak bisa diklik karena tertutup lapisan bening. Diperbaiki di semua board lebar.
-- **Beda dengan HP (belum diubah, ditanyakan ke Ticon):** di board dan aplikasi HP, Bulanan | Triwulan masih di judul layar, dan Riwayat bulanan tetap total keluarga dalam Rupiah.
+- **Beda dengan HP (saat itu belum diubah; disamakan 24 Des 2026, lihat "Laporan di HP disamakan dengan PC"):** di board dan aplikasi HP, Bulanan | Triwulan masih di judul layar, dan Riwayat bulanan tetap total keluarga dalam Rupiah.
 - Hanya board, dokumen, dan alat ukur board. Kode aplikasi, Sheet, dan rilis tidak berubah.
 
 ## 24 Des 2026 · Riwayat: struk lama dan baru satu kertas, tersobek di garis gerigi (board PC dan tablet)
@@ -863,3 +863,12 @@
 - Laci (`.wx-laci`) tidak dipakai lagi dan dihapus dari gaya layar lebar.
 - Hanya board, dokumen, dan alat ukur board. Kode aplikasi, Sheet, dan rilis tidak berubah.
 - Bukti: 32 klik di 10 keadaan (PC, tablet, papan utuh, papan digulir): jarak rincian ke garis judul sama di tiap layar; 78 langkah alur klik lulus (Aset, Riwayat, Harga aset, Piutang); struk 0 gerak naik; gerak buka dan tutup dilihat per bingkai, terang dan gelap; `ukur.mjs` 148 board 0 berubah; `cek.py` 0 masalah. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.
+
+## 24 Des 2026 · Laporan di HP disamakan dengan PC (jawaban Ticon "Ya, nomor 1" di board D08.b)
+- **Kenapa:** di HP, Bulanan | Triwulan berada di judul layar padahal hanya mengubah satu kartu, sedangkan pilihan anggota dan USD tidak mengubah Riwayat bulanan. Pengguna bisa mengira angka di sana milik anggota yang dipilih.
+- **Board 08.a sampai 08.i dan aplikasi:** pilihan anggota dan "Tampilkan dalam USD" pindah ke judul layar (tetap terlihat saat digulir) dan berlaku untuk semua kartu; Bulanan | Triwulan pindah ke dalam kartu diagram; jumlah semua batang ada di kaki kartu itu (gaya baru `.hf-lap-jml` di bundle.css).
+- **Riwayat bulanan ikut anggota dan USD:** total, perubahan, dan bulan berjalan. Bulan dari file import tidak punya rincian anggota: tertulis "Dari file import, tanpa rincian anggota" dan "—". Bulan pertama sesudahnya juga "—" karena tidak ada pembanding.
+- **Angka:** diagram dan Riwayat bulanan memakai satu fungsi nilai (`valOf` di `src/engine/laporan.js`), jadi selalu cocok. Perubahan nol tampil "Rp 0" dan "0%" tanpa panah.
+- **Bug ikut dibetulkan:** dalam USD, bulan dari file import dihitung 0 dolar (file import tidak membawa nilai dolar), sehingga batang bulan sesudahnya sebesar seluruh harta. Sekarang memakai kurs hari ini. Satu anggota dalam USD kini memakai nilai dolar yang dicatat bulan itu, sama dengan total keluarga (sebelumnya kurs hari ini).
+- **Alat board PC dan tablet:** `tools/papan-lebar/laporan.py` lebih pendek karena deret nilai kini datang dari board HP; hasil PC dan tablet 0 piksel beda dengan sebelumnya (6 keadaan).
+- **Uji:** `npm test` 232 lulus (1 uji baru); piksel semua layar HP 385/385 skenario lulus, 25 di antaranya Laporan (8 keadaan pilihan dan 2 animasi baru). Belum diperiksa di HP sungguhan.
