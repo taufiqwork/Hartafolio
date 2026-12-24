@@ -230,7 +230,7 @@
  "WD-Aset": {
   "judul": "03.a · Aset · Utama",
   "w": 1440,
-  "h": 1764,
+  "h": 900,
   "uk": "d"
  },
  "WD-Aset-Rincian": {
@@ -260,7 +260,7 @@
  "WT-Aset": {
   "judul": "03.a · Aset · Utama",
   "w": 1024,
-  "h": 1692,
+  "h": 768,
   "uk": "t"
  },
  "WT-Aset-Rincian": {
@@ -290,7 +290,7 @@
  "WD-Harga-Aset": {
   "judul": "04.a · Harga aset · Utama",
   "w": 1440,
-  "h": 1404,
+  "h": 900,
   "uk": "d"
  },
  "WD-Harga-Aset-Ubah": {
@@ -314,7 +314,7 @@
  "WD-Harga-Aset-Offline": {
   "judul": "04.e · Harga aset · Tidak terhubung",
   "w": 1440,
-  "h": 1516,
+  "h": 900,
   "uk": "d"
  },
  "WD-Harga-Aset-Tambah": {
@@ -332,7 +332,7 @@
  "WT-Harga-Aset": {
   "judul": "04.a · Harga aset · Utama",
   "w": 1024,
-  "h": 1456,
+  "h": 768,
   "uk": "t"
  },
  "WT-Harga-Aset-Ubah": {
@@ -356,7 +356,7 @@
  "WT-Harga-Aset-Offline": {
   "judul": "04.e · Harga aset · Tidak terhubung",
   "w": 1024,
-  "h": 1568,
+  "h": 768,
   "uk": "t"
  },
  "WT-Harga-Aset-Tambah": {
@@ -446,13 +446,13 @@
  "WD-Riwayat": {
   "judul": "06.a · Riwayat · Utama",
   "w": 1440,
-  "h": 1328,
+  "h": 900,
   "uk": "d"
  },
  "WD-Riwayat-Filter": {
   "judul": "06.b · Riwayat · Saringan terbuka",
   "w": 1440,
-  "h": 1328,
+  "h": 900,
   "uk": "d"
  },
  "WD-Riwayat-Detail": {
@@ -470,13 +470,13 @@
  "WT-Riwayat": {
   "judul": "06.a · Riwayat · Utama",
   "w": 1024,
-  "h": 1296,
+  "h": 768,
   "uk": "t"
  },
  "WT-Riwayat-Filter": {
   "judul": "06.b · Riwayat · Saringan terbuka",
   "w": 1024,
-  "h": 1296,
+  "h": 768,
   "uk": "t"
  },
  "WT-Riwayat-Detail": {

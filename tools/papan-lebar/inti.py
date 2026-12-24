@@ -247,8 +247,10 @@ def panel(e, awalan='pn', tambah=''):
 
 def gantung(kelas, nama, tutup, isi):
     """Rincian yang menggantung dari garis judul halaman: 'label' (label harga) atau 'nota' (surat piutang). isi = .wx-db dan .wx-df."""
+    def untai(kls, d):
+        return '<svg class="wx-lb-t%s" viewBox="0 0 32 56" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="%s"></path><path d="%s"></path></svg>' % (kls, d, d)
     paku, tali, badan = {
-        'label': ('<span class="wx-gt-p wx-lb-p" aria-hidden="true"></span>', '<svg class="wx-lb-t" viewBox="0 0 28 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 0C5 12 8 28 14 39C20 28 23 12 14 0"></path></svg>', 'wx-lb'),
+        'label': ('<span class="wx-gt-p wx-lb-p" aria-hidden="true"></span>', untai(' is-blk', 'M21 1C23 14 21 32 18.5 44C18 47 17 48 16 48') + untai('', 'M11 1C9 14 11 32 13.5 44C14 47 15 48 16 48'), 'wx-lb'),
         'nota': ('<span class="wx-gt-p wx-nt-p" aria-hidden="true"></span>', '', 'wx-nt')}[kelas]
     return ('<section class="wx-gantung wx-%s hf-sheet hf-sheet-flush" role="dialog" aria-label="%s">%s<div class="wx-gt-j"><div class="wx-gt-i">%s<div class="wx-panel %s">%s%s</div></div></div></section>'
             % (kelas, nama, paku, tali, badan, tombol_tutup(tutup), isi))

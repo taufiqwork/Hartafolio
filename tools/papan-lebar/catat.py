@@ -1,4 +1,5 @@
 from inti import *
+from catat_struk import CSS, NILAI, lapis_kedua, struk_catat
 
 HP, CARI = Hp('04-Catat-2y-Belum-Lengkap'), Hp('04-Catat-3i-Nama-Lengkap')
 KOL = '<div style="display: flex; flex-direction: column; gap: 8px;">'
@@ -73,4 +74,8 @@ def buat(uk):
                                     ('Catat-Pindah', 'd · Catat · Pindah antar anggota', 'pindah-anggota', HP), ('Catat-Saldo-Awal', 'e · Catat · Saldo awal', 'awal', HP), ('Catat-Cari', 'f · Catat · Cari aset', 'cari-token', CARI)):
         js = ganti(H.js, 'class Component', lt_js + 'class Component')
         js = ganti(js, "title: awal ? 'Saldo awal'", "lt: new LATAR({ theme: this.props.theme, mulai: 'default' }).renderVals(), kJml: '', bukanPindah: !isMove,\n      title: awal ? 'Saldo awal'")
+        if berkas == 'Catat':   # percobaan: struk kosong yang tercetak dari celah garis judul, menggantikan dialog di tengah
+            js = ganti(js, "title: awal ? 'Saldo awal'", NILAI + "title: awal ? 'Saldo awal'")
+            tulis(berkas, uk, '05.' + judul, H.css + '\n' + lt_css, lt.replace(' inert ', ' inert="{{ kunci }}" '), struk_catat(H) + '\n' + lapis_kedua(sheet_catat(H)), js, mulai, jadi=True, luar=True, css_tambah=CSS)
+            continue
         tulis(berkas, uk, '05.' + judul, H.css + '\n' + lt_css, lt, dialog_catat(H, uk) + '\n' + sheet_catat(H), js, mulai, jadi=True)
