@@ -44,6 +44,7 @@
     var kas = function (a) { return !!a && a.sumber_harga === 'tetap'; }; // Rupiah: nilainya tetap, tanpa "× Rp 1"
     var unitOf = function (a) { return !a ? '' : a.satuan === 'gram' ? 'g' : a.sumber_harga === 'tetap' ? 'Rp' : a.simbol || a.satuan; };
     var nf = function (v, a) { var u = unitOf(a); if (u === 'Rp') return F0.rupiah(v); return F0.number(+(+v).toFixed(a && a.kelas === 'Crypto' && v < 1 ? 4 : 3)) + (u === 'g' ? ' g' : ' ' + u); };
+    var usd = function (v) { return root.HF.format.dolar(v, hp.kurs); };
     var price = function (a) { var h = a ? V.hargaIdr(a, hp.prices, hp.kurs) : null; return h > 0 ? h : null; };
     var rp = function (v) { return v == null || isNaN(v) ? '—' : F0.rupiah(v); };
     var zak = function (a) { return !!(a && (a.kategori_zakat || C.zakatKategori(a))); };
@@ -64,7 +65,7 @@
       var p = cur.p, a = cur.a, st = cur.st, own = ang[p.pemberi_anggota_id] || '?', done = cur.closed, js = st.jadwal, b = bOf(cur);
       var nextI = -1; js.some(function (c, i) { if (c.status !== 'lunas') { nextI = i; return true; } return false; });
       var lateN = js.filter(function (c) { return c.status === 'terlambat'; }).length;
-      d = { n: p.peminjam_nama, valLabel: done ? 'Sudah lunas' : 'Nilai sisa hari ini', val: done ? rp(cur.h ? p.jumlah_pokok * cur.h : null) : rp(cur.h ? st.sisa * cur.h : null),
+      d = { n: p.peminjam_nama, valLabel: done ? 'Sudah lunas' : 'Nilai sisa hari ini', val: done ? rp(cur.h ? p.jumlah_pokok * cur.h : null) : rp(cur.h ? st.sisa * cur.h : null), usd: cur.h ? usd((done ? +p.jumlah_pokok : st.sisa) * cur.h) : '',
         valCap: done ? 'Seluruh ' + nf(p.jumlah_pokok, a) + ' sudah kembali.' : kas(a) ? nf(st.sisa, a) + '. Dalam Rupiah, nilainya tetap.' : nf(st.sisa, a) + (cur.h ? ' × ' + rp(cur.h) + (unitOf(a) === 'g' ? ' per gram' : '') : '') + '. Mengikuti harga terbaru, dinilai ulang saat dicicil atau dilunasi.',
         b: b[0], bcls: b[1], bNote: done ? '' : st.terlambat ? 'Tanpa denda' : 'Pengingat 3 hari sebelum jatuh tempo',
         facts: [['Peminjam', p.peminjam_nama], ['Pemberi pinjaman', own], p.catatan ? ['Catatan', p.catatan] : null, ['Aset dipinjamkan', lab(a) + ' · ' + (lok[p.lokasi_id] || '?')], ['Jumlah dipinjamkan', nf(p.jumlah_pokok, a) + ' · ' + tgl(cur.mulai)],
@@ -133,10 +134,11 @@
       okToast = 'Rencana pelunasan diubah · sisa ' + nf(r0, a3) + ', ' + (k > 1 ? k + ' cicilan' : 'sekali bayar');
     }
     var calS = ui.cal || null, sum = function (xs) { return xs.reduce(function (x, y) { return x + y; }, 0); };
+    var total = sum(open.map(function (x) { return x.h ? x.st.sisa * x.h : 0; }));
     var noPrice = open.some(function (x) { return !x.h; });
     return {
       back: opt.dari === 'beranda' ? ['Beranda', '#/beranda'] : ['Alat', '#/alat'], view: cur ? view : 'list', d: d || {}, sel: cur ? cur.p.piutang_id : null, sheet: sheet, F: F, pk: pk, filter: filter,
-      total: rp(sum(open.map(function (x) { return x.h ? x.st.sisa * x.h : 0; }))), totCap: 'Dinilai dengan harga aset hari ini, jadi ikut naik turun. Tetap masuk total harta, tidak dihitung zakat.' + (noPrice ? ' Sebagian aset belum punya harga.' : ''), activeN: open.length,
+      total: rp(total), totUsd: usd(total), totCap: 'Dinilai dengan harga aset hari ini, jadi ikut naik turun. Tetap masuk total harta, tidak dihitung zakat.' + (noPrice ? ' Sebagian aset belum punya harga.' : ''), activeN: open.length,
       filters: [['aktif', 'Aktif'], ['lunas', 'Lunas']].map(function (x) { return { k: x[0], l: x[1], pressed: filter === x[0] }; }), rows: rows,
       emptyCta: filter === 'aktif', emptyT: filter === 'aktif' ? 'Belum ada piutang' : 'Belum ada yang lunas', emptyD: filter === 'aktif' ? 'Catat aset yang Anda pinjamkan ke orang lain, lalu terima cicilannya di sini.' : 'Piutang yang sudah dibayar penuh muncul di sini.',
       showCta: view === 'detail' && !!cur && !cur.closed && !sheet, form: form, req: req, okToast: okToast, payInit: payInit, planInit: planInit,

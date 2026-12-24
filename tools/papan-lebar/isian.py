@@ -4,6 +4,7 @@
 from inti import *
 
 _CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../docs/design/lebar-isian.css')).read()
+KEP = '<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 32px;">'
 KOL = '<div style="display: flex; flex-direction: column; gap: 8px;">'
 KOP = {'beranda': (89, 81), 'zakat': (165, 157), 'anggota': (89, 117), 'piutang': (133, 161), 'harga': (145, 221)}   # letak garis judul tiap halaman (PC, tablet)
 

@@ -630,7 +630,6 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 .rw-card { padding: 4px 16px; gap: 0; }
 .rw-card .hf-detail { grid-template-columns: 36px minmax(0, 1fr) auto; }
 .rw-card .hf-detail[role="button"] { cursor: pointer; }
-.rw-del .hf-detail { align-items: center; }
 .rw-ico { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; }
 .rw-note { margin: 0; padding: 24px 0; text-align: center; font-size: 14px; color: var(--ink-muted); line-height: 20px; }
 .rw-lead { margin: -6px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
@@ -790,6 +789,24 @@ input::placeholder{font-weight:400;color:var(--ink-muted);opacity:.75}
 /* Laporan: jumlah semua batang, di kaki kartu diagram (board 08.a) */
 .hf-lap-jml{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:20px;color:var(--ink-muted)}
 .hf-lap-jml>b{font-size:16px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+/* ===== DOLAR (24 Des 2026): nilai dolar kecil di samping atau di bawah Rupiah. Blok ini disalin ke runtime board oleh tools/gerak_papan.py. ===== */
+/* Beranda, baris Pembagian harta: "$ 8.630 · ↑ +7,7%" satu garis di bawah nilai Rupiah, sama dengan kartu Harga terkini. */
+.hf-figs-b { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+/* Dolar di kiri lencana (Riwayat haul). */
+.hf-figs-b.is-lencana { align-items: center; gap: 8px; }
+/* Kalimat setara di bawah kolom jumlah: "Setara $ 43,42." */
+.hf-setara { font-weight: 600; color: var(--ink); }
+/* Baris Riwayat: dua garis yang lebarnya sendiri-sendiri. Atas: transaksi dan jumlahnya. Bawah: anggota dan lokasi (boleh dua baris), lalu nilai saat itu dalam Rp dan $. */
+.hf-card.rw-card { padding: 4px 16px; gap: 0; }
+.rw-card .hf-detail.rw-brs { grid-template-columns: 36px minmax(0, 1fr); }
+.rw-isi { display: grid; gap: var(--space-1); min-width: 0; }
+.rw-b1, .rw-b2 { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); min-width: 0; }
+.rw-b1 .hf-detail-name { flex: 1; min-width: 0; }
+.rw-b1 .hf-badge { align-self: center; }
+.rw-b2 .hf-detail-meta { flex: 1; min-width: 0; white-space: normal; text-wrap: balance; }
+.rw-b2 .hf-share { flex: none; white-space: nowrap; }
+/* ===== akhir DOLAR ===== */
+
 /* ===== GERAK (24 Des 2026): lama dan irama dari token --gerak-* (tokens.css); yang butuh skrip ada di src/web/js/gerak.js. Blok ini disalin ke runtime board oleh tools/gerak_papan.py. ===== */
 /* Pilihan bersegmen: kotak pilihan digambar di ::before supaya bisa bergeser dari pilihan lama ke pilihan baru. */
 .hf-toggle{isolation:isolate}

@@ -65,7 +65,7 @@
    */
   function fromState(state, o) {
     var Lg = root.HF.ledger, hariIni = (o && o.hariIni) || '';
-    var aset = {}, ang = {}, lok = {}, last = {}, kurs = (state.harga && state.harga.kursSeries || []).slice(-1)[0];
+    var aset = {}, ang = {}, lok = {}, last = {}, kurs = (state.harga && state.harga.kursSeries || []).slice(-1)[0], pada = root.HF.kurs.pada(state);
     (state.aset || []).forEach(function (a) { aset[a.aset_id] = a; });
     (state.anggota || []).forEach(function (a) { ang[a.anggota_id] = a.nama; });
     (state.lokasi || []).forEach(function (l) { lok[l.lokasi_id] = l.nama; });
@@ -86,10 +86,11 @@
       var isi = String(t.bukti || '').split(/\s+/).filter(Boolean); // kolom bukti memuat tautan foto (http) dan nomor referensi/nota yang diketik; hanya tautan yang dihitung "foto"
       var urls = isi.filter(function (x) { return /^https?:\/\//i.test(x); }), nomor = isi.filter(function (x) { return !/^https?:\/\//i.test(x); }).join(', ');
       var v = per > 0 ? ringkas(per * Math.abs(+t.jumlah || 0)) : null;
+      var asing = t.harga_mata_uang === 'USD' || t.harga_mata_uang === 'USDT', kk = asing && +t.kurs > 0 ? +t.kurs : pada(t.tanggal); // dolar saat itu: kurs yang dibekukan di transaksi, kalau tidak ada kurs terdekat tanggalnya
       var imp = t.sumber === 'import';
       rows.push(Object.assign({ id: t.trx_id, j: j, a: label(a), q: qtext(t.jenis === 'Pindah' ? 'Pindah' : t.jenis, +t.jumlah || 0, a && a.satuan),
-        o: mem + ' · ' + loc, fee: t.jenis === 'Pindah' && +t.biaya > 0 ? numStr(+t.biaya) + (UNIT[a && a.satuan] || '') : null, v: v ? v + (t.jenis === 'Saldo awal' ? ' · saldo awal' : '') : null, imp: imp, mem: mem, loc: loc,
-        tgl: t.tanggal, del: t.status === 'dihapus', delText: 'dihapus', edit: ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah'].indexOf(t.jenis) >= 0 && !t.link_id, hs: hs ? F().rupiahShort(hs) : null, nilai: v, bukti: urls, ref: nomor, jam: t.jam ? String(t.jam).slice(0, 5).replace(':', '.') : '', cat: t.catatan || '' },
+        o: mem + ' · ' + loc, fee: t.jenis === 'Pindah' && +t.biaya > 0 ? numStr(+t.biaya) + (UNIT[a && a.satuan] || '') : null, v: v, us: v ? F().dolar(per * Math.abs(+t.jumlah || 0), kk) : '', imp: imp, mem: mem, loc: loc,
+        tgl: t.tanggal, del: t.status === 'dihapus', delText: 'dihapus', edit: ['Beli', 'Jual', 'Masuk', 'Keluar', 'Pindah'].indexOf(t.jenis) >= 0 && !t.link_id, hs: hs ? F().rupiahShort(hs) : null, hsU: hs ? F().dolar(hs, kk) : '', nilai: v, bukti: urls, ref: nomor, jam: t.jam ? String(t.jam).slice(0, 5).replace(':', '.') : '', cat: t.catatan || '' },
         t.jenis === 'Zakat' ? { haul: (/perak/.test(t.catatan || '') ? 'Perak' : 'Emas') + ' · ' + (ang[t.anggota_id] || '?'), haulHref: '#/zakat' } : {}, style(j)));
     });
     return build(rows, hariIni);
@@ -114,12 +115,12 @@
 
   /** Baris rincian di sheet detail. Sumber: field baris (hs, bukti, cat, dan field khusus piutang/zakat bila ada). */
   function detail(r, day) {
-    var nilai = r.nilai || (r.v ? r.v.split(' · ')[0] : '—'), tgl = { k: 'Waktu', v: day.full + (r.jam ? ' · ' + r.jam : '') }, aw = r.o.split(' · ');
+    var nilai = r.nilai || r.v || '—', dua = function (a, b) { return a + (b ? ' · ' + b : ''); }, tgl = { k: 'Waktu', v: day.full + (r.jam ? ' · ' + r.jam : '') }, aw = r.o.split(' · ');
     var bukti = r.bukti && r.bukti.length ? { k: 'Bukti', v: r.bukti.length + ' foto', href: r.bukti[0], ext: true } : { k: 'Bukti', v: 'Belum ada' };
     var imp = r.imp ? [{ k: 'Sumber', v: 'Import .xlsx' }].concat(r.ref ? [{ k: 'No. referensi', v: r.ref }] : []) : [];
     var base = [{ k: 'Anggota', v: r.mem }, { k: 'Lokasi', v: r.loc }, tgl];
-    var val = { k: 'Nilai saat itu', v: nilai };
-    var hs = { k: 'Harga satuan', v: r.hs || '—' };
+    var val = { k: 'Nilai saat itu', v: dua(nilai, r.us) };
+    var hs = { k: 'Harga satuan', v: dua(r.hs || '—', r.hsU) };
     var D = {
       'Beli': base.concat([hs, val, bukti]), 'Jual': base.concat([hs, val, bukti]),
       'Masuk': base.concat([val], imp), 'Saldo awal': base.concat([val], imp),

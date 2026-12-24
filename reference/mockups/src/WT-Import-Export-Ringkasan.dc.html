@@ -208,6 +208,7 @@ a{color:var(--brand)}
 .wx-2 small{font-size:12px;line-height:18px;font-weight:500;color:var(--ink-muted);font-variant-numeric:tabular-nums}
 .wx-sel{font-size:14px;line-height:20px;color:var(--ink-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wx-ang{font-size:14px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wx-nil small{display:block;line-height:18px}
 .wx-ang small{font-size:12px;font-weight:500;color:var(--ink-muted)}
 .wt .wx-tabel .wx-th,.wt .wx-tabel .wx-kel,.wt .wx-brs{padding-left:20px;padding-right:20px}
 .wd .ka{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 112px 176px 140px 104px 16px}
@@ -1249,7 +1250,7 @@ function hfExport(self, X) {
     exJenisDesc: ring ? 'Untuk dibaca, dicetak, atau dibagikan. Tidak bisa di-import.' : 'Salinan semua data sejak awal. Bisa di-import kembali untuk memulihkan.',
     exSels: ring ? [['periode', 'Periode'], ['anggota', 'Anggota']].map(([k, l]) => ({ l, v: E[k], openStr: String(E.pk === k), open: () => put({ pk: k }) })) : [],
     exFmts: FM.map(([k, l, d]) => ({ l, d, on: String(fmt === k), bd: fmt === k ? 'var(--brand)' : 'var(--line)', bg: fmt === k ? 'var(--brand-soft)' : 'var(--surface-raised)', ring: fmt === k ? 'var(--brand)' : 'var(--line-strong)', dot: fmt === k ? 'var(--brand)' : 'transparent', pick: () => put({ fmt: k }) })),
-    exScope: ring ? 'Dalam IDR. Mata uang kedua ikut bila aktif.' : 'Selalu semua data sejak awal: 91 transaksi, 11 aset, 4 anggota, 5 lokasi, 18 bulan nilai. Tidak ikut filter.',
+    exScope: ring ? 'Dalam IDR, total akhir juga dalam USD.' : 'Selalu semua data sejak awal: 91 transaksi, 11 aset, 4 anggota, 5 lokasi, 18 bulan nilai. Tidak ikut filter.',
     exCta: ring ? 'Unduh ringkasan ' + (fmt === 'pdf' ? 'PDF' : 'Excel') : 'Unduh data lengkap',
     exGo: () => put({ view: 'busy' }), exFootNote: E.view === 'busy' ? 'Mengambil data dari Google Sheet Anda' : file,
     exDoneDesc: ring ? 'Tersimpan di folder Unduhan. Siap dibuka, dicetak, atau dibagikan.' : 'Tersimpan di folder Unduhan. Simpan sebagai cadangan; file ini bisa di-import lagi kapan saja.',

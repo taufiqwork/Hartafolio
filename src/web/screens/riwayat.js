@@ -28,11 +28,12 @@
       '<label for="cari" class="rw-search">' + SEARCH + '<input id="cari" type="search" placeholder="Cari aset, catatan, bukti" value="' + esc(ui.q) + '" data-in="q"></label><div class="rw-chips">' + chips + '</div>' : '') + '</div>';
   }
 
-  function row(r) {
-    return '<div class="hf-detail" role="button" tabindex="0" data-act="row" data-id="' + esc(r.id) + '">' + icon(r, 18, 'rw-ico') +
-      '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.j + ' · ' + r.a) + '</span><span class="hf-detail-meta">' + esc(r.o) + '</span></div>' +
-      '<div class="hf-detail-figs"><span class="hf-detail-amount">' + esc(r.q) + '</span>' + (r.imp ? '<span class="hf-badge">import</span>' : '') + (r.v ? '<span class="hf-share">' + esc(r.v) + '</span>' : '') + '</div></div>';
+  /* Dua garis di kanan ikon: transaksi dan jumlah; anggota dan lokasi, lalu nilai saat itu (Rp dan $). Dipakai daftar biasa dan daftar terhapus. */
+  function isi(r) {
+    return icon(r, 18, 'rw-ico') + '<div class="rw-isi"><div class="rw-b1"><span class="hf-detail-name">' + esc(r.j + ' · ' + r.a) + '</span>' + (r.imp ? '<span class="hf-badge">import</span>' : '') + '<span class="hf-detail-amount">' + esc(r.q) + '</span></div>' +
+      '<div class="rw-b2"><span class="hf-detail-meta">' + esc(r.o) + '</span>' + (r.v ? '<span class="hf-share">' + esc(r.v + (r.us ? ' · ' + r.us : '')) + '</span>' : '') + '</div></div>';
   }
+  function row(r) { return '<div class="hf-detail rw-brs" role="button" tabindex="0" data-act="row" data-id="' + esc(r.id) + '">' + isi(r) + '</div>'; }
 
   function main(v) {
     if (v.delView) {
@@ -40,8 +41,7 @@
         (v.delRows.length ? '<div class="hf-card rw-card rw-del">' + v.delRows.map(function (r, i) {
           /* Sama dengan kartu biasa di bagian atas (ikon, nama, anggota · lokasi, jumlah, nilai), jadi semua baris sejajar; baris bawah: waktu di kiri, Pulihkan di kanan. */
           return '<div style="' + (i ? 'border-top: 1px solid var(--line); ' : '') + 'padding-bottom: 8px;">' +
-            '<div class="hf-detail" style="border: 0; padding-bottom: 0;">' + icon(r, 18, 'rw-ico') + '<div class="hf-detail-main"><span class="hf-detail-name">' + esc(r.j + ' · ' + r.a) + '</span><span class="hf-detail-meta">' + esc(r.o) + '</span></div>' +
-            '<div class="hf-detail-figs"><span class="hf-detail-amount">' + esc(r.q) + '</span>' + (r.v ? '<span class="hf-share">' + esc(r.v) + '</span>' : '') + '</div></div>' +
+            '<div class="hf-detail rw-brs" style="border: 0; padding-bottom: 0;">' + isi(r) + '</div>' +
             '<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-left: 49px;"><span class="caption" style="color: var(--ink-muted);">' + esc(r.tglFull || '') + '</span>' +
             '<button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" data-act="restore" data-id="' + esc(r.id) + '">Pulihkan</button></div></div>';
         }).join('') + '</div>' : '<p class="rw-note" style="padding: 32px 0;">Tidak ada transaksi terhapus.</p>') + '</main>';
@@ -54,7 +54,7 @@
     if (v.noMatch) h += '<p class="rw-note">Tidak ada transaksi yang cocok dengan filter ini.</p>';
     if (v.kosong) h += '<section class="hf-card rw-empty" aria-label="Belum ada transaksi"><span class="rw-empty-ico">' + RECEIPT + '</span><span class="heading">Belum ada transaksi</span>' +
       '<span class="rw-empty-note">Semua transaksi akan muncul di sini.</span><a class="hf-btn hf-btn-primary hf-btn-block" href="#/catat">' + PLUS20 + 'Catat transaksi</a></section>';
-    if (v.hasAny) h += '<p class="caption rw-foot">Atas: jumlah aset. Bawah: nilai saat transaksi. Ketuk untuk ubah atau hapus.</p>';
+    if (v.hasAny) h += '<p class="caption rw-foot">Atas: jumlah aset. Bawah: nilai saat transaksi, dolarnya memakai kurs saat itu. Ketuk untuk ubah atau hapus.</p>';
     return h + '</main>';
   }
 

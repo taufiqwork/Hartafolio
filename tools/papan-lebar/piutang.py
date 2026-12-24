@@ -21,7 +21,7 @@ def _rincian(zakat):
     """Rincian peminjam: kepala, angka besar, dan dua angka pendamping memakai bentuk yang sama dengan rincian aset."""
     return '<sc-if value="{{ isDetail }}">%s</sc-if>' % gantung('nota', 'Rincian {{ d.n }}', 'backList', '<div class="wx-db">'
             '<div class="wx-rk"><span class="wx-rk-ik wx-pt-ik" aria-hidden="true">{{ d.ini }}</span><span class="wx-rk-t"><span class="heading">{{ d.n }}</span><span class="wx-muted">{{ d.dari }}</span></span></div>'
-            '<div class="wx-rk-n"><span class="caption">{{ d.valLabel }}</span><span class="amount-lg">{{ d.val }}</span><small>{{ d.valCap }}</small></div>'
+            '<div class="wx-rk-n"><span class="caption">{{ d.valLabel }}</span><span class="amount-lg">{{ d.val }}</span><span class="hf-tot-usd">{{ d.usd }}</span><small>{{ d.valCap }}</small></div>'
             '<div class="wx-pt-maju"><span class="wx-porsi {{ d.pcls }}"><i><b style="width: {{ d.p }};"></b></i><span>{{ d.p }}</span></span></div>'
             '<div class="wx-rk-2"><div><span class="caption">Sudah diterima</span><span>{{ d.got }}</span><small>{{ d.cic }}</small></div><div><span class="caption">Sisa</span><span>{{ d.left }}</span><span class="{{ d.ucls }}">{{ d.b }}</span></div></div>'
             '<sc-if value="{{ d.hasLate }}"><div class="wx-awas is-rugi"><span><b>{{ d.lateT }}</b>{{ d.lateD }}</span></div></sc-if>'

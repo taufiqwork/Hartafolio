@@ -19,7 +19,7 @@ for mulai, (_, _, key) in VARS.items():
   for n in d['att']['notes']:
     if n['t'].endswith('dari transaksi terakhir'): notes.append({'t': n['t'], 'd': n['d'], 'ic': 'info', 'tcls': 'is-info'})
     else: notes.append({'t': n['t'], 'd': n['d'], 'ic': 'cloud', 'tcls': ''})
-  REAL[mulai] = {'MEM': d['MEM'], 'CLS': d['CLS'], 'MX': d['MX'], 'AR': d['AR'], 'GM': d['GM'], 'GC': d['GC'], 'usd': d['usd'], 'NOTES': notes, 'HARGA': d['harga'], 'LIVE': ('Terakhir diperbarui ' if d['hargaStale'] else 'Live · diperbarui ') + (d['live'] or '')}
+  REAL[mulai] = {'MEM': d['MEM'], 'CLS': d['CLS'], 'MX': d['MX'], 'AR': d['AR'], 'GM': d['GM'], 'GC': d['GC'], 'usd': d['usd'], 'kurs': d['kurs'], 'NOTES': notes, 'HARGA': d['harga'], 'LIVE': ('Terakhir diperbarui ' if d['hargaStale'] else 'Live · diperbarui ') + (d['live'] or '')}
 
 def rep(b, old, new, count=1):
   assert old in b, old[:80]
@@ -27,7 +27,7 @@ def rep(b, old, new, count=1):
 
 b = base
 # --- template ---
-b = rep(b, '<span class="hf-total-sub">$ 9.979 · <span class="{{ deltaCls }}">{{ deltaStr }}</span></span>',
+b = rep(b, '<span class="hf-total-sub">$ 10.609 · <span class="{{ deltaCls }}">{{ deltaStr }}</span></span>',
         '<span class="hf-total-sub">{{ usdStr }}<sc-if value="{{ showDelta }}" hint-placeholder-val="{{ true }}"> · <span class="{{ deltaCls }}">{{ deltaStr }}</span></sc-if></span>')
 b = rep(b, '<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><a class="hf-total-link"', '<sc-if value="{{ showPiutang }}" hint-placeholder-val="{{ true }}"><a class="hf-total-link"')
 b = rep(b, '<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><div class="br-tren"', '<sc-if value="{{ showSpark }}" hint-placeholder-val="{{ true }}"><div class="br-tren"')
@@ -37,6 +37,7 @@ b = b[:j] + '<sc-if value="{{ sparkWait }}" hint-placeholder-val="{{ false }}"><
 b = rep(b, '<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><section class="hf-card" aria-label="Harga terkini"', '<sc-if value="{{ showHarga }}" hint-placeholder-val="{{ true }}"><section class="hf-card" aria-label="Harga terkini"')
 # --- logika ---
 b = rep(b, "const mulai = this.props.mulai ?? 'default';", "const mulai = this.props.mulai ?? 'default';\n    const REAL = " + json.dumps(REAL, ensure_ascii=False) + "[mulai] || null, real = !!REAL;")
+b = rep(b, "const KURS = 16420,", "const KURS = real ? REAL.kurs : 16420,")
 b = rep(b, "const MEM = many ?", "const MEM = real ? REAL.MEM : many ?")
 b = rep(b, "const CLS = ['Emas', 'Crypto', 'Perak', 'Saham', 'Mata uang'];", "const CLS = real ? REAL.CLS : ['Emas', 'Crypto', 'Perak', 'Saham', 'Mata uang'];")
 m = re.search(r"    else MX = \[\[69\.4.*?\]\];\n", b, re.S); assert m
@@ -46,7 +47,7 @@ b = rep(b, "    const sum = a => a.reduce((x, y) => x + y, 0);", "    if (real) 
 b = rep(b, "jt(i === null ? 174.2 : totFor(i))", "jt(i === null ? (real ? grandR : 174.2) : totFor(i))")
 b = rep(b, "const notes = mulai === 'kosong' ||", "const notes = real ? REAL.NOTES.map(n => mk(n.t, n.d, '14-Aset-2i-Isi-Harga-Dari-Beranda.dc.html', n.ic, n.tcls)) : mulai === 'kosong' ||")
 b = rep(b, "(mulai === 'perhatian' || mulai === 'perhatian-kosong' || mulai === 'perhatian-zakat-piutang')", "(mulai === 'perhatian' || mulai === 'perhatian-kosong' || mulai === 'perhatian-zakat-piutang' || mulai === 'data-nyata-lonceng')")
-b = rep(b, "totalStr: mulai === 'kosong' ? 'Rp 0' : 'Rp 174,2 jt'", "totalStr: mulai === 'kosong' ? 'Rp 0' : (real ? jt(grandR) : 'Rp 174,2 jt'), usdStr: real ? REAL.usd : '$ 9.979', showDelta: !real, showPiutang: !real && mulai !== 'kosong', showSpark: !real && mulai !== 'kosong', sparkWait: real, sparkWaitT: 'Grafik mulai 1 Des', showHarga: mulai !== 'kosong' && (!real || !!REAL.HARGA), liveStr: real ? REAL.LIVE : 'Live · diperbarui 14.32'")
+b = rep(b, "totalStr: mulai === 'kosong' ? 'Rp 0' : 'Rp 174,2 jt'", "totalStr: mulai === 'kosong' ? 'Rp 0' : (real ? jt(grandR) : 'Rp 174,2 jt'), usdStr: real ? REAL.usd : '$ 10.609', showDelta: !real, showPiutang: !real && mulai !== 'kosong', showSpark: !real && mulai !== 'kosong', sparkWait: real, sparkWaitT: 'Grafik mulai 1 Des', showHarga: mulai !== 'kosong' && (!real || !!REAL.HARGA), liveStr: real ? REAL.LIVE : 'Live · diperbarui 14.32'")
 b = rep(b, "totalInt: mulai === 'kosong' ? 0 : 174, totalDec: mulai === 'kosong' ? '' : ',2 jt'", "totalInt: mulai === 'kosong' ? 0 : (real ? Math.floor(grandR + 1e-9) : 174), totalDec: mulai === 'kosong' ? '' : (real ? ',' + Math.round((grandR - Math.floor(grandR + 1e-9)) * 10) + ' jt' : ',2 jt')")
 b = rep(b, 'Live · diperbarui 14.32</span>', '{{ liveStr }}</span>')
 # kartu Harga terkini: baris dari mesin (bentuk sama dengan contoh: nama, keterangan, ikon, warna, harga, perubahan, arah, garis, dolar)

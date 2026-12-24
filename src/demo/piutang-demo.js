@@ -55,7 +55,7 @@
     var done = cur.closed || nextI < 0, b = bOf(cur);
     var facts = [['Peminjam', cur.n], ['Pemberi pinjaman', cur.own], cur.note ? ['Catatan', cur.note] : null, ['Aset dipinjamkan', cur.a + ' · ' + cur.lok], ['Jumlah dipinjamkan', nf(cur.qty, U) + ' · ' + cur.start], ['Rencana pelunasan', cur.sched.filter(function (r) { return !r[2]; }).length > 1 || cur.sched.length > 1 ? cur.sched.length + ' cicilan · mulai ' + cur.sched[0][0] : 'Sekali bayar · ' + cur.sched[0][0]], ['Sudah diterima', nf(cur.qty - rem(cur), U)], ['Sisa', nf(rem(cur), U)], arrears(cur) > 0 ? ['Tunggakan', nf(arrears(cur), U)] : null].filter(Boolean).map(function (x) { return { k: x[0], v: x[1] }; });
     var d = {
-      n: cur.n, valLabel: done ? 'Sudah lunas' : 'Nilai sisa hari ini', val: done ? rp(cur.qty * PRICE[cur.a]) : rp(val(cur)),
+      n: cur.n, valLabel: done ? 'Sudah lunas' : 'Nilai sisa hari ini', val: done ? rp(cur.qty * PRICE[cur.a]) : rp(val(cur)), usd: root.HF.format.dolar(done ? cur.qty * PRICE[cur.a] : val(cur), 16420),
       valCap: done ? 'Seluruh ' + nf(cur.qty, U) + ' sudah kembali.' : nf(rem(cur), U) + ' × ' + rp(PRICE[cur.a]) + (U === 'g' ? ' per gram' : '') + '. Mengikuti harga terbaru, dinilai ulang saat dicicil atau dilunasi.',
       b: b[0], bcls: b[1], bNote: done ? '' : arrears(cur) > 0 ? 'Tanpa denda' : 'Pengingat 3 hari sebelum jatuh tempo', facts: facts,
       hasLate: arrears(cur) > 0 && !done, lateT: 'Tunggakan ' + nf(arrears(cur), U) + ' · ' + rp(arrears(cur) * PRICE[cur.a]), lateD: lateN(cur) + ' cicilan lewat jatuh tempo, ' + (lateN(cur) > 1 ? 'dan cicilan berikutnya ikut terlambat bila belum dibayar. ' : '') + 'Tidak ada denda. Pembayaran yang masuk melunasi cicilan paling lama lebih dulu.',
@@ -128,7 +128,7 @@
     var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
     return {
       back: ['Alat', '#/alat'], view: view, d: d, sel: sel, sheet: sheet, F: F, pk: pk, filter: filter, items: items,
-      total: rp(sum(open.map(val))), totCap: 'Dinilai dengan harga aset hari ini, jadi ikut naik turun. Tetap masuk total harta, tidak dihitung zakat.', activeN: open.length,
+      total: rp(sum(open.map(val))), totUsd: root.HF.format.dolar(sum(open.map(val)), 16420), totCap: 'Dinilai dengan harga aset hari ini, jadi ikut naik turun. Tetap masuk total harta, tidak dihitung zakat.', activeN: open.length,
       filters: [['aktif', 'Aktif'], ['lunas', 'Lunas']].map(function (x) { return { k: x[0], l: x[1], pressed: filter === x[0] }; }), rows: rows,
       emptyCta: filter === 'aktif', emptyT: filter === 'aktif' ? 'Belum ada piutang' : 'Belum ada yang lunas', emptyD: filter === 'aktif' ? 'Catat aset yang Anda pinjamkan ke orang lain, lalu terima cicilannya di sini.' : 'Piutang yang sudah dibayar penuh muncul di sini.',
       showCta: view === 'detail' && !done && !sheet, form: form, save: save,

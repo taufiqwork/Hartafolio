@@ -12,7 +12,7 @@
   var CHART = '<svg ' + SV + ' width="24" height="24"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>';
   var CALI = '<svg ' + SV + ' width="24" height="24"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>';
   var BACKS = { alat: ['Alat', '#/alat'], beranda: ['Beranda', '#/beranda'] };
-  var M, ui, elRef = null;
+  var M, ui, elRef = null, pakaiUsd; // pakaiUsd: pilihan "Tampilkan dalam USD" terakhir, ikut ke Rincian bulan dan kembali
 
   function bar(b, negH) {
     return '<button type="button" class="hf-barcol" aria-pressed="' + b.on + '" aria-label="' + esc(b.aria) + '" data-act="bar" data-v="' + b.i + '" style="--i: ' + b.i + '; opacity: ' + (b.on ? 1 : 0.55) + ';">' +
@@ -63,7 +63,7 @@
       '<main class="hf-scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 16px calc(var(--safe-bottom) + 24px); display: flex; flex-direction: column; gap: 16px;"><div style="display: flex; flex-direction: column; gap: 4px;"><p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">Nilai dicatat otomatis tanggal 1 dan tidak berubah lagi walau harga naik turun.</p></div>';
     if (b.kosong) return h + '<section class="hf-card" style="padding: 24px 16px; gap: 12px; justify-items: center; text-align: center;" aria-label="Belum ada snapshot"><span style="width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand);">' + CALI + '</span><span class="heading">Belum ada snapshot</span><span style="font-size: 13px; line-height: 20px; color: var(--ink-muted);">' + esc(b.emptyD || '') + '</span></section></main>';
     h += '<section class="hf-card" aria-label="Snapshot ' + esc(b.m) + '"><div style="display: flex; justify-content: space-between; align-items: center;"><span class="label" style="color: var(--ink-muted);">Total keluarga</span><span class="hf-badge">' + esc(b.rec) + '</span></div>' +
-      '<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between;"><span style="font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">' + esc(b.v) + '</span>' + (b.delta ? '<span class="hf-badge hf-badge-brand" style="font-size: 12px; line-height: 18px;">' + esc(b.delta) + '</span>' : '') + '</div>';
+      '<div style="display: flex; flex-direction: column; gap: 4px;"><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between;"><span style="font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">' + esc(b.v) + '</span>' + (b.delta ? '<span class="hf-badge hf-badge-brand" style="font-size: 12px; line-height: 18px;">' + esc(b.delta) + '</span>' : '') + '</div>' + (b.lain ? '<span class="hf-tot-usd">' + esc(b.lain) + '</span>' : '') + '</div>';
     if (b.imp) h += '<p style="margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--surface-sunken); font-size: 13px; line-height: 20px; color: var(--ink-muted);">Bulan ini dibuat dari file import. Rincian per anggota dan per aset tidak tersedia.</p>';
     else {
       h += '<div style="display: flex; flex-direction: column; gap: 16px;">' + b.owners.map(function (o) { return '<div style="display: flex; flex-direction: column; gap: 8px;"><div style="display: flex; justify-content: space-between; font-size: 14px; line-height: 20px;"><span style="font-weight: 600;">' + esc(o.n) + '</span><span style="font-variant-numeric: tabular-nums;">' + esc(o.v) + ' <span style="color: var(--ink-muted);">&middot; ' + esc(o.p) + '</span></span></div><div class="hf-track"><span style="width: ' + o.p + '; background: var(--chart-1);"></span></div></div>'; }).join('') + '</div>' +
@@ -78,7 +78,7 @@
 
   var A = {
     per: function (k) { ui.per = k; ui.bsel = undefined; }, mem: function () { ui.memOpen = !M.last.memOpen; ui.sheet = null; },
-    memopt: function (m) { ui.aM = m || null; ui.memOpen = false; ui.bsel = undefined; }, usd: function () { ui.usd = !M.last.usd; }, bar: function (i) { ui.bsel = +i; },
+    memopt: function (m) { ui.aM = m || null; ui.memOpen = false; ui.bsel = undefined; }, usd: function () { ui.usd = pakaiUsd = !M.last.usd; }, bar: function (i) { ui.bsel = +i; },
     closeall: function () { ui.memOpen = false; ui.sheet = null; }, export: function () { ui.sheet = 'export'; ui.memOpen = false; ui.ex = null; },
     rinci: function () { ui.rinci = !M.last.rinci; },
     'ex-close': function () { ui.sheet = null; ui.ex = null; },
@@ -97,7 +97,7 @@
 
   /** m = { vals(ui), bulan?: boolean, ui?, on?: { ekspor(E) -> Promise<{ file, url, ukuran }> } }. */
   function mount(el, m) {
-    M = m; elRef = el; ui = Object.assign({}, m.ui || {});
+    M = m; elRef = el; ui = Object.assign({}, pakaiUsd === undefined ? {} : { usd: pakaiUsd }, m.ui || {});
     el.innerHTML = html();
     root.HF.listen.reset(el); tok = root.HF.listen.own(el);
     root.HF.listen.on(el, 'click', function (e) {

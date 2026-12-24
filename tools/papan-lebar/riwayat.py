@@ -8,13 +8,13 @@ def buat(uk):
     cari = re.sub(r'<label for="cari"', '<label for="cari" class="wx-cari"', HP.ambil(r'<label for="cari"'))
     chips = HP.ambil(r'<sc-for list="\{\{ chips \}\}"')
     bilah = '<sc-if value="{{ hasAny }}"><div class="wx-bilah">%s<div class="wx-chips" role="group" aria-label="Saring">%s</div></div></sc-if>' % (cari, chips)
-    ikon = re.search(r'<svg.*?</svg>', HP.ambil(r'<div class="hf-detail"[^>]*tabindex="0"'), re.S).group(0)
+    ikon = re.search(r'<svg.*?</svg>', HP.ambil(r'<div class="hf-detail[^"]*"[^>]*tabindex="0"'), re.S).group(0)
     terhapus = HP.ambil(r'<button type="button" onClick="\{\{ openDel \}\}"')
     # Dikelompokkan per bulan; tanggal jadi blok besar di kiri, transaksi hari itu di kanannya.
     tabel = ('<sc-if value="{{ adaBaris }}"><section class="hf-card wx-tabel wx-riwayat" aria-label="Daftar transaksi"><div class="wx-th kr"><span>Tanggal</span><span></span><span>Transaksi</span><span>Anggota</span><span class="wx-r">Jumlah</span><span class="wx-r">Nilai saat itu</span><span></span></div>'
              '<sc-for list="{{ bulan }}" as="b"><section aria-label="{{ b.n }}"><header class="wx-kel"><span class="wx-kel-n"><span class="wx-kel-t">{{ b.n }}<span class="wx-pil">{{ b.jml }}</span></span></span></header>'
              '<sc-for list="{{ b.days }}" as="d"><div class="wx-hr" role="group" aria-label="{{ d.d }}"><span class="{{ d.cls }}" aria-hidden="true"><b>{{ d.tg }}</b><span>{{ d.hr }}</span></span><div class="wx-hr-isi"><sc-for list="{{ d.rows }}" as="r"><button type="button" class="wx-brs wx-tr kr2" aria-current="{{ r.kini }}" onClick="{{ r.open }}"><span class="wx-ik" style="background: {{ r.ibg }}; color: {{ r.ifg }};">' + ikon + '</span>'
-             '<span class="wx-2"><span class="wx-brs-n">{{ r.j }} · {{ r.a }}</span><small>{{ r.loc }}<sc-if value="{{ r.imp }}"> <span class="wx-pil">import</span></sc-if></small></span><span class="wx-milik">' + avatar('r.av') + '<span class="wx-sel">{{ r.mem }}</span></span><span class="wx-num {{ r.arah }}">{{ r.q }}</span><span class="wx-ang">{{ r.vw }}</span>' + svg(IKON['kanan'], 16, ' style="color: var(--ink-muted);"') + '</button></sc-for></div></div></sc-for></section></sc-for></section></sc-if>')
+             '<span class="wx-2"><span class="wx-brs-n">{{ r.j }} · {{ r.a }}</span><small>{{ r.loc }}<sc-if value="{{ r.imp }}"> <span class="wx-pil">import</span></sc-if></small></span><span class="wx-milik">' + avatar('r.av') + '<span class="wx-sel">{{ r.mem }}</span></span><span class="wx-num {{ r.arah }}">{{ r.q }}</span><span class="wx-ang wx-nil">{{ r.vw }}<small>{{ r.us }}</small></span>' + svg(IKON['kanan'], 16, ' style="color: var(--ink-muted);"') + '</button></sc-for></div></div></sc-for></section></sc-for></section></sc-if>')
     kosong = ganti(HP.ambil(r'<section class="hf-card"[^>]*aria-label="Belum ada transaksi"'), 'hf-btn-primary hf-btn-block', 'hf-btn-primary')
     kosong = re.sub(r'class="hf-card" style="[^"]*"', 'class="hf-card wx-kosong"', kosong, count=1)
     nihil = HP.ambil(r'<sc-if value="\{\{ noMatch \}\}"')
@@ -23,7 +23,7 @@ def buat(uk):
     kembali = re.sub(r' style="[^"]*"', ' class="wx-back wx-back-b"', HP.ambil(r'<button type="button" onClick="\{\{ backList \}\}"'), count=1)
     hapus = ('<div class="wx-stick">%s<header class="wx-head"><h1 class="title wx-h1">Terhapus</h1></header><p class="wx-sub">Tidak dihitung dalam total. Pulihkan untuk mengembalikan.</p></div>%s'
              '<sc-if value="{{ hasDelRows }}"><section class="hf-card wx-tabel" aria-label="Transaksi terhapus"><div class="wx-th kh"><span></span><span>Transaksi</span><span>Anggota · lokasi</span><span class="wx-r">Jumlah</span><span class="wx-r">Nilai saat itu</span><span></span></div>'
-             '<sc-for list="{{ delRows }}" as="r"><div class="wx-brs kh" style="cursor: default;"><span class="wx-ik" style="background: {{ r.ibg }}; color: {{ r.ifg }};">%s</span><span class="wx-2"><span class="wx-brs-n">{{ r.j }} · {{ r.a }}</span><small>{{ r.tg }}</small></span><span class="wx-sel">{{ r.o }}</span><span class="wx-ang" style="font-weight: 600;">{{ r.q }}</span><span class="wx-ang">{{ r.vw }}</span><button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" onClick="{{ r.restore }}" style="justify-self: end;">Pulihkan</button></div></sc-for></section></sc-if>'
+             '<sc-for list="{{ delRows }}" as="r"><div class="wx-brs kh" style="cursor: default;"><span class="wx-ik" style="background: {{ r.ibg }}; color: {{ r.ifg }};">%s</span><span class="wx-2"><span class="wx-brs-n">{{ r.j }} · {{ r.a }}</span><small>{{ r.tg }}</small></span><span class="wx-sel">{{ r.o }}</span><span class="wx-ang" style="font-weight: 600;">{{ r.q }}</span><span class="wx-ang wx-nil">{{ r.vw }}<small>{{ r.us }}</small></span><button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" onClick="{{ r.restore }}" style="justify-self: end;">Pulihkan</button></div></sc-for></section></sc-if>'
              % (kembali, HP.ambil(r'<sc-if value="\{\{ delEmpty \}\}"'), ikon))
     badan = '<sc-if value="{{ listView }}">\n%s\n</sc-if>\n<sc-if value="{{ delView }}">\n%s\n</sc-if>' % (daftar, hapus)
     # rincian = selembar struk yang keluar dari celah di garis bawah judul: tiga ruas (jumlah, perincian, tombol), tanpa kotak di belakangnya.
@@ -41,7 +41,7 @@ def buat(uk):
              % (tombol_tutup('closeAll'), ik, tbl, LOGO.replace('width="32" height="32"', 'width="20" height="20"')))
     struk = re.sub(r'\{\{ (sh\w+) \}\}', r'{{ k.\1 }}', struk)
     lay = bening(lay[:a] + struk + lay[b:], 'closeAll')
-    js = ganti(HP.js, 'v, hasV: !!v', "v, vw: v.split(' · ')[0], hasV: !!v")
+    js = ganti(HP.js, 'v: RD(v), hasV: !!v', "v: RD(v), vw: v, us: RD(v).split(' · ')[1], hasV: !!v")
     # Klik transaksi lain saat struk terbuka = cetak yang baru, tanpa menutup dulu. "ke" = nomor lembar terakhir, "tua" = lembar lama yang masih tersambung di pita (lebih dari satu bila diklik cepat).
     js = ganti(js, 'renderVals0() {', 'renderVals0(idP) {')
     js = ganti(js, 'const sheetId = ', 'const sheetId = idP !== undefined ? idP : ')

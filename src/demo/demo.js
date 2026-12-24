@@ -15,7 +15,7 @@
   var GC = { 'Emas': '+6,1%', 'Crypto': '+4,2%', 'Perak': '+8,0%', 'Saham': '−1,3%', 'Mata uang': '0%', 'Sisanya': '+2,0%' };
   var HARGA = [['Bitcoin', 'BTC', '₿', 'brand', 'Rp 1,48 M', '↑ +1,8%', 'up', [3, 5, 4, 7, 6, 9, 12], '$ 90.274'], ['Emas', 'per gram', 'Au', 'gold', 'Rp 2.380.000', '↑ +0,3%', 'up', [5, 5, 6, 6, 7, 7, 8], '$ 144,95'],
     ['Perak', 'per gram', 'Ag', 'gold', 'Rp 46.600', '↓ −0,2%', 'down', [8, 7, 7, 8, 6, 6, 5], '$ 2,84'], ['Dolar AS', 'USD', '$', 'brand', 'Rp 16.420', '↑ +0,1%', 'up', [5, 6, 5, 6, 6, 7, 7]]];
-  var BASE = { CLS: CLS, AR: AR, GM: GM, GC: GC, spark: [160.8, 164.0, 163.5, 166.6, 170.1, 174.2], sparkPeriode: ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'], harga: HARGA, usd: '$ 9.979', delta: '+2,4% dari Okt', piutang: 'Rp 19,3 jt', notes: 3, live: '14.32' };
+  var BASE = { CLS: CLS, AR: AR, GM: GM, GC: GC, spark: [160.8, 164.0, 163.5, 166.6, 170.1, 174.2], sparkPeriode: ['2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'], harga: HARGA, usd: '$ 10.609', kurs: 16420, delta: '+2,4% dari Okt', piutang: 'Rp 19,3 jt', notes: 3, live: '14.32' };
 
   function make(many) {
     var d = Object.assign({}, BASE);

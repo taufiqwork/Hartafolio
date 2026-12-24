@@ -1,6 +1,6 @@
 """Gerak yang sama di semua board dan aplikasi (24 Des 2026).
 
-1. Token --gerak-* dan blok GERAK di docs/design disalin ke runtime board (tokens.css, bundle.css).
+1. Token --gerak-* serta blok GERAK dan DOLAR di docs/design disalin ke runtime board (tokens.css, bundle.css).
 2. Lama animasi yang masih ditulis sebagai angka di helmet board HP diganti token yang sama.
 3. src/web/js/gerak.js dan gulir.js (batang gulir mengambang) ditanam di tiap board layar HP (halaman Phone). Board PC dan tablet mendapatnya dari tools/papan-lebar.
 Aman dijalankan berkali-kali: python3 tools/gerak_papan.py
@@ -83,9 +83,12 @@ def tanam(js):
 def salin_runtime():
     open(RUN + 'tokens.css', 'w').write(open(os.path.join(AKAR, 'docs/design/tokens.css')).read())
     doc = open(os.path.join(AKAR, 'docs/design/bundle.css')).read()
-    m = re.search(r'/\* ===== GERAK .*?/\* ===== akhir GERAK ===== \*/', doc, re.S)
     b = open(RUN + 'components/bundle.css').read()
-    b = seragam(re.sub(r'\n*/\* ===== GERAK .*?/\* ===== akhir GERAK ===== \*/\n?', '\n', b, flags=re.S)).rstrip('\n') + '\n\n' + m.group(0) + '\n'
+    for nama in ('DOLAR', 'GERAK'):
+        pola = r'/\* ===== %s .*?/\* ===== akhir %s ===== \*/' % (nama, nama)
+        m = re.search(pola, doc, re.S)
+        b = re.sub(r'\n*' + pola + r'\n?', '\n', b, flags=re.S)
+        b = (seragam(b) if nama == 'GERAK' else b).rstrip('\n') + '\n\n' + m.group(0) + '\n'
     open(RUN + 'components/bundle.css', 'w').write(b)
 
 

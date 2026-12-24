@@ -223,11 +223,11 @@
   function renderNishob() {
     var el = document.getElementById('app'), seq = ++loadSeq, dari = nishobDari;
     document.title = 'Nishob · Hartafolio';
-    if (demoParam !== null) { var g = HF.nishobDemo.get(demoParam, param('dari')); return HF.nishobScreen.mount(el, { pengaturan: g.pengaturan, ui: g.ui, dari: g.dari }); }
+    if (demoParam !== null) { var g = HF.nishobDemo.get(demoParam, param('dari')); return HF.nishobScreen.mount(el, { pengaturan: g.pengaturan, harga: g.harga, ui: g.ui, dari: g.dari }); }
     var ready = function (s) {
       appState = s;
       if (route() !== 'nishob' || seq !== loadSeq) return;
-      HF.nishobScreen.mount(el, { pengaturan: s.pengaturan || {}, dari: dari, on: { simpan: function (k, v) { appState = null; return HF.api.call('apiPengaturanUbah', k, v); } } });
+      HF.nishobScreen.mount(el, { pengaturan: s.pengaturan || {}, harga: HF.zakatView.hargaGram(s), dari: dari, on: { simpan: function (k, v) { appState = null; return HF.api.call('apiPengaturanUbah', k, v); } } });
     };
     if (appState) return ready(appState);
     el.innerHTML = HF.setup.splash();
@@ -276,7 +276,7 @@
   function renderLaporan(isBulan) {
     var el = document.getElementById('app'), seq = ++loadSeq, dari = laporanDari, p = bulanP;
     document.title = (isBulan ? 'Rincian bulan' : 'Laporan') + ' · Hartafolio';
-    if (demoParam !== null) { var dp = param('dari'); return HF.laporanScreen.mount(el, { bulan: isBulan, vals: function (ui) { return isBulan ? HF.laporanDemo.bulan(p === 'import' ? 'import' : 'default', ui) : HF.laporanDemo.vals(demoParam, ui, dp); } }); }
+    if (demoParam !== null) { var dp = param('dari'); return HF.laporanScreen.mount(el, { bulan: isBulan, vals: function (ui) { return isBulan ? HF.laporanDemo.bulan(p === 'import' || p === 'usd' ? p : 'default', ui) : HF.laporanDemo.vals(demoParam, ui, dp); } }); }
     var ready = function (s) {
       appState = s;
       if (route() !== (isBulan ? 'bulan' : 'laporan') || seq !== loadSeq) return;

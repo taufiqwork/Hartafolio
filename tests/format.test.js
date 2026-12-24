@@ -43,3 +43,9 @@ test('tanggal dan pengelompokan hari', () => {
   assert.equal(f.dayGroup(new Date(2026, 9, 30), now), '30 Okt 2026');
   assert.equal(f.timeId(new Date(2026, 10, 9, 7, 5)), '07.05');
 });
+
+test('dolar: nilai Rupiah dalam dolar, dua desimal di bawah $ 100, kosong tanpa kurs', () => {
+  assert.equal(f.dolar(174200000, 16420), '$ 10.609'); assert.equal(f.dolar(712980, 16420), '$ 43,42');
+  assert.equal(f.dolar(1641930, 16420), '$ 100'); assert.equal(f.dolar(0, 16420), '$ 0'); assert.equal(f.dolar(-821000, 16420), '−$ 50,00');
+  assert.equal(f.dolar(712980, 0), ''); assert.equal(f.dolar(null, 16420), '');
+});

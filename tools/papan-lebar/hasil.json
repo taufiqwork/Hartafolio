@@ -146,13 +146,13 @@
  "WD-Beranda": {
   "judul": "02.a · Beranda · Utama",
   "w": 1440,
-  "h": 1264,
+  "h": 1272,
   "uk": "d"
  },
  "WD-Beranda-Aset": {
   "judul": "02.b · Beranda · Per jenis aset",
   "w": 1440,
-  "h": 1328,
+  "h": 1336,
   "uk": "d"
  },
  "WD-Beranda-Kosong": {
@@ -164,7 +164,7 @@
  "WD-Beranda-Zakat": {
   "judul": "02.d · Beranda · Zakat hari H",
   "w": 1440,
-  "h": 1368,
+  "h": 1376,
   "uk": "d"
  },
  "WD-Beranda-Perhatian": {
@@ -182,19 +182,19 @@
  "WD-Beranda-Tanpa-Logam": {
   "judul": "02.g · Beranda · Belum ada emas atau perak",
   "w": 1440,
-  "h": 1264,
+  "h": 1272,
   "uk": "d"
  },
  "WT-Beranda": {
   "judul": "02.a · Beranda · Utama",
   "w": 1024,
-  "h": 1200,
+  "h": 1208,
   "uk": "t"
  },
  "WT-Beranda-Aset": {
   "judul": "02.b · Beranda · Per jenis aset",
   "w": 1024,
-  "h": 1264,
+  "h": 1272,
   "uk": "t"
  },
  "WT-Beranda-Kosong": {
@@ -206,7 +206,7 @@
  "WT-Beranda-Zakat": {
   "judul": "02.d · Beranda · Zakat hari H",
   "w": 1024,
-  "h": 1296,
+  "h": 1304,
   "uk": "t"
  },
  "WT-Beranda-Perhatian": {
@@ -224,7 +224,7 @@
  "WT-Beranda-Tanpa-Logam": {
   "judul": "02.g · Beranda · Belum ada emas atau perak",
   "w": 1024,
-  "h": 1200,
+  "h": 1208,
   "uk": "t"
  },
  "WD-Aset": {
@@ -551,6 +551,12 @@
   "h": 972,
   "uk": "d"
  },
+ "WD-Laporan-Bulan-USD": {
+  "judul": "08.e · Laporan · Rincian satu bulan, dalam USD",
+  "w": 1440,
+  "h": 972,
+  "uk": "d"
+ },
  "WT-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1024,
@@ -571,6 +577,12 @@
  },
  "WT-Laporan-Bulan": {
   "judul": "08.d · Laporan · Rincian satu bulan",
+  "w": 1024,
+  "h": 1056,
+  "uk": "t"
+ },
+ "WT-Laporan-Bulan-USD": {
+  "judul": "08.e · Laporan · Rincian satu bulan, dalam USD",
   "w": 1024,
   "h": 1056,
   "uk": "t"
@@ -599,6 +611,12 @@
   "h": 900,
   "uk": "d"
  },
+ "WD-Zakat-Bayar-USD": {
+  "judul": "10.e · Zakat mal · Catat pembayaran, dalam USD",
+  "w": 1440,
+  "h": 900,
+  "uk": "d"
+ },
  "WT-Zakat": {
   "judul": "10.a · Zakat mal · Utama",
   "w": 1024,
@@ -619,6 +637,12 @@
  },
  "WT-Zakat-Pengingat": {
   "judul": "10.d · Zakat mal · Pengingat",
+  "w": 1024,
+  "h": 768,
+  "uk": "t"
+ },
+ "WT-Zakat-Bayar-USD": {
+  "judul": "10.e · Zakat mal · Catat pembayaran, dalam USD",
   "w": 1024,
   "h": 768,
   "uk": "t"

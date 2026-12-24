@@ -20,11 +20,11 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 
 | Fitur / area bug | Berkas | Yang diekspor / titik masuk |
 |---|---|---|
-| Format Rupiah, persen, gram, tanggal | `src/engine/format.js` | `HF.format` |
+| Format Rupiah, persen, gram, tanggal | `src/engine/format.js` | `HF.format`; dolar dari Rupiah: `dolar(idr, kurs)` |
 | Daftar kolom, tipe, pilihan, header, ID baru | `src/engine/schema.js` | `HF.schema` (`TABS`, `colNames`, `checkHeader`, `rowToObj`, `objToRow`, `nextId`, `newTrxId`) |
 | Katalog 13 aset bawaan; daftar ETF emas/perak fisik dengan gram dan penerbit | `src/engine/catalog.js` | `HF.catalog` (`ETF`, `gramEtf`, `kodeEtf`, `gramPerUnit`) |
 | Saldo, validasi, modal rata-rata | `src/engine/ledger.js` | `balances`, `rollup`, `validate`, `costBasis`, `effects`, `sortTrx` |
-| Kurs beku | `src/engine/kurs.js` | `resolve`, `freeze` |
+| Kurs beku | `src/engine/kurs.js` | `resolve`, `freeze`; kurs dolar pada tanggal lampau, untuk tampilan saja: `pada(state)(tanggal)` |
 | Harga ke Rupiah, total 3 tingkat, untung/rugi | `src/engine/valuation.js` | `hargaIdr`, `nilai`, `persenKelas`, `untung` |
 | Zakat emas dan perak | `src/engine/zakat.js` | `hitung` |
 | Piutang (jadwal, status, penerimaan) | `src/engine/piutang.js` | `jadwal`, `terbayar`, `status`, `trxPinjam`, `trxTerima`, `validasiTerima` |
@@ -65,7 +65,7 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 | Nishob, Mata uang, Pasang di HP: nilai, teks lembar, pemeriksaan isian | `src/engine/pengaturan.js` | `HF.pengaturan`; tulis lewat `apiPengaturanUbah` (`src/gas/Master.js`, kunci yang diizinkan saja); data contoh `src/demo/nishob-demo.js` |
 | Nishob: tampilan; lembar bawah umum | `src/web/screens/nishob.js`, `src/web/screens/lembar.js` | `HF.nishobScreen.mount`, `HF.lembar.html`; lembar Mata uang dan Pasang di HP dibuka dari `src/web/screens/alat.js` |
 | Zakat mal: tampilan (kartu, Riwayat haul, lembar Info, Pengingat, Catat pembayaran, Pilih aset) | `src/web/screens/zakat.js` | `HF.zakatScreen.mount({ vals(ui), on })`; data contoh `src/demo/zakat-demo.js` (salinan logika board 08-Zakat) |
-| Zakat mal: nilai tampilan dari data nyata; pembayaran dan urungkan | `src/engine/zakat-view.js`, `src/engine/zakat-bayar.js`, `src/web/js/zakat-real.js`, `src/gas/Zakat.js` | `HF.zakatView.fromState`, `HF.zakatBayar.buat/batal`; server `apiZakatBayar(d, trxId)`, `apiZakatBatal(id)`; pengingat lewat `apiPengaturanUbah('pengingat_zakat')`. Hitungan haul tetap di `zakat.js` (tidak diubah) |
+| Zakat mal: nilai tampilan dari data nyata; pembayaran dan urungkan | `src/engine/zakat-view.js`, `src/engine/zakat-bayar.js`, `src/web/js/zakat-real.js`, `src/gas/Zakat.js` | `HF.zakatView.fromState`, `HF.zakatView.hargaGram(s)` (harga emas, perak, dan kurs; dipakai juga layar Nishob), `HF.zakatBayar.buat/batal`; server `apiZakatBayar(d, trxId)`, `apiZakatBatal(id)`; pengingat lewat `apiPengaturanUbah('pengingat_zakat')`. Hitungan haul tetap di `zakat.js` (tidak diubah) |
 | Piutang: tampilan (daftar, detail, Catat piutang, Terima cicilan, Ubah rencana, kalender) | `src/web/screens/piutang.js` | `HF.piutangScreen.mount({ vals(ui), on })`; data contoh `src/demo/piutang-demo.js` (salinan logika board 18-Piutang) |
 | Piutang: nilai tampilan, kalender, penulisan | `src/engine/piutang-view.js`, `src/engine/piutang-catat.js`, `src/web/js/piutang-real.js`, `src/gas/Piutang.js` | `HF.piutangView.fromState`, `HF.piutangView.cal`, `HF.piutangCatat.tambah/terima/rencana`; server `apiPiutangTambah(d, trxId)`, `apiPiutangTerima(id, jumlah, lokasi, trxId)`, `apiPiutangRencana(id, d)`. Jadwal dan status di `piutang.js` |
 | Laporan dan Rincian bulan: tampilan; lembar Export (satu sumber) | `src/web/screens/laporan.js`, `src/web/screens/ekspor-lembar.js` | `HF.laporanScreen.mount({ vals(ui), bulan?, on: { ekspor } })`, `HF.eksporLembar.html`; data contoh `src/demo/laporan-demo.js` |
@@ -96,8 +96,9 @@ Urutan muat engine di Apps Script mengikuti abjad nama berkas (`engine_catalog`,
 | Uji komponen | `src/web/components.html`, `src/web/js/components.js` | `?page=components` |
 | Perbandingan piksel board vs aplikasi | `tools/pixel/run.mjs`, `scenarios.mjs`, `diff.py` | `npm run pixel`; runtime board di `reference/mockups/runtime/` |
 | Build | `tools/build.mjs` | daftar JS per halaman ada di komentar `<!-- @js:... -->` di `src/web/index.html` |
-| Board PC dan tablet (bukan aplikasi) | `tools/papan-lebar/`: `buat.py` (tulis 150 board), `ukur.mjs` (ukur tinggi isi di browser, hasilnya dipakai `buat.py`), `cek.py` (periksa tautan, kelas, sisa ukuran HP), `kanvas.py` (posisi di kanvas), `inti.py` + satu berkas per layar, `isian.py` (formulir di atas kertas: struk, kertas jepit, label; tirai; "Buang isian ini?"), `catat_struk.py` (isi struk Catat), `jendela.js` (batas jendela yang terlihat untuk dialog, tinggi struk) | board `WD-*`/`WT-*` dihasilkan dari board HP; ubah board HP atau generatornya, jangan hasilnya. CSS: `docs/design/lebar.css`, dan `docs/design/lebar-isian.css` untuk board yang punya formulir |
+| Board PC dan tablet (bukan aplikasi) | `tools/papan-lebar/`: `buat.py` (tulis 154 board), `ukur.mjs` (ukur tinggi isi di browser, hasilnya dipakai `buat.py`), `cek.py` (periksa tautan, kelas, sisa ukuran HP), `kanvas.py` (posisi di kanvas), `inti.py` + satu berkas per layar, `isian.py` (formulir di atas kertas: struk, kertas jepit, label; tirai; "Buang isian ini?"), `catat_struk.py` (isi struk Catat), `jendela.js` (batas jendela yang terlihat untuk dialog, tinggi struk) | board `WD-*`/`WT-*` dihasilkan dari board HP; ubah board HP atau generatornya, jangan hasilnya. CSS: `docs/design/lebar.css`, dan `docs/design/lebar-isian.css` untuk board yang punya formulir |
 | Batang gulir mengambang (aplikasi dan board) | `src/web/js/gulir.js`, kelas `.hf-gulir*` di blok GERAK `docs/design/bundle.css`; ikut ditanam ke board oleh `tools/gerak_papan.py` | berjalan sendiri; hanya aktif bila batang gulir bawaan peramban memakan lebar. Layar tidak perlu memanggil apa pun |
+| Gaya nilai dolar (aplikasi dan board) | blok DOLAR di `docs/design/bundle.css`; `tools/gerak_papan.py` menyalinnya ke runtime board | kelas `.hf-figs-b`, `.hf-setara`, `.rw-isi` |
 | Gerak (aplikasi dan board) | token `--gerak-*` di `docs/design/tokens.css`, blok GERAK di `docs/design/bundle.css`, `src/web/js/gerak.js`; `tools/gerak_papan.py` menyalin ketiganya ke board | berjalan sendiri dengan mengamati halaman: lembar, toast, dan menu yang dibuang bergerak keluar; kartu berubah tinggi; baris baru muncul berurutan; kotak segmented control bergeser; arah pindah halaman di `<html data-arah>`. Layar tidak perlu memanggilnya. Aturan: design-system.md "Gerak" |
 
 ## 3. Satu jalur antar-bagian

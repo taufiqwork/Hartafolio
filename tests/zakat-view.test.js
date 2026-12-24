@@ -8,7 +8,7 @@ const src = (p) => fs.readFileSync(path.join(__dirname, '..', 'src', p), 'utf8')
 function E() {
   const ctx = vm.createContext({ console, Math, Date, Object, Array, String, Number, JSON, Intl, RegExp });
   ctx.globalThis = ctx;
-  ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/dates.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js', 'engine/angka.js',
+  ['engine/format.js', 'engine/schema.js', 'engine/catalog.js', 'engine/aset-info.js', 'engine/ledger.js', 'engine/dates.js', 'engine/kurs.js', 'engine/valuation.js', 'engine/piutang.js', 'engine/zakat.js', 'engine/angka.js',
     'engine/tren-garis.js', 'engine/beranda.js', 'engine/pengaturan.js', 'engine/zakat-bayar.js', 'engine/zakat-view.js'].forEach((f) => vm.runInContext(src(f), ctx, { filename: f }));
   return ctx.HF;
 }
@@ -72,4 +72,38 @@ test('Bayar dari aset: jumlah gram dibulatkan 6 desimal (Rp bulat tidak menghasi
   const H = E(), s = state(H), v = H.zakatView.fromState(s, { src: 'aset', sheet: 'bayar' });
   const req = Object.assign({}, v.req, { jumlah: 15.29999993 });
   assert.equal(H.zakatBayar.buat(s, req, { hariIni: HARI, now: HARI + ' 10:01', trxId: 'TX-9' }).trx.jumlah, 15.3);
+});
+
+test('Dolar di Zakat: jumlah wajib, harga acuan, dan bayar diketik dalam USD disimpan sebagai Rupiah kurs hari ini', () => {
+  const H = E(), s = state(H); s.harga.kursSeries = [{ waktu: HARI + ' 09:00', harga: 16420 }];
+  const v = H.zakatView.fromState(s, {});
+  assert.equal(v.dueUsd, '$ 43,42'); assert.equal(v.hargaUsd, 'Emas $ 144,95/g · Perak $ 2,84/g');
+  assert.equal(v.histGroups[1].rows[0].u, '$ 43,42');
+  // Rupiah tetap bawaan; tidak diketik = jumlah persis, walau ditampilkan dalam USD
+  assert.equal(v.cur, 'IDR'); assert.equal(v.payAmt, '712.980'); assert.equal(v.payEq, 'Setara $ 43,42.');
+  const u = H.zakatView.fromState(s, { cur: 'USD' });
+  assert.equal(u.payAmt, '43,42'); assert.equal(u.payEq, 'Setara Rp 712.980 dengan kurs Rp 16.420.'); assert.equal(u.req.jumlah_idr, 712980);
+  // diketik: 50 dolar → Rp 821.000; berpindah kolom membawa angka yang sama
+  const k = H.zakatView.fromState(s, { cur: 'USD', amt: '50' });
+  assert.equal(k.req.jumlah_idr, 821000); assert.equal(k.payLain, '821.000'); assert.equal(k.okTxt, 'Pembayaran zakat $ 50,00 dicatat');
+  assert.equal(H.zakatView.fromState(s, { amt: '821.000' }).payLain, '50,00');
+  // tanpa kurs: hanya Rupiah
+  const t = H.zakatView.fromState(state(H), { cur: 'USD' });
+  assert.equal(t.cur, 'IDR'); assert.equal(t.curs.length, 0); assert.equal(t.dueUsd, ''); assert.equal(t.hargaUsd, ''); assert.equal(t.payEq, ''); assert.equal(t.req.jumlah_idr, 712980);
+});
+
+test('Bayar zakat dari USDT: kolom langsung dalam USD, saldo USDT berkurang dua desimal', () => {
+  const H = E(), usdt = H.catalog.all().filter((a) => a.simbol === 'USDT')[0], s = state(H);
+  s.harga.kursSeries = [{ waktu: HARI + ' 09:00', harga: 16420 }]; s.harga.terakhir[usdt.aset_id] = { harga: 16420, mata_uang: 'IDR', sumber: 'x', waktu: HARI + ' 09:05' };
+  s.transaksi.push({ trx_id: 'TX-2', tanggal: HARI, jenis: 'Saldo awal', anggota_id: 'PM-001', aset_id: usdt.aset_id, lokasi_id: 'LK-001', jumlah: 50, status: 'aktif' });
+  const v = H.zakatView.fromState(s, { src: 'aset', pick: 1 });
+  assert.equal(v.pickName, 'USDT · Brankas'); assert.equal(v.cur, 'USD'); assert.equal(v.pickCut, '43,42 USDT'); assert.equal(v.payAmt, '43,42'); assert.equal(v.over, false);
+});
+
+test('Nishob: nilai hari ini dalam Rupiah dan dolar, hilang tanpa harga', () => {
+  const H = E(), s = state(H); s.harga.kursSeries = [{ waktu: HARI + ' 09:00', harga: 16420 }];
+  const r = H.pengaturan.rows({}, H.zakatView.hargaGram(s));
+  assert.deepEqual(Array.from(r).map((x) => x.eq), ['Setara Rp 202,3 jt · $ 12.320', 'Setara Rp 27,7 jt · $ 1.689']);
+  assert.equal(H.pengaturan.rows({})[0].eq, '');
+  assert.equal(H.pengaturan.rows({ nisab_perak_gram: '600' }, H.zakatView.hargaGram(state(H)))[1].eq, 'Setara Rp 28,0 jt');
 });

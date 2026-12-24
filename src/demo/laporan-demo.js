@@ -65,11 +65,11 @@
     st = st || {};
     var pick = st.pick || (mulai === 'import' ? 'Mei 2026' : 'Okt 2026'), rinci = st.rinci === undefined ? true : !!st.rinci;
     var CLOSED = [['Okt 2026', 170.1, 2.1, 'Tercatat 1 Nov', 'Sep'], ['Sep 2026', 166.6, 1.9, 'Tercatat 1 Okt', 'Agu'], ['Agu 2026', 163.5, -0.3, 'Tercatat 1 Sep', 'Jul'], ['Jul 2026', 164.0, 2.0, 'Tercatat 1 Agu', 'Jun'], ['Jun 2026', 160.8, -0.8, 'Tercatat 1 Jul', 'Mei'], ['Mei 2026', 162.1, null, 'Import', null]];
-    var fmt = function (v) { return 'Rp ' + v.toFixed(1).replace('.', ',') + ' jt'; };
+    var usd = st.usd === undefined ? mulai === 'usd' : !!st.usd, fRp = function (v) { return 'Rp ' + v.toFixed(1).replace('.', ',') + ' jt'; }, fUs = function (v) { return root.HF.format.usd(v * 1e6 / 16420, 0); }, fmt = usd ? fUs : fRp;
     var pc = function (c) { return (c > 0 ? '+' : '−') + Math.abs(c).toFixed(1).replace('.', ',') + '%'; };
     var c = CLOSED.filter(function (x) { return x[0] === pick; })[0], k = c[1] / 170.1;
     var split = function (rows) { var vals = rows.map(function (r) { return Math.round(r[1] * k * 10) / 10; }), tot = Math.round(c[1] * 10) / 10; vals[vals.length - 1] = Math.round((tot - vals.slice(0, -1).reduce(function (a, b) { return a + b; }, 0)) * 10) / 10; return rows.map(function (r, i) { return { n: r[0], v: fmt(vals[i]), p: Math.round(vals[i] / tot * 100) + '%' }; }); };
-    return { kosong: false, title: { 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0], m: c[0], rec: c[3], v: fmt(c[1]), delta: c[2] === null ? '' : (c[2] >= 0 ? '↑ ' : '↓ ') + pc(c[2]) + ' dari ' + c[4], imp: c[2] === null,
+    return { kosong: false, title: { 'Okt 2026': 'Oktober 2026', 'Mei 2026': 'Mei 2026' }[c[0]] || c[0], m: c[0], rec: c[3], v: fmt(c[1]), lain: (usd ? fRp : fUs)(c[1]) + (c[2] === null ? ' · kurs hari ini' : ''), delta: c[2] === null ? '' : (c[2] >= 0 ? '↑ ' : '↓ ') + pc(c[2]) + ' dari ' + c[4], imp: c[2] === null,
       owners: split([['Azlan', 138.5], ['Al Ghafiqi', 16.2], ['M. Yahya', 13.7], ['Yumna', 1.7]]), assets: split([['Emas', 82.5], ['Crypto', 47.8], ['Perak', 15.7], ['Saham', 12.1], ['Mata uang', 12.0]]), rinci: rinci };
   }
   root.HF = root.HF || {};

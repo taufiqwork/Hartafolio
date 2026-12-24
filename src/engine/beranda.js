@@ -67,9 +67,9 @@
         else sub = ar.length + ' aset · ' + uniq(ar.map(function (x) { return x[2]; })).join(', ');
       }
       var g = (d.GM && d.GM[n]) || (d.GC && d.GC[n]) || '0%', up = g.charAt(0) === '+', down = g.charAt(0) === '−';
-      var open = g0 && hs === k;
+      var open = g0 && hs === k, us = lib('format', './format.js').dolar(v * 1e6, d.kurs); // dolar kecil di samping panah; tanpa kurs kosong
       return { i: k, pressed: hs === k, op: hs === null || hs === k ? 1 : 0.45, bt: k ? '1px solid var(--line)' : '0', n: g0 ? 'Sisanya (' + grp.length + ')' : n,
-        c: g0 ? 'var(--chart-more)' : 'var(--chart-' + (k + 1) + ')', vs: jt(v), sub: share(v) + ' · ' + sub, g: (up ? '↑ ' : down ? '↓ ' : '') + g,
+        c: g0 ? 'var(--chart-more)' : 'var(--chart-' + (k + 1) + ')', vs: jt(v), sub: share(v) + ' · ' + sub, us: us && g !== '—' ? us + ' ·' : us, g: us && g === '—' ? '' : (up ? '↑ ' : down ? '↓ ' : '') + g,
         dcls: 'hf-delta ' + (up ? 'hf-delta-up' : down ? 'hf-delta-down' : 'hf-delta-flat'), open: open,
         subs: open ? grp.map(function (x) { return { n: x[0], v: jt(x[1]) }; }) : [] };
     });
@@ -236,7 +236,7 @@
     var GM = out(gm), GC = out(gc);
     MEM.forEach(function (n) { if (!GM[n]) GM[n] = '—'; }); CLS.forEach(function (n) { if (!GC[n]) GC[n] = '—'; }); GC['Sisanya'] = '—';
 
-    var d = { real: true, MEM: MEM, CLS: CLS, MX: MX, AR: AR, GM: GM, GC: GC,
+    var d = { real: true, MEM: MEM, CLS: CLS, MX: MX, AR: AR, GM: GM, GC: GC, kurs: kurs,
       usd: kurs > 0 ? '$ ' + Math.round(nilai.salinan / kurs).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '$ —',
       piutang: nilai.piutang > 0 ? jt(nilai.piutang / 1e6) : null, noPrice: [], zkList: [], pkList: [], zk: 'none', pk: 'none' };
     var tr = tren(state, hariIni);

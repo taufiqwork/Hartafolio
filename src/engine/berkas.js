@@ -42,9 +42,9 @@
   }
   function nilaiRows(s) {
     var by = {};
-    (s.riwayatNilai || []).forEach(function (r) { var p = String(r.tanggal).slice(0, 7); by[p] = by[p] || { v: 0, src: 'Import' }; by[p].v += +r.total_idr || 0; });
-    (s.snapshot || []).forEach(function (r) { var p = String(r.periode); if (!by[p] || by[p].src === 'Import') by[p] = by[p] && by[p].src === 'Otomatis' ? by[p] : { v: 0, src: 'Otomatis' }; by[p].v += +r.nilai_idr || 0; });
-    return Object.keys(by).sort().map(function (p) { return [p, Math.round(by[p].v), by[p].src]; });
+    (s.riwayatNilai || []).forEach(function (r) { var p = String(r.tanggal).slice(0, 7); by[p] = by[p] || { v: 0, u: 0, src: 'Import' }; by[p].v += +r.total_idr || 0; by[p].u += +r.total_usd || 0; });
+    (s.snapshot || []).forEach(function (r) { var p = String(r.periode); if (!by[p] || by[p].src === 'Import') by[p] = by[p] && by[p].src === 'Otomatis' ? by[p] : { v: 0, u: 0, src: 'Otomatis' }; by[p].v += +r.nilai_idr || 0; by[p].u += +r.nilai_usd || 0; });
+    return Object.keys(by).sort().map(function (p) { return [p, Math.round(by[p].v), by[p].src, by[p].u > 0 ? Math.round(by[p].u) : '']; }); // USD: nilai yang ikut dicatat bulan itu; bulan import tanpa USD kosong. Import tidak membacanya.
   }
   function pengaturanRows(s) {
     var P = s.pengaturan || {}, Pg = H().pengaturan;
@@ -53,7 +53,7 @@
 
   /** Data lengkap: semua data sejak awal, format template. */
   function dataLengkap(s) {
-    return [{ name: 'Transaksi', head: TRX, rows: trxRows(s) }, { name: 'Aset', head: ASET.concat(['Tersembunyi']), rows: asetRows(s, true) }, { name: 'Nilai bulanan', head: ['Bulan', 'Total (IDR)', 'Sumber'], rows: nilaiRows(s) },
+    return [{ name: 'Transaksi', head: TRX, rows: trxRows(s) }, { name: 'Aset', head: ASET.concat(['Tersembunyi']), rows: asetRows(s, true) }, { name: 'Nilai bulanan', head: ['Bulan', 'Total (IDR)', 'Sumber', 'Total (USD)'], rows: nilaiRows(s) },
       { name: 'Anggota', hidden: true, head: ['Nama', 'Hubungan', 'Urutan'], rows: (s.anggota || []).filter(function (m) { return m.aktif !== false; }).map(function (m, i) { return [m.nama, m.hubungan || '', i + 1]; }) },
       { name: 'Lokasi', hidden: true, head: ['Nama', 'Jenis lokasi'], rows: (s.lokasi || []).filter(function (l) { return l.aktif !== false; }).map(function (l) { return [l.nama, l.jenis || '']; }) },
       { name: 'Pengaturan', hidden: true, head: ['Pengaturan', 'Nilai'], rows: pengaturanRows(s) }];
@@ -80,10 +80,10 @@
     var t = T[i] || T[T.length - 1], pv = T[(i < 0 ? T.length - 1 : i) - 1];
     var G = peta(s.anggota, 'anggota_id'), aid = E.anggota && E.anggota !== 'Semua anggota' ? ((s.anggota || []).filter(function (m) { return m.nama === E.anggota; })[0] || {}).anggota_id : null;
     var tot = function (x) { return !x ? 0 : aid ? (x.ang[aid] || 0) : x.total; }, kel = function (x) { return !x ? {} : aid ? (x.kelasAng[aid] || {}) : x.kelas; };
-    var akhir = tot(t), awal = tot(pv), ch = akhir - awal, pct = awal > 0 ? ch / awal : 0, K = kel(t), Kp = kel(pv);
+    var akhir = tot(t), akhirUsd = !t ? 0 : aid ? (t.angUsd[aid] || 0) : t.usd, awal = tot(pv), ch = akhir - awal, pct = awal > 0 ? ch / awal : 0, K = kel(t), Kp = kel(pv);
     var urut = Object.keys(K).filter(function (k) { return K[k] > 0; }).sort(function (a, b) { return K[b] - K[a]; });
-    var ringRows = [['Periode', E.periode + (t && t.now ? ' (sampai ' + (+hariIni.slice(8, 10)) + ' ' + MN[+hariIni.slice(5, 7) - 1] + ')' : '')], ['Anggota', E.anggota || 'Semua anggota'], ['Total akhir (Rp)', Math.round(akhir)], ['Perubahan (Rp)', Math.round(ch)], ['Perubahan (%)', Math.round(pct * 1000) / 1000], [''],
-      ['Jenis aset', 'Nilai akhir (Rp)', 'Porsi', 'Perubahan']].concat(urut.map(function (k) { return [k, Math.round(K[k]), akhir ? K[k] / akhir : 0, Kp[k] ? (K[k] - Kp[k]) / Kp[k] : '']; })).concat([['Total', Math.round(akhir), 1, awal ? ch / awal : '']]);
+    var ringRows = [['Periode', E.periode + (t && t.now ? ' (sampai ' + (+hariIni.slice(8, 10)) + ' ' + MN[+hariIni.slice(5, 7) - 1] + ')' : '')], ['Anggota', E.anggota || 'Semua anggota'], ['Total akhir (Rp)', Math.round(akhir)]].concat(akhirUsd > 0 ? [['Total akhir (USD)', Math.round(akhirUsd)]] : [], [['Perubahan (Rp)', Math.round(ch)], ['Perubahan (%)', Math.round(pct * 1000) / 1000], [''],
+      ['Jenis aset', 'Nilai akhir (Rp)', 'Porsi', 'Perubahan']], urut.map(function (k) { return [k, Math.round(K[k]), akhir ? K[k] / akhir : 0, Kp[k] ? (K[k] - Kp[k]) / Kp[k] : '']; }), [['Total', Math.round(akhir), 1, awal ? ch / awal : '']]);
     var angRows = Object.keys(t ? t.ang : {}).filter(function (k) { return !aid || k === aid; }).sort(function (a, b) { return t.ang[b] - t.ang[a]; }).map(function (k) { var a0 = pv ? pv.ang[k] || 0 : 0; return [(G[k] || {}).nama || k, Math.round(t.ang[k]), akhir ? t.ang[k] / akhir : 0, a0 ? (t.ang[k] - a0) / a0 : '']; });
     var snap = t && t.now ? H().snapshot.buat(s, p, '') : (s.snapshot || []).filter(function (r) { return String(r.periode) === p; });
     var A = peta(s.aset, 'aset_id'), L = peta(s.lokasi, 'lokasi_id');
@@ -93,7 +93,7 @@
     var kode = MN[bln - 1] + '-' + th;
     return { kode: kode, sheets: [{ name: 'Ringkasan', title: 'Hartafolio · Ringkasan bulanan', rows: ringRows }, { name: 'Per anggota', head: ['Anggota', 'Nilai akhir (Rp)', 'Porsi', 'Perubahan'], rows: angRows.concat([['Total', Math.round(akhir), 1, awal ? ch / awal : '']]) },
       { name: 'Per aset', head: ['Anggota', 'Jenis', 'Aset', 'Lokasi', 'Jumlah', 'Satuan', 'Harga (Rp)', 'Nilai (Rp)'], rows: asetRows2 }, { name: 'Transaksi', head: ['Tanggal', 'Jenis', 'Anggota', 'Aset', 'Jumlah', 'Lokasi', 'Harga (Rp)', 'Biaya (Rp)'], rows: tx }],
-      akhir: akhir, ch: ch, pct: pct, urut: urut.map(function (k) { return [k, K[k], akhir ? K[k] / akhir : 0]; }), ang: angRows, tx: tx.slice(0, 8), judulPeriode: ringRows[0][1] };
+      akhir: akhir, akhirUsd: akhirUsd, ch: ch, pct: pct, urut: urut.map(function (k) { return [k, K[k], akhir ? K[k] / akhir : 0]; }), ang: angRows, tx: tx.slice(0, 8), judulPeriode: ringRows[0][1] };
   }
 
   /** HTML untuk PDF ringkasan (A4, Apps Script mengubahnya jadi PDF). */
@@ -103,7 +103,7 @@
     var tbl = function (head, rows) { return '<table><tr>' + head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; };
     return '<html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;font-size:11px;color:#1b2420;margin:32px}h1{font-size:18px;margin:0 0 4px}h2{font-size:11px;font-weight:600;margin:18px 0 6px;color:#5b6660;text-transform:uppercase;letter-spacing:.04em}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid #e3e6e3}th{color:#5b6660;font-weight:600}.big{font-size:22px;font-weight:700}</style></head><body>' +
       '<h1>Hartafolio · Ringkasan</h1><div>' + esc(r.judulPeriode) + ' · ' + esc(E.anggota || 'Semua anggota') + '</div>' +
-      '<h2>Total akhir</h2><div class="big">' + esc(F.rupiah(r.akhir)) + '</div><div>Perubahan ' + esc((r.ch >= 0 ? '+' : '−') + F.rupiah(Math.abs(r.ch)).replace('Rp ', 'Rp ')) + ' (' + pc(r.pct) + ')</div>' +
+      '<h2>Total akhir</h2><div class="big">' + esc(F.rupiah(r.akhir)) + '</div>' + (r.akhirUsd > 0 ? '<div>' + esc(F.usd(r.akhirUsd, 0)) + '</div>' : '') + '<div>Perubahan ' + esc((r.ch >= 0 ? '+' : '−') + F.rupiah(Math.abs(r.ch)).replace('Rp ', 'Rp ')) + ' (' + pc(r.pct) + ')</div>' +
       '<h2>Per jenis aset</h2>' + tbl(['Jenis aset', 'Nilai akhir', 'Porsi'], r.urut.map(function (x) { return [x[0], F.rupiah(x[1]), pc(x[2])]; })) +
       '<h2>Per anggota</h2>' + tbl(['Anggota', 'Nilai akhir', 'Porsi', 'Perubahan'], r.ang.map(function (x) { return [x[0], F.rupiah(x[1]), pc(x[2]), pc(x[3])]; })) +
       '<h2>Transaksi terbaru</h2>' + tbl(['Tanggal', 'Jenis', 'Anggota', 'Aset', 'Jumlah', 'Lokasi'], r.tx.map(function (x) { return [x[0], x[1], x[2], x[3], F.number(x[4]), x[5]]; })) +

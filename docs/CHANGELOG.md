@@ -896,3 +896,17 @@
 - Zakat, Nishob, dan Anggota kini tepat satu layar (900 dan 768 px) seperti layar lain yang punya kertas menggantung.
 - Berkas: `tools/papan-lebar/isian.py` baru, `lebar-catat-struk.css` menjadi `lebar-isian.css`. Hanya board, dokumen, dan alat; kode aplikasi, Sheet, dan rilis tidak berubah.
 - Bukti: 299 langkah uji klik lulus (PC dan tablet); `cek.py` 150 board, 0 masalah; terang, gelap, dan gerak dilihat per bingkai. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.
+
+## 24 Des 2026 · Nilai dolar di semua nilai yang dibaca, dan zakat bisa dibayar dalam dolar (HP, PC, tablet)
+- **Permintaan Ticon:** dolar juga di zakat, nishob, daftar Riwayat, dan rincian per anggota, karena kebanyakan transaksi dalam dolar; zakat bisa dibayar dengan dolar. Board dan aplikasi HP, ditambah board PC dan tablet.
+- **Beranda:** tiap baris Pembagian harta (anggota dan aset) punya "$ 8.630" di bawah Rupiah.
+- **Riwayat:** nilai saat itu ditulis "Rp 1,56 jt · $ 94,96" di daftar, Terhapus, dan rincian. Barisnya jadi dua garis: transaksi dan jumlah di atas, anggota/lokasi dan nilai di bawah.
+- **Zakat mal:** jumlah zakat, harga acuan, dan Riwayat haul. Catat pembayaran punya pilihan IDR | USD; setara di mata uang lainnya langsung tertulis di bawah kolom. Yang disimpan tetap Rupiah dengan kurs hari itu, jadi **kolom Sheet tidak berubah**. Board baru 10.u, D10.e, T10.e. USD dan USDT juga muncul di "Pilih aset yang dikurangi".
+- **Nishob:** "Setara Rp 202,3 jt · $ 12.320" di bawah tiap batas. **Piutang:** total dan nilai sisa di rincian.
+- **Laporan › Rincian bulan:** dolar di bawah total, dan seluruh layar ikut USD bila "Tampilkan dalam USD" dinyalakan di Laporan. Kursnya kurs bulan itu; bulan dari file import tanpa nilai dolar memakai kurs hari ini dan menyebutkannya. Board baru 08.l, D08.e, T08.e.
+- **Ekspor:** Excel Ringkasan dan PDF mendapat baris "Total akhir (USD)"; Data lengkap › Nilai bulanan mendapat kolom "Total (USD)". Tulisan cakupan menjadi "Dalam IDR, total akhir juga dalam USD."
+- **Kurs yang dipakai:** nilai hari ini memakai kurs hari ini; transaksi lama memakai kurs terdekat yang tercatat (`HF.kurs.pada`), paling jauh 31 hari. Tidak ada kurs = hanya Rupiah, tidak ditebak.
+- **Tidak diberi dolar:** kolom isian selain bayar zakat, batang diagram, menu Lokasi, dan kalimat pengingat, supaya satu tempat tidak memuat dua angka yang bersaing.
+- **Contoh di board ikut dibetulkan:** total Beranda $ 10.609 (dulu $ 9.979, tidak cocok dengan kurs 16.420); board rincian Riwayat menunjuk transaksi yang sesuai judulnya; akhiran "· saldo awal" di baris Riwayat dihapus karena sudah tertulis di nama transaksinya.
+- Kode: `HF.format.dolar`, `HF.kurs.pada`, `HF.zakatView.hargaGram`, blok gaya DOLAR di `bundle.css`. `ledger.js`, `zakat.js`, antrean offline, dan skema Sheet tidak disentuh.
+- Bukti: `npm test` 238 lulus (6 uji baru); piksel 386/387 di putaran penuh, satu sisanya (bingkai 100 ms `18-Piutang@buka-catat`, terpotret saat uji lain berjalan) 0 piksel beda di tiga kali ulang; 299 langkah klik PC dan tablet lulus, ditambah ganti IDR/USD di struk zakat; `cek.py` 154 board, 0 masalah. BELUM TERVERIFIKASI: angka dolar dengan data nyata dan file ekspor di Google sungguhan.

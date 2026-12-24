@@ -20,7 +20,7 @@ def _kartu_zakat():
 def _kartu_transaksi():
     return ('<sc-if value="{{ hasData }}"><section class="hf-card d12 t12 wx-terakhir" aria-label="Transaksi terakhir"><div class="wx-kepala"><span class="heading">Transaksi terakhir</span><a class="wx-lihat" href="@@-Riwayat.dc.html">Lihat semua%s</a></div><div>'
             '<sc-for list="{{ wTrx }}" as="r"><a class="wx-trx wx-tr" href="@@-Riwayat-Detail.dc.html"><span class="wx-ik" style="background: {{ r.bg }}; color: {{ r.fg }};"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><sc-for list="{{ r.ic }}" as="p"><path d="{{ p.d }}"></path></sc-for></svg></span>'
-            '<span class="wx-brs-n">{{ r.n }}</span><span class="wx-sel">{{ r.o }}</span><span class="wx-sel">{{ r.t }}</span><span class="wx-num {{ r.arah }}">{{ r.q }}</span><span class="wx-ang">{{ r.v }}</span></a></sc-for></div></section></sc-if>') % svg(IKON['kanan'], 16)
+            '<span class="wx-brs-n">{{ r.n }}</span><span class="wx-sel">{{ r.o }}</span><span class="wx-sel">{{ r.t }}</span><span class="wx-num {{ r.arah }}">{{ r.q }}</span><span class="wx-ang wx-nil">{{ r.v }}<small>{{ r.us }}</small></span></a></sc-for></div></section></sc-if>') % svg(IKON['kanan'], 16)
 
 
 JS_TAMBAH = """wZkAda: !tl, wZkKosong: tl,
@@ -29,7 +29,7 @@ JS_TAMBAH = """wZkAda: !tl, wZkKosong: tl,
         return [{ i: 0, n: 'Perak · Azlan', g: '612 g', nis: '595 g', p: '100%', da: '100 0', label: '612 g dari nishob 595 g', haul: true, ruas: Array.from({ length: 12 }, (_, i) => ({ w: Math.max(0, Math.min(100, (h / 354 * 12 - i) * 100)).toFixed(0) + '%' })), k },
           { i: 1, n: 'Emas · Azlan', g: '38,3 g', nis: '85 g', p: '45%', da: '45 55', label: '38,3 g dari nishob 85 g', haul: false, ruas: [], k: 'Kurang 46,7 g lagi' }]; })(),
       wTrx: (tl ? [['Pelunasan diterima · USDT', 'Azlan · Binance · dari Mas Dedi', '6 Nov', '+50', 'Rp 0,82 jt', 'terima'], ['Pindah lokasi · BTC', 'Azlan · Binance → Bybit', '2 Nov', '0,002', 'Rp 2,69 jt', 'pindah'], ['Jual · BBCA', 'Al Ghafiqi · Pluang', '28 Okt', '−1 lot', 'Rp 0,98 jt', 'kurang'], ['Saldo awal · BTC', 'Yumna · Bybit', '20 Mei', '+0,0013', 'Rp 1,75 jt', 'awal']]
-        : [['Pelunasan diterima · USDT', 'Azlan · Binance · dari Mas Dedi', '6 Nov', '+50', 'Rp 0,82 jt', 'terima'], ['Beli · PAXG', 'Azlan · Binance', '4 Nov', '+0,0225', 'Rp 1,56 jt', 'tambah'], ['Pindah anggota · PAXG', 'Azlan → Al Ghafiqi · Binance', '3 Nov', '0,0225', 'Rp 1,63 jt', 'pindah'], ['Cicilan diterima · Emas fisik', 'Azlan · Brankas · dari Pak Rahman', '3 Nov', '+1 g', 'Rp 2,38 jt', 'cicil']]).map(([n, o, t, q, v, j]) => ({ n, o, t, q, v,
+        : [['Pelunasan diterima · USDT', 'Azlan · Binance · dari Mas Dedi', '6 Nov', '+50', 'Rp 0,82 jt', 'terima'], ['Beli · PAXG', 'Azlan · Binance', '4 Nov', '+0,0225', 'Rp 1,56 jt', 'tambah'], ['Pindah anggota · PAXG', 'Azlan → Al Ghafiqi · Binance', '3 Nov', '0,0225', 'Rp 1,63 jt', 'pindah'], ['Cicilan diterima · Emas fisik', 'Azlan · Brankas · dari Pak Rahman', '3 Nov', '+1 g', 'Rp 2,38 jt', 'cicil']]).map(([n, o, t, q, v, j]) => ({ n, o, t, q, v, us: { 'Rp 0,82 jt': '$ 50,00', 'Rp 2,69 jt': '$ 164', 'Rp 0,98 jt': '$ 59,68', 'Rp 1,75 jt': '$ 107', 'Rp 1,56 jt': '$ 94,96', 'Rp 1,63 jt': '$ 99,56', 'Rp 2,38 jt': '$ 145' }[v],
           ic: { terima: ['M20 6 9 17l-5-5'], tambah: ['M5 12h14', 'M12 5v14'], pindah: ['M8 3 4 7l4 4', 'M4 7h16', 'm16 21 4-4-4-4', 'M20 17H4'], cicil: ['M17 7 7 17', 'M17 17H7V7'], kurang: ['M5 12h14'], awal: ['M12 5v10', 'm8 11 4 4 4-4', 'M5 20h14'] }[j].map(d => ({ d })), arah: q[0] === '+' ? 'is-tambah' : q[0] === '−' ? 'is-kurang' : '',
           bg: j === 'pindah' ? 'var(--surface-sunken)' : j === 'kurang' ? 'var(--loss-soft)' : j === 'awal' ? 'var(--gold-soft)' : 'var(--brand-soft)', fg: j === 'pindah' ? 'var(--ink-muted)' : j === 'kurang' ? 'var(--loss)' : j === 'awal' ? 'var(--gold)' : 'var(--brand)' })),
       showZk: mulai"""
@@ -46,7 +46,7 @@ def buat(uk):
     t = HP.t
     lonceng = HP.ambil(r'<button type="button" class="hf-iconbtn"')
     hero = ganti(HP.ambil(r'<section class="hf-total hf-hero br-hero"'), 'class="hf-total hf-hero br-hero"', 'class="hf-total hf-hero br-hero d7 t7"')
-    hero = ganti(ganti(hero, '$ 9.979 ·', '$ {{ wUsd }} ·'), 'Termasuk piutang Rp 19,3 jt<svg', 'Termasuk piutang {{ wPiu }}<svg')
+    hero = ganti(ganti(hero, '$ 10.609 ·', '$ {{ wUsd }} ·'), 'Termasuk piutang Rp 19,3 jt<svg', 'Termasuk piutang {{ wPiu }}<svg')
     hero = ganti(hero, 'Termasuk piutang Rp 19,3 juta, buka Piutang', 'Termasuk piutang {{ wPiu }}, buka Piutang')
     zk = HP.ambil(r'<section role="status" aria-label="\{\{ zLabel \}\}"')
     ikon_zk = re.search(r'<svg.*?</svg>', zk, re.S).group(0)
@@ -64,7 +64,7 @@ def buat(uk):
     layang = layang.replace('<div class="hf-scrim" onClick="{{ closePer }}">', '<div class="hf-scrim wx-scrim-bening" onClick="{{ closePer }}">')
     layang = ganti(layang, 'class="hf-sheet" role="dialog" aria-label="Perlu perhatian" style="gap: 4px; padding-left: 8px; padding-right: 8px;"', 'class="wx-pop hf-sheet" role="dialog" aria-label="Perlu perhatian" style="gap: 4px;"')
     layang = re.sub(r'<span[^>]*class="hf-sheet-handle"[^>]*></span>', '', layang)
-    js = ganti(HP.js, 'showZk: mulai', "wUsd: tl ? '3.890' : '9.979', wPiu: tl ? 'Rp 3,3 jt' : 'Rp 19,3 jt', " + JS_TAMBAH)
+    js = ganti(HP.js, 'showZk: mulai', "wUsd: tl ? '4.135' : '10.609', wPiu: tl ? 'Rp 3,3 jt' : 'Rp 19,3 jt', " + JS_TAMBAH)
     for x, y in TANPA_LOGAM:
         js = ganti(js, x, y)
     for berkas, judul, mulai in (('Beranda', 'a · Beranda · Utama', 'default'), ('Beranda-Aset', 'b · Beranda · Per jenis aset', 'aset'), ('Beranda-Kosong', 'c · Beranda · Kosong', 'kosong'),

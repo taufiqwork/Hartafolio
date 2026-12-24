@@ -90,7 +90,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
 <span class="hf-total-label">Total semua anggota</span>
 <span class="hf-total-amount" aria-label="{{ totalStr }}"><span aria-hidden="true">Rp <span class="hf-count" style="--n: {{ totalInt }};"></span>{{ totalDec }}</span></span>
-<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><span class="hf-total-sub">$ 9.979 · <span class="{{ deltaCls }}">{{ deltaStr }}</span></span></sc-if>
+<sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><span class="hf-total-sub">$ 10.609 · <span class="{{ deltaCls }}">{{ deltaStr }}</span></span></sc-if>
 <sc-if value="{{ hasData }}" hint-placeholder-val="{{ true }}"><a class="hf-total-link" href="18-Piutang.dc.html" aria-label="Termasuk piutang Rp 19,3 juta, buka Piutang">Termasuk piutang Rp 19,3 jt<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></sc-if>
 <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><span class="hf-total-sub">$ 0 · belum ada catatan</span></sc-if>
 </div>
@@ -131,7 +131,7 @@ a{color:var(--brand)}a:hover{color:var(--ink)}
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><div><button class="hf-detail hf-legend hf-rise {{ rwCls }}" type="button" aria-pressed="{{ r.pressed }}" onClick="{{ r.tap }}" style="--i: {{ r.i }}; opacity: {{ r.op }}; border-top: {{ r.bt }};">
 <span class="hf-swatch" style="background: {{ r.c }};"></span>
 <div class="hf-detail-main"><span class="hf-detail-name">{{ r.n }}</span><span class="hf-detail-meta">{{ r.sub }}</span></div>
-<div class="hf-detail-figs"><span class="hf-detail-amount">{{ r.vs }}</span><span class="{{ r.dcls }}">{{ r.g }}</span></div>
+<div class="hf-detail-figs"><span class="hf-detail-amount">{{ r.vs }}</span><span class="hf-figs-b"><sc-if value="{{ r.us }}" hint-placeholder-val="{{ true }}"><span class="hf-delta hf-delta-flat">{{ r.us }}</span></sc-if><sc-if value="{{ r.g }}" hint-placeholder-val="{{ true }}"><span class="{{ r.dcls }}">{{ r.g }}</span></sc-if></span></div>
 </button><sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><div class="hf-subrows"><sc-for list="{{ r.subs }}" as="u" hint-placeholder-count="5"><div class="hf-subrow"><span>{{ u.n }}</span><span>{{ u.v }}</span></div></sc-for></div></sc-if></div></sc-for>
 </div>
 <p style="margin: 0; font-size: 12px; line-height: 18px; color: var(--ink-muted); text-align: right;">Panah: perubahan sejak awal dicatat</p>
@@ -370,6 +370,7 @@ class Component extends DCLogic {
   renderVals0() {
     const st = this.state || {};
     const mulai = this.props.mulai ?? 'default';
+    const KURS = 16420, dolar = rp => { const d = rp / KURS; return '$ ' + (d >= 99.995 ? Math.round(d).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : d.toFixed(2).replace('.', ',')); };
     const many = mulai === 'banyak' || mulai === 'banyak-sisanya';
     const MEM = many ? ['Azlan', 'Al Ghafiqi', 'Ibu', 'M. Yahya', 'Ayah', 'Kakak', 'Yumna', 'Adik', 'Paman'] : ['Azlan', 'Al Ghafiqi', 'M. Yahya', 'Yumna'];
     const CLS = ['Emas', 'Crypto', 'Perak', 'Saham', 'Mata uang'];
@@ -416,7 +417,8 @@ class Component extends DCLogic {
       const g = (GM[n] || GC[n] || '0%');
       const up = g.startsWith('+'), down = g.startsWith('−');
       const open = g0 && hs === k;
-      return { i: k, pressed: String(hs === k), tap: () => this.setState({ hi: hs === k ? null : k }), op: hs === null || hs === k ? 1 : 0.45, bt: k ? '1px solid var(--line)' : '0', n: g0 ? 'Sisanya (' + grp.length + ')' : n, c: g0 ? 'var(--chart-more)' : 'var(--chart-' + (k + 1) + ')', vs: jt(v), sub, g: (up ? '↑ ' : down ? '↓ ' : '') + g, dcls: 'hf-delta ' + (up ? 'hf-delta-up' : down ? 'hf-delta-down' : 'hf-delta-flat'), open, subs: open ? grp.map(x => ({ n: x[0], v: jt(x[1]) })) : [] };
+      const us = KURS ? dolar(v * 1e6) : '';
+      return { i: k, pressed: String(hs === k), tap: () => this.setState({ hi: hs === k ? null : k }), op: hs === null || hs === k ? 1 : 0.45, bt: k ? '1px solid var(--line)' : '0', n: g0 ? 'Sisanya (' + grp.length + ')' : n, c: g0 ? 'var(--chart-more)' : 'var(--chart-' + (k + 1) + ')', vs: jt(v), sub, us: us && g !== '—' ? us + ' ·' : us, g: us && g === '—' ? '' : (up ? '↑ ' : down ? '↓ ' : '') + g, dcls: 'hf-delta ' + (up ? 'hf-delta-up' : down ? 'hf-delta-down' : 'hf-delta-flat'), open, subs: open ? grp.map(x => ({ n: x[0], v: jt(x[1]) })) : [] };
     });
     const totFor = i => m === 'anggota' ? sum(MX[i]) : sum(MX.map(r => r[i]));
     const open = st.open === undefined ? mulai === 'menu' : !!st.open;

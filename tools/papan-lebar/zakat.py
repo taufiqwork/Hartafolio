@@ -1,5 +1,5 @@
 from inti import *
-from isian import JS as ISIAN_JS, css, jadi_kertas, jadi_struk, tanya, tirai, total
+from isian import JS as ISIAN_JS, KEP, css, jadi_kertas, jadi_struk, tanya, tirai, total
 
 HP = Hp('08-Zakat')
 NIS = Hp('16-Nishob')
@@ -19,7 +19,7 @@ def _logam():
 def _nishob():
     """Setelan nishob ada di halaman ini, bukan halaman sendiri: hanya dua angka, dan akibatnya langsung terlihat di kartu logam."""
     return ('<sc-if value="{{ notKosong }}"><section class="hf-card wx-nis" aria-label="Nishob"><span class="heading">Nishob</span><span class="caption wx-muted">{{ nIntro }}</span>'
-            '<div><sc-for list="{{ nBaris }}" as="n"><button type="button" class="hf-detail" onClick="{{ n.on }}"><span class="wx-2"><span class="wx-nis-n">{{ n.a }}</span><small>{{ n.sub }}</small></span><span class="{{ n.bcls }}">{{ n.b }}</span>' + svg(IKON['kanan'], 16, ' style="color: var(--ink-muted);"') + '</button></sc-for></div>'
+            '<div><sc-for list="{{ nBaris }}" as="n"><button type="button" class="hf-detail" onClick="{{ n.on }}"><span class="wx-2"><span class="wx-nis-n">{{ n.a }}</span><small>{{ n.sub }}</small><span class="hf-tot-usd">{{ n.eq }}</span></span><span class="{{ n.bcls }}">{{ n.b }}</span>' + svg(IKON['kanan'], 16, ' style="color: var(--ink-muted);"') + '</button></sc-for></div>'
             '<sc-if value="{{ nAda }}"><div class="wx-awas" role="status">' + svg('<circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path>', 20) + '<span>{{ nKabar }}</span></div></sc-if></section></sc-if>')
 
 
@@ -44,6 +44,7 @@ def _js():
     js = ganti(js, '.map(([k, g, n, parts, h]) => {', '.map(([k, g, n, parts, h0], i) => { const h = g < n ? undefined : h0, bagian = Math.min(100, Math.round(g / n * 100));')
     js = ganti(js, 'k, n: n + \' g\',', "i, ada: bagian ? 1 : 0, da: bagian + ' ' + (100 - bagian), ruas: h ? Array.from({ length: 12 }, (_, r) => ({ w: Math.max(0, Math.min(100, (h.day / 354 * 12 - r) * 100)).toFixed(0) + '%' })) : [], k, n: gf(n),")
     js = ganti(js, "aria: gf(g) + ' dari nishob ' + n + ' g',", "aria: gf(g) + ' dari nishob ' + gf(n),")
+    js = ganti(js, 'payAmtTxt:', "bayarTot: cur === 'USD' ? dolar(payIdr) : rp(payIdr), payAmtTxt:")
     js = ganti(js, 'mainPb:', "...N.nilai, ...BUANG(this, ['bayar', 'pilih', 'rem'].includes(sheet) || N.nilai.nBuka, false, () => this.setState({ sheet: null, nis: null, nisIsi: undefined })), lapis: st.tanya ? 'tanya' : sheet === 'pilih' ? 'aset' : '', sheetTulis: ['bayar', 'pilih', 'rem'].includes(sheet), tKls: sheet === 'bayar' ? '' : ' is-kecil', mainPb:")
     js = ganti(js, "sheetBayar: sheet === 'bayar'", "sheetBayar: sheet === 'bayar' || sheet === 'pilih'")
     # dari aset di Hartafolio: masuk Riwayat, jadi struknya terbang ke sana; dari luar: hanya haul yang ditutup
@@ -56,7 +57,7 @@ TEKS = ['Batas wajib zakat mal. Standarnya 85 g emas dan 595 g perak, dihitung t
         'Bila saldo anggota turun di bawah nishob, hitungan haul diulang dari awal.', 'Simpan nishob', 'Kembalikan ke standar', 'Nishob perak diubah dari 595 g menjadi 600 g. Perak Azlan (612 g) masih di atas nishob; haul dihitung ulang dengan angka baru.']
 NIS_JS = """// Setelan nishob di halaman Zakat mal: dua angka, dialog ubah, dan kabar sesudah disimpan
 const NISHOB = (self, mulai) => {
-  const st = self.state || {}, BAKU = { emas: 85, perak: 595 }, diubah = mulai === 'nishob-diubah';
+  const st = self.state || {}, BAKU = { emas: 85, perak: 595 }, HG = { emas: 2380000, perak: 46600 }, diubah = mulai === 'nishob-diubah';
   const v = Object.assign({}, BAKU, st.nv || (diubah ? { perak: 600 } : {})), buka = st.nis === undefined ? (mulai === 'nishob-emas' ? 'emas' : null) : st.nis;
   const tx = n => String(n).replace('.', ','), isi = st.nisIsi === undefined ? (buka ? tx(v[buka]) : '') : st.nisIsi, angka = parseFloat(String(isi).replace(/[.]/g, '').replace(',', '.'));
   const toast = st.nisToast === undefined ? (diubah ? 'Nishob perak disimpan' : '') : st.nisToast, P = v.perak, E = v.emas;
@@ -64,7 +65,7 @@ const NISHOB = (self, mulai) => {
   const simpan = (n, pesan) => () => self.setState({ nv: Object.assign({}, v, { [buka]: n }), nis: null, nisIsi: undefined, nisToast: pesan });
   return { v, nilai: {
     nIntro: '%s', nAda: !!kabar, nKabar: kabar,
-    nBaris: ['emas', 'perak'].map(k => ({ a: 'Nishob ' + k, sub: 'Standar ' + BAKU[k] + ' g' + (v[k] !== BAKU[k] ? ' · diubah' : ''), b: tx(v[k]) + ' g', bcls: v[k] !== BAKU[k] ? 'hf-badge hf-badge-gold' : 'hf-detail-amount', on: () => self.setState({ nis: k, nisIsi: undefined, nisToast: '' }) })),
+    nBaris: ['emas', 'perak'].map(k => ({ a: 'Nishob ' + k, sub: 'Standar ' + BAKU[k] + ' g' + (v[k] !== BAKU[k] ? ' · diubah' : ''), eq: 'Setara Rp ' + (v[k] * HG[k] / 1e6).toFixed(1).replace('.', ',') + ' jt · $ ' + Math.round(v[k] * HG[k] / 16420).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.'), b: tx(v[k]) + ' g', bcls: v[k] !== BAKU[k] ? 'hf-badge hf-badge-gold' : 'hf-detail-amount', on: () => self.setState({ nis: k, nisIsi: undefined, nisToast: '' }) })),
     nBuka: !!buka, nTutup: () => self.setState({ nis: null, nisIsi: undefined }), nJudul: 'Nishob ' + (buka || ''), nDesc: '%s', nLabel: 'Nishob ' + (buka || '') + ' (gram)', nHint: 'Standar: ' + (BAKU[buka] || '') + ' g', nIsi: isi, nKetik: e => self.setState({ nisIsi: e.target.value }),
     nLines: ['%s', '%s'].map(t => ({ t })),
     nSimpan: simpan(angka > 0 ? angka : v[buka], 'Nishob ' + buka + ' disimpan'), nStandar: simpan(BAKU[buka], 'Nishob ' + buka + ' kembali ' + BAKU[buka] + ' g'),
@@ -88,7 +89,7 @@ def rakit(uk):
     kosong = re.sub(r'class="hf-card" style="[^"]*"', 'class="hf-card wx-kosong"', kosong, count=1)
     haul = ('<sc-if value="{{ notKosong }}"><section class="hf-card wx-tabel" aria-label="Riwayat haul"><div class="wx-kartu-judul"><span class="heading">Riwayat haul</span><span class="caption" style="color: var(--ink-muted);">Setiap haul yang berjalan atau selesai, beserta zakat yang sudah dibayar.</span></div>'
             '<div class="wx-th kz"><span>Haul</span><span>Waktu</span><span class="wx-r">Nilai</span><span class="wx-r">Status</span></div>'
-            '<sc-for list="{{ histGroups }}" as="g"><section aria-label="{{ g.t }}"><header class="wx-kel"><span class="wx-kel-n"><span class="wx-kel-t">{{ g.t }}</span></span></header><sc-for list="{{ g.rows }}" as="r"><div class="wx-brs kz" style="cursor: default;"><span class="wx-milik"><span class="wx-ik" style="background: var(--gold-soft); color: var(--gold);">' + svg('<path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle>', 18) + '</span><span class="wx-brs-n">{{ r.a }}</span></span><span class="wx-sel">{{ r.m }}</span><span class="wx-ang" style="font-weight: 600;">{{ r.v }}</span><span class="{{ r.bcls }}" style="justify-self: end;">{{ r.b }}</span></div></sc-for>'
+            '<sc-for list="{{ histGroups }}" as="g"><section aria-label="{{ g.t }}"><header class="wx-kel"><span class="wx-kel-n"><span class="wx-kel-t">{{ g.t }}</span></span></header><sc-for list="{{ g.rows }}" as="r"><div class="wx-brs kz" style="cursor: default;"><span class="wx-milik"><span class="wx-ik" style="background: var(--gold-soft); color: var(--gold);">' + svg('<path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle>', 18) + '</span><span class="wx-brs-n">{{ r.a }}</span></span><span class="wx-sel">{{ r.m }}</span><span class="wx-ang wx-nil" style="font-weight: 600;">{{ r.v }}<sc-if value="{{ r.u }}"><small>{{ r.u }}</small></sc-if></span><span class="{{ r.bcls }}" style="justify-self: end;">{{ r.b }}</span></div></sc-for>'
             '<sc-if value="{{ g.empty }}"><p class="wx-nihil" style="border-top: 1px solid var(--line);">{{ g.emptyText }}</p></sc-if></section></sc-for></section></sc-if>')
     badan = kepala('Zakat mal', apa, None, pil, 'Per anggota, dari emas dan perak saja (fisik maupun digital). Haul mulai otomatis saat nishob tercapai.')
     badan += ('\n<sc-if value="{{ kosong }}">%s</sc-if>\n<div class="wx-g">\n<div class="wx-kol d8 t7">\n%s\n<div class="wx-dua">%s</div>\n</div>\n<div class="wx-kol d4 t5">\n%s\n%s\n%s\n</div>\n%s\n</div>'
@@ -96,9 +97,9 @@ def rakit(uk):
     # Bayar zakat = struk; aset yang dikurangi = lapis kedua di sebelahnya; pengingat dan nishob = kertas jepit. Penjelasan tetap dialog.
     layang = dialog(HP.setelah_nav(), 560)
     layang = ganti(layang, '<div class="hf-scrim" onClick="{{ closeSheet }}"></div></sc-if>', '<sc-if value="{{ sheetInfo }}"><div class="hf-scrim" onClick="{{ closeSheet }}"></div></sc-if><sc-if value="{{ sheetTulis }}">%s</sc-if></sc-if>' % tirai())
-    layang = jadi_struk(layang, 'Catat pembayaran zakat', kaki_kiri=total('Zakat dibayar', 'payAmtTxt'))
+    layang = jadi_struk(layang, 'Catat pembayaran zakat', kaki_kiri=total('Zakat dibayar', 'bayarTot'))
     layang = ganti(layang, 'aria-label="Dibayar dari" style="display: flex; flex-direction: column; gap: 8px;"', 'aria-label="Dibayar dari" class="wx-bt b-aset"')
-    layang = ganti(layang, '<div class="wx-bt"><label for="zjml"', '<div class="wx-bt is-panjang"><label for="zjml"')
+    layang = ganti(layang, '<div class="wx-bt">' + KEP + '<label for="zjml"', '<div class="wx-bt"><div class="wx-bt-j" style="display: flex;"><label for="zjml"')
     layang = ganti(layang, '<button type="button" class="hf-select-btn" onClick="{{ openPick }}"', '<button type="button" class="hf-select-btn" onClick="{{ openPick }}"')
     layang = jadi_kertas(layang, 'Pilih aset yang dikurangi', 'donePick', kelas='wx-lapis')
     layang = jadi_kertas(layang, 'Pengingat zakat')
@@ -107,5 +108,5 @@ def rakit(uk):
 
 def buat(uk):
     css_, badan, layang, js = rakit(uk)
-    for berkas, judul, mulai in (('Zakat', 'a · Zakat mal · Utama', 'default'), ('Zakat-Jatuh-Tempo', 'b · Zakat mal · Jatuh tempo', 'jatuh-tempo'), ('Zakat-Bayar', 'c · Zakat mal · Catat pembayaran', 'bayar'), ('Zakat-Pengingat', 'd · Zakat mal · Pengingat', 'pengingat')):
+    for berkas, judul, mulai in (('Zakat', 'a · Zakat mal · Utama', 'default'), ('Zakat-Jatuh-Tempo', 'b · Zakat mal · Jatuh tempo', 'jatuh-tempo'), ('Zakat-Bayar', 'c · Zakat mal · Catat pembayaran', 'bayar'), ('Zakat-Pengingat', 'd · Zakat mal · Pengingat', 'pengingat'), ('Zakat-Bayar-USD', 'e · Zakat mal · Catat pembayaran, dalam USD', 'bayar-usd')):
         tulis(berkas, uk, '10.' + judul, css_, badan, layang, js, mulai, 'zakat', css_tambah=css('zakat', uk))
