@@ -343,11 +343,11 @@ a{color:var(--brand)}
 .wx-hr-isi{min-width:0}
 .wx-hr .wx-brs{padding-left:16px}
 .wx-hr-isi>.wx-brs:first-child,.wx-hr-isi>sc-for>.wx-brs:first-child{border-top:0}
-/* Tanggal: angka polos tanpa kotak (kotak terbaca sebagai tombol), diikat benang titik-titik yang turun ke hari berikutnya.
-   Benangnya sepanjang transaksi hari itu, jadi terlihat baris mana milik tanggal mana. Hari ini hijau. */
-.wx-tgl{display:flex;flex-direction:column;align-items:center;padding-top:8px;font-size:12px;line-height:16px;font-weight:500;color:var(--ink-muted)}
-.wx-tgl>b{font-size:22px;line-height:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.wx-tgl::after{content:"";flex:1;width:4px;min-height:4px;margin-top:4px;background:radial-gradient(circle,var(--line-strong) 1.1px,transparent 1.6px) 50% 0/4px 7px repeat-y;opacity:.7}
+/* Tanggal: angka polos tanpa kotak (kotak terbaca sebagai tombol), segaris dengan transaksi pertama hari itu: puncak angka = puncak judul, kaki nama hari = kaki keterangan.
+   Benang titik-titik hanya di bawah tanggal, dan hanya bila hari itu punya lebih dari satu transaksi; berhenti di ikon transaksi terakhir, tidak menyentuh tanggal berikutnya. Hari ini hijau. */
+.wx-tgl{display:flex;flex-direction:column;align-items:center;padding-top:13px;font-size:12px;line-height:16px;font-weight:500;color:var(--ink-muted)}
+.wx-tgl>b{font-size:20px;line-height:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.wx-hr:has(.wx-brs+.wx-brs)>.wx-tgl::after{content:"";flex:1;width:4px;margin:8px 0 14px;background:radial-gradient(circle,var(--line-strong) 1px,transparent 1.5px) 50% 0/4px 7px repeat-y;opacity:.45}
 .wx-tgl.is-kini,.wx-tgl.is-kini>b{color:var(--brand)}
 .wx-tgl.is-kini{font-weight:600}
 /* Struk: kertasnya sendiri yang jadi latar rincian, tanpa kotak. Keluar dari celah di garis bawah judul Riwayat seperti sedang dicetak, dan disobek saat ditutup.
@@ -536,7 +536,6 @@ a{color:var(--brand)}
 .wt .kb{grid-template-columns:56px minmax(0,1fr) 144px 88px 128px 16px}
 .kb>.wx-tgl{align-items:flex-start;padding-top:0}
 .kb>.wx-tgl>b{font-size:18px;line-height:22px}
-.kb>.wx-tgl::after{display:none}
 /* Naik ke kanan, turun ke kiri, titik nol di tengah */
 .wx-arah{position:relative;height:8px;border-radius:999px;background:var(--surface-sunken)}
 .wx-arah::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line-strong)}
