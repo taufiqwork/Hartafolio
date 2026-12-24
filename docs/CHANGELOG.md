@@ -821,3 +821,12 @@
 - **Laci (D03.a dan semua laci):** menempel di tepi atas dan bawah. Dulu tampak mengambang hanya di board yang digambar lebih tinggi dari layar.
 - Skema Sheet, `ledger.js`, `zakat.js`, antrean, dan penulisan di `Repo.js` tidak berubah.
 - Bukti: `npm test` 231 lulus (sebelumnya 230). Piksel layar HP 375/375 pembandingan, sekarang tiap keadaan 03 dan 04 dibandingkan dengan board-nya sendiri tanpa pengecualian. `cek.py` 148 board, 0 masalah. Struk dibuka dan ditutup diperiksa di 12 bingkai. Batang gulir diuji di Chrome dengan batang gulir yang memakan 15 px: lebar isi sama sebelum dan sesudah digulir di PC, tablet, dan aplikasi HP; bisa ditarik; hilang sendiri. BELUM TERVERIFIKASI: di Google sungguhan, di HP, dan di tampilan kanvas Ticon.
+
+## 24 Des 2026 · Rincian aset menjadi dompet, struk bersambung, tanggal tanpa kotak (board PC dan tablet)
+- **Permintaan Ticon:** tiga komentar di halaman Desktop (D03.e, D06.c, D06.a).
+- **Rincian aset (D03.b, D03.e, T03.b, T03.e):** laci diganti dompet. Kartu aset berwarna jenisnya naik dari saku; pemilik, lokasi, dan tombol ada di badan dompet. Tingginya mengikuti isi, jadi tombolnya tidak lagi ikut ke ujung halaman yang panjang. Aset lain bisa langsung diklik: kartu lama masuk saku, kartu baru naik. Klik di luar menutupnya, tanpa latar gelap.
+- **Struk (D06.c, T06.c):** transaksi lain bisa langsung diklik. Struk baru tercetak menyambung di atas struk lama; struk lama terdorong ke celah kedua di bawah, tersobek, lalu tertelan. Di tablet jaraknya dirapatkan supaya struk tujuh baris (cicilan) muat tanpa digulir.
+- **Tanggal di Riwayat, dan bulan di Laporan:** angka polos tanpa kotak, dengan benang titik-titik sepanjang transaksi hari itu. Hari ini hijau.
+- **Tidak diubah:** laci di Harga aset (D04.b sampai D04.d) dan Piutang (D16.b); menunggu keputusan Ticon.
+- Hanya board dan dokumen. Kode aplikasi, Sheet, dan rilis tidak berubah.
+- Bukti: 9 alur klik lulus (PC dan tablet, termasuk pindah aset, pindah transaksi, hapus, klik di luar, klik beruntun cepat); gerak buka, pindah, dan tutup dilihat per bingkai; kontras tulisan di kartu paling rendah 5,6:1. `cek.py` 148 board, 0 masalah. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.
