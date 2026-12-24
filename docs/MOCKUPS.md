@@ -1,6 +1,6 @@
 # Mockup hi-fi (sumber kebenaran visual dan perilaku)
 
-484 board di kanvas (262 HP, 74 PC, 74 tablet, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
+486 board di kanvas (262 HP, 75 PC, 75 tablet, sisanya Arsip, Alur, Pilihan Beranda, dan logo), **semua state** tiap alur: `reference/mockups/png/<nama>.png` (gambar, ukuran asli board) dan `reference/mockups/src/<nama>.dc.html` (sumber template; teks, struktur, dan nilai contoh bisa dibaca langsung, atau dibuka di browser lewat server statis: `cd reference/mockups/src && python3 -m http.server`).
 `canvas.json` memuat judul, posisi, dan urutan board. Judul board berbentuk "kode · nama" (mis. "05.a · Catat transaksi"); pakai kode itu saat melapor ke Ticon.
 
 Ukuran: phone 390x844, desktop 1440x900 atau lebih tinggi, tablet 1024x768 atau lebih tinggi (board lebar setinggi isinya), board Alur/Arsip lebar (dokumen alur, sitemap, audit).

@@ -1,8 +1,7 @@
-"""Catat transaksi sebagai struk kosong (percobaan di D05.a dan T05.a). Gayanya di docs/design/lebar-catat-struk.css."""
+"""Catat transaksi sebagai struk kosong: isian HP disusun jadi baris struk. Bentuk bersama semua formulir ada di isian.py."""
 from inti import *
+from isian import KOL, jadi_kertas, struk, tanya, tirai
 
-CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../docs/design/lebar-catat-struk.css')).read()
-KOL = '<div style="display: flex; flex-direction: column; gap: 8px;">'
 KEP = '<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 32px;">'
 
 
@@ -33,10 +32,7 @@ def struk_catat(H):
     for d in ('jml', 'hrg', 'biaya', 'kurs', 'biayaP'):   # isian tanpa contoh: placeholder satu spasi, supaya garisnya tahu ia masih kosong
         isi = ganti(isi, 'id="%s" ' % d, 'id="%s" placeholder=" " ' % d)
     kaki = ganti(kaki, 'href="{{ saveHref }}"', 'href="{{ saveHref }}" onClick="{{ simpanStruk }}"')
-    return ('<sc-if value="{{ adaStruk }}"><section class="wx-gantung wx-cetak wx-tulis is-{{ lapis }} hf-sheet hf-sheet-flush" role="dialog" aria-label="{{ title }}"><span class="wx-celah" aria-hidden="true"></span><div class="wx-cetak-j"><div class="wx-kertas is-baru">'
-            '<div class="wx-ruas wx-ruas-a"><div class="wx-ruas-h"><h2 class="heading" style="margin: 0;">{{ title }}</h2>%s</div>%s</div>'
-            '<div class="wx-ruas wx-ruas-b"><div class="wx-isi">%s</div></div>'
-            '<div class="wx-ruas wx-ruas-c"><div class="wx-df wx-df-catat">%s</div></div></div></div></section></sc-if>') % (tombol_tutup('tutupStruk'), atas, isi, kaki)
+    return '<sc-if value="{{ adaStruk }}">' + tirai() + struk('{{ title }}', atas, isi, kaki) + '</sc-if>' + tanya(' is-catat')
 
 
 def lapis_kedua(sheet):
@@ -45,28 +41,13 @@ def lapis_kedua(sheet):
     sheet = re.sub(r'<div class="hf-scrim" onClick="\{\{ fmClose \}\}"></div>', '', sheet)
     if 'hf-scrim' in sheet:
         raise SystemExit('latar gelap lapis kedua masih ada')
-    keluar, i = [], 0
-    for m in re.finditer(r'<section class="wx-dlg', sheet):
-        a, b, e = elemen(sheet[m.start():], r'<section class="wx-dlg')
-        nama = re.search(r'aria-label="([^"]*)"', e).group(1)
-        n = dalam(e)
-        n = n[n.index('</button>') + 9:]   # tombol tutup dipasang lagi oleh gantung()
-        keluar += [sheet[i:m.start()], gantung('nota', nama, 'closeSheet', n).replace('wx-gantung wx-nota', 'wx-gantung wx-nota wx-lapis', 1)]
-        i = m.start() + b
-    return ''.join(keluar) + sheet[i:]
+    for nama in re.findall(r'<section class="wx-dlg[^>]*aria-label="([^"]*)"', sheet):
+        sheet = jadi_kertas(sheet, nama, 'closeSheet', kelas='wx-lapis')
+    return sheet
 
 
-# Buka, tutup, dan simpan. Simpan: struk disobek dari celahnya lalu masuk ke Riwayat di menu, baru halamannya berganti.
-NILAI = """adaStruk: !st.tutup, lapis: sheet || '', kunci: st.tutup ? undefined : '', tutupStruk: () => this.setState({ tutup: true, sheet: null }),
-      luar: e => { if (sheet && !e.target.closest('.wx-lapis,.hf-chip-add,[aria-labelledby^="tgl"],.b-bukti button,.hf-cam')) this.setState({ sheet: null }); },
-      simpanStruk: e => {
-        const a = e.currentTarget.closest('.wx'), ke = e.currentTarget.getAttribute('href'), k = a.querySelector('.wx-tulis .wx-cetak-j'), m = [...a.querySelectorAll('nav a')].find(x => x.textContent.trim() === 'Riwayat');
-        if (!k || !m || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        e.preventDefault(); if (k.hfTerbang) return; k.hfTerbang = 1;
-        const s = a.getBoundingClientRect().width / a.offsetWidth || 1, r = k.getBoundingClientRect(), z = m.querySelector('svg').getBoundingClientRect(), dx = (z.left + z.width / 2 - r.left - r.width / 2) / s, dy = (z.top + z.height / 2 - r.top - r.height / 2) / s;
-        k.style.clipPath = 'none'; k.closest('.wx-tulis').style.zIndex = 60;
-        k.animate([{ transform: 'none', easing: 'ease-out' }, { transform: 'translateY(8px) rotate(1.4deg)', offset: .2, easing: 'cubic-bezier(.5,0,.3,1)' }, { opacity: 1, offset: .8 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.04) rotate(-8deg)', opacity: 0 }], { duration: 720, fill: 'forwards' });
-        k.previousElementSibling.animate([{ opacity: 1 }, { opacity: 0, transform: 'scaleX(.2)' }], { duration: 200, delay: 160, fill: 'forwards' });
-        m.animate([{ transform: 'none', background: 'transparent' }, { transform: 'scale(1.05)', background: 'var(--brand-soft)' }, { transform: 'none', background: 'var(--brand-soft)' }], { duration: 320, delay: 640 }).onfinish = () => { location.href = ke; };
-      },
+# Buka, tutup, dan simpan. Lapis kedua ditutup dulu; struknya sendiri bertanya sebelum dibuang.
+NILAI = """adaStruk: !st.tutup, lapis: (st.tanya === undefined ? this.props.mulai === 'buang' : st.tanya) ? 'tanya' : sheet || '', kunci: st.tutup ? undefined : '', ...BUANG(this, !st.tutup, true, () => this.setState({ tutup: true, sheet: null })),
+      luar: e => { if (sheet && !e.target.closest('.wx-lapis,.wx-tirai,.hf-chip-add,[aria-labelledby^="tgl"],.b-bukti button,.hf-cam')) this.setState({ sheet: null }); },
+      simpanStruk: e => { const ke = e.currentTarget.getAttribute('href'); TERBANG(e, () => { location.href = ke; }); },
       """

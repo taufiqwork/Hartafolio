@@ -1,4 +1,5 @@
 from inti import *
+from isian import JS as ISIAN_JS, css, jadi_kertas, tanya, tirai
 
 HP = Hp('12-Anggota')
 LK = Hp('13-Lokasi')
@@ -19,12 +20,13 @@ def gabung_js():
     const sisi = st.sisi === undefined ? (awalL ? 'l' : 'a') : st.sisi;
     const A = this.isiDaftar('a', awalL ? 'default' : m0), L = this.isiDaftar('l', awalL ? m0.slice(7) : 'default');
     const pakai = (V, s) => V.groups.map(g => Object.assign({}, g, { rows: g.rows.map(r => Object.assign({}, r, { on: () => { this.setState({ sisi: s }); r.on(); } })) }));
-    return Object.assign({}, sisi === 'l' ? L : A, { grupA: pakai(A, 'a').map(g => Object.assign(g, { rows: g.rows.map(r => Object.assign(r, { av: [AV(r.a)] })) })), grupL: pakai(L, 'l'), introA: A.intro, introL: L.intro, ctaA: A.ctaLabel, ctaL: L.ctaLabel, tambahA: () => { this.setState({ sisi: 'a' }); A.ctaOn(); }, tambahL: () => { this.setState({ sisi: 'l' }); L.ctaOn(); } });
+    const buka = sisi === 'l' ? L : A;
+    return Object.assign({}, buka, BUANG(this, buka.fmOn, false, () => buka.fmClose()), { grupA: pakai(A, 'a').map(g => Object.assign(g, { rows: g.rows.map(r => Object.assign(r, { av: [AV(r.a)] })) })), grupL: pakai(L, 'l'), introA: A.intro, introL: L.intro, ctaA: A.ctaLabel, ctaL: L.ctaLabel, tambahA: () => { this.setState({ sisi: 'a' }); A.ctaOn(); }, tambahL: () => { this.setState({ sisi: 'l' }); L.ctaOn(); } });
   }
   isiDaftar(sisi, mulai) {
     const st = this.state || {};
     const C = sisi === 'l' ? CFG_LOKASI(mulai) : CFG(mulai);""")
-    return ganti(js, 'class Component', AV_JS + 'class Component')
+    return ganti(js, 'class Component', AV_JS + ISIAN_JS + 'class Component')
 
 
 def buat(uk):
@@ -43,7 +45,8 @@ def buat(uk):
                 % (nama, nama, intro, g, d.replace('{{ r.bt }}', '1px solid var(--line)'), on, plus, cta))
     badan = kepala('Anggota dan lokasi', '', ('Alat', 'Lainnya') if uk == 't' else None) + '\n<div class="wx-g wx-rata">\n%s\n%s\n</div>' % (
         kolom('Anggota', 'grupA', 'introA', 'ctaA', 'tambahA'), kolom('Lokasi', 'grupL', 'introL', 'ctaL', 'tambahL'))
-    layang = dialog(HP.setelah_nav(), 520)
+    # Tambah dan ubah = kertas jepit; pertanyaan hapus tetap dialog di tengah
+    layang = jadi_kertas(ganti(dialog(HP.setelah_nav(), 520), '<div class="hf-scrim" onClick="{{ fmClose }}"></div>', tirai()), '{{ fmTitle }}') + tanya(' is-kecil')
     js = gabung_js()
     for berkas, judul, mulai in (('Anggota', 'a · Anggota dan lokasi · Utama', 'default'), ('Anggota-Tambah', 'b · Anggota dan lokasi · Tambah anggota', 'tambah'), ('Anggota-Ubah-Lokasi', 'c · Anggota dan lokasi · Ubah lokasi', 'lokasi-ubah')):
-        tulis(berkas, uk, '14.' + judul, HP.css, badan, layang, js, mulai, 'anggota')
+        tulis(berkas, uk, '14.' + judul, HP.css, badan, layang, js, mulai, 'anggota', css_tambah=css('anggota', uk))

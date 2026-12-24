@@ -884,3 +884,15 @@
 - Berkas baru: `tools/papan-lebar/catat_struk.py`, `docs/design/lebar-catat-struk.css`.
 - Kode aplikasi yang berubah hanya `gulir.js` dan dua baris gaya batang gulir di `bundle.css`. Sheet dan rilis tidak berubah.
 - Bukti: letak judul 0 px di semua klik (25 klik, 7 board); 43 langkah struk Catat, 36 langkah Harga aset dan Piutang, 42 langkah Riwayat dan Aset lulus; `cek.py` 148 board, 0 masalah; `npm test` 232 lulus; `npm run pixel` 385/385 lulus. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon dan batang gulir di peramban Ticon.
+
+## 24 Des 2026 · Semua formulir ditulis di atas kertas, latar redup, "Buang isian ini?", dan dompet yang benar (board PC dan tablet)
+- **Permintaan Ticon:** struk Catat disetujui dan diterapkan ke D05.b sampai D05.f, tabletnya, dan jendela sejenis; latar di belakang isian digelapkan; pertanyaan "Buang isian ini?"; dompet harus terlihat lebih lebar dari kartu dan kartunya keluar dari dompet.
+- **Struk isian (hasilnya masuk Riwayat):** Catat enam jenis (D05.a sampai D05.f), Catat pembayaran zakat, Catat piutang, Catat cicilan diterima. Jumlahnya selalu di kaki struk.
+- **Kertas jepit (data dan setelan):** Anggota dan Lokasi, Nishob, Pengingat zakat, Ubah rencana pelunasan. **Label harga kosong:** Tambah aset di Harga aset.
+- **Tetap dialog di tengah:** pertanyaan hapus dan putuskan, penjelasan nishob dan haul, pilihan ekspor, dan Setup, karena bukan formulir yang diisi atau harus dijawab dulu.
+- **Latar redup:** satu lapis rata, hanya untuk formulir. Rincian yang dibaca (struk, dompet, label, surat piutang) tidak meredupkan halaman supaya baris lain bisa langsung diklik.
+- **"Buang isian ini?"** (board baru D05.g dan T05.g): muncul hanya bila ada yang sudah diubah; formulir yang belum disentuh langsung tertutup.
+- **Dompet:** saku 440 px, kartu 376 px, jadi kulit menonjol 32 px di kiri dan kanan. Sakunya muncul di tempat, lalu kartu naik keluar; ditutup: kartu masuk, lalu saku memudar. Dompet tidak lagi turun dari garis judul.
+- Zakat, Nishob, dan Anggota kini tepat satu layar (900 dan 768 px) seperti layar lain yang punya kertas menggantung.
+- Berkas: `tools/papan-lebar/isian.py` baru, `lebar-catat-struk.css` menjadi `lebar-isian.css`. Hanya board, dokumen, dan alat; kode aplikasi, Sheet, dan rilis tidak berubah.
+- Bukti: 299 langkah uji klik lulus (PC dan tablet); `cek.py` 150 board, 0 masalah; terang, gelap, dan gerak dilihat per bingkai. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.

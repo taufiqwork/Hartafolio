@@ -1,4 +1,5 @@
 from inti import *
+from isian import JS as ISIAN_JS, css, jadi_kertas, jadi_struk, tanya, tirai, total as jml_kaki
 
 HP = Hp('18-Piutang')
 
@@ -48,13 +49,23 @@ def buat(uk):
         raise SystemExit('tombol piutang di HP berubah')
     badan = kepala('Piutang', catat, ('Alat', 'Lainnya') if uk == 't' else None, '<sc-if value="{{ adaApaPun }}"><div class="wx-bilah">%s</div></sc-if>' % saring)
     badan += '\n%s\n%s\n<sc-if value="{{ isEmpty }}">%s</sc-if>\n%s' % (total, _tabel(), nihil, ket)
-    layang = _rincian(zakat) + '\n' + dialog(HP.setelah_nav(), 560)
-    js = ganti(HP.js, 'class Component', AV_JS + 'class Component')
-    js = ganti(js, "isList: view === 'list', isDetail: view === 'detail', d,", "luar: e => { if (view === 'detail' && !sheetOn && !e.target.closest('.hf-sheet,.wx-brs,.hf-btn')) setS({ view: 'list' }); }, isList: true, isDetail: view === 'detail' && items.length > 0, adaAktif: open.length > 0, adaApaPun: items.length > 0, d,")
+    # Catat piutang dan cicilan = struk (masuk Riwayat); ubah rencana = kertas jepit, di tempat surat piutangnya; kalender = lapis kedua
+    form = ganti(dialog(HP.setelah_nav(), 560), '<div class="hf-scrim" onClick="{{ scrimClick }}"></div>', tirai('scrimClick'))
+    a, b, f = elemen(form, r'<sc-if value="\{\{ formOn \}\}"')
+    f = ganti(f, '{{ formOn }}', '{{ formStruk }}')
+    fs = ganti(f, '<div style="display: flex; flex-direction: column; gap: 8px;"><span class="label" style="color: var(--ink-muted);">{{ f.l }}</span>', '<div class="wx-bt {{ f.kls }}"><span class="label" style="color: var(--ink-muted);">{{ f.l }}</span>')
+    form = form[:a] + jadi_struk(fs, '{{ sTitle }}', kaki_kiri=jml_kaki('{{ fNilaiL }}', 'fNilai')) + jadi_kertas(ganti(f, '{{ formStruk }}', '{{ formNota }}'), '{{ sTitle }}') + form[b:]
+    form = jadi_kertas(form, '{{ cal.title }}', 'cal.back', kelas='wx-lapis{{ dekat }}')
+    layang = _rincian(zakat) + '\n' + form + tanya('{{ tKls }}')
+    js = ganti(HP.js, 'class Component', AV_JS + ISIAN_JS + 'class Component')
+    js = ganti(js, "isList: view === 'list', isDetail: view === 'detail', d,", "luar: e => { if (view === 'detail' && !sheetOn && !e.target.closest('.hf-sheet,.wx-brs,.hf-btn')) setS({ view: 'list' }); }, isList: true, isDetail: view === 'detail' && items.length > 0 && !sheetOn, ...BUANG(this, sheetOn, addM, () => setS({ sheet: null, pk: null, cal: null })), formStruk: sheetOn && sheet !== 'plan', formNota: sheet === 'plan', lapis: st.tanya ? 'tanya' : calS ? 'tgl' : '', dekat: sheet === 'plan' ? ' is-dekat' : '', tKls: sheet === 'plan' ? ' is-kecil' : '', fNilaiL: sheet === 'pay' ? 'Nilai diterima' : 'Nilai dipinjamkan', fNilai: sheet === 'pay' ? rp((parseFloat(String(F.got).replace(',', '.')) || 0) * PRICE[cur.a]) : rp(qn * PRICE[an]), adaAktif: open.length > 0, adaApaPun: items.length > 0, d,")
+    js = ganti(js, 'scrimClick: () => calS ? setS({ cal: null }) : setS({ sheet: null, pk: null, cal: null })', 'scrimClick: () => calS ? setS({ cal: null }) : BUANG(this, true, addM, () => setS({ sheet: null, pk: null, cal: null })).bMinta()')
+    js = ganti(js, 'sOk, sNotOk: !sOk, sSave,', "sOk, sNotOk: !sOk, sSave: sheet === 'plan' ? sSave : e => TERBANG(e, sSave),")
+    js = ganti(js, 'sDesc, fields,', "sDesc, fields: fields.map(f => ({ ...f, kls: f.isStart ? 'b-tgl' : '' })),")
     js = ganti(js, "showCta: view === 'detail' && !done && !sheetOn", 'showCta: !done')
     js = ganti(js, "on: () => setS({ view: 'detail', sel: it.id })", JS_BARIS + "kini: String(view === 'detail' && it.id === sel), on: () => setS({ view: 'detail', sel: it.id })")
     js = ganti(js, "n: cur.n, valLabel:", "n: cur.n, ini: cur.n.split(' ').pop().slice(0, 2), dari: cur.a + ' · dari ' + cur.own, p: Math.round((cur.qty - rem(cur)) / cur.qty * 100) + '%', pcls: arrears(cur) > 0 ? 'is-telat' : '', got: nf(cur.qty - rem(cur), U), left: nf(rem(cur), U), cic: cur.sched.length > 1 ? cur.sched.filter(r => r[2]).length + ' dari ' + cur.sched.length + ' cicilan' : 'Sekali bayar',\n      ucls: 'wx-ubah ' + (b[0] === 'Lunas' ? 'is-naik' : b[0] === 'Terlambat' ? 'is-turun' : b[0] === 'Aktif' ? '' : 'is-tunggu'),\n      ringkas: [cur.note ? ['Catatan', cur.note] : null, ['Lokasi asal', cur.lok], ['Jumlah dipinjamkan', nf(cur.qty, U)], ['Tanggal dipinjamkan', cur.start], done ? null : arrears(cur) > 0 ? ['Denda', 'Tanpa denda'] : ['Pengingat', '3 hari sebelum jatuh tempo']].filter(Boolean).map(([k, v]) => ({ k, v })),\n      valLabel:")
     js = ganti(js, "sched: cur.sched.map((s, i) => ({ d: s[0],", "sched: cur.sched.map((s, i) => ({ jcls: s[2] ? 'is-terima' : late(s) ? 'is-telat' : i === nextI ? 'is-berikut' : '', ucls: 'wx-ubah ' + (s[2] ? 'is-naik' : late(s) ? 'is-turun' : i === nextI ? 'is-tunggu' : ''), d: s[0],")
     js = ganti(js, "topLate: open.some(x => arrears(x) > 0),", "topLate: open.some(x => arrears(x) > 0), topLateN: open.filter(x => arrears(x) > 0).length + ' peminjam terlambat', topLateD: 'Tunggakan ' + rp(sum(open.map(x => arrears(x) * PRICE[x.a]))) + '. Tanpa denda.',")
     for berkas, judul, mulai in (('Piutang', 'a · Piutang · Utama', 'daftar'), ('Piutang-Rincian', 'b · Piutang · Rincian peminjam', 'detail'), ('Piutang-Tambah', 'c · Piutang · Catat piutang', 'tambah-cicil'), ('Piutang-Cicilan', 'd · Piutang · Catat cicilan diterima', 'cicilan'), ('Piutang-Kosong', 'e · Piutang · Belum ada', 'kosong')):
-        tulis(berkas, uk, '16.' + judul, HP.css, badan, layang, js, mulai, 'piutang', kosong=mulai == 'kosong', luar=True)
+        tulis(berkas, uk, '16.' + judul, HP.css, badan, layang, js, mulai, 'piutang', kosong=mulai == 'kosong', luar=True, css_tambah=css('piutang', uk))
