@@ -12,7 +12,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
 - **"Harga aset" sudah menjadi kode (23 Des 2026), belum dirilis:** satu layar menggantikan Harga terkini dan Kelola aset; tab Aset punya lembar rincian per aset. Board: 03.a sampai 03.h dan 04.a sampai 04.r di halaman Phone (halaman "Harga aset" dihapus 24 Des 2026). Menunggu Ticon mengecek di Hartafolio Uji. Board lama (Harga terkini, Kelola aset, tab Aset lama) ada di halaman Arsip.
 - **Rincian aset di HP mengikuti saringan (24 Des 2026), belum dirilis:** pilihan "Milik Azlan | Semua anggota", sama dengan PC dan tablet. Batang gulir mengambang dan batang bertumpuk yang membulat juga sudah di aplikasi HP.
-- **Board PC dan tablet: 33 komentar Ticon dikerjakan dalam tiga putaran (24 Des 2026; terakhir: rincian aset menjadi dompet, struk bersambung, tanggal tanpa kotak), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
+- **Board PC dan tablet: 35 komentar Ticon dikerjakan dalam empat putaran (24 Des 2026; terakhir: pilihan di Laporan ditaruh sesuai jangkauannya, batang rincian bulan dilebarkan), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
 
 ## Yang terpasang
 | Bagian | Keadaan |
