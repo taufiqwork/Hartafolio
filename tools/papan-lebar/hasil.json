@@ -446,13 +446,13 @@
  "WD-Riwayat": {
   "judul": "06.a · Riwayat · Utama",
   "w": 1440,
-  "h": 1320,
+  "h": 1328,
   "uk": "d"
  },
  "WD-Riwayat-Filter": {
   "judul": "06.b · Riwayat · Saringan terbuka",
   "w": 1440,
-  "h": 1320,
+  "h": 1328,
   "uk": "d"
  },
  "WD-Riwayat-Detail": {
@@ -470,13 +470,13 @@
  "WT-Riwayat": {
   "judul": "06.a · Riwayat · Utama",
   "w": 1024,
-  "h": 1288,
+  "h": 1296,
   "uk": "t"
  },
  "WT-Riwayat-Filter": {
   "judul": "06.b · Riwayat · Saringan terbuka",
   "w": 1024,
-  "h": 1288,
+  "h": 1296,
   "uk": "t"
  },
  "WT-Riwayat-Detail": {
@@ -518,13 +518,13 @@
  "WD-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1440,
-  "h": 1336,
+  "h": 1264,
   "uk": "d"
  },
  "WD-Laporan-Triwulan": {
   "judul": "08.b · Laporan · Triwulan",
   "w": 1440,
-  "h": 1280,
+  "h": 1208,
   "uk": "d"
  },
  "WD-Laporan-Export": {
@@ -542,13 +542,13 @@
  "WT-Laporan": {
   "judul": "08.a · Laporan · Utama",
   "w": 1024,
-  "h": 1700,
+  "h": 1632,
   "uk": "t"
  },
  "WT-Laporan-Triwulan": {
   "judul": "08.b · Laporan · Triwulan",
   "w": 1024,
-  "h": 1644,
+  "h": 1576,
   "uk": "t"
  },
  "WT-Laporan-Export": {

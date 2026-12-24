@@ -12,7 +12,7 @@ Dokumen serah-terima antar sesi. Baca ini dulu, lalu `CLAUDE.md`, `docs/ARCHITEC
 - **Tiap rilis:** cocokkan gram ETF BEI di `HF.catalog.ETF` dengan PCF harian di idx.co.id (Data Pasar › Data ETF › iNAV, kolom PCF).
 - **"Harga aset" sudah menjadi kode (23 Des 2026), belum dirilis:** satu layar menggantikan Harga terkini dan Kelola aset; tab Aset punya lembar rincian per aset. Board: 03.a sampai 03.h dan 04.a sampai 04.r di halaman Phone (halaman "Harga aset" dihapus 24 Des 2026). Menunggu Ticon mengecek di Hartafolio Uji. Board lama (Harga terkini, Kelola aset, tab Aset lama) ada di halaman Arsip.
 - **Rincian aset di HP mengikuti saringan (24 Des 2026), belum dirilis:** pilihan "Milik Azlan | Semua anggota", sama dengan PC dan tablet. Batang gulir mengambang dan batang bertumpuk yang membulat juga sudah di aplikasi HP.
-- **Board PC dan tablet: 30 komentar Ticon dikerjakan dalam dua putaran (24 Des 2026), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
+- **Board PC dan tablet: 33 komentar Ticon dikerjakan dalam tiga putaran (24 Des 2026; terakhir: rincian aset menjadi dompet, struk bersambung, tanggal tanpa kotak), menunggu persetujuannya.** Belum ada kode layar lebar. Gerak yang sama dipasang di aplikasi HP dan semua board (belum dirilis). Lihat "Berikutnya: tablet dan PC" di bawah.
 
 ## Yang terpasang
 | Bagian | Keadaan |
@@ -36,10 +36,9 @@ Merilis dan memperbarui template: `rilis/README.md`. Salinan keluarga tidak beru
 - **Sekarang:** tampilan dikunci seperti HP (kolom 480 px di tengah) di semua perangkat (2 Des 2026).
 - **Urutan kerja (aturan Ticon):** board dulu, disetujui, baru kode, lalu bandingkan piksel semua keadaan.
 - **Bahan:** 148 board (74 `WD-*` PC 1440, 74 `WT-*` tablet 1024) di artifact dan `reference/mockups/src`, dihasilkan `tools/papan-lebar` dari board HP; aturan di `docs/design/design-system.md` bagian "Desktop and tablet"; CSS di `docs/design/lebar.css`; kode menu samping lama di `src/web/js/shell-lebar.js` (isinya belum mengikuti board baru).
-- **Langkah berikutnya:** Ticon melihat hasil 21 komentar di kanvas, menyetujui, baru kode. Saat kode dibangun, terapkan juga aturan gerak saat ukuran layar berubah (design-system.md "Gerak" nomor 6); board tidak bisa memperlihatkannya.
+- **Langkah berikutnya:** Ticon melihat hasil komentarnya di kanvas, menyetujui, baru kode. Saat kode dibangun, terapkan juga aturan gerak saat ukuran layar berubah (design-system.md "Gerak" nomor 6); board tidak bisa memperlihatkannya.
 - **Diputuskan Ticon 23 Des:** isi sama dengan HP (tanpa "Ganti sheet" dan "Keluar"); kartu total hijau dengan titik geser, pilihan periode dihapus; tambahan khusus layar lebar tetap (Transaksi terakhir, Zakat mal, batang per jenis aset, seret file, panel kolom template), tombol Export di Riwayat dihapus; menu bernama "Alat", Piutang masuk menu samping PC; Anggota dan Lokasi satu halaman; form Harga aset di samping daftar; tablet mulai 744 px, PC mulai 1200 px; keadaan yang susunannya sama dengan HP tidak digambar ulang.
 - **Alat piksel:** skenario `lebar` (WD-Beranda, WT-Beranda; hanya jalan bila disebut namanya atau `PIXEL_LEBAR=1`) sekarang pasti gagal: board-nya sudah baru, kodenya belum. Ditulis ulang saat kode layar lebar dibangun.
-- **Bisa ditawarkan:** di HP, rincian Aset selalu memperlihatkan semua pemilik walau tab Aset sedang disaring ke satu orang; di board PC dan tablet sudah mengikuti saringan (D03.e).
 
 ## Ditutup, tidak dibangun
 - **Ganti sheet, Keluar dari akun Google, Hubungkan ulang**: dihapus dari board dan aplikasi (disetujui Ticon 1 Des 2026). Satu salinan aplikasi terikat ke satu Sheet. Board-nya di halaman Arsip dengan alasannya. Keadaan **Terputus sudah dibangun** (17.f dan 00-Splash-2a, dengan tombol Coba lagi).

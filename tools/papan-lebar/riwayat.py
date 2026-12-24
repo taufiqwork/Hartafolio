@@ -26,20 +26,30 @@ def buat(uk):
              '<sc-for list="{{ delRows }}" as="r"><div class="wx-brs kh" style="cursor: default;"><span class="wx-ik" style="background: {{ r.ibg }}; color: {{ r.ifg }};">%s</span><span class="wx-2"><span class="wx-brs-n">{{ r.j }} · {{ r.a }}</span><small>{{ r.tg }}</small></span><span class="wx-sel">{{ r.o }}</span><span class="wx-ang" style="font-weight: 600;">{{ r.q }}</span><span class="wx-ang">{{ r.vw }}</span><button class="hf-btn hf-btn-sm hf-btn-ghost" type="button" onClick="{{ r.restore }}" style="justify-self: end;">Pulihkan</button></div></sc-for></section></sc-if>'
              % (kembali, HP.ambil(r'<sc-if value="\{\{ delEmpty \}\}"'), ikon))
     badan = '<sc-if value="{{ listView }}">\n%s\n</sc-if>\n<sc-if value="{{ delView }}">\n%s\n</sc-if>' % (daftar, hapus)
-    # rincian = selembar struk yang keluar dari celah di garis bawah judul: tiga ruas (jumlah, perincian, tombol), tanpa kotak di belakangnya
+    # rincian = selembar struk yang keluar dari celah di garis bawah judul: tiga ruas (jumlah, perincian, tombol), tanpa kotak di belakangnya.
+    # {{ k.* }} = satu struk; saat pindah transaksi, struk lama (is-lama) masih ada sampai tertelan celah bawah.
     lay = HP.setelah_nav()
     a, b, sh = elemen(lay, r'<section class="hf-sheet"[^>]*aria-label="Detail transaksi"')
     ik = re.search(r'<svg.*?</svg>', sh, re.S).group(0).replace('width="20" height="20"', 'width="26" height="26"')
     tbl = elemen(sh, r'<sc-for list="\{\{ shDet \}\}"')[2]
     tbl = ganti(tbl, '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px;">', '<div class="wx-struk-b">')
     tbl = ganti(tbl, '<span style="font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;">{{ d.v }}</span>', '<span class="wx-struk-v">' + avatar('d.av') + '{{ d.v }}</span>')
-    struk = ('<section class="wx-cetak hf-sheet hf-sheet-flush" role="dialog" aria-label="Detail transaksi"><span class="wx-celah" aria-hidden="true"></span><div class="wx-cetak-j"><div class="wx-kertas">'
+    struk = ('<section class="wx-cetak hf-sheet hf-sheet-flush" role="dialog" aria-label="Detail transaksi"><span class="wx-celah" aria-hidden="true"></span><sc-for list="{{ lembar }}" as="k"><sc-if value="{{ k.bawah }}"><span class="wx-celah is-bawah" aria-hidden="true"></span></sc-if></sc-for><div class="wx-cetak-j"><sc-for list="{{ lembar }}" as="k"><sc-if value="{{ k.ada }}"><div class="wx-panel wx-kertas {{ k.cls }}" aria-hidden="{{ k.lama }}">'
              '<div class="wx-ruas wx-ruas-a"><div class="wx-ruas-h"><span class="heading">Detail transaksi</span>%s</div><div class="wx-struk-k"><span class="wx-struk-ik" style="background: {{ shIbg }}; color: {{ shIfg }};" aria-hidden="true">%s</span><span class="wx-muted">{{ shTitle }}</span><span class="wx-struk-q">{{ shQ }}</span><span class="wx-struk-n">Nilai saat itu <b>{{ shNil }}</b></span></div></div>'
              '<div class="wx-ruas wx-ruas-b"><div class="wx-struk-d">%s</div></div>'
-             '<div class="wx-ruas wx-ruas-c"><div class="wx-struk-t"><a class="hf-btn hf-btn-primary" href="04-Catat-2l-Ubah.dc.html">Ubah</a><button class="hf-btn hf-btn-danger" type="button" onClick="{{ doDelete }}">Hapus</button></div><span class="wx-struk-m" aria-hidden="true">%s<span>Harta<b>folio</b></span></span></div></div></div></section>'
+             '<div class="wx-ruas wx-ruas-c"><div class="wx-struk-t"><a class="hf-btn hf-btn-primary" href="04-Catat-2l-Ubah.dc.html">Ubah</a><button class="hf-btn hf-btn-danger" type="button" onClick="{{ doDelete }}">Hapus</button></div><span class="wx-struk-m" aria-hidden="true">%s<span>Harta<b>folio</b></span></span></div></div></sc-if></sc-for></div></section>'
              % (tombol_tutup('closeAll'), ik, tbl, LOGO.replace('width="32" height="32"', 'width="20" height="20"')))
+    struk = re.sub(r'\{\{ (sh\w+) \}\}', r'{{ k.\1 }}', struk)
     lay = bening(lay[:a] + struk + lay[b:], 'closeAll')
     js = ganti(HP.js, 'v, hasV: !!v', "v, vw: v.split(' · ')[0], hasV: !!v")
+    # Klik transaksi lain saat struk terbuka = cetak yang baru, tanpa menutup dulu. "ke" menghitung lembar, "lama" = transaksi yang struknya sedang terdorong keluar.
+    js = ganti(js, 'renderVals0() {', 'renderVals0(idP) {')
+    js = ganti(js, 'const sheetId = ', 'const sheetId = idP !== undefined ? idP : ')
+    js = ganti(js, 'o.open = () => this.setState({ sheet: r.id, fOpen: null });', 'o.open = () => { if (r.id !== sheetId) this.setState({ sheet: r.id, fOpen: null, lama: sheetId, ke: (st.ke || 0) + 1 }); };')
+    js = ganti(js, 'scrim: !!fOpen || !!cur,', "scrim: !!fOpen, luar: e => { if (cur && !e.target.closest('.hf-sheet,.wx-brs')) this.setState({ sheet: null }); },")
+    js = ganti(js, 'return Object.assign({}, this.renderVals0(), {', """const st = this.state || {}, ke = st.ke || 0, b = this.renderVals0(), l = ke && st.lama && b.sh ? this.renderVals0(st.lama) : null;
+    const lembar = Array.from({ length: ke + 1 }, (_, i) => i === ke && b.sh ? { ...b, ada: true, bawah: !!l, lama: 'false', cls: l ? 'is-baru is-ganti' : 'is-baru' } : i === ke - 1 && l ? { ...l, ada: true, lama: 'true', cls: 'is-lama' } : { ada: false });
+    return Object.assign({}, b, { lembar,""")
     js = ganti(js, 'const o = Object.assign({}, r);', 'const o = Object.assign({ kini: String(r.id === sheetId) }, r);')
     js = ganti(js, 'class Component', AV_JS + "const BLN = { Mei: ['Mei', 4], Sep: ['September', 8], Okt: ['Oktober', 9], Nov: ['November', 10] };\nclass Component")
     js = ganti(js, "loc: rest.join(' · ').replace(' → ', ' → '),", "loc: rest.join(' · ').replace(' → ', ' → '), av: mem.split(' → ').map(AV), arah: q[0] === '+' ? 'is-tambah' : '',")
@@ -47,4 +57,4 @@ def buat(uk):
     js = ganti(js, 'const base = {', "const bulan = [...new Set(days.map(d => d.mo))].map(m => { const D = days.filter(d => d.mo === m); return { n: BLN[m.split(' ')[0]][0] + ' ' + m.split(' ')[1], jml: D.reduce((x, d) => x + d.rows.length, 0) + ' transaksi', days: D }; });\n    const base = { bulan, adaBaris: !kosong && days.length > 0,")
     js = ganti(js, 'base.shDet = (base.shDet || []).map(x => Object.assign({ isLink', "base.shNil = ((base.shDet || []).find(x => x.k === 'Nilai saat itu') || { v: '' }).v;\n    base.shDet = (base.shDet || []).filter(x => x.k !== 'Nilai saat itu').map(x => Object.assign({ av: ['Anggota', 'Dari anggota', 'Ke anggota', 'Pemberi', 'Diterima oleh'].includes(x.k) ? [AV(x.v)] : [], isLink")
     for berkas, judul, mulai in (('Riwayat', 'a · Riwayat · Utama', 'default'), ('Riwayat-Filter', 'b · Riwayat · Saringan terbuka', 'filter'), ('Riwayat-Detail', 'c · Riwayat · Rincian transaksi', 'detail'), ('Riwayat-Terhapus', 'd · Riwayat · Daftar terhapus', 'daftar-terhapus')):
-        tulis(berkas, uk, '06.' + judul, HP.css, badan, lay, js, mulai, 'riwayat')
+        tulis(berkas, uk, '06.' + judul, HP.css, badan, lay, js, mulai, 'riwayat', luar=True)

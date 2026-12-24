@@ -288,8 +288,9 @@ KATA = [('Ketuk Buka editor skrip', 'Pilih Buka editor skrip'), ('Ketuk baris un
         ('Ketuk untuk mengisi', 'Pilih untuk mengisi'), ('lalu ketuk Coba lagi', 'lalu pilih Coba lagi'), ('lalu ketuk lingkaran', 'lalu tekan lingkaran')]
 
 
-def tulis(berkas, uk, judul, css, badan, melayang, js, mulai='default', aktif='beranda', kosong=False, tinggi=None, polos=False, css_tambah='', isi_kelas='', sebelum='', jadi=False):
-    """berkas tanpa awalan (mis. 'Beranda'); judul = judul kanvas; badan = isi kolom utama; melayang = scrim, dialog, toast."""
+def tulis(berkas, uk, judul, css, badan, melayang, js, mulai='default', aktif='beranda', kosong=False, tinggi=None, polos=False, css_tambah='', isi_kelas='', sebelum='', jadi=False, luar=False):
+    """berkas tanpa awalan (mis. 'Beranda'); judul = judul kanvas; badan = isi kolom utama; melayang = scrim, dialog, toast.
+    luar: klik di luar rincian (struk, dompet) menutupnya; klik baris lain langsung pindah, jadi tidak memakai scrim."""
     w, h0, kelas = UKURAN[uk]
     awal = 'WD' if uk == 'd' else 'WT'
     nama = awal + '-' + berkas
@@ -311,7 +312,7 @@ def tulis(berkas, uk, judul, css, badan, melayang, js, mulai='default', aktif='b
         dalamnya = '%s<main class="wx-main">%s</main>' % (sebelum, badan)
     else:
         dalamnya = '%s\n<main class="wx-main"><div class="wx-in%s">\n%s\n</div></main>' % (sisi(aktif, kosong) if uk == 'd' else rel(aktif), isi_kelas, badan)
-    akar = '<div data-theme="{{ theme }}" class="wx %s%s" style="width: %dpx; height: %dpx;">\n%s\n%s\n</div>' % (kelas, (' ' + isi_kelas if isi_kelas else ' wx-satu') if polos else '', w, h, dalamnya, melayang)
+    akar = '<div data-theme="{{ theme }}" class="wx %s%s" style="width: %dpx; height: %dpx;"%s>\n%s\n%s\n</div>' % (kelas, (' ' + isi_kelas if isi_kelas else ' wx-satu') if polos else '', w, h, ' onClick="{{ luar }}"' if luar else '', dalamnya, melayang)
     akar = akar.replace('calc(var(--safe-bottom) + ', 'calc(0px + ')
     s = ('<!doctype html>\n<html lang="id">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n<script src="./support.js"></script>\n'
          '<link rel="stylesheet" href="ds/hartafolio/tokens.css">\n<link rel="stylesheet" href="ds/hartafolio/components/bundle.css">\n</head>\n<body>\n<x-dc>\n<helmet>\n'
