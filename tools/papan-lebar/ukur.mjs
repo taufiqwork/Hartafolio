@@ -1,5 +1,5 @@
 // Ukur tinggi isi board lebar dan tulis ke tinggi.json (board yang isinya lebih panjang dari layar digambar penuh).
-// Board yang sedang menampilkan dialog, laci, jendela kecil, atau toast tetap setinggi layar (900 / 768): itu yang dilihat pengguna, dan tombol bawahnya harus terlihat.
+// Board yang sedang menampilkan dialog, rincian, jendela kecil, atau toast tetap setinggi layar (900 / 768): itu yang dilihat pengguna, dan tombol bawahnya harus terlihat.
 // Pakai: node tools/papan-lebar/ukur.mjs [nama board ...]; sesudahnya jalankan buat.py lagi bila ada yang berubah.
 import { spawn } from 'node:child_process'; import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const DIR = import.meta.dirname, M = path.join(DIR, '../../reference/mockups'), F = path.join(DIR, 'tinggi.json'), PORT = 9500 + process.pid % 90;
@@ -19,7 +19,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
     let id = 0; const P = new Map(); ws.onmessage = (e) => { const m = JSON.parse(e.data); if (P.has(m.id)) { P.get(m.id)(m.result); P.delete(m.id); } };
     const send = (method, params = {}) => new Promise((r) => { P.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
     await send('Emulation.setDeviceMetricsOverride', { width: pc ? 1440 : 1024, height: h0, deviceScaleFactor: 1, mobile: false }); await send('Page.navigate', { url: base + n + '.dc.html' });
-    let v; for (let i = 0; i < 40; i++) { await sleep(150); v = (await send('Runtime.evaluate', { returnByValue: true, awaitPromise: true, expression: `(async()=>{const a=document.querySelector('.wx');if(document.readyState!=='complete'||!a||!a.children.length)return null;await new Promise(r=>setTimeout(r,200));if(a!==document.querySelector('.wx')||!a.querySelector('h1,.heading,.title'))return null;await document.fonts.ready;await new Promise(r=>setTimeout(r,600));a.style.height='${h0}px';const m=a.querySelector('.wx-main');return {isi:m?m.scrollHeight:0,dialog:!!a.querySelector('.wx-dlg,.wx-laci,.wx-cetak,.wx-dompet,.wx-pop,.hf-toast')}})()` })).result?.value; if (v) break; }
+    let v; for (let i = 0; i < 40; i++) { await sleep(150); v = (await send('Runtime.evaluate', { returnByValue: true, awaitPromise: true, expression: `(async()=>{const a=document.querySelector('.wx');if(document.readyState!=='complete'||!a||!a.children.length)return null;await new Promise(r=>setTimeout(r,200));if(a!==document.querySelector('.wx')||!a.querySelector('h1,.heading,.title'))return null;await document.fonts.ready;await new Promise(r=>setTimeout(r,600));a.style.height='${h0}px';const m=a.querySelector('.wx-main');return {isi:m?m.scrollHeight:0,dialog:!!a.querySelector('.wx-dlg,.wx-gantung,.wx-pop,.hf-toast')}})()` })).result?.value; if (v) break; }
     const baru = v && !v.dialog && v.isi > h0 + 4 ? Math.ceil(v.isi / 4) * 4 : null;
     if ((tinggi[n] || null) !== baru) { ubah++; console.log(n, tinggi[n] || h0, '->', baru || h0); if (baru) tinggi[n] = baru; else delete tinggi[n]; }
     ws.close(); await fetch(`http://127.0.0.1:${PORT}/json/close/${t.id}`).catch(() => {});

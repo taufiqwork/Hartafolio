@@ -196,7 +196,7 @@ def kaki_dialog(e, tag):
     return e[:a].replace('class="hf-sheet"', 'class="hf-sheet hf-sheet-flush"') + '\n' + tutup + '<div class="wx-db">' + isi + '</div>' + kaki + e[b:]
 
 
-def dialog(t, lebar=520, tutup=None, laci=()):
+def dialog(t, lebar=520, tutup=None):
     """Sheet HP jadi dialog di tengah: tanpa gagang, ada tombol tutup, kaki satu baris (utama di kanan)."""
     t = rapi(t)
     keluar, i = [], 0
@@ -217,18 +217,16 @@ def dialog(t, lebar=520, tutup=None, laci=()):
         if not m.group(2) and 'padding-left: 8px' not in e[:e.index('>')]:  # sheet isi biasa: tombol terakhir jadi kaki
             e = kaki_dialog(e, m.group(1))
         e = re.sub(r'(<div class="wx-db"[^>]*>)\s*(<button class="wx-x".*?</button>)', r'\2\1', e, count=1, flags=re.S)  # tombol tutup tidak ikut tergulir
-        jadi_laci = any(x in e[:e.index('>')] for x in laci)
         gaya = (re.search(r' style="([^"]*)"', e[:e.index('>')]) or [None, ''])[1]
-        kelas = 'wx-laci' if jadi_laci else 'wx-dlg'
+        kelas = 'wx-dlg'
         if not m.group(2) and 'padding-left: 8px' in gaya:
             kelas += ' wx-dlg-pop'
         e = re.sub(r'class="hf-sheet( hf-sheet-flush)?"', lambda x: 'class="%s hf-sheet%s"' % (kelas, x.group(1) or ''), e, count=1)
-        if not jadi_laci:
-            if gaya:
-                e = e.replace(' style="', ' style="--dlg: %dpx; ' % lebar, 1)
-            else:
-                j = e.index('>')
-                e = e[:j] + ' style="--dlg: %dpx;"' % lebar + e[j:]
+        if gaya:
+            e = e.replace(' style="', ' style="--dlg: %dpx; ' % lebar, 1)
+        else:
+            j = e.index('>')
+            e = e[:j] + ' style="--dlg: %dpx;"' % lebar + e[j:]
         keluar.append(t[i:a] + e)
         i = b
     keluar.append(t[i:])
@@ -245,6 +243,15 @@ def panel(e, awalan='pn', tambah=''):
     if awalan:
         d = re.sub(r'\{\{ (\w+) \}\}', r'{{ ' + awalan + r'.\1 }}', d)
     return d
+
+
+def gantung(kelas, nama, tutup, isi):
+    """Rincian yang menggantung dari garis judul halaman: 'label' (label harga) atau 'nota' (surat piutang). isi = .wx-db dan .wx-df."""
+    paku, tali, badan = {
+        'label': ('<span class="wx-gt-p wx-lb-p" aria-hidden="true"></span>', '<svg class="wx-lb-t" viewBox="0 0 28 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 0C5 12 8 28 14 39C20 28 23 12 14 0"></path></svg>', 'wx-lb'),
+        'nota': ('<span class="wx-gt-p wx-nt-p" aria-hidden="true"></span>', '', 'wx-nt')}[kelas]
+    return ('<section class="wx-gantung wx-%s hf-sheet hf-sheet-flush" role="dialog" aria-label="%s">%s<div class="wx-gt-j"><div class="wx-gt-i">%s<div class="wx-panel %s">%s%s</div></div></div></section>'
+            % (kelas, nama, paku, tali, badan, tombol_tutup(tutup), isi))
 
 
 # ---------- lingkaran inisial anggota ----------
