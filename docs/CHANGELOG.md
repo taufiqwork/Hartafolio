@@ -850,3 +850,16 @@
 - Garis rambut di sambungan bagian struk (terlihat saat bergerak) ditutup dengan tumpukan 1 px.
 - Hanya board dan dokumen. Kode aplikasi, Sheet, dan rilis tidak berubah.
 - Bukti: letak kertas direkam tiap bingkai pada lima rangkaian klik (PC dan tablet, termasuk 10 klik dengan jeda 60 sampai 1500 ms): 0 gerak naik, 0 tumpang tindih; 42 langkah alur klik lulus (Riwayat dan Aset); PC, tablet, dan tema gelap dilihat per bingkai; `cek.py` 148 board, 0 masalah; `npm test` 231 lulus. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.
+
+## 24 Des 2026 · Rincian selalu menggantung dari garis judul; tanggal Riwayat disejajarkan (board PC dan tablet)
+- **Permintaan Ticon:** komentar lanjutan di D03.e (tempat munculnya dompet, dan panel samping diganti bentuk mengambang) dan D06.a (tanggal).
+- **Sebab dompet naik-turun:** board Aset digambar 1764 px, hampir dua layar, dan dompetnya dibuka di sekitar titik yang diklik. Sekarang tempatnya tidak lagi mengikuti klik.
+- **Satu tempat asal untuk semua rincian:** garis di bawah judul halaman, kanan, lebar 424 px. Struk dari celah gelap, dompet dari lipatan kulit berjahit, Harga aset dari paku dengan tali, Piutang dari rel logam. Di board panjang ada dua atau tiga perhentian tetap (atas, tengah, bawah) dan judul halamannya ikut, jadi jaraknya dari garis judul selalu sama. Papan yang digulir di jendela: judul dan rincian menempel di jendela.
+- **Dompet (D03.b, D03.e, T03.b, T03.e):** punggung kulitnya kini menyambung dari garis judul sampai ke saku, membuka ke bawah dari lipatan itu, lalu kartunya naik. Ditutup: kartu masuk, dompet terlipat kembali ke garis.
+- **Harga aset (D04.b sampai D04.d, T04.b sampai T04.d):** laci diganti label harga. Sudut atas dan lubang talinya dipotong sungguhan. Isian pendek (Nama dan Satuan, atau Jenis dan Satuan) berdampingan, jadi formulir D04.b dan D04.c muat tanpa digulir di jendela 900 px. D04.d (ada catatan "Belum dimiliki") masih digulir 71 px, dan di tablet formulirnya digulir karena judul halamannya lebih tinggi.
+- **Piutang (D16.b, T16.b):** laci diganti surat piutang yang dijepit rel logam. Isinya sama; bagian tengahnya digulir, tombolnya tetap terlihat.
+- **Klik baris lain saat rincian terbuka** langsung pindah, sekarang juga di Harga aset dan Piutang.
+- **Tanggal Riwayat (D06.a sampai D06.d dan tablet):** angka tanggal sejajar dengan baris pertama transaksi, nama hari sejajar dengan baris keduanya. Benang titik-titik hanya di bawah tanggal, hanya bila hari itu punya lebih dari satu transaksi, berhenti di ikon transaksi terakhir, dan warnanya dilemahkan (45%).
+- Laci (`.wx-laci`) tidak dipakai lagi dan dihapus dari gaya layar lebar.
+- Hanya board, dokumen, dan alat ukur board. Kode aplikasi, Sheet, dan rilis tidak berubah.
+- Bukti: 32 klik di 10 keadaan (PC, tablet, papan utuh, papan digulir): jarak rincian ke garis judul sama di tiap layar; 78 langkah alur klik lulus (Aset, Riwayat, Harga aset, Piutang); struk 0 gerak naik; gerak buka dan tutup dilihat per bingkai, terang dan gelap; `ukur.mjs` 148 board 0 berubah; `cek.py` 0 masalah. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.
