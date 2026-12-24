@@ -60,7 +60,7 @@ def buat(uk):
     js = ganti(js, 'const st = this.state || {};\n    const MEM', 'const st = dtP ? Object.assign({}, this.state, { dt: dtP, semua: semP }) : this.state || {};\n    const MEM')
     js = ganti(js, 'on: () => this.setState({ dt: r[0], semua: false }), a: r[0]', "on: () => { if (r[0] !== dt) this.setState({ dt: r[0], semua: false, lama: dt, lamaSemua: !!st.semua, ke: (st.ke || 0) + 1 }); }, a: r[0]")
     js = ganti(js, 'return Object.assign({}, this.renderVals0(), {', """const st = this.state || {}, ke = st.ke || 0, b = this.renderVals0(), l = ke && st.lama ? this.renderVals0(st.lama, st.lamaSemua) : null;
-    const kartu = Array.from({ length: ke + 1 }, (_, i) => i === ke && b.dOn ? { ...b, ada: true, lama: 'false', cls: 'is-baru' + (l ? ' is-ganti ke-' + ke % 2 : '') } : i === ke - 1 && l ? { ...l, ada: true, lama: 'true', cls: 'is-lama' } : { ada: false });
+    const kartu = Array.from({ length: ke + 1 }, (_, i) => i === ke && b.dOn ? { ...b, ada: true, lama: 'false', cls: 'is-baru lbr-' + i + (l ? ' is-ganti ke-' + ke % 2 : '') } : i === ke - 1 && l ? { ...l, ada: true, lama: 'true', cls: 'is-lama lbr-' + i } : { ada: false });
     return Object.assign({}, b, { kartu,""")
     js = ganti(js, 'dJ: DO.length === 1', "dIk: DG ? DG.icon : [], wn: DG ? DG.wn : '', wt: DG ? DG.wt : '', luar: e => { if (dt && !e.target.closest('.hf-sheet,.wx-brs')) this.setState({ dt: null }); }, dJ: DO.length === 1")
     js = ganti(js, "dC: H && H[3] ? H[3] +", "dC: H && H[3] ? PNH(H[3]) +")

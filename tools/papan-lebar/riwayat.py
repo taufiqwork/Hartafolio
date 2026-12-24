@@ -34,7 +34,7 @@ def buat(uk):
     tbl = elemen(sh, r'<sc-for list="\{\{ shDet \}\}"')[2]
     tbl = ganti(tbl, '<div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px;">', '<div class="wx-struk-b">')
     tbl = ganti(tbl, '<span style="font-weight: 600; text-align: right; font-variant-numeric: tabular-nums;">{{ d.v }}</span>', '<span class="wx-struk-v">' + avatar('d.av') + '{{ d.v }}</span>')
-    struk = ('<section class="wx-cetak hf-sheet hf-sheet-flush" role="dialog" aria-label="Detail transaksi"><span class="wx-celah" aria-hidden="true"></span><sc-for list="{{ lembar }}" as="k"><sc-if value="{{ k.bawah }}"><span class="wx-celah is-bawah" aria-hidden="true"></span></sc-if></sc-for><div class="wx-cetak-j"><sc-for list="{{ lembar }}" as="k"><sc-if value="{{ k.ada }}"><div class="wx-panel wx-kertas {{ k.cls }}" aria-hidden="{{ k.lama }}">'
+    struk = ('<section class="wx-cetak hf-sheet hf-sheet-flush" role="dialog" aria-label="Detail transaksi"><span class="wx-celah" aria-hidden="true"></span><sc-for list="{{ lembar }}" as="k"><sc-if value="{{ k.bawah }}"><span class="wx-celah is-bawah {{ k.celah }}" aria-hidden="true"></span></sc-if></sc-for><div class="wx-cetak-j"><sc-for list="{{ lembar }}" as="k"><sc-if value="{{ k.ada }}"><div class="wx-kertas {{ k.cls }}" aria-hidden="{{ k.lama }}">'
              '<div class="wx-ruas wx-ruas-a"><div class="wx-ruas-h"><span class="heading">Detail transaksi</span>%s</div><div class="wx-struk-k"><span class="wx-struk-ik" style="background: {{ shIbg }}; color: {{ shIfg }};" aria-hidden="true">%s</span><span class="wx-muted">{{ shTitle }}</span><span class="wx-struk-q">{{ shQ }}</span><span class="wx-struk-n">Nilai saat itu <b>{{ shNil }}</b></span></div></div>'
              '<div class="wx-ruas wx-ruas-b"><div class="wx-struk-d">%s</div></div>'
              '<div class="wx-ruas wx-ruas-c"><div class="wx-struk-t"><a class="hf-btn hf-btn-primary" href="04-Catat-2l-Ubah.dc.html">Ubah</a><button class="hf-btn hf-btn-danger" type="button" onClick="{{ doDelete }}">Hapus</button></div><span class="wx-struk-m" aria-hidden="true">%s<span>Harta<b>folio</b></span></span></div></div></sc-if></sc-for></div></section>'
@@ -42,13 +42,20 @@ def buat(uk):
     struk = re.sub(r'\{\{ (sh\w+) \}\}', r'{{ k.\1 }}', struk)
     lay = bening(lay[:a] + struk + lay[b:], 'closeAll')
     js = ganti(HP.js, 'v, hasV: !!v', "v, vw: v.split(' · ')[0], hasV: !!v")
-    # Klik transaksi lain saat struk terbuka = cetak yang baru, tanpa menutup dulu. "ke" menghitung lembar, "lama" = transaksi yang struknya sedang terdorong keluar.
+    # Klik transaksi lain saat struk terbuka = cetak yang baru, tanpa menutup dulu. "ke" = nomor lembar terakhir, "tua" = lembar lama yang masih tersambung di pita (lebih dari satu bila diklik cepat).
     js = ganti(js, 'renderVals0() {', 'renderVals0(idP) {')
     js = ganti(js, 'const sheetId = ', 'const sheetId = idP !== undefined ? idP : ')
-    js = ganti(js, 'o.open = () => this.setState({ sheet: r.id, fOpen: null });', 'o.open = () => { if (r.id !== sheetId) this.setState({ sheet: r.id, fOpen: null, lama: sheetId, ke: (st.ke || 0) + 1 }); };')
+    js = ganti(js, 'o.open = () => this.setState({ sheet: r.id, fOpen: null });', """o.open = () => { if (r.id !== sheetId) {
+      const t = Date.now(), u = sheetId ? t - (st.waktu || 0) : 9999, n = (st.ke || 0) + 1, T = st.tua || [];   // 920 ms = selesai tercetak, 1320 ms = selesai tertelan
+      const tua = !sheetId ? [] : [{ i: n - 1, id: sheetId }].concat(u < 920 ? T : u < 1320 ? T.map(x => ({ ...x, jatuh: true })) : []).slice(0, 4);
+      this.setState({ sheet: r.id, fOpen: null, ke: n, waktu: t, tua, tetap: tua.length > 1 });
+    } };""")
     js = ganti(js, 'scrim: !!fOpen || !!cur,', "scrim: !!fOpen, luar: e => { if (cur && !e.target.closest('.hf-sheet,.wx-brs')) this.setState({ sheet: null }); },")
-    js = ganti(js, 'return Object.assign({}, this.renderVals0(), {', """const st = this.state || {}, ke = st.ke || 0, b = this.renderVals0(), l = ke && st.lama && b.sh ? this.renderVals0(st.lama) : null;
-    const lembar = Array.from({ length: ke + 1 }, (_, i) => i === ke && b.sh ? { ...b, ada: true, bawah: !!l, lama: 'false', cls: l ? 'is-baru is-ganti' : 'is-baru' } : i === ke - 1 && l ? { ...l, ada: true, lama: 'true', cls: 'is-lama' } : { ada: false });
+    js = ganti(js, 'return Object.assign({}, this.renderVals0(), {', """const st = this.state || {}, ke = st.ke || 0, b = this.renderVals0(), tua = b.sh && st.tua || [];
+    const lembar = Array.from({ length: ke + 1 }, (_, i) => {   // lbr-N: nama tiap kertas berbeda, supaya gerak bersama tidak mengira kertas baru adalah kertas lama yang pindah tempat
+      if (i === ke && b.sh) return { ...b, ada: true, bawah: tua.length > 0, celah: st.tetap ? 'is-tetap' : '', lama: 'false', cls: 'is-baru lbr-' + i + (tua.length ? ' is-ganti' : '') };
+      const x = tua.find(x => x.i === i); return x ? { ...this.renderVals0(x.id), ada: true, lama: 'true', cls: 'is-lama lbr-' + i + (x.jatuh ? ' is-jatuh' : '') } : { ada: false };
+    });
     return Object.assign({}, b, { lembar,""")
     js = ganti(js, 'const o = Object.assign({}, r);', 'const o = Object.assign({ kini: String(r.id === sheetId) }, r);')
     js = ganti(js, 'class Component', AV_JS + "const BLN = { Mei: ['Mei', 4], Sep: ['September', 8], Okt: ['Oktober', 9], Nov: ['November', 10] };\nclass Component")

@@ -840,3 +840,13 @@
 - **Bug yang ikut ditemukan:** menu di judul halaman (anggota, dan saringan di Riwayat) terbuka tetapi pilihannya tidak bisa diklik karena tertutup lapisan bening. Diperbaiki di semua board lebar.
 - **Beda dengan HP (belum diubah, ditanyakan ke Ticon):** di board dan aplikasi HP, Bulanan | Triwulan masih di judul layar, dan Riwayat bulanan tetap total keluarga dalam Rupiah.
 - Hanya board, dokumen, dan alat ukur board. Kode aplikasi, Sheet, dan rilis tidak berubah.
+
+## 24 Des 2026 · Riwayat: struk lama dan baru satu kertas, tersobek di garis gerigi (board PC dan tablet)
+- **Permintaan Ticon:** komentar lanjutan di D06.c: kenapa sebagian struk bergerak naik dulu baru turun, dan struk lama harus tersambung dengan yang baru di garis gerigi sampai yang baru selesai tercetak.
+- **Sebab gerak naik-turun:** kertas struk memakai kelas `wx-panel`, dan gerak umum aplikasi (`gerak.js`) menggeser setiap panel yang pindah kurang dari 600 px. Jadi ada dua gerak yang berebut kertas yang sama; muncul atau tidaknya tergantung tinggi struk dan jaraknya, karena itu hanya sebagian transaksi. Terukur: kertas baru sempat melompat dari 714 ke −328 px dalam 120 ms. Kertas struk kini bukan panel; `gerak.js` tidak diubah.
+- **Sebab kedua:** diklik lagi sebelum selesai tercetak, struk lama melompat ke letak penuhnya. Sekarang pita melanjutkan dari tempatnya saat diklik.
+- **Tersambung lalu tersobek:** gerigi bawah struk baru dan tepi atas struk lama adalah garis yang sama (segitiga 16 × 8 px, saling mengunci), dengan jahitan putus-putus. Selesai tercetak, kertas tersobek di garis itu dari kanan ke kiri, struk lama miring, lalu jatuh ke celah bawah.
+- **State lain:** ditutup saat masih tersambung, seluruh kertas masuk ke celah bawah. Baris yang jauh di halaman panjang (D06.a, T06.a): struk lama jatuh di tempatnya, struk baru dicetak di dekat barisnya. Berlaku juga untuk tempat dompet di Aset.
+- Garis rambut di sambungan bagian struk (terlihat saat bergerak) ditutup dengan tumpukan 1 px.
+- Hanya board dan dokumen. Kode aplikasi, Sheet, dan rilis tidak berubah.
+- Bukti: letak kertas direkam tiap bingkai pada lima rangkaian klik (PC dan tablet, termasuk 10 klik dengan jeda 60 sampai 1500 ms): 0 gerak naik, 0 tumpang tindih; 42 langkah alur klik lulus (Riwayat dan Aset); PC, tablet, dan tema gelap dilihat per bingkai; `cek.py` 148 board, 0 masalah; `npm test` 231 lulus. BELUM TERVERIFIKASI: rasa geraknya di kanvas Ticon.

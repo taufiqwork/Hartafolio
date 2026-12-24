@@ -349,7 +349,7 @@ a{color:var(--brand)}
 .wx .wx-laci [role="radiogroup"]{flex-direction:row!important;flex-wrap:wrap}
 .wx .wx-laci [role="radiogroup"]>*{flex:1 1 184px}
 .wx .wx-laci [role="radiogroup"]>.label{flex-basis:100%}
-.wx-panel .hf-btn-danger{color:var(--loss)}
+:is(.wx-panel,.wx-kertas) .hf-btn-danger{color:var(--loss)}
 .wx .hf-ha-lama{padding:16px 24px}
 .wx .hf-ha-segar{min-height:24px}
 .wx .wd-nav-a,.wx .wt-rail-a{border-top:0}
@@ -384,18 +384,27 @@ a{color:var(--brand)}
 .wt .wx-cetak.hf-sheet{right:24px}
 .wx:has(.wx-cetak:not(.hf-pergi)) .wx-stick{transform:translateY(var(--la,0px));animation:none}
 .wx-celah{flex:none;height:14px;border-radius:999px;background:linear-gradient(#0b110e,#1d2822);border:1px solid color-mix(in srgb,#000 60%,var(--line-strong));box-shadow:inset 0 2px 4px #000,0 1px 0 color-mix(in srgb,#fff 60%,transparent);animation:wxCelah var(--gerak-cepat) var(--gerak-kurva) backwards}
-.wx-cetak-j{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);margin:-7px 12px 0;clip-path:inset(0 -60px -200px)}
-/* Pindah transaksi tanpa menutup: struk baru tercetak menyambung di atas struk lama, struk lama terdorong masuk celah bawah, lalu sisanya tersobek dan tertelan.
-   --hb = tinggi struk baru, --hs = letak celah bawah; keduanya diukur jendela.js. */
-.wx-cetak-j:has(.is-lama){clip-path:inset(0 -60px calc(100% - var(--hs)))}
+.wx-cetak-j{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);margin:-7px 12px 0;clip-path:inset(0 -60px -200px);filter:drop-shadow(0 1px 1px rgba(20,32,27,.14)) drop-shadow(0 10px 22px rgba(20,32,27,.12))}
+/* Bayangan celah di atas kertas: milik celahnya, jadi diam di tempat saat kertas lewat di bawahnya */
+.wx-cetak-j::before{content:"";grid-area:1/1;align-self:start;z-index:9;height:14px;background:linear-gradient(rgba(0,0,0,.2),transparent);pointer-events:none;animation:wxSamar var(--gerak-tekan) var(--gerak-tekan) backwards}
+/* Pindah transaksi tanpa menutup: semua kertas di layar maju sebagai satu pita yang tersambung di garis gerigi. Selesai tercetak, pita tersobek di gerigi itu dari kanan ke kiri dan kertas lama jatuh ke celah bawah.
+   Diukur jendela.js: --o = letak akhir kertas, --d = jarak yang masih harus ditempuh pita, --f = jarak jatuh, --hs = letak celah bawah, --hs0 = letak celah itu pada pindah sebelumnya. */
+.wx-cetak:not([data-jauh]) .wx-cetak-j:has(.is-lama){clip-path:inset(0 -60px calc(100% - var(--hs)))}
 .wx-celah.is-bawah{position:absolute;left:0;right:0;top:var(--hs);visibility:hidden;animation:wxCelahB calc(var(--gerak-grafik) * 1.85) linear}
-.wx .wx-kertas{--kertas:var(--surface-raised);grid-area:1/1;align-self:start;z-index:1;max-height:100%;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;pointer-events:auto;filter:drop-shadow(0 1px 1px rgba(20,32,27,.14)) drop-shadow(0 10px 22px rgba(20,32,27,.12));animation:wxCetak var(--gerak-grafik) var(--gerak-tekan) backwards}
-.wx .wx-kertas.is-ganti{animation:wxCetak var(--gerak-grafik) var(--gerak-tekan) backwards,wxLepas var(--gerak-isi) calc(var(--gerak-grafik) + var(--gerak-tekan)) ease-out}
-.wx .wx-kertas.is-lama{z-index:0;visibility:hidden;transform-origin:50% 0;animation:wxDorong var(--gerak-grafik) var(--gerak-tekan) backwards,wxTelan calc(var(--gerak-buka) * 1.25) calc(var(--gerak-grafik) + var(--gerak-tekan))}
+.wx-celah.is-bawah.is-tetap{animation-name:wxCelahC}
+.wx .wx-kertas{display:flex;flex-direction:column;min-height:0;position:relative;--kertas:var(--surface-raised);--o:0px;--d:-101%;grid-area:1/1;align-self:start;z-index:1;max-height:100%;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;pointer-events:auto;animation:wxJalan var(--gerak-grafik) var(--gerak-tekan) backwards}
+.wx .wx-kertas.is-ganti{animation:wxJalan var(--gerak-grafik) var(--gerak-tekan) backwards,wxLepas var(--gerak-isi) calc(var(--gerak-grafik) + var(--gerak-tekan)) ease-out}
+.wx .wx-kertas.is-lama{z-index:2;visibility:hidden;pointer-events:none;transform-origin:0 0;animation:wxJalan var(--gerak-grafik) var(--gerak-tekan) backwards,wxTelan calc(var(--gerak-buka) * 1.25) calc(var(--gerak-grafik) + var(--gerak-tekan))}
+.wx .wx-kertas.is-lama.is-jatuh{animation:wxJatuh var(--gerak-cepat) var(--gerak-keluar)}
+/* Tepi atas kertas lama = pasangan persis gerigi bawah kertas baru (segitiga 16 x 8 px, digeser setengah), jadi keduanya terkunci tanpa celah. Garis jahitnya putus-putus, hilang mengikuti sobekan */
+.wx-kertas.is-lama .wx-ruas-a{background:var(--kertas);--m:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) calc(50% + 8px) 0/16px 8.5px repeat-x,radial-gradient(circle at 0 calc(100% - 1px),#0000 var(--l),#000 calc(var(--l) + .5px)) 0 100%/51% calc(100% - 8px) no-repeat,radial-gradient(circle at 100% calc(100% - 1px),#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 100%/51% calc(100% - 8px) no-repeat}
+.wx-kertas.is-lama::before{content:"";position:absolute;z-index:2;left:0;right:0;top:-1px;height:10px;opacity:0;background:var(--ink-muted);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 1l8 8 8-8' fill='none' stroke='%23000' stroke-width='1.5' stroke-dasharray='3.2 2.457' stroke-dashoffset='1.6'/%3E%3C/svg%3E") 0 0/16px 10px repeat-x;-webkit-mask:var(--m);mask:var(--m);animation:wxJahit calc(var(--gerak-grafik) * 1.65) linear}
+.wx-kertas.is-jatuh::before{animation:none}
 .wx-ruas{--l:10px;position:relative;flex:none;background:var(--kertas)}
-.wx-ruas+.wx-ruas{margin-top:-.5px}
-.wx-ruas-a{padding:16px 16px 24px 24px;background:linear-gradient(rgba(0,0,0,.2),transparent 14px),var(--kertas);-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% 100% no-repeat}
-.wx-ruas-b{flex:0 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;padding:18px 24px;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 100%/51% 51% no-repeat}
+/* Bagian struk bertumpuk 1px dan lubangnya sepusat: tanpa itu tampak garis rambut di sambungannya selagi struk bergerak */
+.wx-ruas+.wx-ruas{margin-top:-1px}
+.wx-ruas-a{padding:16px 16px 24px 24px;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 calc(100% - 1px),#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 1px),#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% 100% no-repeat}
+.wx-ruas-b{flex:0 1 auto;min-height:120px;overflow-y:auto;overscroll-behavior:contain;padding:18px 24px;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% 51% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% 51% no-repeat,radial-gradient(circle at 0 calc(100% - 1px),#0000 var(--l),#000 calc(var(--l) + .5px)) 0 100%/51% 51% no-repeat,radial-gradient(circle at 100% calc(100% - 1px),#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 100%/51% 51% no-repeat}
 .wx-ruas-c{padding:18px 24px 24px;display:flex;flex-direction:column;gap:14px;-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 0 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 0 0/51% calc(100% - 8px) no-repeat,radial-gradient(circle at 100% 0,#0000 var(--l),#000 calc(var(--l) + .5px)) 100% 0/51% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/16px 8.5px repeat-x}
 /* Garis sobek: titik-titik di antara dua lubang */
 .wx-ruas-b::before,.wx-ruas-c::before{content:"";position:absolute;z-index:1;top:0;left:18px;right:18px;border-top:2px dashed var(--line-strong);opacity:.7}
@@ -404,22 +413,32 @@ a{color:var(--brand)}
 .wx-struk-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .wx-struk-t>.hf-btn{width:auto;min-width:0}
 .wx-struk-t>.hf-btn-danger{padding:0 20px}
+.wx-cetak[data-jauh] .is-lama,.wx-cetak[data-jauh] .is-bawah{display:none}
 @keyframes wxCelah{from{opacity:0;transform:scaleX(.2)}}
-/* Mesin cetak: kertas maju tiga kali dengan jeda pendek */
-@keyframes wxCetak{0%{transform:translateY(calc(var(--hb,101%) * -1));animation-timing-function:cubic-bezier(.3,0,.3,1)}30%,38%{transform:translateY(calc(var(--hb,101%) * -.62));animation-timing-function:cubic-bezier(.3,0,.3,1)}64%,72%{transform:translateY(calc(var(--hb,101%) * -.26));animation-timing-function:var(--gerak-kurva)}100%{transform:none}}
-/* Struk lama maju bersama yang baru, langkah dan iramanya sama persis; gerigi struk baru menumpang 8 px di atasnya, jadi terlihat satu kertas */
-@keyframes wxDorong{0%{visibility:visible;transform:none;animation-timing-function:cubic-bezier(.3,0,.3,1)}30%,38%{transform:translateY(calc(var(--hb) * .38 - 8px));animation-timing-function:cubic-bezier(.3,0,.3,1)}64%,72%{transform:translateY(calc(var(--hb) * .74 - 8px));animation-timing-function:var(--gerak-kurva)}100%{visibility:visible;transform:translateY(calc(var(--hb) - 8px))}}
-@keyframes wxTelan{0%{visibility:visible;transform:translateY(calc(var(--hb) - 8px));animation-timing-function:ease-out}35%{transform:translateY(calc(var(--hb) + 6px)) rotate(-1.6deg);animation-timing-function:var(--gerak-keluar)}100%{visibility:visible;transform:translateY(calc(var(--hs) + 12px))}}
-@keyframes wxLepas{35%{transform:translateY(-5px)}}
+/* Mesin cetak: pita maju tiga kali dengan jeda pendek. Satu gerak untuk semua kertas, jadi sambungannya tidak pernah renggang */
+@keyframes wxJalan{0%{visibility:visible;transform:translateY(calc(var(--o) + var(--d)));animation-timing-function:cubic-bezier(.3,0,.3,1)}30%,38%{transform:translateY(calc(var(--o) + var(--d) * .62));animation-timing-function:cubic-bezier(.3,0,.3,1)}64%,72%{transform:translateY(calc(var(--o) + var(--d) * .26));animation-timing-function:var(--gerak-kurva)}100%{visibility:visible;transform:translateY(var(--o))}}
+/* Sobek: sisi kanan lepas dulu, sisi kiri menahan sebentar, lalu jatuh ke celah */
+@keyframes wxTelan{0%{visibility:visible;transform:translateY(var(--o));animation-timing-function:cubic-bezier(.4,0,.6,1)}45%{transform:translateY(calc(var(--o) + 2px)) rotate(2.4deg);animation-timing-function:var(--gerak-keluar)}100%{visibility:visible;transform:translateY(calc(var(--o) + var(--f)))}}
+@keyframes wxJatuh{from{visibility:visible;transform:translateY(var(--y))}to{visibility:visible;transform:translateY(calc(max(var(--y),var(--hs)) + 12px))}}
+@keyframes wxJahit{0%,69.7%{opacity:.75;clip-path:inset(0)}83%,100%{opacity:.75;clip-path:inset(0 100% 0 0)}}
+@keyframes wxSamar{from{opacity:0}}
+@keyframes wxLepas{45%{transform:translateY(-4px)}}
+@keyframes wxCelahC{0%{visibility:visible;transform:translateY(calc(var(--hs0) - var(--hs)));animation-timing-function:var(--gerak-kurva)}14%,86%{visibility:visible;opacity:1;transform:none;animation-timing-function:var(--gerak-keluar)}100%{visibility:visible;opacity:0;transform:scaleX(.2)}}
 @keyframes wxCelahB{0%{visibility:visible;opacity:0;transform:scaleX(.2);animation-timing-function:var(--gerak-kurva)}12%,86%{visibility:visible;opacity:1;transform:none;animation-timing-function:var(--gerak-keluar)}100%{visibility:visible;opacity:0;transform:scaleX(.2)}}
 /* Tutup: ditarik sedikit, lepas dari celah, jatuh miring sambil memudar; celahnya menutup */
 .hf-pergi.wx-cetak.hf-sheet{animation:wxTahan var(--gerak-grafik) linear both}
-.hf-pergi.wx-cetak .wx-cetak-j{clip-path:none!important}
+.hf-pergi.wx-cetak .wx-cetak-j{clip-path:inset(0 -200px -600px)!important}
+.hf-pergi.wx-cetak .wx-cetak-j::before{display:none}
 .hf-pergi.wx-cetak .is-lama,.hf-pergi.wx-cetak .is-bawah{display:none}
 .hf-pergi.wx-cetak .wx-kertas.is-baru{transform-origin:85% 0;animation:wxSobek calc(var(--gerak-grafik) * .75) both!important}
 .hf-pergi.wx-cetak .wx-celah{animation:wxCelahOut var(--gerak-isi) calc(var(--gerak-grafik) * .5) var(--gerak-keluar) both!important}
+/* Ditutup selagi struk lama masih tersambung: seluruh pita ditelan celah bawah */
+.hf-pergi.wx-cetak[data-tengah] .wx-cetak-j{clip-path:inset(0 -60px calc(100% - var(--hs)))!important}
+.hf-pergi.wx-cetak[data-tengah] .wx-kertas:is(.is-baru,.is-lama){display:flex;animation:wxHabis calc(var(--gerak-isi) * 1.75) var(--gerak-keluar) both!important}
+.hf-pergi.wx-cetak[data-tengah] .is-bawah{display:block;visibility:visible}
+@keyframes wxHabis{from{visibility:visible;transform:translateY(var(--y,0px))}to{visibility:visible;transform:translateY(calc(var(--y,0px) + var(--t,100%)))}}
 @keyframes wxTahan{to{visibility:visible}}
-@keyframes wxSobek{0%{animation-timing-function:ease-out}24%{transform:translateY(6px) rotate(1.4deg);animation-timing-function:var(--gerak-keluar)}60%{opacity:1}100%{opacity:0;transform:translate(16px,240px) rotate(7deg)}}
+@keyframes wxSobek{0%{transform:translateY(var(--y,0px));animation-timing-function:ease-out}24%{transform:translateY(calc(var(--y,0px) + 6px)) rotate(1.4deg);animation-timing-function:var(--gerak-keluar)}60%{opacity:1}100%{opacity:0;transform:translate(16px,calc(var(--y,0px) + 240px)) rotate(7deg)}}
 @keyframes wxCelahOut{to{opacity:0;transform:scaleX(.2)}}
 [data-theme="dark"] .wx-kertas,[data-theme="dark"].wx .wx-kertas{--kertas:color-mix(in srgb,var(--surface-raised) 90%,#fff)}
 .wx-struk-k{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 8px 0 0}
@@ -483,6 +502,8 @@ a{color:var(--brand)}
 @keyframes wxTurun{from{visibility:visible;transform:none}to{visibility:visible;transform:translateY(104%)}}
 @keyframes wxTekanA{40%{transform:translateY(4px)}}
 @keyframes wxTekanB{40%{transform:translateY(4px)}}
+.wx .wx-dompet[data-jauh] .wx-saku{animation:wxSaku var(--gerak-buka) var(--gerak-kurva) backwards}
+.wx .wx-dompet[data-jauh] .wx-kartu.is-lama{display:none}
 .hf-pergi.wx-dompet.hf-sheet{animation:wxTahan calc(var(--gerak-isi) * 2) linear both}
 .hf-pergi.wx-dompet .wx-kartu.is-baru{animation:wxTurun var(--gerak-isi) var(--gerak-keluar) both!important}
 .hf-pergi.wx-dompet .wx-saku{animation:wxSakuOut var(--gerak-isi) var(--gerak-cepat) var(--gerak-keluar) both!important}
@@ -1022,21 +1043,45 @@ if (!document.hfJendela) {
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('.wx');
     if (!a) return;
-    const buka = [...a.querySelectorAll('.hf-sheet')].filter((s) => !s.closest('.hf-keluar'));
+    const buka = [...a.querySelectorAll('.hf-sheet')].filter((s) => !s.closest('.hf-keluar')), c = buka.find((s) => s.matches('.wx-cetak,.wx-dompet'));
+    if (c) {   // letak tiap kertas saat diklik: pita berikutnya, atau gerak tutupnya, mulai dari sini, tidak melompat
+      c.hfJauh = false; let tengah = false;
+      c.querySelectorAll('.wx-kertas').forEach((n) => { const g = getComputedStyle(n); n.hfY = new DOMMatrix(g.transform).m42; n.style.setProperty('--y', n.hfY + 'px'); if (n.matches('.is-lama') && g.visibility === 'visible') tengah = true; });
+      c.toggleAttribute('data-tengah', tengah);
+      if (tengah) c.style.setProperty('--t', c.hfHs + 12 - c.querySelector('.is-baru').hfY + 'px');   // jarak sampai seluruh pita habis ditelan
+    }
     if (buka.some((s) => s.contains(e.target) || !s.matches('.wx-cetak,.wx-dompet'))) return;
     const H = a.offsetHeight, L = a.classList.contains('wd') ? 900 : 768;
     if (H <= L + 4) return;
     const k = a.getBoundingClientRect(), t = e.target.getBoundingClientRect(), s = k.height / H || 1, v = innerHeight / s, penuh = v >= H - 4, h = penuh ? L : v;
     const klik = ((e.clientY || t.top + t.height / 2) - k.top) / s, y = Math.round(Math.max(0, Math.min(H - h, penuh ? klik - h / 2 : -k.top / s)));
-    if (buka.length && penuh && klik > parseFloat(a.style.getPropertyValue('--la') || 0) && klik < parseFloat(a.style.getPropertyValue('--la') || 0) + h) return;   // pindah ke baris lain di bagian yang sama: tempatnya tetap
+    const la0 = parseFloat(a.style.getPropertyValue('--la') || 0), la = penuh && klik < L ? 0 : y;
+    if (buka.length && (penuh ? klik > la0 && klik < la0 + h : Math.abs(la - la0) < 40)) return;   // pindah ke baris lain di bagian yang sama: tempatnya tetap
+    if (c && !e.target.closest('.wx-brs:not(.is-kini,[aria-current="true"])')) return;   // menutup, atau baris yang sama: tempatnya tetap
     const set = (n, x) => a.style.setProperty(n, Math.round(x) + 'px');
-    set('--lt', y); set('--lh', h); set('--la', penuh && klik < L ? 0 : y); set('--lb', penuh ? 0 : H - h - y);
+    if (c && la !== la0) {   // baris di bagian halaman lain: yang lama ditutup di tempatnya, yang baru dibuka di sana
+      const w = document.createElement('div'), x = c.cloneNode(true); w.className = 'hf-keluar'; w.setAttribute('inert', '');
+      w.style.cssText = 'position:absolute;inset:0;--la:' + la0 + 'px;--lb:' + (a.style.getPropertyValue('--lb') || '0px');
+      x.classList.add('hf-pergi'); w.append(x); a.append(w); setTimeout(() => w.remove(), 900); c.hfJauh = true;
+    }
+    set('--lt', y); set('--lh', h); set('--la', la); set('--lb', penuh ? 0 : H - h - y);
   }, true);
-  new MutationObserver(() => document.querySelectorAll('.wx-cetak').forEach((c) => {
-    const b = c.querySelector('.wx-kertas.is-baru'), l = c.querySelector('.wx-kertas.is-lama'); if (!b) return;
-    const hb = b.offsetHeight, hs = l && Math.max(hb + 12, Math.min(Math.max(hb, l.offsetHeight) + 44, c.offsetHeight - 14));
-    c.style.setProperty('--hb', hb + 'px'); if (l) c.style.setProperty('--hs', hs + 'px');
-  })).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(() => { document.querySelectorAll('.wx-cetak:not(.hf-pergi)').forEach(pita); document.querySelectorAll('.wx-dompet:not(.hf-pergi)').forEach(dompet); }).observe(document.documentElement, { childList: true, subtree: true });
+  function pita(c) {
+    const b = c.querySelector('.wx-kertas.is-baru'); if (!b || c.hfB === b) return;
+    c.hfB = b; c.toggleAttribute('data-jauh', !!c.hfJauh);
+    const G = 8, tua = c.hfJauh ? [] : [...c.querySelectorAll('.wx-kertas.is-lama:not(.is-jatuh)')].reverse(), hb = b.offsetHeight, px = (n, k, v) => n.style.setProperty(k, v + 'px');
+    const d = tua.length ? (tua[0].hfY || 0) - hb + G : -hb - 6; let o = hb - G;
+    px(b, '--d', d); if (!tua.length) return;
+    tua.forEach((n) => { n.style.display = 'none'; }); c.offsetHeight; tua.forEach((n) => { n.style.display = ''; });   // kertas yang sama bergerak lagi: animasinya diputar dari awal
+    const lama = c.querySelector('.is-bawah.is-tetap') && c.hfHs || 0, hs = lama >= hb + 12 ? lama : Math.max(hb + 12, Math.min(Math.max(hb, tua[0].offsetHeight) + 44, c.offsetHeight - 14));   // celah bawah yang masih terbuka tidak pindah selama struk barunya muat
+    px(c, '--hs0', lama || hs); px(c, '--hs', hs); c.hfHs = hs;
+    tua.forEach((n, i) => { px(n, '--o', o); px(n, '--d', d); px(n, '--f', hs + 12 - hb + G); n.style.zIndex = 2 + i; o += n.offsetHeight - G; });
+  }
+  function dompet(c) {
+    const b = c.querySelector('.wx-kartu.is-baru'), k = c.querySelector('.wx-saku'); if (!b || c.hfB === b) return;
+    c.hfB = b; c.toggleAttribute('data-jauh', !!c.hfJauh); if (c.hfJauh) { k.style.display = 'none'; k.offsetHeight; k.style.display = ''; }
+  }
 }/*gerak:selesai*/
 class Component extends DCLogic {
   renderVals() {
