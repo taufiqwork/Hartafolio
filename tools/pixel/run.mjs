@@ -39,7 +39,12 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
+// Profil Chrome hanya sementara (bisa lebih dari 1 GB): sisa jalan yang terputus dibuang sebelum mulai, lalu profil dihapus tiap kali selesai, gagal, atau dihentikan (Ctrl+C).
+const hapusProfil = () => fs.rmSync(PROFILE, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+hapusProfil();
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=' + PORT, `--user-data-dir=${PROFILE}`, '--no-first-run', '--hide-scrollbars', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
+process.on('exit', () => { chrome.kill('SIGKILL'); try { hapusProfil(); } catch (e) { console.error('Profil Chrome belum terhapus: ' + PROFILE + ' (' + e.message + ')'); } });
+for (const [s, kode] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.on(s, () => process.exit(kode));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 for (let i = 0; i < 50; i++) { try { await fetch(`http://127.0.0.1:${PORT}/json/version`); break; } catch { await sleep(200); } }
 
@@ -130,6 +135,7 @@ for (const sc of list.filter((x) => x.frames)) {
   }
 }
 fs.writeFileSync(path.join(root, '.pixel/ringkasan' + SUF + '.json'), JSON.stringify(rows, null, 1));
-chrome.kill(); server.close();
+server.close();
+if (chrome.exitCode === null && chrome.signalCode === null) { const tutup = new Promise((r) => chrome.once('exit', r)); chrome.kill(); await Promise.race([tutup, sleep(5000)]); } // tunggu Chrome tutup, baru profilnya dihapus (lihat 'exit' di atas)
 console.log(`\n${list.length - gagal}/${list.length} lulus (batas ${(MAX_RASIO * 100).toFixed(1)}% piksel beda). Gambar: .pixel/out/`);
 process.exit(gagal ? 1 : 0);

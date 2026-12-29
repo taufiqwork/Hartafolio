@@ -910,3 +910,8 @@
 - **Contoh di board ikut dibetulkan:** total Beranda $ 10.609 (dulu $ 9.979, tidak cocok dengan kurs 16.420); board rincian Riwayat menunjuk transaksi yang sesuai judulnya; akhiran "· saldo awal" di baris Riwayat dihapus karena sudah tertulis di nama transaksinya.
 - Kode: `HF.format.dolar`, `HF.kurs.pada`, `HF.zakatView.hargaGram`, blok gaya DOLAR di `bundle.css`. `ledger.js`, `zakat.js`, antrean offline, dan skema Sheet tidak disentuh.
 - Bukti: `npm test` 238 lulus (6 uji baru); piksel 386/387 di putaran penuh, satu sisanya (bingkai 100 ms `18-Piutang@buka-catat`, terpotret saat uji lain berjalan) 0 piksel beda di tiga kali ulang; 299 langkah klik PC dan tablet lulus, ditambah ganti IDR/USD di struk zakat; `cek.py` 154 board, 0 masalah. BELUM TERVERIFIKASI: angka dolar dengan data nyata dan file ekspor di Google sungguhan.
+
+## 29 Des 2026 · Alat uji piksel tidak lagi menumpuk profil Chrome
+- **Kenapa:** tiap jalan `npm run pixel` meninggalkan profil Chrome sementara di `.pixel/profile*`. Tiga belas profil di folder utama mencapai 8,5 GB, hampir seluruhnya cache.
+- **Perubahan:** `tools/pixel/run.mjs` menghapus profilnya sendiri saat selesai, gagal, error, atau dihentikan (Ctrl+C), dan membuang sisa jalan yang dihentikan paksa sebelum mulai. Gambar di `.pixel/out/` tetap disimpan. Hanya alat uji; kode aplikasi, Sheet, dan rilis tidak berubah.
+- Bukti: `npm test` 238 lulus; piksel 386/387 di putaran penuh (enam bagian bersamaan), satu sisanya (bingkai 100 ms `13-Lokasi@buka-ubah`) 0 piksel beda di 11 kali ulang; profil tersisa 0 setelah selesai, gagal, error, SIGINT, dan SIGTERM.
